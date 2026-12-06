@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Codeoni · Pasan Ratnayake</title>
+<title>Codeoni</title>
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310111A'/%3E%3Cpath d='M12.5 10 6.5 16l6 6M19.5 10l6 6-6 6M18 7.5l-4 17' fill='none' stroke='%23FF8B24' stroke-width='2.8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,10 +121,10 @@ main{flex:1}
 .banner-in img{width:100%;aspect-ratio:1672/856;object-fit:cover}
 .banner-copy{--text:#F4F1EC;--muted:#D0D2DE;--bg:#10111A;--surface-2:#2A2D40;color:var(--text);position:absolute;left:55%;top:12.5%;width:38%;isolation:isolate}
 .banner-copy::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(16,17,26,.6),rgba(16,17,26,0))}
-.banner-copy h1{font-size:5.7cqw;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
-.banner-copy h1 b{color:var(--accent);font-weight:800}
-.banner-copy h1 i{font-style:normal;font-weight:500}
-.banner-copy .tagline{font:500 clamp(.9rem,1.55cqw,1.6rem)/1.2 var(--font-display);letter-spacing:.24em;margin-top:.9cqw;white-space:nowrap}
+.banner-copy .hello{font-size:clamp(.8rem,1.15cqw,1.2rem);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.9cqw}
+.banner-copy h1{font-size:4.5cqw;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.banner-copy .lede b{color:var(--accent);font-weight:600}
+.banner-copy .tagline{font:500 clamp(.8rem,1.3cqw,1.4rem)/1.2 var(--font-display);letter-spacing:.12em;margin-top:.9cqw;white-space:nowrap}
 .banner-copy .lede{font-size:clamp(.98rem,1.3cqw,1.35rem);line-height:1.5;color:var(--muted);margin-block:1.9cqw 2.4cqw;max-width:34em}
 .banner-copy .btn{padding:14px 18px}
 @media (min-width:1024px){.banner{display:block}.hero{display:none}}
@@ -347,9 +347,10 @@ footer a:hover{color:var(--text)}
   <div class="banner-in">
     <img src="assets/banner.jpg" width="1672" height="856" alt="Illustration of Pasan at his desk in a black hoodie, chin on one hand, with a laptop and a city skyline at dusk behind him">
     <div class="banner-copy">
-      <h1>code<b>oni</b><i>.com</i></h1>
-      <p class="tagline">Code · Build · Play · Create</p>
-      <p class="lede">A space for my professional work, personal projects, experiments and the things I simply enjoy building.</p>
+      <p class="hello mono">Hello, I am</p>
+      <h1>Pasan Ratnayake</h1>
+      <p class="tagline">Software Engineer · Builder · Curious Human</p>
+      <p class="lede">I build things, chase ideas and help developers grow. code<b>oni</b> is where I share what I learn, keep my projects and tools, and play.</p>
       <div class="row">
         <a class="btn" href="#projects"><span class="mono" aria-hidden="true">&lt;/&gt;</span> Explore projects</a>
         <a class="btn ghost" href="#blog">Read the blog</a>
@@ -360,9 +361,9 @@ footer a:hover{color:var(--text)}
 <section class="view wrap" data-view="home">
   <div class="hero">
     <div>
-      <p class="mono eyebrow">Pasan / software architect</p>
+      <p class="mono eyebrow">Hello, I am Pasan Ratnayake</p>
       <h1 style="margin-top:18px">Code. Build. <em>Play.</em> Create.</h1>
-      <p class="lede">A space for my professional work, personal projects, experiments and the things I simply enjoy building.</p>
+      <p class="lede">I build things, chase ideas and help developers grow. Codeoni is where I share what I learn, keep my projects and tools, and play.</p>
       <div class="row">
         <a class="btn" href="#projects"><span class="mono" aria-hidden="true">&lt;/&gt;</span> Explore projects</a>
         <a class="btn ghost" href="#blog">Read the blog</a>
@@ -544,7 +545,7 @@ addEventListener('hashchange', show);</code></pre>
   <div class="view-head">
     <p class="mono eyebrow">04 / The human</p>
     <h1>Hello, I am Pasan.</h1>
-    <p class="lede">Software architect. Builder. Curious human.</p>
+    <p class="lede">Software Engineer · Builder · Curious Human</p>
   </div>
   <div class="about">
     <div class="idcard panel pop">
@@ -553,7 +554,10 @@ addEventListener('hashchange', show);</code></pre>
     </div>
     <div class="body">
       <h2>Building software is my craft.</h2>
-      <p>Codeoni is my home for professional work, personal projects and the things I simply enjoy creating.</p>
+      <p>I am curious by default and take in a lot of random information. The conversations I enjoy most are the deep ones: how systems work, philosophy, psychology, body language, IT and engineering.</p>
+      <p style="margin-top:14px">I also like helping people learn software development and move their careers forward. If that is you, <a href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">say hello on LinkedIn</a>.</p>
+      <p class="mono eyebrow" style="margin-top:34px">This site</p>
+      <p style="margin-top:10px">Codeoni is three things in one place: somewhere to share what I know, a playground for games and experiments, and a home for my projects and tools.</p>
       <p class="mono eyebrow" style="margin-top:34px">The name</p>
       <p style="margin-top:10px">Codeoni is two halves. Code is my craft. <strong class="oni">Oni</strong> is the nickname of my daughter, Oneli. I am building this site with her in mind, which is why her three letters are the only ones in colour.</p>
       <p class="mono eyebrow" style="margin-top:34px">Interests</p>
@@ -562,9 +566,13 @@ addEventListener('hashchange', show);</code></pre>
         <li>Cloud &amp; distributed systems</li>
         <li>Developer tools</li>
         <li>Games &amp; experiments</li>
+        <li>Philosophy &amp; psychology</li>
+        <li>Body language</li>
+        <li>Helping developers grow</li>
       </ul>
       <div class="row">
         <a class="btn" href="#projects">Explore projects</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">Connect on LinkedIn</a>
         <a class="btn ghost" href="#brand">See the brand system</a>
       </div>
     </div>
@@ -667,7 +675,7 @@ addEventListener('hashchange', show);</code></pre>
     <svg aria-hidden="true"><use href="#mark"/></svg>
     <span class="muted">Build in public. Learn in public.</span>
     <nav aria-label="Footer">
-      <a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#playground">Playground</a><a href="#about">About</a><a href="#brand">Brand</a>
+      <a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#playground">Playground</a><a href="#about">About</a><a href="#brand">Brand</a><a href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">LinkedIn</a>
     </nav>
   </div>
 </footer>
@@ -711,7 +719,6 @@ addEventListener('hashchange', show);</code></pre>
 
   /* ---------- router ---------- */
   var VIEWS = ['home','projects','blog','playground','about','brand','post-site'];
-  var TITLES = {projects:'Projects', blog:'Blog', playground:'Playground', about:'About', brand:'Brand', 'post-site':'One file, no build step'};
   function show(){
     var name = location.hash.slice(1);
     if (VIEWS.indexOf(name) < 0) name = 'home';
@@ -720,7 +727,6 @@ addEventListener('hashchange', show);</code></pre>
     document.querySelectorAll('[data-nav]').forEach(function(a){
       if (a.dataset.nav === navName) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    document.title = (TITLES[name] ? TITLES[name] + ' · ' : '') + 'Codeoni · Pasan Ratnayake';
     window.scrollTo(0, 0);
     if (name === 'brand') paintColour();
   }
