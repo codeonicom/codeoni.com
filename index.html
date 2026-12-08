@@ -117,9 +117,9 @@ main{flex:1}
 
 /* home banner: large screens only. Text is live; the art sits behind it. */
 .banner{display:none;background:#10111A;border-bottom:2px solid var(--text)}
-.banner-in{position:relative;max-width:1672px;margin-inline:auto;container-type:inline-size}
-.banner-in img{width:100%;aspect-ratio:1672/856;object-fit:cover}
-.banner-copy{--text:#F4F1EC;--muted:#D0D2DE;--bg:#10111A;--surface-2:#2A2D40;color:var(--text);position:absolute;left:55%;top:12.5%;width:38%;isolation:isolate}
+.banner-in{position:relative;max-width:1755px;margin-inline:auto;container-type:inline-size}
+.banner-in img{width:100%;height:auto;aspect-ratio:1755/896;object-fit:cover}
+.banner-copy{--text:#F4F1EC;--muted:#D0D2DE;--bg:#10111A;--surface-2:#2A2D40;color:var(--text);position:absolute;left:57.5%;top:15.5%;width:35.5%;isolation:isolate}
 .banner-copy::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(16,17,26,.6),rgba(16,17,26,0))}
 .banner-copy .hello{font-size:clamp(.8rem,1.15cqw,1.2rem);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.9cqw}
 .banner-copy h1{font-size:4.5cqw;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
@@ -128,6 +128,7 @@ main{flex:1}
 .banner-copy .lede{font-size:clamp(.98rem,1.3cqw,1.35rem);line-height:1.5;color:var(--muted);margin-block:1.9cqw 2.4cqw;max-width:34em}
 .banner-copy .btn{padding:14px 18px}
 @media (min-width:1024px){.banner{display:block}.hero{display:none}}
+@media (max-width:1279px){.banner-copy{top:13%}.banner-copy .lede{font-size:.9rem;margin-block:1.6cqw 1.8cqw}.banner-copy .btn{padding:10px 14px;font-size:.9rem}}
 @media (min-width:1700px){.banner-in img{-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}}
 
 /* home index */
@@ -345,7 +346,7 @@ footer a:hover{color:var(--text)}
 <!-- HOME -->
 <section class="banner" data-view="home">
   <div class="banner-in">
-    <img src="/assets/banner.jpg" width="1672" height="856" alt="Illustration of Pasan at his desk in a black hoodie, chin on one hand, with a laptop and a city skyline at dusk behind him">
+    <img src="/assets/banner.webp" width="1755" height="896" alt="Illustration of Pasan at his desk in a black hoodie, chin on one hand, with a laptop and a city skyline at dusk behind him">
     <div class="banner-copy">
       <p class="hello mono">Hello, I am</p>
       <h1>Pasan Ratnayake</h1>
@@ -370,9 +371,9 @@ footer a:hover{color:var(--text)}
       </div>
     </div>
     <div class="stage">
-      <div class="portrait panel pop"><img src="/assets/portrait.jpg" width="570" height="861" alt="Illustrated portrait of Pasan in a black hoodie with an orange code symbol, hair tied up, chin resting on one hand"></div>
+      <div class="portrait panel pop"><img src="/assets/portrait.jpg" width="592" height="896" alt="Illustrated portrait of Pasan in a black hoodie with an orange code symbol, hair tied up, chin resting on one hand"></div>
       <span class="caption mono">Oni's dad / at the desk</span>
-      <div class="inset panel"><img src="/assets/skyline.jpg" width="532" height="416" alt="Laptop with a glowing code symbol in front of a city skyline at dusk"></div>
+      <div class="inset panel"><img src="/assets/skyline.jpg" width="560" height="438" alt="Laptop with a glowing code symbol in front of a city skyline at dusk"></div>
     </div>
   </div>
 
