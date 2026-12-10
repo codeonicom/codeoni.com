@@ -141,10 +141,10 @@ main{flex:1}
 
 /* projects */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.chip{font:600 .92rem/1 var(--font-body);padding:11px 16px;border:2px solid var(--text);background:transparent;color:var(--text);border-radius:3px;cursor:pointer;text-decoration:none}
+.chip{font:600 .92rem/1 var(--font-body);padding:11px 16px;border:2px solid var(--text);background:transparent;color:var(--text);border-radius:3px;cursor:pointer}
 .chip span{font:400 .78rem var(--font-mono);margin-left:6px;opacity:.7}
 .chip:hover{background:var(--surface-2)}
-.chip[aria-pressed="true"],.chip[aria-current]{background:var(--text);color:var(--bg)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
 .card{display:flex;flex-direction:column;gap:14px;padding:22px;text-decoration:none;transition:transform .12s,box-shadow .12s}
 a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
@@ -155,6 +155,8 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .mini-board i{width:16px;height:16px;background:var(--bg);border-radius:2px}
 .mini-board i.a{background:radial-gradient(circle,var(--accent) 55%,transparent 58%) var(--bg)}
 .mini-board i.b{background:radial-gradient(circle,var(--disc-b) 55%,transparent 58%) var(--bg)}
+.mini-board i.x{background:var(--accent)}
+.mini-board i.y{background:var(--disc-b)}
 .nodes{display:flex;align-items:center}
 .nodes i{width:46px;height:30px;border:2px solid var(--accent);background:var(--bg)}
 .nodes b{width:26px;height:2px;background:var(--accent)}
@@ -185,8 +187,9 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .back:hover{color:var(--text)}
 
 /* playground */
-.play{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
-.game{padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:32px;align-items:start}
+.tiles .card .art{height:168px}
+.tiles .card h3{font-size:1.9rem}
+.game{max-width:860px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:32px;align-items:start}
 .game h2{font-size:2.1rem;font-weight:800;margin-block:10px 8px}
 .game .side{display:grid;gap:18px}
 .seg{display:inline-flex;border:2px solid var(--text);border-radius:3px;overflow:hidden}
@@ -226,8 +229,6 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .dots .bx{margin:3px;border-radius:2px}
 .dots .bx.a{background:var(--accent)}.dots .bx.b{background:var(--disc-b)}
 .score-unit{color:var(--muted);margin-bottom:-10px}
-.stack{display:grid;gap:24px}
-.stack .card h3{font-size:1.4rem}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:start}
@@ -294,7 +295,7 @@ footer a:hover{color:var(--text)}
   .tabs a[aria-current="page"]{color:var(--on-accent);background:var(--accent)}
   body{padding-bottom:52px}
   .view{padding-block:36px 64px}
-  .hero,.blog,.play,.about{grid-template-columns:minmax(0,1fr)}
+  .hero,.blog,.about{grid-template-columns:minmax(0,1fr)}
   .hero{gap:56px;padding-bottom:56px}
   .game{grid-template-columns:minmax(0,1fr)}
   .board{justify-self:center}
@@ -403,7 +404,7 @@ footer a:hover{color:var(--text)}
       <span class="mono eyebrow">Personal / game</span>
       <h3>Board Game Online</h3>
       <p class="muted">Two players. One board.</p>
-      <div class="art"><div class="mini-board" id="mini-board"></div></div>
+      <div class="art"><div class="mini-board" data-cols="6" data-pat="........a.....ab...bba.....a........"></div></div>
       <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play it -&gt;</span></div>
     </a>
     <div class="card panel" data-cat="experiments">
@@ -496,34 +497,29 @@ addEventListener('popstate', show);</code></pre>
     <h1>The playground.</h1>
     <p class="lede">Small things built for curiosity, fun and learning.</p>
   </div>
-  <nav class="chips" id="game-tabs" aria-label="Games">
-    <a class="chip" href="/playground/reversi" data-game="reversi">Reversi</a>
-    <a class="chip" href="/playground/four-in-a-row" data-game="four">Four in a row</a>
-    <a class="chip" href="/playground/dots-and-boxes" data-game="dots">Dots and boxes</a>
-  </nav>
-  <div class="play">
-    <div class="game panel pop">
-      <div class="side">
-        <div>
-          <p class="mono eyebrow" id="game-eyebrow"></p>
-          <h2 id="game-title"></h2>
-          <p class="muted" id="game-blurb"></p>
-        </div>
-        <div class="seg" role="group" aria-label="Opponent">
-          <button type="button" id="mode-cpu" aria-pressed="true">Against Oni</button>
-          <button type="button" id="mode-two" aria-pressed="false">Two players</button>
-        </div>
-        <p class="mono score-unit" id="score-unit"></p>
-        <div class="score">
-          <div id="score-a"><span class="mono"><i class="dot"></i><span id="name-a">You</span></span><b id="count-a">0</b></div>
-          <div id="score-b"><span class="mono"><i class="dot b"></i><span id="name-b">Oni</span></span><b id="count-b">0</b></div>
-        </div>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-        <div><button class="btn small" type="button" id="new-game">New game</button></div>
-      </div>
-      <div class="board" id="board" role="group" aria-label="Game board"></div>
-    </div>
-    <div class="stack">
+  <div id="game-hub">
+    <div class="grid tiles">
+      <a class="card panel pop" href="/playground/reversi">
+        <span class="mono eyebrow">Board game / 6 by 6</span>
+        <h3>Reversi</h3>
+        <p class="muted">Trap a line of the other colour and it flips. Most discs wins.</p>
+        <div class="art"><div class="mini-board" data-cols="6" data-pat="........a.....ab...bba.....a........"></div></div>
+        <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
+      </a>
+      <a class="card panel pop" href="/playground/four-in-a-row">
+        <span class="mono eyebrow">Board game / 7 by 6</span>
+        <h3>Four in a row</h3>
+        <p class="muted">Drop discs into columns. First to line up four wins.</p>
+        <div class="art"><div class="mini-board" data-cols="7" data-pat=".................a......ab....bab...abba.."></div></div>
+        <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
+      </a>
+      <a class="card panel pop" href="/playground/dots-and-boxes">
+        <span class="mono eyebrow">Board game / 4 by 4</span>
+        <h3>Dots and boxes</h3>
+        <p class="muted">Draw one line a turn. Close a box to claim it and go again.</p>
+        <div class="art"><div class="mini-board" data-cols="4" data-pat="xx.yx..y...y...."></div></div>
+        <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
+      </a>
       <div class="card panel">
         <span class="mono eyebrow">Next</span>
         <h3>Online rooms</h3>
@@ -537,6 +533,30 @@ addEventListener('popstate', show);</code></pre>
         <div class="foot"><span class="tag">Coming soon</span></div>
       </div>
     </div>
+  </div>
+  <div id="game-stage" hidden>
+    <a class="back mono" href="/playground">&lt;- All games</a>
+  <div class="game panel pop">
+    <div class="side">
+      <div>
+        <p class="mono eyebrow" id="game-eyebrow"></p>
+        <h2 id="game-title"></h2>
+        <p class="muted" id="game-blurb"></p>
+      </div>
+      <div class="seg" role="group" aria-label="Opponent">
+        <button type="button" id="mode-cpu" aria-pressed="true">Against Oni</button>
+        <button type="button" id="mode-two" aria-pressed="false">Two players</button>
+      </div>
+      <p class="mono score-unit" id="score-unit"></p>
+      <div class="score">
+        <div id="score-a"><span class="mono"><i class="dot"></i><span id="name-a">You</span></span><b id="count-a">0</b></div>
+        <div id="score-b"><span class="mono"><i class="dot b"></i><span id="name-b">Oni</span></span><b id="count-b">0</b></div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div><button class="btn small" type="button" id="new-game">New game</button></div>
+    </div>
+    <div class="board" id="board" role="group" aria-label="Game board"></div>
+  </div>
   </div>
 </section>
 
@@ -726,7 +746,6 @@ addEventListener('popstate', show);</code></pre>
   function show(){
     var name = ROUTES[pathOf(location.pathname)];
     if (!name) { name = 'home'; history.replaceState(null, '', '/'); }
-    if (pathOf(location.pathname) === '/playground') history.replaceState(null, '', '/playground/reversi');
     var game = GAME_AT[pathOf(location.pathname)];
     document.querySelectorAll('[data-view]').forEach(function(v){ v.hidden = v.dataset.view !== name; });
     var navName = name === 'post-site' ? 'blog' : name;
@@ -736,6 +755,7 @@ addEventListener('popstate', show);</code></pre>
     document.title = (game ? GAME_TITLE[game] + ' · ' : '') + (TITLES[name] ? TITLES[name] + ' · ' : '') + 'CodeOni · Pasan Ratnayake';
     window.scrollTo(0, 0);
     if (name === 'brand') paintColour();
+    if (name === 'playground'){ $('game-hub').hidden = !!game; $('game-stage').hidden = !game; }
     if (game) openGame(game);
   }
   window.addEventListener('popstate', show);
@@ -780,7 +800,6 @@ addEventListener('popstate', show);</code></pre>
   window.CodeOniGames = {register: function(id, make){ GAMES[id] = make(kit); if (wanted === id) choose(id); }};
   function openGame(id){
     wanted = id;
-    document.querySelectorAll('[data-game]').forEach(function(a){ if (a.dataset.game === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (GAMES[id]){ if (G !== GAMES[id]) choose(id); return; }
     clearTimeout(timer); G = null;
     $('board').innerHTML = ''; $('game-eyebrow').textContent = ''; $('game-title').textContent = ''; $('game-blurb').textContent = ''; $('score-unit').textContent = '';
@@ -829,11 +848,11 @@ addEventListener('popstate', show);</code></pre>
   $('mode-two').addEventListener('click', function(){ setMode(false); });
   $('new-game').addEventListener('click', start);
 
-  /* small static board on the project card */
-  (function(){
-    var pat = '......' + '..a...' + '..ab..' + '.bba..' + '...a..' + '......', el = $('mini-board');
-    pat.split('').forEach(function(ch){ var i = document.createElement('i'); if (ch !== '.') i.className = ch; el.appendChild(i); });
-  })();
+  /* small static boards on the project card and the game tiles */
+  document.querySelectorAll('.mini-board[data-pat]').forEach(function(el){
+    el.style.gridTemplateColumns = 'repeat(' + el.dataset.cols + ',16px)';
+    el.dataset.pat.split('').forEach(function(ch){ var i = document.createElement('i'); if (ch !== '.') i.className = ch; el.appendChild(i); });
+  });
 
   /* ---------- brand: measured colour ---------- */
   var TOKENS = [
