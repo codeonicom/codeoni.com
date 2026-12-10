@@ -141,10 +141,10 @@ main{flex:1}
 
 /* projects */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.chip{font:600 .92rem/1 var(--font-body);padding:11px 16px;border:2px solid var(--text);background:transparent;color:var(--text);border-radius:3px;cursor:pointer}
+.chip{font:600 .92rem/1 var(--font-body);padding:11px 16px;border:2px solid var(--text);background:transparent;color:var(--text);border-radius:3px;cursor:pointer;text-decoration:none}
 .chip span{font:400 .78rem var(--font-mono);margin-left:6px;opacity:.7}
 .chip:hover{background:var(--surface-2)}
-.chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.chip[aria-pressed="true"],.chip[aria-current]{background:var(--text);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
 .card{display:flex;flex-direction:column;gap:14px;padding:22px;text-decoration:none;transition:transform .12s,box-shadow .12s}
 a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
@@ -485,7 +485,7 @@ addEventListener('popstate', show);</code></pre>
     <p>The portrait mark is traced to two vector paths, one for ink and one for orange. Ink follows the text colour, so the same drawing serves dark and light surfaces. Below 48 pixels the beard and hair close up into a blot, so favicons and avatars use a small glyph instead: the code brackets from the earring, with a pair of horns for Oni.</p>
 
     <h2>A game with no server</h2>
-    <p>The playground has three board games. Reversi, on a six by six grid, came first. Its rules fit in one function that walks eight directions from a square and collects the discs it would flip. The computer scores each legal move by the squares it takes, with corners worth most, and plays the best one. Online rooms need a server, and that is the next note.</p>
+    <p>The playground has three board games. Reversi, on a six by six grid, came first. Its rules fit in one function that walks eight directions from a square and collects the discs it would flip. The computer scores each legal move by the squares it takes, with corners worth most, and plays the best one. Each game has its own address, and its rules sit in a small script of their own that is fetched only when that game is opened. Online rooms need a server, and that is the next note.</p>
   </article>
 </section>
 
@@ -496,11 +496,11 @@ addEventListener('popstate', show);</code></pre>
     <h1>The playground.</h1>
     <p class="lede">Small things built for curiosity, fun and learning.</p>
   </div>
-  <div class="chips" id="game-tabs" role="group" aria-label="Choose a game">
-    <button class="chip" type="button" data-game="reversi" aria-pressed="true">Reversi</button>
-    <button class="chip" type="button" data-game="four" aria-pressed="false">Four in a row</button>
-    <button class="chip" type="button" data-game="dots" aria-pressed="false">Dots and boxes</button>
-  </div>
+  <nav class="chips" id="game-tabs" aria-label="Games">
+    <a class="chip" href="/playground/reversi" data-game="reversi">Reversi</a>
+    <a class="chip" href="/playground/four-in-a-row" data-game="four">Four in a row</a>
+    <a class="chip" href="/playground/dots-and-boxes" data-game="dots">Dots and boxes</a>
+  </nav>
   <div class="play">
     <div class="game panel pop">
       <div class="side">
@@ -718,20 +718,25 @@ addEventListener('popstate', show);</code></pre>
   setScheme(store(SKEY));
 
   /* ---------- router ---------- */
-  var ROUTES = {'/':'home', '/projects':'projects', '/blog':'blog', '/playground':'playground', '/about':'about', '/brand':'brand', '/blog/one-file-no-build-step':'post-site'};
+  var ROUTES = {'/':'home', '/projects':'projects', '/blog':'blog', '/playground':'playground', '/playground/reversi':'playground', '/playground/four-in-a-row':'playground', '/playground/dots-and-boxes':'playground', '/about':'about', '/brand':'brand', '/blog/one-file-no-build-step':'post-site'};
+  var GAME_AT = {'/playground/reversi':'reversi', '/playground/four-in-a-row':'four', '/playground/dots-and-boxes':'dots'};
+  var GAME_TITLE = {reversi:'Reversi', four:'Four in a row', dots:'Dots and boxes'};
   function pathOf(p){ return p.replace(/\/+$/, '') || '/'; }
   var TITLES = {projects:'Projects', blog:'Blog', playground:'Playground', about:'About', brand:'Brand', 'post-site':'One file, no build step'};
   function show(){
     var name = ROUTES[pathOf(location.pathname)];
     if (!name) { name = 'home'; history.replaceState(null, '', '/'); }
+    if (pathOf(location.pathname) === '/playground') history.replaceState(null, '', '/playground/reversi');
+    var game = GAME_AT[pathOf(location.pathname)];
     document.querySelectorAll('[data-view]').forEach(function(v){ v.hidden = v.dataset.view !== name; });
     var navName = name === 'post-site' ? 'blog' : name;
     document.querySelectorAll('[data-nav]').forEach(function(a){
       if (a.dataset.nav === navName) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    document.title = (TITLES[name] ? TITLES[name] + ' · ' : '') + 'CodeOni · Pasan Ratnayake';
+    document.title = (game ? GAME_TITLE[game] + ' · ' : '') + (TITLES[name] ? TITLES[name] + ' · ' : '') + 'CodeOni · Pasan Ratnayake';
     window.scrollTo(0, 0);
     if (name === 'brand') paintColour();
+    if (game) openGame(game);
   }
   window.addEventListener('popstate', show);
   document.addEventListener('click', function(e){
@@ -769,154 +774,23 @@ addEventListener('popstate', show);</code></pre>
   function disc(p, still){ var d = el('span', 'disc' + (p === B ? ' b' : '')); if (still) d.style.animation = 'none'; return d; }
   function byScore(w){ var a = G.score(A), b = G.score(B); return w ? ' ' + Math.max(a, b) + ' to ' + Math.min(a, b) + '.' : 'A draw, ' + a + ' each.'; }
 
-  /* Reversi, 6 by 6 */
-  var DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
-  var WEIGHT = [[40,-8,6,6,-8,40],[-8,-14,1,1,-14,-8],[6,1,2,2,1,6],[6,1,2,2,1,6],[-8,-14,1,1,-14,-8],[40,-8,6,6,-8,40]];
-  var reversi = {
-    id: 'reversi', eyebrow: 'Board game / Reversi 6x6', title: 'Can you beat Oni?', unit: 'Discs',
-    blurb: 'Trap a line of the other colour between two of yours and it flips. Most discs at the end wins. The computer plays as Oni. She likes corners.',
-    hint: 'Dashed circles show where you can play.',
-    init: function(){ var g = this.g = []; for (var r = 0; r < 6; r++) g.push([0,0,0,0,0,0]); g[2][2] = B; g[3][3] = B; g[2][3] = A; g[3][2] = A; this.last = null; },
-    flips: function(r, c, p){
-      var g = this.g, out = []; if (g[r][c]) return out;
-      DIRS.forEach(function(d){
-        var line = [], y = r + d[0], x = c + d[1];
-        while (y >= 0 && y < 6 && x >= 0 && x < 6 && g[y][x] && g[y][x] !== p){ line.push([y, x]); y += d[0]; x += d[1]; }
-        if (line.length && y >= 0 && y < 6 && x >= 0 && x < 6 && g[y][x] === p) out = out.concat(line);
-      });
-      return out;
-    },
-    moves: function(p){ var m = []; for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++){ var f = this.flips(r, c, p); if (f.length) m.push({r:r, c:c, f:f}); } return m; },
-    canMove: function(p){ return this.moves(p).length > 0; },
-    apply: function(m, p){ var g = this.g; this.flips(m.r, m.c, p).forEach(function(s){ g[s[0]][s[1]] = p; }); g[m.r][m.c] = p; this.last = m; return false; },
-    score: function(p){ var n = 0; this.g.forEach(function(row){ row.forEach(function(v){ if (v === p) n++; }); }); return n; },
-    done: function(){ if (this.canMove(A) || this.canMove(B)) return null; var a = this.score(A), b = this.score(B); return a === b ? 0 : a > b ? A : B; },
-    endText: byScore,
-    cpu: function(){
-      var best = null, top = -1e9;
-      this.moves(B).forEach(function(m){ var s = WEIGHT[m.r][m.c] + m.f.length; m.f.forEach(function(q){ s += WEIGHT[q[0]][q[1]] * 0.25; }); if (s > top){ top = s; best = m; } });
-      return best;
-    },
-    draw: function(board, human, p, go){
-      var self = this, legal = human ? this.moves(p) : [];
-      for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++) (function(r, c){
-        var v = self.g[r][c], isLast = self.last && self.last.r === r && self.last.c === c;
-        var ok = legal.some(function(m){ return m.r === r && m.c === c; });
-        var b = el('button', 'cell' + (ok ? ' ok' : '') + (isLast ? ' last' : ''));
-        b.setAttribute('aria-label', 'Row ' + (r + 1) + ', column ' + (c + 1) + ', ' + (v ? label(v) : ok ? 'empty, playable' : 'empty'));
-        if (!ok) b.setAttribute('aria-disabled', 'true');
-        if (v) b.appendChild(disc(v, !isLast));
-        if (ok) b.addEventListener('click', function(){ go({r:r, c:c}); });
-        board.appendChild(b);
-      })(r, c);
-    }
-  };
-
-  /* Four in a row, 7 columns by 6 rows */
-  var LINES4 = [], ORDER = [3,2,4,1,5,0,6], SC = [0,1,6,40,0];
-  (function(){ [[0,1],[1,0],[1,1],[1,-1]].forEach(function(d){ for (var r = 0; r < 6; r++) for (var c = 0; c < 7; c++){ var er = r + 3 * d[0], ec = c + 3 * d[1]; if (er < 6 && ec >= 0 && ec < 7) LINES4.push([0,1,2,3].map(function(k){ return (r + k * d[0]) * 7 + c + k * d[1]; })); } }); })();
-  function drop(g, c){ for (var r = 5; r >= 0; r--) if (!g[r * 7 + c]) return r; return -1; }
-  function line4(g, p){ for (var i = 0; i < LINES4.length; i++){ var w = LINES4[i]; if (g[w[0]] === p && g[w[1]] === p && g[w[2]] === p && g[w[3]] === p) return w; } return null; }
-  function weigh(g, p){
-    var s = 0, o = other(p), i, k, r;
-    for (i = 0; i < LINES4.length; i++){ var m = 0, t = 0; for (k = 0; k < 4; k++){ var v = g[LINES4[i][k]]; if (v === p) m++; else if (v === o) t++; } if (m && t) continue; s += m ? SC[m] : -SC[t]; }
-    for (r = 0; r < 6; r++){ if (g[r * 7 + 3] === p) s += 3; else if (g[r * 7 + 3] === o) s -= 3; }
-    return s;
+  /* each game's rules live in /assets/games/ and are fetched only when its page is opened */
+  var SLUG = {reversi:'reversi', four:'four-in-a-row', dots:'dots-and-boxes'}, GAMES = {}, asked = {}, wanted;
+  var kit = {A:A, B:B, other:other, label:label, el:el, disc:disc, byScore:byScore};
+  window.CodeOniGames = {register: function(id, make){ GAMES[id] = make(kit); if (wanted === id) choose(id); }};
+  function openGame(id){
+    wanted = id;
+    document.querySelectorAll('[data-game]').forEach(function(a){ if (a.dataset.game === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (GAMES[id]){ if (G !== GAMES[id]) choose(id); return; }
+    clearTimeout(timer); G = null;
+    $('board').innerHTML = ''; $('game-eyebrow').textContent = ''; $('game-title').textContent = ''; $('game-blurb').textContent = ''; $('score-unit').textContent = '';
+    $('status').textContent = 'Loading the game.';
+    if (asked[id]) return;
+    asked[id] = true;
+    var s = document.createElement('script'); s.src = '/assets/games/' + SLUG[id] + '.js';
+    s.onerror = function(){ asked[id] = false; if (wanted === id) $('status').textContent = 'The game could not be loaded. Check your connection and reload the page.'; };
+    document.head.appendChild(s);
   }
-  function nega(g, p, d, al, be){
-    if (line4(g, other(p))) return -100000 - d;
-    var cols = ORDER.filter(function(c){ return !g[c]; }); if (!cols.length) return 0;
-    if (d === 0) return weigh(g, p);
-    var best = -1e9;
-    for (var i = 0; i < cols.length; i++){
-      var idx = drop(g, cols[i]) * 7 + cols[i]; g[idx] = p;
-      var v = -nega(g, other(p), d - 1, -be, -al); g[idx] = 0;
-      if (v > best) best = v; if (best > al) al = best; if (al >= be) break;
-    }
-    return best;
-  }
-  var four = {
-    id: 'four', eyebrow: 'Board game / Four in a row', title: 'Four in a row.', unit: 'Rounds won',
-    blurb: 'Drop a disc into a column. First to line up four across, down or diagonally wins. Oni looks five moves ahead.',
-    hint: 'Pick any column.', wins: {1:0, 2:0},
-    clear: function(){ this.wins = {1:0, 2:0}; },
-    init: function(){ this.g = []; for (var i = 0; i < 42; i++) this.g.push(0); this.last = -1; this.line = null; },
-    canMove: function(){ return true; },
-    apply: function(c, p){ this.last = drop(this.g, c) * 7 + c; this.g[this.last] = p; return false; },
-    score: function(p){ return this.wins[p]; },
-    done: function(){
-      var w = line4(this.g, A) || line4(this.g, B);
-      if (w){ this.line = w; var p = this.g[w[0]]; this.wins[p]++; return p; }
-      return this.g.slice(0, 7).every(Boolean) ? 0 : null;
-    },
-    endText: function(w){ return w ? ' with four in a row.' : 'A draw. The board is full.'; },
-    cpu: function(){
-      var g = this.g, best = -1, top = -1e9;
-      ORDER.forEach(function(c){ if (g[c]) return; var idx = drop(g, c) * 7 + c; g[idx] = B; var v = -nega(g, A, 4, -1e9, 1e9); g[idx] = 0; if (v > top){ top = v; best = c; } });
-      return best;
-    },
-    draw: function(board, human, p, go){
-      var self = this;
-      for (var r = 0; r < 6; r++) for (var c = 0; c < 7; c++) (function(r, c){
-        var i = r * 7 + c, v = self.g[i], open = human && drop(self.g, c) >= 0, ok = human && drop(self.g, c) === r;
-        var b = el('button', 'cell' + (ok ? ' ok' : '') + (self.line && self.line.indexOf(i) >= 0 ? ' win' : ''));
-        b.setAttribute('aria-label', 'Column ' + (c + 1) + ', row ' + (r + 1) + ', ' + (v ? label(v) : ok ? 'empty, a disc lands here' : 'empty'));
-        if (!open) b.setAttribute('aria-disabled', 'true'); else { b.style.cursor = 'pointer'; b.addEventListener('click', function(){ go(c); }); }
-        if (v) b.appendChild(disc(v, i !== self.last));
-        board.appendChild(b);
-      })(r, c);
-    }
-  };
-
-  /* Dots and boxes, 4 by 4 boxes */
-  var dots = {
-    id: 'dots', eyebrow: 'Board game / Dots and boxes', title: 'Close the box.', unit: 'Boxes',
-    blurb: 'Draw one line per turn. Finish the fourth side of a box to claim it and go again. Most boxes wins. Oni never passes up a free box.',
-    hint: 'Pick a line between two dots.',
-    init: function(){
-      var r, c; this.h = []; this.v = []; this.own = []; this.last = null;
-      for (r = 0; r < 5; r++) this.h.push([0,0,0,0]);
-      for (r = 0; r < 4; r++){ this.v.push([0,0,0,0,0]); this.own.push([0,0,0,0]); }
-    },
-    canMove: function(){ return true; },
-    sides: function(r, c){ return this.h[r][c] + this.h[r + 1][c] + this.v[r][c] + this.v[r][c + 1]; },
-    boxes: function(m){ var out = m.t === 'h' ? [[m.r - 1, m.c], [m.r, m.c]] : [[m.r, m.c - 1], [m.r, m.c]]; return out.filter(function(b){ return b[0] >= 0 && b[0] < 4 && b[1] >= 0 && b[1] < 4; }); },
-    free: function(){ var m = [], r, c; for (r = 0; r < 5; r++) for (c = 0; c < 4; c++) if (!this.h[r][c]) m.push({t:'h', r:r, c:c}); for (r = 0; r < 4; r++) for (c = 0; c < 5; c++) if (!this.v[r][c]) m.push({t:'v', r:r, c:c}); return m; },
-    apply: function(m, p){
-      var self = this, got = false; this[m.t][m.r][m.c] = 1; this.last = m;
-      this.boxes(m).forEach(function(b){ if (!self.own[b[0]][b[1]] && self.sides(b[0], b[1]) === 4){ self.own[b[0]][b[1]] = p; got = true; } });
-      return got;
-    },
-    score: function(p){ var n = 0; this.own.forEach(function(row){ row.forEach(function(v){ if (v === p) n++; }); }); return n; },
-    done: function(){ var a = this.score(A), b = this.score(B); return a + b < 16 ? null : a === b ? 0 : a > b ? A : B; },
-    endText: byScore,
-    cpu: function(){
-      var self = this, all = this.free();
-      function near(m, n){ return self.boxes(m).filter(function(b){ return self.sides(b[0], b[1]) === n; }).length; }
-      function pick(list){ return list[Math.floor(Math.random() * list.length)]; }
-      var take = all.filter(function(m){ return near(m, 3) > 0; }); if (take.length) return pick(take);
-      var safe = all.filter(function(m){ return near(m, 2) === 0; }); if (safe.length) return pick(safe);
-      var least = Math.min.apply(null, all.map(function(m){ return near(m, 2); }));
-      return pick(all.filter(function(m){ return near(m, 2) === least; }));
-    },
-    draw: function(board, human, p, go){
-      var self = this;
-      for (var i = 0; i < 9; i++) for (var j = 0; j < 9; j++) (function(i, j){
-        var r = i >> 1, c = j >> 1, e;
-        if (i % 2 === 0 && j % 2 === 0) e = el('span', 'pt');
-        else if (i % 2 && j % 2){ var o = self.own[r][c]; e = el('span', 'bx' + (o === A ? ' a' : o === B ? ' b' : '')); }
-        else {
-          var t = i % 2 ? 'v' : 'h', on = self[t][r][c], isLast = self.last && self.last.t === t && self.last.r === r && self.last.c === c;
-          e = el('button', 'ln ' + t + (on ? ' on' : human ? ' free' : ' wait') + (isLast ? ' last' : ''));
-          e.setAttribute('aria-label', (t === 'h' ? 'Horizontal' : 'Vertical') + ' line, row ' + (r + 1) + ', column ' + (c + 1) + (on ? ', drawn' : ', open'));
-          if (on || !human) e.setAttribute('aria-disabled', 'true'); else e.addEventListener('click', function(){ go({t:t, r:r, c:c}); });
-        }
-        board.appendChild(e);
-      })(i, j);
-    }
-  };
-
-  var GAMES = {reversi: reversi, four: four, dots: dots};
   function render(note){
     var board = $('board'); board.className = 'board ' + G.id; board.innerHTML = '';
     G.draw(board, !over && !(vsCpu && turn === B), turn, go);
@@ -940,23 +814,20 @@ addEventListener('popstate', show);</code></pre>
     render(note);
     if (!over && vsCpu && turn === B) timer = setTimeout(function(){ go(G.cpu()); }, 600);
   }
-  function start(){ clearTimeout(timer); G.init(); turn = A; over = false; winner = null; render(''); }
+  function start(){ if (!G) return; clearTimeout(timer); G.init(); turn = A; over = false; winner = null; render(''); }
   function choose(id){
     G = GAMES[id]; if (G.clear) G.clear();
-    document.querySelectorAll('[data-game]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.game === id)); });
     $('game-eyebrow').textContent = G.eyebrow; $('game-title').textContent = G.title; $('game-blurb').textContent = G.blurb; $('score-unit').textContent = G.unit;
     start();
   }
   function setMode(cpuMode){
-    vsCpu = cpuMode; if (G.clear) G.clear();
+    vsCpu = cpuMode; if (G && G.clear) G.clear();
     $('mode-cpu').setAttribute('aria-pressed', String(cpuMode)); $('mode-two').setAttribute('aria-pressed', String(!cpuMode));
     start();
   }
-  document.querySelectorAll('[data-game]').forEach(function(b){ b.addEventListener('click', function(){ choose(b.dataset.game); }); });
   $('mode-cpu').addEventListener('click', function(){ setMode(true); });
   $('mode-two').addEventListener('click', function(){ setMode(false); });
   $('new-game').addEventListener('click', start);
-  choose('reversi');
 
   /* small static board on the project card */
   (function(){
