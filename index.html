@@ -212,7 +212,9 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .disc{width:74%;height:74%;border-radius:50%;background:var(--accent);border:2px solid var(--text);animation:pop .22s ease-out}
 .disc.b{background:var(--disc-b);border-color:var(--bg)}
 @keyframes pop{from{transform:scale(.55)}to{transform:scale(1)}}
-.board.four{grid-template-columns:repeat(7,1fr)}
+.board.four{grid-template-columns:repeat(7,1fr);overflow:hidden}
+.board.four .disc.fall{animation:fall calc(.07s * var(--rows) + .22s) linear both}
+@keyframes fall{0%{transform:translateY(calc(var(--rows) * -1 * var(--pitch)));animation-timing-function:cubic-bezier(.5,0,1,.6)}72%{transform:translateY(0);animation-timing-function:ease-out}86%{transform:translateY(-9%);animation-timing-function:ease-in}100%{transform:translateY(0)}}
 .board.four .cell{border-radius:50%}
 .board.four .cell.win{box-shadow:0 0 0 3px var(--accent)}
 .board.dots{grid-template-columns:repeat(4,18px 1fr) 18px;grid-template-rows:repeat(4,18px 1fr) 18px;gap:0;aspect-ratio:1;background:var(--surface-2);border:2px solid var(--text);padding:10px}

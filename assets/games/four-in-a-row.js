@@ -50,9 +50,11 @@ CodeOniGames.register('four', function(kit){
         var b = el('button', 'cell' + (ok ? ' ok' : '') + (self.line && self.line.indexOf(i) >= 0 ? ' win' : ''));
         b.setAttribute('aria-label', 'Column ' + (c + 1) + ', row ' + (r + 1) + ', ' + (v ? label(v) : ok ? 'empty, a disc lands here' : 'empty'));
         if (!open) b.setAttribute('aria-disabled', 'true'); else { b.style.cursor = 'pointer'; b.addEventListener('click', function(){ go(c); }); }
-        if (v) b.appendChild(disc(v, i !== self.last));
+        if (v){ var d = disc(v, i !== self.last); if (i === self.last){ d.classList.add('fall'); d.style.setProperty('--rows', r + 1); } b.appendChild(d); }
         board.appendChild(b);
       })(r, c);
+      /* distance between rows, so the newest disc can fall from above the board */
+      board.style.setProperty('--pitch', (board.children[7].offsetTop - board.children[0].offsetTop) + 'px');
     }
   };
   return four;
