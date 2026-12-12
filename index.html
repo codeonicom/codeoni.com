@@ -442,10 +442,10 @@ footer a:hover{color:var(--text)}
     <p class="lede">Software architecture, engineering lessons and things I am learning.</p>
   </div>
   <div class="blog">
-    <a class="feature panel pop" href="/blog/one-file-no-build-step">
+    <a class="feature panel pop" href="/blog/one-page-no-build-step">
       <span class="mono eyebrow">Featured / build notes</span>
-      <h2>One file, no build step.</h2>
-      <p>How this site is put together: a 20 line router, two colour themes from one set of tokens, a logo that swaps itself out when it gets small, and a board game with no server.</p>
+      <h2>One page, no build step.</h2>
+      <p>How this site is put together: a small router with real addresses, two themes and three accent colours from one set of tokens, a logo that swaps itself out when it gets small, and three board games with no server.</p>
       <span class="btn small" style="justify-self:start">Read the note</span>
     </a>
     <div>
@@ -465,10 +465,10 @@ footer a:hover{color:var(--text)}
   <article class="article">
     <a class="back mono" href="/blog">&lt;- Field notes</a>
     <p class="mono eyebrow">Build notes</p>
-    <h1>One file, no build step.</h1>
+    <h1>One page, no build step.</h1>
     <p class="meta mono">Draft / 3 minute read</p>
 
-    <p>This site is a single HTML file, two images and three web fonts. There is no framework, no bundler and nothing to install. Opening the file is the deploy.</p>
+    <p>This site is one HTML page, three images, three web fonts and a small script for each game. There is no framework, no bundler and nothing to install. The files in the repository are the files that get served: merging a change to the main branch is the deploy.</p>
 
     <h2>The router is a path and a loop</h2>
     <p>Every page is a <code>&lt;section&gt;</code> with a name. One function reads the address, shows the matching section and hides the rest. Links are ordinary anchors with real paths. A small click handler swaps the section without reloading, and the host is told to answer every path with this one file, so back, forward and bookmarks all work.</p>
@@ -480,15 +480,15 @@ footer a:hover{color:var(--text)}
 addEventListener('popstate', show);</code></pre>
 
     <h2>Two themes, one set of names</h2>
-    <p>Nothing on the page names a colour directly. Every rule asks for a role, such as <code>--text</code> or <code>--surface</code>, and each theme answers with its own value. Orange is the exception that needed a second role: it works as a fill on both themes, but as text on paper it drops to 2.3:1 contrast. Text that has to be read uses a darker ember in the light theme.</p>
+    <p>Nothing on the page names a colour directly. Every rule asks for a role, such as <code>--text</code> or <code>--surface</code>, and each theme answers with its own value. Orange is the exception that needed a second role: it works as a fill on both themes, but as text on paper it drops to 2.3:1 contrast. Text that has to be read uses a darker shade in the light theme. The accent itself can be swapped: Ember, Apricot and Dusk are three sets of values for the same two roles, chosen with the dots in the header.</p>
 
     <blockquote>A brand colour is a fill first. Check it before you set words in it.</blockquote>
 
     <h2>A logo that knows its size</h2>
-    <p>The portrait mark is traced to two vector paths, one for ink and one for orange. Ink follows the text colour, so the same drawing serves dark and light surfaces. Below 48 pixels the beard and hair close up into a blot, so favicons and avatars use a small glyph instead: the code brackets from the earring, with a pair of horns for Oni.</p>
+    <p>The portrait mark is traced to two vector paths, one for ink and one for orange. Ink follows the text colour, so the same drawing serves dark and light surfaces. Below 48 pixels the beard and hair close up into a blot, so favicons and avatars use a small round glyph instead: the code brackets from the earring, with a pair of horns for Oni.</p>
 
     <h2>A game with no server</h2>
-    <p>The playground has three board games. Reversi, on a six by six grid, came first. Its rules fit in one function that walks eight directions from a square and collects the discs it would flip. The computer scores each legal move by the squares it takes, with corners worth most, and plays the best one. Each game has its own address, and its rules sit in a small script of their own that is fetched only when that game is opened. Online rooms need a server, and that is the next note.</p>
+    <p>The playground has three board games: Reversi, Four in a row, and Dots and boxes. Reversi, on a six by six grid, came first. Its rules fit in one function that walks eight directions from a square and collects the discs it would flip. The computer scores each legal move by the squares it takes, with corners worth most, and plays the best one. The playground opens on a tile for each game. Each game has its own address, and its rules sit in a small script of their own that is fetched only when that game is opened. Online rooms need a server, and that is the next note.</p>
   </article>
 </section>
 
@@ -611,7 +611,7 @@ addEventListener('popstate', show);</code></pre>
 
   <div class="sec" style="margin-top:0">
     <h2>Mark and wordmark</h2>
-    <p>One drawing, three surfaces. The ink follows the surface; the accent stays put, except on the accent, where it turns white. The coloured letters in the wordmark are Oni, my daughter's nickname, so they always stand apart from the rest of the word.</p>
+    <p>One drawing, three surfaces. The ink follows the surface; the accent stays put, except on the accent, where it turns white. The coloured letters in the wordmark are Oni, my daughter's nickname, so they always stand apart from the rest of the word. In running text the name is written CodeOni; the wordmark stays lowercase.</p>
     <div class="tiles">
       <div class="tile t-ink"><span class="mono">On ink / primary</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
       <div class="tile t-paper"><span class="mono">On paper</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
@@ -621,7 +621,7 @@ addEventListener('popstate', show);</code></pre>
 
   <div class="sec">
     <h2>Size</h2>
-    <p>The portrait holds down to 48 px. Below that the beard and hair close up, so small sizes switch to the glyph: the code brackets from the earring, with a pair of horns for Oni. The favicon in this tab is the glyph.</p>
+    <p>The portrait holds down to 48 px. Below that the beard and hair close up, so small sizes switch to the round glyph: the code brackets from the earring, with a pair of horns for Oni. The favicon in this tab is the glyph.</p>
     <div class="ladder panel">
       <figure><svg width="126" height="132" aria-hidden="true"><use href="#mark"/></svg><figcaption>132 px</figcaption></figure>
       <figure><svg width="92" height="96" aria-hidden="true"><use href="#mark"/></svg><figcaption>96 px</figcaption></figure>
@@ -656,7 +656,7 @@ addEventListener('popstate', show);</code></pre>
     <p>Three voices: a display face with some bite, a quiet body face, and a mono for labels and anything that is code.</p>
     <div class="types">
       <div><span class="mono muted">Display<br>Bricolage Grotesque 800</span><span class="sp-d">Code. Build. Play. Create.</span></div>
-      <div><span class="mono muted">Body<br>Instrument Sans 400</span><span class="sp-b">A space for my professional work, personal projects, experiments and the things I simply enjoy building.</span></div>
+      <div><span class="mono muted">Body<br>Instrument Sans 400</span><span class="sp-b">I build things, chase ideas and help developers grow.</span></div>
       <div><span class="mono muted">Label<br>JetBrains Mono 600</span><span class="mono eyebrow">01 / The workshop</span></div>
       <div><span class="mono muted">Code<br>JetBrains Mono 400</span><span class="sp-m">const codeoni = 'code' + 'oni'; // my craft + my daughter</span></div>
     </div>
@@ -740,11 +740,11 @@ addEventListener('popstate', show);</code></pre>
   setScheme(store(SKEY));
 
   /* ---------- router ---------- */
-  var ROUTES = {'/':'home', '/projects':'projects', '/blog':'blog', '/playground':'playground', '/playground/reversi':'playground', '/playground/four-in-a-row':'playground', '/playground/dots-and-boxes':'playground', '/about':'about', '/brand':'brand', '/blog/one-file-no-build-step':'post-site'};
+  var ROUTES = {'/':'home', '/projects':'projects', '/blog':'blog', '/playground':'playground', '/playground/reversi':'playground', '/playground/four-in-a-row':'playground', '/playground/dots-and-boxes':'playground', '/about':'about', '/brand':'brand', '/blog/one-page-no-build-step':'post-site'};
   var GAME_AT = {'/playground/reversi':'reversi', '/playground/four-in-a-row':'four', '/playground/dots-and-boxes':'dots'};
   var GAME_TITLE = {reversi:'Reversi', four:'Four in a row', dots:'Dots and boxes'};
   function pathOf(p){ return p.replace(/\/+$/, '') || '/'; }
-  var TITLES = {projects:'Projects', blog:'Blog', playground:'Playground', about:'About', brand:'Brand', 'post-site':'One file, no build step'};
+  var TITLES = {projects:'Projects', blog:'Blog', playground:'Playground', about:'About', brand:'Brand', 'post-site':'One page, no build step'};
   function show(){
     var name = ROUTES[pathOf(location.pathname)];
     if (!name) { name = 'home'; history.replaceState(null, '', '/'); }
