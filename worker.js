@@ -5,7 +5,7 @@ const SITE = 'CodeOni · Pasan Ratnayake';
 const ORIGIN = 'https://codeoni.com';
 const PAGES = {
   '/': ['', 'CodeOni is the personal site of Pasan Ratnayake, a software engineer: projects, notes on building software, and small games to play in the browser.'],
-  '/projects': ['Projects', 'Professional work, side projects and experiments by Pasan Ratnayake.'],
+  '/projects': ['Projects', 'Side projects and experiments by Pasan Ratnayake.'],
   '/blog': ['Blog', 'Notes on software architecture, engineering lessons and things Pasan is learning.'],
   '/blog/one-page-no-build-step': ['One page, no build step', 'How codeoni.com is put together: a small router, themes from one set of tokens, and board games with no server.'],
   '/playground': ['Playground', 'Three board games you can play right now in the browser, against Oni or a friend.'],

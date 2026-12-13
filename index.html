@@ -393,7 +393,7 @@ footer a:hover{color:var(--text)}
   </div>
 
   <nav class="index" aria-label="Sections">
-    <a href="/projects"><span class="mono eyebrow">01</span><h2>Projects</h2><p class="muted">Professional work, side projects and experiments.</p><span class="arrow" aria-hidden="true">-&gt;</span></a>
+    <a href="/projects"><span class="mono eyebrow">01</span><h2>Projects</h2><p class="muted">Side projects and experiments.</p><span class="arrow" aria-hidden="true">-&gt;</span></a>
     <a href="/blog"><span class="mono eyebrow">02</span><h2>Blog</h2><p class="muted">Software architecture, engineering lessons and things I am learning.</p><span class="arrow" aria-hidden="true">-&gt;</span></a>
     <a href="/playground"><span class="mono eyebrow">03</span><h2>Playground</h2><p class="muted">Three board games you can play right now, against Oni or a friend.</p><span class="arrow" aria-hidden="true">-&gt;</span></a>
     <a href="/about"><span class="mono eyebrow">04</span><h2>About</h2><p class="muted">Software engineer. Builder. Curious human.</p><span class="arrow" aria-hidden="true">-&gt;</span></a>
@@ -405,13 +405,7 @@ footer a:hover{color:var(--text)}
   <div class="view-head">
     <p class="mono eyebrow">01 / Projects</p>
     <h1>Projects</h1>
-    <p class="lede">Professional work, side projects and experiments.</p>
-  </div>
-  <div class="chips" role="group" aria-label="Filter projects">
-    <button class="chip" type="button" data-filter="all" aria-pressed="true">All projects<span></span></button>
-    <button class="chip" type="button" data-filter="professional" aria-pressed="false">Professional<span></span></button>
-    <button class="chip" type="button" data-filter="personal" aria-pressed="false">Personal<span></span></button>
-    <button class="chip" type="button" data-filter="experiments" aria-pressed="false">Experiments<span></span></button>
+    <p class="lede">Side projects and experiments.</p>
   </div>
   <div class="grid" id="project-grid">
     <a class="card panel" href="/playground" data-cat="personal">
@@ -421,20 +415,6 @@ footer a:hover{color:var(--text)}
       <div class="art"><div class="mini-board" data-cols="6" data-pat="........a.....ab...bba.....a........"></div></div>
       <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play it -&gt;</span></div>
     </a>
-    <div class="card panel" data-cat="experiments">
-      <span class="mono eyebrow">Experiment / dev tools</span>
-      <h3>Config Workspace</h3>
-      <p class="muted">Manage local app configuration.</p>
-      <div class="art"><div>&gt; appsettings.json<br>&gt; user-secrets<br>&gt; ENVIRONMENT</div></div>
-      <div class="foot"><span class="tag">Concept</span></div>
-    </div>
-    <div class="card panel" data-cat="professional">
-      <span class="mono eyebrow">Professional / engineering</span>
-      <h3>Architecture Notes</h3>
-      <p class="muted">Systems, patterns and tradeoffs.</p>
-      <div class="art"><div class="nodes"><i></i><b></b><i></i><b></b><i></i></div></div>
-      <div class="foot"><span class="tag">Collection</span></div>
-    </div>
     <a class="card panel" href="/brand" data-cat="personal">
       <span class="mono eyebrow">Personal / design</span>
       <h3>codeoni.com</h3>
@@ -460,15 +440,6 @@ footer a:hover{color:var(--text)}
       <p>How this site is put together: a small router with real addresses, two themes and three accent colours from one set of tokens, a logo that swaps itself out when it gets small, and three board games with no server.</p>
       <span class="btn small" style="justify-self:start">Read the note</span>
     </a>
-    <div>
-      <p class="mono eyebrow">On the list</p>
-      <ul class="posts">
-        <li><strong>Real-time apps without the enterprise price tag</strong><small><span>Architecture</span><span>Planned</span></small></li>
-        <li><strong>Designing a game room</strong><small><span>Real-time systems</span><span>Planned</span></small></li>
-        <li><strong>SQLite for side projects</strong><small><span>Databases</span><span>Planned</span></small></li>
-        <li><strong>A simpler deployment</strong><small><span>Developer experience</span><span>Planned</span></small></li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -534,18 +505,6 @@ addEventListener('popstate', show);</code></pre>
         <div class="art"><div class="mini-board" data-cols="4" data-pat="xx.yx..y...y...."></div></div>
         <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
       </a>
-      <div class="card panel">
-        <span class="mono eyebrow">Next</span>
-        <h3>Online rooms</h3>
-        <p class="muted">Create a room, share the code, play a friend. This needs a server and is not built yet.</p>
-        <div class="foot"><span class="tag">Coming soon</span></div>
-      </div>
-      <div class="card panel">
-        <span class="mono eyebrow">The lab</span>
-        <h3>Developer utilities</h3>
-        <p class="muted">Small tools for everyday work.</p>
-        <div class="foot"><span class="tag">Coming soon</span></div>
-      </div>
     </div>
   </div>
   <div id="game-stage" hidden>
