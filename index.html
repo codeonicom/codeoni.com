@@ -186,6 +186,7 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .card .foot{margin-top:auto;display:flex;justify-content:space-between;gap:10px;padding-top:6px}
 .mini-board{display:grid;grid-template-columns:repeat(6,16px);gap:3px}
 .mini-board i{width:16px;height:16px;background:var(--bg);border-radius:2px}
+#project-grid .mini-board{grid-template-columns:repeat(6,13px)}#project-grid .mini-board i{width:13px;height:13px}
 .mini-board i.a{background:radial-gradient(circle,var(--accent) 55%,transparent 58%) var(--bg)}
 .mini-board i.b{background:radial-gradient(circle,var(--disc-b) 55%,transparent 58%) var(--bg)}
 .mini-board i.x{background:var(--accent)}
@@ -447,11 +448,11 @@ footer .copy{font-size:.9rem;color:var(--muted)}
   </div>
   <div class="grid" id="project-grid">
     <a class="card panel" href="/playground" data-cat="personal">
-      <span class="mono eyebrow">Personal / game</span>
-      <h3>Board Game Online</h3>
-      <p class="muted">Two players. One board.</p>
+      <span class="mono eyebrow">Personal / games</span>
+      <h3>Board games</h3>
+      <p class="muted">Three games to play against Oni or a friend.</p>
       <div class="art"><div class="mini-board" data-cols="6" data-pat="........a.....ab...bba.....a........"></div></div>
-      <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play it -&gt;</span></div>
+      <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
     </a>
     <a class="card panel" href="/brand" data-cat="personal">
       <span class="mono eyebrow">Personal / design</span>
