@@ -164,13 +164,33 @@ main{flex:1}
 @media (min-width:1700px){.banner-in img{-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}}
 
 /* home index */
-.index{border-top:2px solid var(--text)}
-.index a{display:grid;grid-template-columns:5ch minmax(0,1fr) minmax(0,1.3fr) auto;gap:24px;align-items:baseline;padding:26px 8px;border-bottom:2px solid var(--text);text-decoration:none;transition:background .12s,padding .12s}
-.index a:hover{background:var(--accent);color:var(--on-accent);padding-inline:20px 8px}
-.index a:hover .muted,.index a:hover .eyebrow{color:var(--on-accent)}
-.index h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:700}
-.index .arrow{font:600 1.4rem/1 var(--font-mono);transition:transform .15s}
-.index a:hover .arrow{transform:translateX(6px)}
+.home-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.htile{position:relative;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .14s,box-shadow .14s;animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.htile:nth-child(2){animation-delay:.08s}.htile:nth-child(3){animation-delay:.16s}
+.htile:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
+.htile.pop:hover{box-shadow:11px 11px 0 var(--accent)}
+.htile h2{font-size:clamp(1.7rem,2.6vw,2.2rem);font-weight:800}
+.htile h2 a{text-decoration:none}
+.htile h2 a::after{content:"";position:absolute;inset:0}
+.htile .more{margin-top:auto;padding-top:12px;color:var(--accent-text);text-decoration:none;position:relative;z-index:1;align-self:start}
+.htile .more:hover{text-decoration:underline}
+.plist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.plist a,.glist a{position:relative;z-index:1;text-decoration:none;background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;transition:border-color .12s,transform .12s}
+.plist a:hover,.glist a:hover{border-color:var(--text);transform:translateY(-2px)}
+.plist a{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center;padding:8px}
+.plist .pic{width:60px;height:60px;display:grid;place-items:center;background:var(--bg);border-radius:8px}
+.plist .pic svg{width:42px;height:42px}
+.plist .mini-board{--s:6px;gap:2px}
+.plist strong{display:block;font:700 1.08rem/1.2 var(--font-display)}
+.plist small{color:var(--muted);font-size:.86rem}
+.htile .quote{margin-top:6px;padding:14px 16px;border-left:5px solid var(--accent);background:var(--surface-2);border-radius:0 10px 10px 0;font:700 1.12rem/1.3 var(--font-display)}
+.htile .meta{color:var(--muted)}
+.glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.glist a{display:grid;gap:10px;justify-items:center;align-content:end;padding:14px 4px 10px;text-align:center}
+.glist .mono{font-size:.66rem;letter-spacing:.04em}
+.glist .mini-board{--s:9px;gap:2px}
+.mini-board.live i[class]{animation:blip 5s infinite both}
+@keyframes blip{0%{opacity:.12;transform:scale(.6)}6%,88%{opacity:1;transform:none}100%{opacity:.12;transform:scale(.6)}}
 
 /* projects */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
@@ -184,9 +204,9 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .card h3{font-size:1.55rem;font-weight:700}
 .card .art{height:112px;background:var(--surface-2);border:1.5px solid var(--line);display:grid;place-items:center;overflow:hidden;font:400 .82rem/1.7 var(--font-mono);color:var(--muted)}
 .card .foot{margin-top:auto;display:flex;justify-content:space-between;gap:10px;padding-top:6px}
-.mini-board{display:grid;grid-template-columns:repeat(6,16px);gap:3px}
-.mini-board i{width:16px;height:16px;background:var(--bg);border-radius:2px}
-#project-grid .mini-board{grid-template-columns:repeat(6,13px)}#project-grid .mini-board i{width:13px;height:13px}
+.mini-board{--s:16px;display:grid;grid-template-columns:repeat(var(--cols,6),var(--s));gap:3px}
+.mini-board i{width:var(--s);height:var(--s);background:var(--bg);border-radius:2px}
+#project-grid .mini-board{--s:13px}
 .mini-board i.a{background:radial-gradient(circle,var(--accent) 55%,transparent 58%) var(--bg)}
 .mini-board i.b{background:radial-gradient(circle,var(--disc-b) 55%,transparent 58%) var(--bg)}
 .mini-board i.x{background:var(--accent)}
@@ -212,6 +232,7 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .article h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-block:14px 18px}
 .article .meta{color:var(--muted);padding-bottom:22px;border-bottom:2px solid var(--text);margin-bottom:30px}
 .article h2{font-size:1.6rem;margin-block:38px 10px}
+.article h3{font-size:1.2rem;margin-block:30px 8px}
 .article p{margin-bottom:18px}
 .article pre{background:var(--surface);border:2px solid var(--text);box-shadow:6px 6px 0 var(--accent);padding:18px;overflow-x:auto;font:400 .86rem/1.65 var(--font-mono);margin-block:24px 30px;border-radius:10px}
 .article blockquote{margin:30px 0;padding-left:20px;border-left:6px solid var(--accent);font:700 1.5rem/1.2 var(--font-display)}
@@ -342,8 +363,7 @@ footer .copy{font-size:.9rem;color:var(--muted)}
   .game .status{order:2}
   [data-view="playground"]:has(#game-stage:not([hidden])) .view-head{display:none}
   .board{justify-self:center}
-  .index a{grid-template-columns:4ch minmax(0,1fr) auto;gap:6px 14px}
-  .index a p{grid-column:2/3;grid-row:2}
+  .home-tiles{grid-template-columns:minmax(0,1fr)}
   .tiles{grid-template-columns:minmax(0,1fr)}
   .types>div{grid-template-columns:minmax(0,1fr);gap:8px}
   .about{gap:32px}
@@ -407,7 +427,7 @@ footer .copy{font-size:.9rem;color:var(--muted)}
       <p class="lede">I build things, chase ideas and help developers grow. code<b>oni</b> is a home for my projects, tools and the things I learn.</p>
       <div class="row">
         <a class="btn" href="/projects"><span class="mono" aria-hidden="true">&lt;/&gt;</span> Explore projects</a>
-        <a class="btn ghost" href="/blog">Read the blog</a>
+        <a class="btn ghost" href="/about">Read About Me</a>
       </div>
     </div>
   </div>
@@ -421,7 +441,7 @@ footer .copy{font-size:.9rem;color:var(--muted)}
       <p class="lede">I build things, chase ideas and help developers grow. CodeOni is a home for my projects, tools and the things I learn.</p>
       <div class="row">
         <a class="btn" href="/projects"><span class="mono" aria-hidden="true">&lt;/&gt;</span> Explore projects</a>
-        <a class="btn ghost" href="/blog">Read the blog</a>
+        <a class="btn ghost" href="/about">Read About Me</a>
       </div>
     </div>
     <div class="stage">
@@ -431,12 +451,37 @@ footer .copy{font-size:.9rem;color:var(--muted)}
     </div>
   </div>
 
-  <nav class="index" aria-label="Sections">
-    <a href="/projects"><span class="mono eyebrow">01</span><h2>Projects</h2><p class="muted">Side projects and experiments.</p><span class="arrow" aria-hidden="true">-&gt;</span></a>
-    <a href="/blog"><span class="mono eyebrow">02</span><h2>Blog</h2><p class="muted">Software architecture, engineering lessons and things I am learning.</p><span class="arrow" aria-hidden="true">-&gt;</span></a>
-    <a href="/playground"><span class="mono eyebrow">03</span><h2>Playground</h2><p class="muted">Three board games you can play right now, against Oni or a friend.</p><span class="arrow" aria-hidden="true">-&gt;</span></a>
-    <a href="/about"><span class="mono eyebrow">04</span><h2>About</h2><p class="muted">Software engineer. Builder. Curious human.</p><span class="arrow" aria-hidden="true">-&gt;</span></a>
-  </nav>
+  <div class="home-tiles">
+    <article class="htile panel">
+      <span class="mono eyebrow">01 / Projects</span>
+      <h2><a href="/projects">Projects</a></h2>
+      <p class="muted">Side projects and experiments, each with somewhere to try it.</p>
+      <ul class="plist">
+        <li><a href="/playground"><span class="pic"><span class="mini-board" data-cols="6" data-pat="........a.....ab...bba.....a........"></span></span><span><strong>Board games</strong><small>Three games · Playable</small></span></a></li>
+        <li><a href="/brand"><span class="pic"><svg aria-hidden="true"><use href="#mark"/></svg></span><span><strong>codeoni.com</strong><small>This site and its brand · Live</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/projects">All projects -&gt;</a>
+    </article>
+    <article class="htile panel pop">
+      <span class="mono eyebrow">02 / Blog · Latest post</span>
+      <h2><a href="/blog/hello-i-am-pasan">Hello, I am Pasan.</a></h2>
+      <p class="muted">Who I am, why I built this site and, for the curious, how it is put together.</p>
+      <p class="quote">A site that is only serious is not much of a picture of me.</p>
+      <p class="mono meta">3 minute read</p>
+      <a class="more mono" href="/blog/hello-i-am-pasan">Read the post -&gt;</a>
+    </article>
+    <article class="htile panel">
+      <span class="mono eyebrow">03 / Playground</span>
+      <h2><a href="/playground">Playground</a></h2>
+      <p class="muted">Three board games you can play right now, against Oni or a friend.</p>
+      <div class="glist">
+        <a href="/playground/reversi"><span class="mini-board live" data-cols="6" data-pat="........a.....ab...bba.....a........"></span><span class="mono">Reversi</span></a>
+        <a href="/playground/four-in-a-row"><span class="mini-board live" data-cols="7" data-pat=".................a......ab....bab...abba.."></span><span class="mono">Four in a row</span></a>
+        <a href="/playground/dots-and-boxes"><span class="mini-board live" data-cols="4" data-pat="xx.yx..y...y...."></span><span class="mono">Dots &amp; boxes</span></a>
+      </div>
+      <a class="more mono" href="/playground">Open the playground -&gt;</a>
+    </article>
+  </div>
 </section>
 
 <!-- PROJECTS -->
@@ -473,26 +518,43 @@ footer .copy{font-size:.9rem;color:var(--muted)}
     <p class="lede">Software architecture, engineering lessons and things I am learning.</p>
   </div>
   <div class="blog">
-    <a class="feature panel pop" href="/blog/one-page-no-build-step">
-      <span class="mono eyebrow">Featured / build notes</span>
-      <h2>One page, no build step.</h2>
-      <p>How this site is put together: a small router with real addresses, two themes and three accent colours from one set of tokens, a logo that swaps itself out when it gets small, and three board games with no server.</p>
-      <span class="btn small" style="justify-self:start">Read the note</span>
+    <a class="feature panel pop" href="/blog/hello-i-am-pasan">
+      <span class="mono eyebrow">Latest / introduction</span>
+      <h2>Hello, I am Pasan.</h2>
+      <p>Who I am, why I built this site and, for the curious, how it is put together: one page, no framework, three board games and no server.</p>
+      <span class="btn small" style="justify-self:start">Read the post</span>
     </a>
   </div>
 </section>
 
 <!-- ARTICLE -->
-<section class="view wrap" data-view="post-site" hidden>
+<section class="view wrap" data-view="post-hello" hidden>
   <article class="article">
     <a class="back mono" href="/blog">&lt;- Blog</a>
-    <p class="mono eyebrow">Build notes</p>
-    <h1>One page, no build step.</h1>
+    <p class="mono eyebrow">Introduction</p>
+    <h1>Hello, I am Pasan.</h1>
     <p class="meta mono">3 minute read</p>
 
+    <p>I am a software engineer. I like building things, and I like understanding how things work. Those are two different hobbies, and I have both.</p>
+    <p>Most of what I build and learn never leaves my laptop or my head. This site is where it gets a home.</p>
+
+    <h2>Why I built it</h2>
+    <p><strong>Somewhere to share what I learn.</strong> I enjoy helping people get into software development and move forward in their careers. Writing things down is the version of that which still works when I am not in the room.</p>
+    <p><strong>Somewhere to keep what I build.</strong> Projects, small tools and experiments tend to disappear when they have no address. Now they have one.</p>
+    <p><strong>Somewhere to play.</strong> The <a href="/playground">playground</a> has three board games you can play right now. They are here because building them was fun, and because a site that is only serious is not much of a picture of me.</p>
+
+    <h2>The name</h2>
+    <p>CodeOni is two halves. Code is my craft. Oni is the nickname of my daughter, Oneli. I am building this site with her in mind, which is why her three letters are the only ones in colour, and why a small oni peeks over the laptop.</p>
+
+    <h2>What to expect</h2>
+    <p>Notes on software architecture and engineering, written as plainly as I can manage. Small tools, when I need one and think you might too. More games. There is no schedule: I will post when I have something worth your time.</p>
+    <p>If something here is useful, or wrong, <a href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">tell me on LinkedIn</a>.</p>
+
+    <h2>For the curious: how it is built</h2>
+    <p>The rest of this post is technical. Skip it freely.</p>
     <p>This site is one HTML page, a handful of images, three web fonts and a small script for each game. There is no framework, no bundler and nothing to install. The files in the repository are the files that get served: merging a change to the main branch is the deploy.</p>
 
-    <h2>The router is a path and a loop</h2>
+    <h3>The router is a path and a loop</h3>
     <p>Every page is a <code>&lt;section&gt;</code> with a name. One function reads the address, shows the matching section and hides the rest. Links are ordinary anchors with real paths. A small click handler swaps the section without reloading, and a few lines on the host answer every known path with this one file, and a 404 for anything else, so back, forward and bookmarks all work.</p>
 <pre><code>function show() {
   const name = ROUTES[location.pathname] || 'home';
@@ -501,16 +563,19 @@ footer .copy{font-size:.9rem;color:var(--muted)}
 }
 addEventListener('popstate', show);</code></pre>
 
-    <h2>Two themes, one set of names</h2>
+    <h3>Two themes, one set of names</h3>
     <p>Nothing on the page names a colour directly. Every rule asks for a role, such as <code>--text</code> or <code>--surface</code>, and each theme answers with its own value. Orange is the exception that needed a second role: it works as a fill on both themes, but as text on paper it drops to 2.2:1 contrast. Text that has to be read uses a darker shade in the light theme. The accent itself can be swapped: Ember, Sakura and Twilight are three sets of values for the same two roles, chosen from the menu under the theme button.</p>
 
     <blockquote>A brand colour is a fill first. Check it before you set words in it.</blockquote>
 
-    <h2>A logo that knows its size</h2>
+    <h3>A logo that knows its size</h3>
     <p>The symbol is a brush circle with two horns around a pair of code brackets. The ink follows the text colour, so the same drawing serves dark and light surfaces, and the brackets take the accent. Below 48 pixels the brush stroke thins out, so favicons and app icons use a rounded tile with just the horns and the brackets.</p>
 
-    <h2>A game with no server</h2>
+    <h3>A game with no server</h3>
     <p>The playground has three board games: Reversi, Four in a row, and Dots and boxes. Reversi, on a six by six grid, came first. Its rules fit in one function that walks eight directions from a square and collects the discs it would flip. The computer scores each legal move by the squares it takes, with corners worth most, and plays the best one. The playground opens on a tile for each game. Each game has its own address, and its rules sit in a small script of their own that is fetched only when that game is opened. Online rooms need a server, so they are not here yet.</p>
+
+    <h3>Why so little</h3>
+    <p>The pages are mostly words and pictures, so a framework would add weight without solving a problem I have. One file is easy to reason about while the site is this small. When the blog outgrows it, the pages will move to a generator and the games will keep their own scripts.</p>
   </article>
 </section>
 
@@ -759,17 +824,17 @@ addEventListener('popstate', show);</code></pre>
   setScheme(store(SKEY));
 
   /* ---------- router ---------- */
-  var ROUTES = {'/':'home', '/projects':'projects', '/blog':'blog', '/playground':'playground', '/playground/reversi':'playground', '/playground/four-in-a-row':'playground', '/playground/dots-and-boxes':'playground', '/about':'about', '/brand':'brand', '/blog/one-page-no-build-step':'post-site'};
+  var ROUTES = {'/':'home', '/projects':'projects', '/blog':'blog', '/playground':'playground', '/playground/reversi':'playground', '/playground/four-in-a-row':'playground', '/playground/dots-and-boxes':'playground', '/about':'about', '/brand':'brand', '/blog/hello-i-am-pasan':'post-hello'};
   var GAME_AT = {'/playground/reversi':'reversi', '/playground/four-in-a-row':'four', '/playground/dots-and-boxes':'dots'};
   var GAME_TITLE = {reversi:'Reversi', four:'Four in a row', dots:'Dots and boxes'};
   function pathOf(p){ return p.replace(/\/+$/, '') || '/'; }
-  var TITLES = {projects:'Projects', blog:'Blog', playground:'Playground', about:'About', brand:'Brand', 'post-site':'One page, no build step'};
+  var TITLES = {projects:'Projects', blog:'Blog', playground:'Playground', about:'About', brand:'Brand', 'post-hello':'Hello, I am Pasan'};
   function show(){
     var name = ROUTES[pathOf(location.pathname)];
     if (!name) { name = 'home'; history.replaceState(null, '', '/'); }
     var game = GAME_AT[pathOf(location.pathname)];
     document.querySelectorAll('[data-view]').forEach(function(v){ v.hidden = v.dataset.view !== name; });
-    var navName = name === 'post-site' ? 'blog' : name;
+    var navName = name === 'post-hello' ? 'blog' : name;
     document.querySelectorAll('[data-nav]').forEach(function(a){
       if (a.dataset.nav === navName) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -871,8 +936,9 @@ addEventListener('popstate', show);</code></pre>
 
   /* small static boards on the project card and the game tiles */
   document.querySelectorAll('.mini-board[data-pat]').forEach(function(el){
-    el.style.gridTemplateColumns = 'repeat(' + el.dataset.cols + ',16px)';
-    el.dataset.pat.split('').forEach(function(ch){ var i = document.createElement('i'); if (ch !== '.') i.className = ch; el.appendChild(i); });
+    el.style.setProperty('--cols', el.dataset.cols);
+    var n = 0;
+    el.dataset.pat.split('').forEach(function(ch){ var i = document.createElement('i'); if (ch !== '.'){ i.className = ch; i.style.animationDelay = (n++ * 0.22) + 's'; } el.appendChild(i); });
   });
 
   /* ---------- brand: measured colour ---------- */

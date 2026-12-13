@@ -7,13 +7,17 @@ const PAGES = {
   '/': ['', 'CodeOni is the personal site of Pasan Ratnayake, a software engineer: projects, notes on building software, and small games to play in the browser.'],
   '/projects': ['Projects', 'Side projects and experiments by Pasan Ratnayake.'],
   '/blog': ['Blog', 'Notes on software architecture, engineering lessons and things Pasan is learning.'],
-  '/blog/one-page-no-build-step': ['One page, no build step', 'How codeoni.com is put together: a small router, themes from one set of tokens, and board games with no server.'],
+  '/blog/hello-i-am-pasan': ['Hello, I am Pasan', 'Who Pasan Ratnayake is, why he built CodeOni and, for the curious, how the site is put together.'],
   '/playground': ['Playground', 'Three board games you can play right now in the browser, against Oni or a friend.'],
   '/playground/reversi': ['Reversi · Playground', 'Play Reversi on a 6 by 6 board against Oni or a friend.'],
   '/playground/four-in-a-row': ['Four in a row · Playground', 'Drop discs and line up four, against Oni or a friend.'],
   '/playground/dots-and-boxes': ['Dots and boxes · Playground', 'Draw lines, close boxes and claim the board, against Oni or a friend.'],
   '/about': ['About', 'About Pasan Ratnayake, the software engineer behind CodeOni, and where the name comes from.'],
   '/brand': ['Brand', 'The CodeOni symbol, mascot, colours and type.']
+};
+// Old addresses that now live somewhere else.
+const MOVED = {
+  '/blog/one-page-no-build-step': '/blog/hello-i-am-pasan'
 };
 const HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -37,6 +41,9 @@ export default {
     }
     if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
       return Response.redirect(url.origin + url.pathname.replace(/\/+$/, '') + url.search, 301);
+    }
+    if (MOVED[url.pathname]) {
+      return Response.redirect(url.origin + MOVED[url.pathname], 301);
     }
     const page = PAGES[url.pathname];
     if (!page) {
