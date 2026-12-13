@@ -8,11 +8,12 @@ Live at [codeoni.com](https://codeoni.com).
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site: every page, the styles and the script that switches between pages |
-| `worker.js` | A small server script. It gives each page its own title and description, answers unknown addresses with a 404, and redirects `www` |
-| `assets/games/` | One script per game, fetched only when that game is opened |
-| `assets/` | Images, the symbol and the mascot |
-| `wrangler.jsonc` | Cloudflare Workers configuration |
+| `Source/index.html` | The whole site: every page, the styles and the script that switches between pages |
+| `Source/worker.js` | A small server script. It gives each page its own title and description, answers unknown addresses with a 404, and redirects `www` |
+| `Source/assets/games/` | One script per game, fetched only when that game is opened |
+| `Source/assets/` | Images, the symbol and the mascot, as served by the site |
+| `Assets/` | Brand kit files and design mockups. Reference only; not served |
+| `wrangler.jsonc` | Cloudflare Workers configuration. It serves the `Source` folder |
 
 There is no framework and no build step. The files in this repository are the files that get served.
 
@@ -32,9 +33,9 @@ The site runs on Cloudflare Workers. Cloudflare builds and deploys every push to
 
 ## Adding a page
 
-1. Add a `<section data-view="name">` to `index.html`.
-2. Add its address to `ROUTES` and its title to `TITLES` in the script at the bottom of `index.html`.
-3. Add its address, title and description to `PAGES` in `worker.js`.
+1. Add a `<section data-view="name">` to `Source/index.html`.
+2. Add its address to `ROUTES` and its title to `TITLES` in the script at the bottom of `Source/index.html`.
+3. Add its address, title and description to `PAGES` in `Source/worker.js`.
 
 ## Copyright
 

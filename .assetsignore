@@ -1,8 +1,0 @@
-.git
-.wrangler
-.assetsignore
-wrangler.jsonc
-.gitignore
-worker.js
-README.md
-LICENSE

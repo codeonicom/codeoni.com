@@ -1,9 +1,9 @@
 {
   "name": "codeoni-com",
-  "main": "worker.js",
+  "main": "Source/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": ".",
+    "directory": "Source",
     "binding": "ASSETS",
     "run_worker_first": ["/*", "!/assets/*"]
   },

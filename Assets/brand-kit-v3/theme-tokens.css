@@ -1,0 +1,16 @@
+/* Codeoni V2: immutable hero image; theme UI only. */
+[data-mode="dark"] { --bg:#14121E; --surface:#211E2E; --text:#F8F3ED; --muted:#C7BFCD; --border:#716A80; --on-accent:#14121E; }
+[data-mode="dark"][data-accent="sunset"] { --accent:#F4B77E; }
+[data-mode="dark"][data-accent="sakura"] { --accent:#FF9CB0; }
+[data-mode="dark"][data-accent="twilight"] { --accent:#AFC7FF; }
+[data-mode="light"] { --bg:#FAF5EF; --surface:#FFFFFF; --text:#241E2B; --muted:#51495A; --border:#82768A; --on-accent:#FFFFFF; }
+[data-mode="light"][data-accent="sunset"] { --accent:#87420D; }
+[data-mode="light"][data-accent="sakura"] { --accent:#A1264D; }
+[data-mode="light"][data-accent="twilight"] { --accent:#344FA0; }
+body { background:var(--bg); color:var(--text); font: 1rem/1.6 system-ui,sans-serif; }
+a { color:var(--accent); text-decoration:underline; }
+button { background:var(--accent); color:var(--on-accent); }
+:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.hero img { width:100%; height:auto; display:block; }
+.hero-copy { background:#211E2E; color:#F8F3ED; }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none!important; transition:none!important; } }
