@@ -1,13 +1,59 @@
-// Runs only for requests that match no file and are not a browser navigation
-// (link-preview scrapers, crawlers, plain fetches). Page addresses get the
-// site's one page; anything that looks like a file stays a 404.
+// Runs for every request except /assets/*. Sends each page its own title and
+// description, redirects www and trailing slashes, and answers 404 for
+// addresses that are not pages.
+const SITE = 'CodeOni · Pasan Ratnayake';
+const ORIGIN = 'https://codeoni.com';
+const PAGES = {
+  '/': ['', 'CodeOni is the personal site of Pasan Ratnayake, a software engineer: projects, notes on building software, and small games to play in the browser.'],
+  '/projects': ['Projects', 'Professional work, side projects and experiments by Pasan Ratnayake.'],
+  '/blog': ['Blog', 'Notes on software architecture, engineering lessons and things Pasan is learning.'],
+  '/blog/one-page-no-build-step': ['One page, no build step', 'How codeoni.com is put together: a small router, themes from one set of tokens, and board games with no server.'],
+  '/playground': ['Playground', 'Three board games you can play right now in the browser, against Oni or a friend.'],
+  '/playground/reversi': ['Reversi · Playground', 'Play Reversi on a 6 by 6 board against Oni or a friend.'],
+  '/playground/four-in-a-row': ['Four in a row · Playground', 'Drop discs and line up four, against Oni or a friend.'],
+  '/playground/dots-and-boxes': ['Dots and boxes · Playground', 'Draw lines, close boxes and claim the board, against Oni or a friend.'],
+  '/about': ['About', 'About Pasan Ratnayake, the software engineer behind CodeOni, and where the name comes from.'],
+  '/brand': ['Brand', 'The CodeOni logo, colours and type.']
+};
+const HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+};
+const NOT_FOUND = '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · ' + SITE + '</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;text-align:center;background:#10111A;color:#F4F1EC;font:1.1rem system-ui,sans-serif"><h1 style="margin:0">Page not found</h1><p style="margin:0">There is nothing at this address.</p><p><a href="/" style="color:#FF8B24">Go to the home page</a></p></body></html>';
+
+function withHeaders(response, extra) {
+  const out = new Response(response.body, response);
+  for (const [k, v] of Object.entries({ ...HEADERS, ...extra })) out.headers.set(k, v);
+  return out;
+}
+
 export default {
-  fetch(request, env) {
+  async fetch(request, env) {
     const url = new URL(request.url);
-    const last = url.pathname.split('/').pop();
-    if (last.includes('.') || url.pathname.startsWith('/.')) {
-      return new Response('Not found', { status: 404 });
+    if (url.hostname === 'www.codeoni.com') {
+      return Response.redirect(ORIGIN + url.pathname + url.search, 301);
     }
-    return env.ASSETS.fetch(new Request(new URL('/', url), request));
+    if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+      return Response.redirect(url.origin + url.pathname.replace(/\/+$/, '') + url.search, 301);
+    }
+    const page = PAGES[url.pathname];
+    if (!page) {
+      return withHeaders(new Response(NOT_FOUND, { status: 404 }), { 'Content-Type': 'text/html; charset=utf-8' });
+    }
+    const [name, description] = page;
+    const title = name ? name + ' · ' + SITE : SITE;
+    const address = ORIGIN + url.pathname;
+    const html = await env.ASSETS.fetch(new Request(new URL('/', url), request));
+    const content = (value) => ({ element(e) { e.setAttribute('content', value); } });
+    return withHeaders(new HTMLRewriter()
+      .on('title', { element(e) { e.setInnerContent(title); } })
+      .on('meta[name="description"]', content(description))
+      .on('meta[property="og:title"]', content(title))
+      .on('meta[property="og:description"]', content(description))
+      .on('meta[property="og:url"]', content(address))
+      .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', address); } })
+      .transform(html));
   }
 };
