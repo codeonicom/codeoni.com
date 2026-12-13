@@ -161,6 +161,13 @@ main{flex:1}
 .banner-copy .tagline{font:500 clamp(.8rem,1.3cqw,1.4rem)/1.2 var(--font-display);letter-spacing:.12em;margin-top:.9cqw;white-space:nowrap}
 .banner-copy .lede{font-size:clamp(.98rem,1.3cqw,1.35rem);line-height:1.5;color:var(--muted);margin-block:1.9cqw 2.4cqw;max-width:34em}
 .banner-copy .btn{padding:14px 18px}
+.latest{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:.92rem;color:var(--text);text-decoration:none}
+.latest::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:ping 2.4s ease-out infinite}
+.latest .mono{color:var(--accent-text)}
+.banner-copy .latest .mono{color:var(--accent)}
+.latest .t{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent)}
+.latest:hover .t{text-decoration-thickness:2px}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--accent)}70%,100%{box-shadow:0 0 0 9px transparent}}
 @media (min-width:1024px){.banner{display:block}.hero{display:none}}
 @media (max-width:1279px){.banner-copy{top:9%}.banner-copy .lede{font-size:.9rem;margin-block:1.6cqw 1.8cqw}.banner-copy .btn{padding:10px 14px;font-size:.9rem}}
 @media (min-width:1700px){.banner-in img{-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}}
@@ -433,6 +440,7 @@ footer .visits:empty{display:none}
         <a class="btn" href="/projects"><span class="mono" aria-hidden="true">&lt;/&gt;</span> Explore projects</a>
         <a class="btn ghost" href="/about">Read About Me</a>
       </div>
+      <a class="latest" href="/blog/hello-i-am-pasan"><span class="mono">New post</span><span class="t">Hello, I am Pasan</span><span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>
@@ -447,6 +455,7 @@ footer .visits:empty{display:none}
         <a class="btn" href="/projects"><span class="mono" aria-hidden="true">&lt;/&gt;</span> Explore projects</a>
         <a class="btn ghost" href="/about">Read About Me</a>
       </div>
+      <a class="latest" href="/blog/hello-i-am-pasan"><span class="mono">New post</span><span class="t">Hello, I am Pasan</span><span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="stage">
       <div class="portrait panel pop"><img src="/assets/portrait.jpg" width="592" height="896" alt="Illustrated portrait of Pasan in a black hoodie with an orange code symbol, hair tied up, chin resting on one hand"></div>
