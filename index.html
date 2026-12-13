@@ -13,23 +13,23 @@
 <meta property="og:url" content="https://codeoni.com/">
 <meta property="og:image" content="https://codeoni.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5.5 12C4.5 7.5 6 3.5 9 .5 8.8 4 9.8 6.5 12.5 9ZM26.5 12c1-4.5-.5-8.5-3.5-11.5.2 3.5-.8 6-3.5 8.5Z' fill='%23FF8B24'/%3E%3Ccircle cx='16' cy='18.5' r='13' fill='%2310111A'/%3E%3Cpath d='M12.5 13.5 8 18.5l4.5 5M19.5 13.5l4.5 5-4.5 5M17.5 12.5l-3 12' fill='none' stroke='%23FF8B24' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20128%20128%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%27124%27%20height%3D%27124%27%20rx%3D%2730%27%20fill%3D%27%2314121E%27%2F%3E%3Cpath%20d%3D%27M25%2054%20Q12%2033%2033%2015%20Q27%2035%2046%2043%20L35%2057Z%20M103%2054%20Q116%2033%2095%2015%20Q101%2035%2082%2043%20L93%2057Z%27%20fill%3D%27%23FF8B24%27%2F%3E%3Cpath%20d%3D%27M45%2066%20L27%2080%20L45%2094%20M83%2066%20L101%2080%20L83%2094%20M73%2059%20L55%20101%27%20fill%3D%27none%27%20stroke%3D%27%23FF8B24%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: manga page. Ink-bordered panels with a hard orange offset, mono captions, one portrait panel that breaks the grid. */
+/* Layout idea: manga page. Ink-bordered panels with a hard accent offset, mono captions, and a brush stroke under the things that matter. */
 :root{
-  --bg:#F4F2EE;            /* paper */
+  --bg:#FAF5EF;            /* paper */
   --surface:#FFFFFF;
-  --surface-2:#E9E6DF;
-  --line:#CFCBC1;
-  --text:#10111A;          /* ink */
-  --muted:#565869;
+  --surface-2:#F0E8DE;
+  --line:#D8CDC4;
+  --text:#241E2B;          /* ink */
+  --muted:#51495A;
   --accent:#FF8B24;        /* oni orange: fills only */
-  --accent-text:#A84A08;   /* ember: orange when it has to be read on paper */
-  --on-accent:#10111A;
-  --disc-b:#10111A;
+  --accent-text:#87420D;   /* ember: orange when it has to be read on paper */
+  --on-accent:#14121E;
+  --disc-b:#14121E;
   --font-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
   --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
@@ -37,23 +37,23 @@
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#10111A;
-  --surface:#181A26;
-  --surface-2:#232636;
-  --line:#33374B;
-  --text:#F4F1EC;
-  --muted:#A6A9BB;
+  --bg:#14121E;
+  --surface:#211E2E;
+  --surface-2:#2C2839;
+  --line:#423B52;
+  --text:#F8F3ED;
+  --muted:#C7BFCD;
   --accent:#FF8B24;
   --accent-text:#FF8B24;
-  --on-accent:#10111A;
-  --disc-b:#F4F1EC;
+  --on-accent:#14121E;
+  --disc-b:#F8F3ED;
   color-scheme:dark;
 }
-/* accent schemes: ember is the default; apricot and dusk are gentler on the eye */
-:root[data-scheme="apricot"]{--accent:#F2B37E;--accent-text:#8F4F1B}
-:root[data-scheme="apricot"][data-theme="dark"]{--accent-text:#F2B37E}
-:root[data-scheme="dusk"]{--accent:#B9A7F5;--accent-text:#5740B0}
-:root[data-scheme="dusk"][data-theme="dark"]{--accent-text:#B9A7F5}
+/* accent schemes: ember is the default; sakura and twilight are the alternates */
+:root[data-scheme="sakura"]{--accent:#FF9CB0;--accent-text:#A1264D}
+:root[data-scheme="sakura"][data-theme="dark"]{--accent-text:#FF9CB0}
+:root[data-scheme="twilight"]{--accent:#AFC7FF;--accent-text:#344FA0}
+:root[data-scheme="twilight"][data-theme="dark"]{--accent-text:#AFC7FF}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -72,8 +72,18 @@ p{margin:0}
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand svg{width:40px;height:42px}
+.brand svg{width:40px;height:40px}
+.brand .horn{transform-box:fill-box;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.brand .hl{transform-origin:100% 100%}.brand .hr{transform-origin:0 100%}
+.brand:hover .hl{transform:rotate(-14deg)}.brand:hover .hr{transform:rotate(14deg)}
 .word{font:700 1.45rem/1 var(--font-display);letter-spacing:-.03em}
+.word{position:relative}
+.word::after,.view-head h1::after{content:"";position:absolute;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 8 C24 2 62 0 99 3 C66 4 32 7 3 11Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 8 C24 2 62 0 99 3 C66 4 32 7 3 11Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform-origin:0 50%;animation:brush .7s .15s cubic-bezier(.2,.7,.2,1) both}
+.word::after{left:34%;right:2%;bottom:-.34em;height:.26em}
+.brand:hover .word::after{animation:brush2 .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes brush2{from{transform:scaleX(0);opacity:.4}to{transform:scaleX(1);opacity:1}}
+@keyframes brush{from{transform:scaleX(0);opacity:.4}to{transform:scaleX(1);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .word b{color:var(--accent);font-weight:700}
 .word i{font-style:normal;font-weight:500;color:var(--muted)}
 .nav{display:flex;gap:4px}
@@ -93,11 +103,15 @@ p{margin:0}
 main{flex:1}
 .view{padding-block:56px 88px}
 .view-head{display:grid;gap:14px;margin-bottom:36px}
-.view-head h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800}
+.view-head h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;position:relative;justify-self:start;padding-bottom:.22em}
+.view-head h1::after{left:0;bottom:0;width:min(100%,3.4em);height:.16em}
+.view>*{animation:rise .38s cubic-bezier(.2,.7,.2,1) both}
+.view>:nth-child(2){animation-delay:.06s}.view>:nth-child(3){animation-delay:.12s}
+.grid>.card{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}.grid>.card:nth-child(2){animation-delay:.07s}.grid>.card:nth-child(3){animation-delay:.14s}.grid>.card:nth-child(4){animation-delay:.21s}
 .view-head p.lede{font-size:1.2rem;color:var(--muted);max-width:56ch}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 1rem/1 var(--font-body);padding:15px 22px;border:2px solid var(--text);background:var(--accent);color:var(--on-accent);text-decoration:none;cursor:pointer;border-radius:3px;box-shadow:4px 4px 0 var(--text);transition:transform .12s,box-shadow .12s}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 1rem/1 var(--font-body);padding:15px 22px;border:2px solid var(--text);background:var(--accent);color:var(--on-accent);text-decoration:none;cursor:pointer;border-radius:10px;box-shadow:4px 4px 0 var(--text);transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--text)}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--text)}
 .btn.ghost{background:transparent;color:var(--text);box-shadow:none}
@@ -106,9 +120,9 @@ main{flex:1}
 .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 
 /* panel: the one container shape */
-.panel{background:var(--surface);border:2px solid var(--text);border-radius:3px}
+.panel{background:var(--surface);border:2px solid var(--text);border-radius:14px;overflow:hidden}
 .panel.pop{box-shadow:8px 8px 0 var(--accent)}
-.tag{display:inline-block;font:600 .7rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border:1.5px solid currentColor;border-radius:2px}
+.tag{display:inline-block;font:600 .7rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border:1.5px solid currentColor;border-radius:99px}
 .tag.fill{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 
 /* home hero */
@@ -118,7 +132,7 @@ main{flex:1}
 .hero .tagline{font:500 .95rem/1.3 var(--font-display);letter-spacing:.1em;margin-top:16px}
 .hero .lede{font-size:1.25rem;color:var(--muted);max-width:44ch;margin-block:26px 32px}
 .stage{position:relative;justify-self:center;width:min(100%,430px);padding:0 0 46px 34px}
-.portrait{position:relative;z-index:1;transform:rotate(1.6deg);overflow:hidden;background:#10111A}
+.portrait{position:relative;z-index:1;transform:rotate(1.6deg);overflow:hidden;background:#14121E}
 .portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
 .portrait::after{content:"";position:absolute;inset:auto 0 0 auto;width:46%;height:34%;background:radial-gradient(circle,var(--accent) 1.6px,transparent 1.9px) 0 0/9px 9px;-webkit-mask:linear-gradient(315deg,#000 10%,transparent 70%);mask:linear-gradient(315deg,#000 10%,transparent 70%);opacity:.75}
 .caption{position:absolute;left:0;top:18px;z-index:2;background:var(--accent);color:var(--on-accent);padding:8px 12px;border:2px solid var(--text);transform:rotate(-3deg)}
@@ -126,19 +140,18 @@ main{flex:1}
 .inset img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
 
 /* home banner: large screens only. Text is live; the art sits behind it. */
-.banner{display:none;background:#10111A;border-bottom:2px solid var(--text)}
+.banner{display:none;background:#14121E;border-bottom:2px solid var(--text)}
 .banner-in{position:relative;max-width:1755px;margin-inline:auto;container-type:inline-size}
 .banner-in img{width:100%;height:auto;aspect-ratio:1755/896;object-fit:cover}
-.banner-copy{--text:#F4F1EC;--muted:#D0D2DE;--bg:#10111A;--surface-2:#2A2D40;color:var(--text);position:absolute;left:57.5%;top:15.5%;width:35.5%;isolation:isolate}
-.banner-copy::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(16,17,26,.6),rgba(16,17,26,0))}
+.banner-copy{--text:#F8F3ED;--muted:#D5CEDA;--bg:#14121E;--surface-2:#2C2839;color:var(--text);position:absolute;left:55.5%;top:12%;width:40.5%;padding:2.3cqw 2.5cqw 2.5cqw;background:rgba(33,30,46,.93);border:1.5px solid rgba(248,243,237,.16);border-radius:1.4cqw;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.35);animation:rise .5s .1s cubic-bezier(.2,.7,.2,1) both}
 .banner-copy .hello{font-size:clamp(.8rem,1.15cqw,1.2rem);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.9cqw}
-.banner-copy h1{font-size:4.5cqw;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.banner-copy h1{font-size:4.2cqw;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
 .banner-copy .lede b{color:var(--accent);font-weight:600}
 .banner-copy .tagline{font:500 clamp(.8rem,1.3cqw,1.4rem)/1.2 var(--font-display);letter-spacing:.12em;margin-top:.9cqw;white-space:nowrap}
 .banner-copy .lede{font-size:clamp(.98rem,1.3cqw,1.35rem);line-height:1.5;color:var(--muted);margin-block:1.9cqw 2.4cqw;max-width:34em}
 .banner-copy .btn{padding:14px 18px}
 @media (min-width:1024px){.banner{display:block}.hero{display:none}}
-@media (max-width:1279px){.banner-copy{top:13%}.banner-copy .lede{font-size:.9rem;margin-block:1.6cqw 1.8cqw}.banner-copy .btn{padding:10px 14px;font-size:.9rem}}
+@media (max-width:1279px){.banner-copy{top:9%}.banner-copy .lede{font-size:.9rem;margin-block:1.6cqw 1.8cqw}.banner-copy .btn{padding:10px 14px;font-size:.9rem}}
 @media (min-width:1700px){.banner-in img{-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}}
 
 /* home index */
@@ -147,11 +160,12 @@ main{flex:1}
 .index a:hover{background:var(--accent);color:var(--on-accent);padding-inline:20px 8px}
 .index a:hover .muted,.index a:hover .eyebrow{color:var(--on-accent)}
 .index h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:700}
-.index .arrow{font:600 1.4rem/1 var(--font-mono)}
+.index .arrow{font:600 1.4rem/1 var(--font-mono);transition:transform .15s}
+.index a:hover .arrow{transform:translateX(6px)}
 
 /* projects */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.chip{font:600 .92rem/1 var(--font-body);padding:11px 16px;border:2px solid var(--text);background:transparent;color:var(--text);border-radius:3px;cursor:pointer}
+.chip{font:600 .92rem/1 var(--font-body);padding:11px 16px;border:2px solid var(--text);background:transparent;color:var(--text);border-radius:10px;cursor:pointer}
 .chip span{font:400 .78rem var(--font-mono);margin-left:6px;opacity:.7}
 .chip:hover{background:var(--surface-2)}
 .chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
@@ -189,7 +203,7 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .article .meta{color:var(--muted);padding-bottom:22px;border-bottom:2px solid var(--text);margin-bottom:30px}
 .article h2{font-size:1.6rem;margin-block:38px 10px}
 .article p{margin-bottom:18px}
-.article pre{background:var(--surface);border:2px solid var(--text);box-shadow:6px 6px 0 var(--accent);padding:18px;overflow-x:auto;font:400 .86rem/1.65 var(--font-mono);margin-block:24px 30px;border-radius:3px}
+.article pre{background:var(--surface);border:2px solid var(--text);box-shadow:6px 6px 0 var(--accent);padding:18px;overflow-x:auto;font:400 .86rem/1.65 var(--font-mono);margin-block:24px 30px;border-radius:10px}
 .article blockquote{margin:30px 0;padding-left:20px;border-left:6px solid var(--accent);font:700 1.5rem/1.2 var(--font-display)}
 .article code{font-family:var(--font-mono);font-size:.9em;background:var(--surface-2);padding:1px 5px}
 .article pre code{background:none;padding:0;font-size:inherit}
@@ -202,7 +216,7 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .game{max-width:860px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:32px;align-items:start}
 .game h2{font-size:2.1rem;font-weight:800;margin-block:10px 8px}
 .game .side{display:grid;gap:18px}
-.seg{display:inline-flex;border:2px solid var(--text);border-radius:3px;overflow:hidden}
+.seg{display:inline-flex;border:2px solid var(--text);border-radius:10px;overflow:hidden}
 .seg button{font:600 .88rem/1 var(--font-body);padding:10px 13px;background:transparent;color:var(--text);border:0;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 .score{display:flex;gap:10px}
@@ -213,7 +227,7 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);border:1.5px solid var(--text);display:inline-block}
 .dot.b{background:var(--disc-b)}
 .status{min-height:3.2em;font-weight:500}
-.board{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:100%;max-width:372px;padding:8px;background:var(--text);border-radius:3px}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:100%;max-width:372px;padding:8px;background:var(--text);border-radius:10px}
 .cell{aspect-ratio:1;border:0;padding:0;background:var(--surface-2);display:grid;place-items:center;border-radius:2px;cursor:default}
 .cell.ok{cursor:pointer}
 .cell.ok::after{content:"";width:26%;height:26%;border-radius:50%;border:2px dashed var(--accent-text)}
@@ -252,17 +266,23 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .slash{list-style:none;margin:14px 0 30px;padding:0;display:grid;gap:8px;font-size:1.15rem;font-weight:500}
 .slash li::before{content:"/";color:var(--accent-text);font-family:var(--font-mono);margin-right:12px}
 
+.mascot{background:#0D0A0F;border-radius:12px;width:100%;height:auto}
+.hello{max-width:820px;padding:22px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center}
+.hello h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;margin-bottom:10px}
+.hello .row{margin-top:22px}
+.namecard{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-top:10px}
+
 /* brand */
 .sec{margin-top:64px}
 .sec>h2{font-size:1.9rem;font-weight:800;margin-bottom:6px}
 .sec>p{color:var(--muted);max-width:66ch;margin-bottom:24px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tile{padding:26px;display:grid;gap:18px;justify-items:center;border:2px solid var(--text);border-radius:3px}
-.tile svg{width:min(170px,70%);aspect-ratio:630/660}
+.tile{padding:26px;display:grid;gap:18px;justify-items:center;border:2px solid var(--text);border-radius:10px}
+.tile svg{width:min(150px,62%);aspect-ratio:1}
 .tile .mono{justify-self:start}
-.t-ink{background:#10111A;color:#F4F1EC}
-.t-paper{background:#FFFFFF;color:#10111A}
-.t-orange{background:var(--accent);color:#10111A;--mark-accent:#FFFFFF}
+.t-ink{background:#14121E;color:#F8F3ED}
+.t-paper{background:#FFFFFF;color:#14121E}
+.t-orange{background:var(--accent);color:#14121E;--mark-accent:#FFFFFF}
 .t-orange .word b{color:#FFFFFF}.t-orange .word i,.t-ink .word i,.t-paper .word i{color:inherit;opacity:.75}
 .ladder{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-end;padding:28px}
 .ladder figure{margin:0;display:grid;gap:10px;justify-items:center}
@@ -270,7 +290,7 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
 .ladder .bad{position:relative}
 .ladder .rule{align-self:stretch;width:2px;background:var(--text)}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
-.sw{border:2px solid var(--text);border-radius:3px;overflow:hidden;background:var(--surface)}
+.sw{border:2px solid var(--text);border-radius:10px;overflow:hidden;background:var(--surface)}
 .sw i{display:block;height:84px;border-bottom:2px solid var(--text)}
 .sw div{padding:12px;display:grid;gap:2px}
 .sw code{font:400 .8rem var(--font-mono);color:var(--muted)}
@@ -293,7 +313,7 @@ td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 
 footer{border-top:2px solid var(--text);padding-block:28px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
-footer svg{width:30px;height:32px}
+footer svg{width:30px;height:30px}
 footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:18px}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--text)}
@@ -322,6 +342,8 @@ footer a:hover{color:var(--text)}
   .tiles{grid-template-columns:minmax(0,1fr)}
   .types>div{grid-template-columns:minmax(0,1fr);gap:8px}
   .about{gap:32px}
+  .hello,.namecard{grid-template-columns:minmax(0,1fr)}
+  .hello .mascot,.namecard .mascot{max-width:240px}
   .idcard{max-width:340px}
 }
 @media (max-width:420px){.wrap{padding-inline:16px}.word{font-size:1.25rem}.game,.feature{padding:20px}}
@@ -331,14 +353,14 @@ footer a:hover{color:var(--text)}
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mark" viewBox="0 0 1890 1980"><path fill="currentColor" fill-rule="evenodd" d="M 604 47 C 585 49, 575 50, 544 57 C 519 62, 480 80, 448 99 C 434 107, 420 117, 421 118 C 422 118, 432 115, 434 114 C 434 114, 436 113, 438 112 C 440 112, 442 111, 443 111 C 447 109, 475 102, 491 99 C 527 93, 578 97, 603 109 C 604 109, 606 110, 607 110 C 610 110, 634 123, 646 131 C 662 141, 688 166, 697 178 C 701 185, 715 208, 715 209 C 715 210, 717 213, 719 217 C 721 220, 724 227, 726 231 C 727 236, 729 240, 729 241 C 733 248, 729 248, 721 241 C 710 232, 701 224, 692 218 C 682 212, 682 212, 673 207 C 669 205, 664 201, 662 200 C 656 196, 638 187, 629 183 C 624 181, 619 179, 617 178 C 604 172, 576 164, 554 161 C 549 160, 542 158, 540 158 C 510 152, 455 154, 418 162 C 414 163, 408 164, 406 165 C 394 167, 375 173, 364 177 C 336 188, 312 199, 295 210 C 290 213, 285 216, 284 216 C 280 216, 244 244, 228 259 C 208 278, 204 284, 186 310 C 173 329, 158 363, 153 383 C 148 409, 147 419, 147 442 C 148 463, 150 469, 152 455 C 153 446, 157 431, 160 424 C 160 422, 161 419, 162 417 C 163 413, 169 400, 176 385 C 178 381, 181 376, 183 372 C 185 369, 187 366, 187 365 C 187 364, 193 355, 198 350 C 201 346, 204 342, 206 341 C 221 322, 244 302, 265 289 C 266 289, 272 285, 278 281 C 291 274, 311 264, 316 263 C 318 262, 319 261, 320 261 C 320 260, 321 260, 322 260 C 324 260, 326 259, 327 258 C 329 258, 331 257, 331 257 C 332 257, 338 255, 345 253 C 352 251, 360 248, 364 248 C 367 247, 373 245, 378 244 C 398 240, 440 236, 464 237 C 484 238, 484 240, 466 245 C 456 248, 449 250, 435 255 C 418 261, 361 292, 355 299 C 354 300, 346 306, 342 308 C 336 312, 307 341, 300 351 C 297 354, 293 360, 291 362 C 274 384, 258 420, 249 455 C 243 480, 244 532, 251 551 C 251 552, 253 558, 255 563 C 268 607, 298 641, 342 663 C 368 675, 392 680, 425 680 C 434 680, 442 680, 443 680 C 445 680, 446 680, 446 681 C 446 683, 419 711, 406 723 C 397 730, 395 732, 377 745 C 372 749, 367 753, 367 753 C 366 754, 351 764, 343 769 C 338 771, 331 776, 327 778 C 323 781, 316 785, 311 787 C 306 788, 302 790, 301 791 C 300 792, 296 793, 292 794 C 289 796, 282 798, 277 801 C 272 803, 267 805, 266 805 C 264 806, 259 807, 256 808 C 180 830, 108 815, 57 766 C 52 761, 48 758, 47 758 C 46 760, 61 785, 71 798 C 124 865, 208 902, 306 902 C 335 902, 377 897, 392 892 C 394 891, 395 889, 398 882 C 402 870, 410 851, 416 840 C 418 835, 421 827, 423 824 C 427 815, 435 797, 441 789 C 443 785, 447 780, 449 776 C 451 772, 453 768, 454 767 C 455 766, 460 758, 464 751 C 491 710, 530 668, 570 635 C 580 627, 601 612, 604 610 C 605 609, 607 608, 609 607 C 611 605, 618 600, 622 598 C 628 595, 634 592, 636 590 C 637 589, 641 587, 644 586 C 646 584, 653 581, 659 578 C 664 575, 671 571, 675 570 C 679 568, 684 565, 688 564 C 691 562, 696 560, 699 559 C 701 558, 706 556, 709 555 C 715 552, 736 545, 760 538 C 769 535, 777 532, 780 532 C 784 530, 791 528, 797 527 C 799 527, 805 525, 810 524 C 821 521, 826 521, 860 514 C 892 509, 898 510, 875 519 C 869 521, 861 525, 856 527 C 852 529, 841 534, 833 539 C 819 545, 805 553, 798 557 C 797 558, 790 562, 782 566 C 762 578, 760 579, 755 583 C 753 585, 751 586, 751 586 C 747 586, 706 617, 689 631 C 684 636, 677 642, 673 646 C 665 653, 632 687, 625 695 C 623 698, 619 703, 616 706 C 610 714, 604 721, 596 731 C 593 735, 589 741, 587 744 C 585 746, 581 751, 578 755 C 575 759, 568 768, 561 777 C 542 802, 537 808, 532 814 C 529 818, 524 823, 522 827 C 519 830, 515 834, 514 837 C 511 840, 510 841, 512 841 C 513 841, 530 833, 540 827 C 542 826, 547 824, 549 823 C 551 822, 557 819, 562 817 C 572 813, 573 812, 573 814 C 573 818, 521 873, 491 900 C 483 907, 474 916, 471 920 C 467 923, 461 928, 457 932 C 452 936, 448 939, 448 939 C 448 939, 444 943, 439 947 C 434 951, 427 958, 423 962 C 418 966, 411 973, 406 977 C 394 986, 391 989, 375 1004 C 345 1034, 335 1044, 326 1055 C 324 1057, 320 1062, 317 1065 C 303 1080, 288 1101, 280 1117 C 279 1118, 276 1122, 273 1127 C 267 1136, 259 1149, 256 1156 C 255 1158, 252 1165, 249 1171 C 247 1176, 244 1183, 243 1186 C 242 1188, 240 1195, 238 1200 C 236 1206, 234 1211, 235 1211 C 235 1211, 238 1208, 242 1204 C 256 1188, 286 1160, 294 1154 C 296 1153, 299 1150, 301 1149 C 306 1145, 307 1144, 313 1140 C 316 1137, 319 1135, 319 1135 C 320 1134, 345 1117, 347 1116 C 348 1116, 350 1114, 353 1113 C 360 1108, 390 1092, 392 1092 C 393 1092, 395 1091, 397 1090 C 399 1090, 402 1088, 404 1087 C 411 1084, 411 1086, 407 1096 C 398 1113, 387 1142, 383 1157 C 382 1161, 380 1165, 380 1166 C 372 1191, 367 1242, 370 1273 C 372 1293, 373 1302, 374 1305 C 374 1307, 376 1313, 377 1319 C 382 1343, 395 1373, 408 1393 C 410 1396, 412 1399, 412 1400 C 412 1404, 450 1449, 461 1458 C 462 1459, 469 1464, 475 1468 C 481 1473, 487 1478, 488 1479 C 495 1486, 532 1508, 552 1516 C 557 1519, 586 1529, 596 1532 C 601 1533, 606 1535, 608 1535 C 612 1536, 614 1535, 618 1526 C 620 1523, 622 1518, 623 1517 C 624 1516, 628 1509, 631 1502 C 646 1474, 649 1468, 652 1463 C 655 1457, 658 1450, 666 1433 C 668 1430, 671 1423, 674 1417 C 677 1411, 679 1405, 680 1404 C 680 1403, 681 1399, 682 1397 C 684 1394, 685 1390, 686 1388 C 687 1386, 688 1383, 689 1381 C 689 1380, 690 1378, 690 1377 C 690 1377, 690 1375, 691 1374 C 695 1366, 704 1341, 704 1338 C 704 1335, 706 1329, 707 1329 C 708 1329, 714 1332, 721 1335 C 732 1340, 752 1348, 766 1353 C 782 1360, 828 1374, 843 1377 C 869 1383, 870 1383, 873 1384 C 878 1386, 878 1387, 878 1352 C 878 1318, 879 1269, 881 1263 C 882 1259, 881 1258, 875 1262 C 843 1278, 787 1276, 747 1257 C 745 1256, 740 1254, 736 1252 C 722 1247, 711 1240, 691 1224 C 655 1196, 622 1145, 612 1099 C 595 1021, 616 955, 672 913 C 702 890, 748 882, 786 894 C 815 903, 853 929, 871 953 C 878 963, 891 983, 895 993 C 898 1000, 907 1024, 909 1032 C 910 1035, 912 1039, 912 1040 C 913 1041, 913 1043, 913 1044 C 913 1050, 917 1052, 918 1046 C 919 1045, 921 1038, 923 1031 C 927 1016, 927 1012, 930 997 C 930 991, 932 983, 932 980 C 933 976, 933 953, 934 928 C 934 858, 936 841, 950 800 C 956 782, 972 748, 980 737 C 981 734, 984 729, 987 726 C 989 722, 991 717, 992 716 C 995 712, 994 711, 988 713 C 987 714, 985 715, 984 715 C 983 715, 981 716, 980 716 C 979 717, 976 718, 975 718 C 970 719, 955 725, 949 727 C 941 731, 929 735, 914 740 C 907 743, 900 745, 899 746 C 898 747, 894 748, 891 749 C 887 750, 884 752, 884 752 C 882 753, 862 760, 852 764 C 827 772, 812 778, 810 779 C 804 782, 724 808, 706 814 C 702 814, 697 816, 694 817 C 681 822, 685 818, 707 804 C 716 799, 720 796, 735 788 C 737 787, 742 785, 745 783 C 751 779, 781 761, 788 758 C 790 756, 794 754, 797 752 C 799 751, 803 749, 804 748 C 806 747, 807 746, 807 746 C 808 746, 811 744, 815 742 C 819 739, 822 737, 823 737 C 823 737, 826 735, 830 733 C 834 730, 837 728, 838 728 C 838 728, 841 726, 845 724 C 849 721, 852 719, 852 719 C 856 719, 943 661, 947 655 C 947 655, 951 652, 954 648 C 975 631, 989 616, 1001 600 C 1017 578, 1022 570, 1018 571 C 1017 572, 1014 572, 1010 573 C 1004 574, 1003 574, 989 579 C 984 580, 978 582, 976 582 C 973 583, 971 583, 971 584 C 970 584, 968 585, 966 586 C 964 586, 962 587, 962 587 C 961 587, 958 589, 955 590 C 951 591, 948 593, 948 593 C 947 593, 944 595, 941 595 C 938 596, 934 598, 933 598 C 931 599, 925 601, 921 603 C 916 605, 909 608, 906 610 C 897 615, 895 616, 887 619 C 883 621, 877 623, 874 625 C 871 627, 867 628, 866 629 C 865 629, 861 631, 857 633 C 853 635, 848 638, 846 639 C 835 643, 812 654, 809 657 C 804 660, 795 664, 781 670 C 774 673, 762 680, 748 687 C 747 688, 743 690, 739 692 C 734 694, 726 697, 721 700 C 699 710, 695 712, 695 710 C 695 709, 751 654, 761 645 C 783 625, 797 614, 803 607 C 808 603, 816 596, 822 591 C 833 583, 837 580, 850 569 C 860 560, 862 558, 876 548 C 882 543, 889 538, 892 536 C 894 534, 900 530, 904 527 C 907 524, 911 521, 911 521 C 913 519, 926 509, 934 504 C 940 500, 948 495, 951 493 C 958 488, 988 469, 998 462 C 1010 454, 1064 427, 1083 419 C 1088 417, 1095 414, 1098 412 C 1101 411, 1106 409, 1108 408 C 1111 407, 1117 405, 1121 404 C 1124 402, 1129 401, 1130 401 C 1131 401, 1132 401, 1132 400 C 1132 399, 1131 399, 1119 397 C 1114 396, 1108 395, 1106 395 C 1101 394, 1076 391, 1046 388 C 997 384, 905 388, 856 397 C 841 400, 806 407, 799 408 C 795 409, 789 411, 785 411 C 781 412, 775 414, 773 414 C 768 415, 762 417, 760 418 C 759 419, 751 422, 745 424 C 735 427, 718 432, 716 433 C 714 434, 710 436, 708 436 C 702 438, 689 443, 685 446 C 683 446, 679 448, 676 449 C 674 450, 668 452, 665 454 C 661 456, 654 460, 648 464 C 631 472, 626 475, 618 480 C 613 482, 608 486, 606 487 C 601 490, 586 499, 578 504 C 575 506, 571 509, 569 510 C 563 515, 559 518, 554 522 C 550 524, 546 528, 543 530 C 541 533, 536 537, 533 540 C 524 547, 491 578, 486 585 C 482 590, 480 588, 482 582 C 483 580, 485 574, 487 569 C 490 560, 501 536, 506 529 C 507 527, 509 523, 511 520 C 516 511, 517 509, 520 504 C 522 501, 524 498, 524 497 C 524 497, 525 495, 527 493 C 528 491, 533 484, 538 478 C 543 471, 550 461, 555 456 C 560 451, 565 445, 567 443 C 572 435, 576 431, 584 423 C 596 410, 597 409, 597 404 C 597 400, 597 399, 599 398 C 599 398, 600 397, 600 396 C 600 394, 602 392, 605 389 C 607 387, 609 384, 609 383 C 609 382, 614 377, 620 371 C 625 365, 630 360, 630 359 C 630 358, 634 353, 639 349 C 644 344, 648 339, 648 338 C 648 336, 658 326, 659 327 C 660 327, 662 326, 664 324 C 665 322, 668 321, 669 321 C 669 321, 672 319, 673 317 C 675 315, 677 314, 678 314 C 678 315, 680 314, 681 313 C 682 312, 683 311, 684 311 C 684 312, 686 310, 688 308 C 690 306, 692 305, 693 305 C 693 306, 695 304, 697 302 C 699 301, 701 299, 703 299 C 704 299, 705 298, 705 298 C 706 297, 707 296, 708 296 C 710 296, 712 295, 713 293 C 714 291, 716 290, 718 290 C 719 290, 721 289, 722 287 C 723 285, 725 284, 727 284 C 728 284, 729 283, 729 283 C 730 281, 731 281, 735 281 C 739 281, 741 281, 741 280 C 742 279, 743 278, 746 278 C 748 278, 750 277, 750 277 C 751 275, 752 275, 756 275 C 760 275, 762 275, 762 274 C 763 273, 764 272, 767 272 C 769 272, 771 271, 771 271 C 772 269, 773 269, 777 269 C 781 269, 783 269, 783 268 C 784 267, 785 266, 787 266 C 789 266, 791 265, 792 264 C 794 263, 794 263, 795 264 C 796 265, 799 266, 808 266 L 820 267 832 262 C 839 260, 847 257, 849 256 C 856 254, 857 254, 857 252 C 857 243, 853 221, 849 205 C 848 200, 842 184, 840 179 C 840 177, 838 175, 838 174 C 836 168, 831 157, 829 156 C 829 155, 827 152, 826 150 C 822 142, 806 122, 797 113 C 775 91, 749 74, 720 63 C 713 61, 708 59, 707 58 C 703 57, 688 52, 681 51 C 664 47, 623 45, 604 47 M 1123 168 C 1110 169, 1102 170, 1084 175 C 1080 175, 1076 176, 1075 177 C 1068 178, 1051 184, 1042 188 C 1035 190, 1029 192, 1028 193 C 1023 194, 1010 200, 1004 204 C 999 207, 995 209, 987 213 C 974 220, 971 222, 971 224 C 971 225, 972 225, 974 225 C 1001 219, 1056 217, 1086 220 C 1145 226, 1180 236, 1232 262 C 1248 270, 1279 290, 1287 297 C 1289 299, 1295 304, 1300 309 C 1321 326, 1350 358, 1362 375 C 1365 380, 1369 385, 1370 386 C 1374 391, 1388 420, 1387 421 C 1386 422, 1379 417, 1368 408 C 1354 397, 1311 366, 1309 366 C 1308 366, 1304 363, 1298 360 C 1257 336, 1211 315, 1167 301 C 1160 299, 1132 292, 1120 290 C 1094 284, 1084 283, 1056 280 C 1024 277, 980 278, 953 283 C 928 287, 911 290, 904 291 C 900 292, 896 293, 894 294 C 882 296, 826 316, 813 322 C 808 324, 798 329, 790 333 C 775 340, 770 343, 778 342 C 780 341, 785 341, 790 340 C 794 340, 805 338, 814 337 C 851 332, 858 332, 897 332 C 922 332, 939 332, 950 333 C 958 334, 968 335, 972 335 C 985 337, 1017 341, 1028 343 C 1030 344, 1037 345, 1043 346 C 1048 347, 1055 349, 1059 349 C 1063 350, 1068 351, 1071 352 C 1079 354, 1103 360, 1119 365 C 1125 366, 1139 371, 1143 372 C 1144 373, 1149 375, 1152 376 C 1159 378, 1184 387, 1190 390 C 1201 395, 1211 398, 1219 399 C 1223 400, 1234 402, 1242 403 C 1265 408, 1269 409, 1312 422 C 1321 425, 1334 430, 1338 432 C 1339 432, 1342 434, 1344 435 C 1346 436, 1350 437, 1352 438 C 1354 439, 1361 442, 1369 446 C 1376 449, 1383 452, 1385 453 C 1386 454, 1390 456, 1393 458 C 1411 467, 1426 478, 1458 502 C 1465 508, 1465 508, 1467 497 C 1480 435, 1465 362, 1429 307 C 1427 303, 1425 300, 1425 299 C 1425 297, 1402 270, 1392 261 C 1355 224, 1309 197, 1262 183 C 1257 181, 1248 178, 1242 176 C 1231 173, 1228 172, 1214 170 C 1193 166, 1147 165, 1123 168 M 1235 597 C 1184 603, 1140 632, 1099 686 C 1095 692, 1085 707, 1085 709 C 1085 709, 1083 711, 1082 714 C 1075 725, 1076 726, 1085 720 C 1101 709, 1130 696, 1148 691 C 1173 685, 1216 682, 1241 686 C 1242 687, 1247 687, 1251 688 C 1262 690, 1294 698, 1298 700 C 1299 700, 1301 701, 1303 702 C 1305 702, 1307 703, 1308 703 C 1309 703, 1314 705, 1319 707 C 1323 709, 1329 711, 1332 712 C 1334 713, 1338 715, 1340 715 C 1343 716, 1346 717, 1347 718 C 1348 718, 1354 721, 1361 724 C 1378 732, 1378 733, 1360 733 C 1320 733, 1285 738, 1251 748 C 1238 751, 1236 752, 1235 753 C 1233 753, 1231 754, 1230 754 C 1225 756, 1187 775, 1179 780 C 1171 785, 1169 788, 1173 787 C 1188 782, 1283 780, 1316 783 C 1359 788, 1394 794, 1438 804 C 1451 807, 1454 808, 1456 807 C 1460 803, 1475 786, 1480 779 C 1482 776, 1486 769, 1490 765 C 1507 741, 1522 713, 1522 705 C 1522 703, 1514 698, 1506 693 C 1505 692, 1500 690, 1496 687 C 1492 685, 1485 681, 1480 678 C 1475 675, 1472 673, 1471 673 C 1471 673, 1468 671, 1464 669 C 1454 663, 1439 655, 1431 652 C 1423 649, 1418 646, 1407 641 C 1403 639, 1400 638, 1399 638 C 1399 638, 1395 636, 1390 634 C 1381 629, 1360 621, 1358 621 C 1357 621, 1356 621, 1355 620 C 1352 618, 1323 609, 1309 604 C 1285 598, 1253 594, 1235 597 M 1583 685 C 1582 702, 1576 728, 1570 746 C 1566 757, 1562 773, 1562 775 C 1562 777, 1575 788, 1587 797 C 1592 801, 1596 804, 1596 804 C 1596 804, 1602 809, 1610 815 C 1617 820, 1626 828, 1631 832 C 1639 840, 1641 840, 1642 836 C 1643 835, 1644 831, 1644 828 C 1646 822, 1650 801, 1652 785 C 1657 752, 1637 715, 1602 690 C 1599 688, 1594 685, 1591 682 C 1585 677, 1584 677, 1583 685 M 1641 903 C 1636 904, 1628 905, 1624 905 C 1619 906, 1614 907, 1612 907 C 1595 910, 1576 915, 1557 923 C 1544 928, 1531 935, 1527 938 C 1524 940, 1520 942, 1518 944 C 1515 946, 1513 947, 1514 948 C 1514 948, 1525 949, 1537 950 C 1558 951, 1567 952, 1592 957 C 1605 959, 1615 962, 1622 965 C 1623 965, 1625 966, 1626 966 C 1626 966, 1628 967, 1629 968 C 1631 970, 1629 971, 1609 971 C 1583 971, 1570 972, 1531 977 C 1517 979, 1489 983, 1485 984 C 1483 984, 1476 986, 1469 988 C 1453 992, 1446 994, 1435 999 C 1430 1000, 1419 1004, 1411 1007 C 1384 1016, 1353 1033, 1332 1049 C 1310 1065, 1294 1082, 1275 1108 C 1273 1111, 1261 1132, 1261 1133 C 1261 1133, 1260 1135, 1259 1138 C 1249 1159, 1249 1160, 1257 1153 C 1272 1140, 1298 1126, 1298 1131 C 1298 1131, 1297 1133, 1296 1135 C 1295 1137, 1292 1143, 1290 1148 C 1286 1161, 1283 1176, 1278 1202 C 1272 1230, 1252 1270, 1234 1291 C 1230 1295, 1227 1298, 1226 1299 C 1225 1300, 1224 1301, 1224 1301 C 1221 1301, 1204 1272, 1200 1259 C 1196 1248, 1191 1226, 1191 1219 C 1191 1209, 1190 1209, 1180 1219 C 1173 1225, 1170 1230, 1158 1246 C 1151 1255, 1142 1273, 1136 1288 C 1131 1299, 1130 1298, 1124 1283 C 1120 1273, 1114 1253, 1111 1236 C 1109 1227, 1109 1158, 1111 1148 C 1113 1135, 1113 1128, 1112 1128 C 1107 1130, 1075 1164, 1066 1176 C 1064 1179, 1059 1187, 1054 1194 C 1049 1201, 1045 1207, 1045 1208 C 1043 1212, 1041 1210, 1038 1201 C 1019 1150, 1012 1100, 1011 1013 C 1011 988, 1011 967, 1010 967 C 1010 967, 1009 969, 1008 972 C 1007 974, 1004 981, 1001 987 C 999 992, 995 1002, 993 1008 C 990 1014, 987 1020, 987 1022 C 976 1047, 959 1100, 950 1135 C 950 1138, 948 1143, 948 1145 C 947 1150, 944 1161, 943 1167 C 942 1170, 941 1176, 940 1180 C 937 1196, 936 1203, 934 1218 C 923 1304, 929 1370, 954 1429 C 960 1443, 959 1442, 966 1453 C 970 1460, 974 1466, 975 1467 C 975 1467, 977 1470, 980 1474 C 987 1485, 1003 1501, 1020 1515 C 1025 1519, 1029 1522, 1029 1523 C 1031 1525, 1032 1524, 1032 1522 C 1031 1519, 1028 1511, 1027 1508 C 1024 1502, 1022 1494, 1018 1473 C 1017 1464, 1016 1418, 1018 1416 C 1019 1414, 1021 1416, 1023 1420 C 1037 1445, 1070 1481, 1098 1502 C 1105 1508, 1116 1515, 1116 1515 C 1117 1515, 1121 1517, 1125 1520 C 1141 1530, 1146 1534, 1166 1543 C 1176 1548, 1185 1553, 1187 1553 C 1188 1554, 1196 1557, 1205 1561 C 1221 1567, 1245 1576, 1256 1579 C 1277 1584, 1288 1586, 1289 1585 C 1290 1585, 1289 1583, 1288 1581 C 1285 1576, 1282 1567, 1279 1560 C 1279 1557, 1277 1554, 1277 1554 C 1273 1549, 1266 1504, 1269 1504 C 1270 1504, 1273 1507, 1276 1510 C 1279 1513, 1284 1517, 1287 1519 C 1289 1521, 1296 1526, 1302 1530 C 1311 1538, 1317 1542, 1326 1547 C 1328 1548, 1330 1550, 1331 1550 C 1335 1554, 1388 1582, 1391 1582 C 1393 1582, 1412 1590, 1427 1598 C 1436 1602, 1447 1607, 1451 1609 C 1454 1611, 1458 1613, 1459 1613 C 1460 1614, 1461 1614, 1463 1615 C 1474 1620, 1511 1647, 1524 1660 C 1545 1680, 1565 1710, 1570 1727 C 1572 1734, 1573 1733, 1576 1718 C 1579 1705, 1580 1670, 1578 1661 C 1575 1648, 1576 1647, 1586 1660 C 1593 1669, 1594 1671, 1598 1679 C 1611 1705, 1616 1725, 1616 1753 C 1616 1768, 1614 1787, 1611 1792 C 1609 1799, 1610 1800, 1615 1796 C 1617 1794, 1620 1793, 1622 1792 C 1640 1783, 1693 1734, 1711 1709 C 1713 1706, 1715 1704, 1715 1704 C 1716 1703, 1738 1670, 1738 1669 C 1738 1669, 1739 1667, 1740 1665 C 1751 1650, 1763 1620, 1769 1597 C 1770 1593, 1772 1587, 1773 1583 C 1782 1548, 1783 1470, 1774 1435 C 1770 1420, 1774 1422, 1788 1440 C 1794 1448, 1808 1469, 1810 1473 C 1819 1492, 1829 1526, 1829 1536 C 1829 1538, 1830 1539, 1830 1539 C 1832 1539, 1834 1530, 1838 1509 C 1844 1478, 1841 1430, 1831 1391 C 1830 1386, 1829 1381, 1828 1380 C 1828 1379, 1827 1377, 1827 1377 C 1827 1376, 1825 1371, 1823 1365 C 1820 1359, 1818 1352, 1817 1351 C 1817 1350, 1816 1348, 1816 1348 C 1816 1343, 1795 1308, 1784 1295 C 1782 1292, 1778 1287, 1776 1284 C 1770 1277, 1766 1273, 1751 1257 C 1724 1228, 1719 1218, 1707 1182 C 1703 1167, 1704 1168, 1691 1165 C 1673 1161, 1659 1160, 1631 1160 C 1603 1161, 1604 1160, 1602 1168 C 1601 1172, 1600 1174, 1596 1185 C 1592 1194, 1582 1215, 1577 1223 C 1574 1227, 1572 1230, 1572 1230 C 1572 1234, 1554 1255, 1538 1271 C 1523 1287, 1491 1312, 1487 1312 C 1486 1312, 1485 1309, 1485 1287 C 1485 1262, 1484 1259, 1481 1266 C 1477 1273, 1466 1284, 1426 1326 C 1396 1357, 1392 1362, 1368 1394 C 1367 1396, 1359 1378, 1356 1366 C 1350 1340, 1349 1302, 1354 1276 C 1358 1258, 1365 1237, 1371 1225 C 1373 1220, 1377 1214, 1379 1210 C 1389 1189, 1399 1177, 1423 1153 C 1443 1133, 1446 1131, 1469 1116 C 1480 1109, 1502 1098, 1511 1095 C 1513 1094, 1521 1091, 1528 1088 C 1576 1070, 1644 1068, 1683 1084 C 1706 1093, 1729 1116, 1738 1137 C 1739 1141, 1740 1144, 1741 1146 C 1741 1147, 1743 1152, 1745 1159 C 1747 1165, 1748 1170, 1749 1171 C 1750 1175, 1753 1168, 1758 1155 C 1759 1152, 1760 1149, 1761 1149 C 1763 1146, 1767 1129, 1769 1114 C 1775 1065, 1754 1028, 1702 997 L 1691 990 1692 985 C 1692 983, 1693 979, 1693 977 C 1702 951, 1703 922, 1697 913 C 1691 904, 1670 901, 1641 903 M 359 939 C 344 942, 342 943, 324 949 C 300 957, 285 963, 274 970 C 272 971, 265 975, 258 979 C 243 987, 237 991, 229 998 C 227 999, 222 1003, 218 1006 C 209 1012, 184 1036, 180 1042 C 179 1044, 176 1047, 174 1049 C 171 1052, 161 1068, 151 1083 C 145 1092, 139 1102, 135 1114 C 133 1118, 130 1124, 130 1126 C 115 1159, 109 1204, 114 1245 C 114 1254, 116 1262, 116 1263 C 116 1265, 117 1268, 117 1271 C 120 1289, 128 1309, 144 1342 C 155 1365, 183 1401, 200 1414 C 206 1419, 206 1417, 198 1404 C 189 1392, 178 1369, 174 1359 C 173 1355, 171 1351, 171 1350 C 169 1345, 166 1333, 163 1320 C 154 1277, 159 1223, 176 1177 C 178 1173, 180 1167, 182 1163 C 184 1156, 196 1132, 200 1125 C 201 1123, 203 1119, 205 1117 C 214 1100, 233 1074, 246 1059 C 251 1054, 255 1048, 256 1047 C 272 1029, 305 995, 320 983 C 325 978, 333 971, 338 967 C 343 962, 352 954, 359 949 C 375 935, 375 934, 359 939 M 732 949 C 705 954, 684 972, 674 997 C 670 1008, 670 1010, 675 1006 C 677 1005, 678 1004, 678 1004 C 679 1004, 681 1003, 683 1001 C 703 989, 736 987, 761 997 C 773 1002, 788 1012, 788 1014 C 788 1015, 785 1018, 781 1020 C 754 1036, 740 1054, 735 1080 C 726 1119, 748 1152, 791 1166 C 799 1169, 823 1172, 828 1172 C 829 1171, 834 1171, 838 1171 C 846 1170, 857 1167, 861 1164 C 862 1164, 861 1162, 859 1160 C 853 1152, 836 1129, 833 1125 C 819 1104, 822 1083, 840 1064 C 844 1059, 848 1056, 848 1056 C 851 1056, 854 1051, 853 1049 C 852 1048, 850 1042, 848 1037 C 837 1002, 812 972, 782 957 C 769 949, 747 946, 732 949 M 814 1277 C 813 1277, 813 1278, 813 1279 C 813 1280, 812 1281, 812 1282 C 811 1283, 810 1285, 810 1288 C 810 1291, 809 1293, 809 1294 C 808 1295, 807 1297, 807 1299 C 807 1300, 806 1302, 806 1303 C 805 1304, 804 1306, 804 1309 C 804 1312, 803 1314, 803 1315 C 802 1316, 801 1318, 801 1320 C 801 1321, 800 1323, 800 1324 C 799 1325, 798 1327, 798 1329 C 798 1330, 797 1332, 797 1333 C 796 1334, 795 1336, 795 1339 C 795 1342, 794 1344, 793 1345 C 791 1347, 792 1350, 795 1351 C 796 1351, 797 1352, 798 1353 C 799 1353, 800 1354, 801 1354 C 802 1354, 803 1355, 804 1356 C 806 1358, 808 1357, 807 1354 C 807 1353, 808 1352, 809 1351 C 810 1350, 810 1349, 810 1345 C 810 1342, 810 1340, 812 1339 C 813 1337, 814 1336, 813 1334 C 813 1333, 813 1331, 815 1330 C 816 1328, 817 1327, 816 1324 C 816 1321, 816 1320, 818 1318 C 819 1316, 820 1315, 819 1313 C 819 1312, 819 1310, 821 1309 C 822 1307, 823 1306, 822 1304 C 822 1303, 822 1301, 824 1300 C 825 1298, 826 1297, 825 1294 C 825 1291, 825 1290, 827 1288 C 828 1287, 829 1285, 829 1284 C 828 1284, 828 1283, 828 1282 C 828 1282, 827 1282, 825 1282 C 824 1282, 823 1281, 822 1281 C 822 1280, 821 1279, 820 1279 C 818 1279, 817 1278, 817 1278 C 816 1276, 815 1276, 814 1277 M 780 1289 C 778 1292, 775 1294, 774 1294 C 773 1294, 770 1297, 767 1300 C 763 1303, 760 1306, 759 1306 C 755 1306, 752 1311, 755 1312 C 755 1313, 756 1314, 756 1317 C 756 1319, 755 1320, 755 1321 C 752 1322, 755 1327, 759 1327 C 760 1327, 763 1330, 767 1333 C 770 1336, 773 1339, 774 1339 C 775 1339, 778 1341, 780 1344 C 785 1348, 788 1349, 786 1345 C 786 1344, 786 1343, 787 1342 C 788 1342, 789 1341, 789 1340 C 789 1338, 790 1337, 791 1337 C 793 1335, 790 1330, 786 1330 C 785 1330, 782 1327, 779 1324 C 775 1321, 772 1318, 771 1318 C 769 1318, 769 1317, 769 1317 C 769 1316, 769 1315, 771 1315 C 772 1315, 775 1312, 779 1309 C 782 1306, 785 1303, 786 1303 C 790 1303, 794 1296, 790 1296 C 789 1296, 789 1295, 789 1294 C 789 1292, 788 1291, 788 1291 C 787 1290, 786 1289, 786 1288 C 787 1284, 785 1285, 780 1289 M 840 1287 C 840 1289, 839 1290, 839 1291 C 838 1292, 837 1293, 837 1294 C 837 1295, 836 1296, 835 1297 C 834 1299, 837 1303, 840 1303 C 841 1303, 844 1306, 848 1309 C 851 1313, 854 1315, 856 1315 C 857 1315, 858 1316, 858 1317 C 858 1317, 857 1318, 856 1318 C 854 1318, 851 1320, 848 1324 C 844 1327, 841 1330, 840 1330 C 837 1330, 834 1334, 835 1336 C 836 1337, 837 1338, 837 1339 C 837 1340, 838 1341, 839 1342 C 839 1343, 840 1344, 840 1346 C 840 1349, 842 1349, 846 1344 C 848 1341, 851 1339, 852 1339 C 853 1339, 857 1336, 860 1333 C 863 1330, 867 1327, 868 1327 C 872 1327, 874 1322, 872 1320 C 871 1319, 870 1318, 870 1317 C 870 1315, 871 1314, 872 1313 C 874 1311, 872 1306, 868 1306 C 867 1306, 863 1303, 860 1300 C 857 1297, 853 1294, 852 1294 C 852 1294, 849 1292, 847 1290 C 842 1284, 840 1284, 840 1287 M 922 1538 C 922 1538, 923 1541, 925 1544 C 927 1547, 930 1552, 931 1555 C 935 1562, 942 1574, 946 1582 C 948 1585, 954 1594, 959 1601 C 963 1608, 970 1617, 972 1621 C 975 1625, 979 1631, 982 1634 C 984 1636, 986 1639, 986 1640 C 986 1641, 986 1641, 987 1641 C 987 1641, 989 1643, 991 1646 C 1003 1663, 1026 1693, 1035 1703 C 1039 1707, 1043 1712, 1045 1714 C 1047 1716, 1050 1720, 1052 1722 C 1053 1724, 1056 1727, 1057 1729 C 1058 1731, 1065 1738, 1071 1745 C 1077 1751, 1084 1758, 1086 1761 C 1100 1776, 1112 1789, 1127 1804 C 1153 1831, 1209 1887, 1217 1894 C 1221 1898, 1229 1906, 1235 1912 C 1241 1917, 1246 1922, 1247 1922 C 1247 1921, 1248 1917, 1248 1913 C 1250 1897, 1260 1853, 1265 1843 C 1266 1841, 1267 1838, 1268 1835 C 1269 1832, 1271 1826, 1273 1822 C 1275 1818, 1277 1813, 1277 1812 C 1280 1806, 1292 1782, 1297 1775 C 1318 1740, 1334 1721, 1363 1700 C 1366 1698, 1368 1696, 1368 1696 C 1369 1696, 1374 1693, 1379 1688 C 1385 1684, 1391 1680, 1392 1679 C 1395 1677, 1395 1676, 1387 1676 C 1384 1675, 1374 1674, 1367 1674 C 1360 1673, 1346 1671, 1336 1670 C 1326 1670, 1317 1669, 1316 1668 C 1314 1668, 1308 1668, 1304 1667 C 1278 1664, 1268 1663, 1242 1660 C 1209 1656, 1194 1653, 1179 1650 C 1175 1650, 1168 1648, 1163 1647 C 1141 1643, 1096 1631, 1070 1623 C 1056 1618, 1052 1617, 1038 1610 C 1035 1609, 1028 1606, 1023 1604 C 1018 1602, 1012 1600, 1010 1598 C 1008 1597, 1003 1594, 998 1592 C 989 1587, 972 1577, 965 1572 C 952 1563, 949 1560, 943 1555 C 939 1552, 934 1547, 930 1543 C 923 1537, 922 1536, 922 1538"/><path fill="var(--mark-accent,var(--accent))" fill-rule="evenodd" d="M 792 264 C 792 265, 791 266, 789 266 C 787 266, 785 267, 784 268 C 783 268, 781 269, 778 269 C 775 269, 773 270, 772 271 C 771 271, 769 272, 768 272 C 766 272, 764 273, 763 274 C 762 274, 760 275, 757 275 C 754 275, 752 276, 751 277 C 750 277, 748 278, 747 278 C 745 278, 743 279, 742 280 C 741 280, 739 281, 736 281 C 733 281, 731 282, 730 283 C 729 283, 728 284, 727 284 C 726 284, 724 285, 723 287 C 721 289, 719 290, 718 290 C 717 290, 715 291, 713 293 C 712 295, 709 296, 709 296 C 708 296, 707 297, 706 298 C 705 298, 704 299, 703 299 C 702 299, 700 300, 698 302 C 697 304, 694 305, 694 305 C 693 305, 691 306, 689 308 C 688 309, 685 311, 684 311 C 682 312, 681 312, 681 313 C 681 314, 680 314, 679 314 C 678 314, 676 315, 674 317 C 672 319, 670 320, 669 320 C 668 320, 666 321, 665 323 C 664 325, 662 326, 661 326 C 659 326, 648 337, 648 339 C 648 340, 644 344, 639 349 C 634 354, 630 359, 630 360 C 630 361, 625 366, 620 372 C 614 377, 609 383, 609 384 C 609 385, 607 387, 605 390 C 602 392, 600 395, 600 396 C 600 397, 599 398, 599 399 C 597 399, 597 401, 597 405 C 597 409, 597 410, 596 411 C 594 411, 594 413, 594 417 C 594 421, 594 422, 593 423 C 591 423, 591 425, 591 429 C 591 433, 591 434, 590 435 C 589 435, 588 437, 588 439 C 588 442, 587 443, 587 444 C 585 444, 585 446, 585 450 C 585 454, 585 455, 584 456 C 582 456, 582 458, 582 461 C 582 465, 582 467, 580 468 C 578 470, 578 471, 579 473 C 580 474, 590 465, 628 426 C 655 400, 677 378, 678 378 C 679 378, 687 371, 696 362 C 705 352, 713 345, 714 345 C 715 345, 717 344, 719 342 C 720 340, 722 339, 723 339 C 724 339, 726 338, 728 336 C 729 334, 731 333, 732 333 C 733 333, 735 332, 737 330 C 738 328, 740 327, 741 327 C 742 327, 744 326, 746 324 C 747 322, 749 321, 750 321 C 751 321, 753 319, 755 318 C 757 316, 759 314, 760 314 C 761 314, 763 313, 765 311 C 766 309, 768 308, 769 308 C 770 308, 772 307, 774 305 C 775 303, 777 302, 778 302 C 779 302, 780 301, 781 301 C 782 300, 783 299, 784 299 C 785 299, 786 298, 787 298 C 788 297, 789 296, 790 296 C 791 296, 792 295, 793 295 C 794 294, 795 293, 796 293 C 797 293, 798 292, 799 292 C 800 291, 801 290, 802 290 C 803 290, 805 289, 807 287 C 808 285, 810 284, 811 284 C 812 284, 813 283, 814 283 C 815 282, 816 281, 817 281 C 818 281, 819 280, 820 280 C 821 279, 822 278, 823 278 C 824 278, 825 277, 826 277 C 827 276, 828 275, 829 275 C 829 275, 831 275, 832 274 C 833 274, 834 273, 835 273 C 836 272, 837 271, 837 271 C 837 269, 835 269, 827 269 C 820 269, 817 269, 816 268 C 815 266, 813 266, 806 266 C 799 266, 796 266, 795 264 C 793 263, 793 263, 792 264 M 813 1278 C 813 1280, 812 1281, 812 1282 C 811 1283, 810 1285, 810 1288 C 810 1291, 809 1293, 809 1294 C 808 1295, 807 1297, 807 1299 C 807 1300, 806 1302, 806 1303 C 805 1304, 804 1306, 804 1309 C 804 1312, 803 1314, 803 1315 C 802 1316, 801 1318, 801 1320 C 801 1321, 800 1323, 800 1324 C 799 1325, 798 1327, 798 1329 C 798 1331, 797 1333, 797 1334 C 796 1335, 795 1337, 795 1340 C 795 1343, 795 1345, 793 1345 C 791 1346, 792 1350, 795 1351 C 796 1351, 797 1352, 798 1353 C 799 1353, 800 1354, 801 1354 C 802 1354, 803 1355, 804 1356 C 806 1358, 808 1357, 807 1354 C 807 1353, 808 1352, 809 1351 C 810 1350, 810 1349, 810 1345 C 810 1341, 810 1340, 812 1339 C 813 1338, 813 1337, 813 1335 C 813 1332, 813 1331, 815 1330 C 816 1329, 816 1328, 816 1324 C 816 1320, 816 1319, 818 1318 C 819 1317, 819 1316, 819 1314 C 819 1311, 819 1310, 821 1309 C 822 1308, 822 1307, 822 1305 C 822 1302, 822 1301, 824 1300 C 825 1299, 825 1298, 825 1294 C 825 1290, 825 1289, 826 1288 C 830 1287, 829 1282, 825 1282 C 824 1282, 823 1281, 822 1281 C 822 1280, 821 1279, 820 1279 C 818 1279, 817 1278, 817 1278 C 816 1275, 813 1276, 813 1278 M 780 1289 C 778 1292, 775 1294, 774 1294 C 773 1294, 770 1297, 767 1300 C 763 1303, 760 1306, 759 1306 C 756 1306, 753 1310, 754 1312 C 756 1314, 756 1319, 754 1321 C 753 1323, 756 1327, 759 1327 C 760 1327, 763 1330, 767 1333 C 770 1336, 773 1339, 774 1339 C 775 1339, 778 1341, 780 1344 C 785 1348, 788 1349, 786 1345 C 786 1344, 786 1343, 787 1342 C 788 1342, 789 1341, 789 1339 C 789 1338, 790 1337, 791 1336 C 793 1335, 790 1330, 786 1330 C 785 1330, 782 1327, 779 1324 C 775 1321, 772 1318, 771 1318 C 769 1318, 769 1317, 769 1317 C 769 1316, 769 1315, 771 1315 C 772 1315, 775 1312, 779 1309 C 782 1306, 785 1303, 786 1303 C 790 1303, 793 1298, 791 1297 C 790 1296, 789 1295, 789 1294 C 789 1292, 788 1291, 788 1291 C 787 1290, 786 1289, 786 1288 C 787 1284, 785 1285, 780 1289 M 840 1288 C 840 1290, 839 1291, 839 1291 C 838 1292, 837 1293, 837 1294 C 837 1295, 836 1296, 835 1297 C 834 1299, 837 1303, 840 1303 C 841 1303, 844 1306, 848 1309 C 851 1313, 854 1315, 856 1315 C 857 1315, 858 1316, 858 1317 C 858 1317, 857 1318, 856 1318 C 854 1318, 851 1320, 848 1324 C 844 1327, 841 1330, 840 1330 C 837 1330, 834 1334, 835 1336 C 836 1337, 837 1338, 837 1339 C 837 1340, 838 1341, 839 1342 C 839 1342, 840 1343, 840 1345 C 840 1349, 842 1348, 846 1344 C 849 1341, 851 1339, 852 1339 C 853 1339, 857 1336, 860 1333 C 863 1330, 866 1327, 867 1327 C 871 1327, 875 1322, 872 1321 C 871 1320, 870 1319, 870 1317 C 870 1314, 871 1313, 872 1312 C 875 1311, 871 1306, 867 1306 C 866 1306, 863 1303, 860 1300 C 857 1297, 853 1294, 852 1294 C 851 1294, 849 1292, 846 1290 C 842 1284, 840 1284, 840 1288"/></symbol>
-  <symbol id="glyph" viewBox="0 0 32 32"><path d="M5.5 12C4.5 7.5 6 3.5 9 .5 8.8 4 9.8 6.5 12.5 9ZM26.5 12c1-4.5-.5-8.5-3.5-11.5.2 3.5-.8 6-3.5 8.5Z" fill="var(--accent)"/><circle cx="16" cy="18.5" r="13" fill="#10111A"/><path d="M12.5 13.5 8 18.5l4.5 5M19.5 13.5l4.5 5-4.5 5M17.5 12.5l-3 12" fill="none" stroke="var(--accent)" stroke-width="2.4"/></symbol>
+  <symbol id="mark" viewBox="0 0 128 128"><path class="horn hl" fill="currentColor" d="M32 46 Q12 24 36 7 Q27 28 48 35Z"/><path class="horn hr" fill="currentColor" d="M96 46 Q116 24 92 7 Q101 28 80 35Z"/><path fill="currentColor" d="M106 48 C75 14 22 30 16 71 C10 98 35 117 64 116 C32 108 20 90 27 65 C36 39 72 31 106 48Z M112 55 C128 91 91 122 43 123 C85 110 109 92 112 55Z"/><path d="M49 60 L35 72 L49 84 M79 60 L93 72 L79 84 M72 53 L56 91" fill="none" stroke="var(--mark-accent,var(--accent))" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph" viewBox="0 0 128 128"><rect x="2" y="2" width="124" height="124" rx="30" fill="#14121E"/><path d="M25 54 Q12 33 33 15 Q27 35 46 43 L35 57Z M103 54 Q116 33 95 15 Q101 35 82 43 L93 57Z" fill="var(--accent)"/><path d="M45 66 L27 80 L45 94 M83 66 L101 80 L83 94 M73 59 L55 101" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="codeoni.com, home">
-      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 128 128"><path class="horn hl" fill="currentColor" d="M32 46 Q12 24 36 7 Q27 28 48 35Z"/><path class="horn hr" fill="currentColor" d="M96 46 Q116 24 92 7 Q101 28 80 35Z"/><path fill="currentColor" d="M106 48 C75 14 22 30 16 71 C10 98 35 117 64 116 C32 108 20 90 27 65 C36 39 72 31 106 48Z M112 55 C128 91 91 122 43 123 C85 110 109 92 112 55Z"/><path d="M49 60 L35 72 L49 84 M79 60 L93 72 L79 84 M72 53 L56 91" fill="none" stroke="var(--mark-accent,var(--accent))" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="word">code<b>oni</b><i>.com</i></span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -347,6 +369,7 @@ footer a:hover{color:var(--text)}
       <a href="/blog" data-nav="blog">Blog</a>
       <a href="/playground" data-nav="playground">Playground</a>
       <a href="/about" data-nav="about">About</a>
+      <a href="/contact" data-nav="contact">Contact</a>
     </nav>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between dark and light theme">
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -365,7 +388,7 @@ footer a:hover{color:var(--text)}
       <p class="hello mono">Hello, I am</p>
       <h1>Pasan Ratnayake</h1>
       <p class="tagline">Software Engineer · Builder · Curious Human</p>
-      <p class="lede">I build things, chase ideas and help developers grow. code<b>oni</b> is where I share what I learn, keep my projects and tools, and play.</p>
+      <p class="lede">I build things, chase ideas and help developers grow. code<b>oni</b> is a home for my projects, tools and the things I learn.</p>
       <div class="row">
         <a class="btn" href="/projects"><span class="mono" aria-hidden="true">&lt;/&gt;</span> Explore projects</a>
         <a class="btn ghost" href="/blog">Read the blog</a>
@@ -379,7 +402,7 @@ footer a:hover{color:var(--text)}
       <p class="mono eyebrow">Hello, I am</p>
       <h1 style="margin-top:18px">Pasan Ratnayake</h1>
       <p class="tagline">Software Engineer · Builder · Curious Human</p>
-      <p class="lede">I build things, chase ideas and help developers grow. CodeOni is where I share what I learn, keep my projects and tools, and play.</p>
+      <p class="lede">I build things, chase ideas and help developers grow. CodeOni is a home for my projects, tools and the things I learn.</p>
       <div class="row">
         <a class="btn" href="/projects"><span class="mono" aria-hidden="true">&lt;/&gt;</span> Explore projects</a>
         <a class="btn ghost" href="/blog">Read the blog</a>
@@ -419,7 +442,7 @@ footer a:hover{color:var(--text)}
       <span class="mono eyebrow">Personal / design</span>
       <h3>codeoni.com</h3>
       <p class="muted">This site and the brand behind it.</p>
-      <div class="art"><svg style="height:86px;width:82px;color:var(--text)" aria-hidden="true"><use href="#mark"/></svg></div>
+      <div class="art"><svg style="height:84px;width:84px;color:var(--text)" aria-hidden="true"><use href="#mark"/></svg></div>
       <div class="foot"><span class="tag fill">Live</span><span class="mono">See the system -&gt;</span></div>
     </a>
   </div>
@@ -449,7 +472,7 @@ footer a:hover{color:var(--text)}
     <a class="back mono" href="/blog">&lt;- Blog</a>
     <p class="mono eyebrow">Build notes</p>
     <h1>One page, no build step.</h1>
-    <p class="meta mono">Draft / 3 minute read</p>
+    <p class="meta mono">3 minute read</p>
 
     <p>This site is one HTML page, a handful of images, three web fonts and a small script for each game. There is no framework, no bundler and nothing to install. The files in the repository are the files that get served: merging a change to the main branch is the deploy.</p>
 
@@ -463,12 +486,12 @@ footer a:hover{color:var(--text)}
 addEventListener('popstate', show);</code></pre>
 
     <h2>Two themes, one set of names</h2>
-    <p>Nothing on the page names a colour directly. Every rule asks for a role, such as <code>--text</code> or <code>--surface</code>, and each theme answers with its own value. Orange is the exception that needed a second role: it works as a fill on both themes, but as text on paper it drops to 2.3:1 contrast. Text that has to be read uses a darker shade in the light theme. The accent itself can be swapped: Ember, Apricot and Dusk are three sets of values for the same two roles, chosen with the dots in the footer.</p>
+    <p>Nothing on the page names a colour directly. Every rule asks for a role, such as <code>--text</code> or <code>--surface</code>, and each theme answers with its own value. Orange is the exception that needed a second role: it works as a fill on both themes, but as text on paper it drops to 2.2:1 contrast. Text that has to be read uses a darker shade in the light theme. The accent itself can be swapped: Ember, Sakura and Twilight are three sets of values for the same two roles, chosen with the dots in the footer.</p>
 
     <blockquote>A brand colour is a fill first. Check it before you set words in it.</blockquote>
 
     <h2>A logo that knows its size</h2>
-    <p>The portrait mark is traced to two vector paths, one for ink and one for orange. Ink follows the text colour, so the same drawing serves dark and light surfaces. Below 48 pixels the beard and hair close up into a blot, so favicons and avatars use a small round glyph instead: the code brackets from the earring, with a pair of horns for Oni.</p>
+    <p>The symbol is a brush circle with two horns around a pair of code brackets. The ink follows the text colour, so the same drawing serves dark and light surfaces, and the brackets take the accent. Below 48 pixels the brush stroke thins out, so favicons and app icons use a rounded tile with just the horns and the brackets.</p>
 
     <h2>A game with no server</h2>
     <p>The playground has three board games: Reversi, Four in a row, and Dots and boxes. Reversi, on a six by six grid, came first. Its rules fit in one function that walks eight directions from a square and collects the discs it would flip. The computer scores each legal move by the squares it takes, with corners worth most, and plays the best one. The playground opens on a tile for each game. Each game has its own address, and its rules sit in a small script of their own that is fetched only when that game is opened. Online rooms need a server, so they are not here yet.</p>
@@ -552,7 +575,10 @@ addEventListener('popstate', show);</code></pre>
       <p class="mono eyebrow" style="margin-top:34px">This site</p>
       <p style="margin-top:10px">CodeOni is three things in one place: somewhere to share what I know, a playground for games and experiments, and a home for my projects and tools.</p>
       <p class="mono eyebrow" style="margin-top:34px">The name</p>
-      <p style="margin-top:10px">CodeOni is two halves. Code is my craft. <strong class="oni">Oni</strong> is the nickname of my daughter, Oneli. I am building this site with her in mind, which is why her three letters are the only ones in colour.</p>
+      <div class="namecard">
+        <img class="mascot" src="/assets/mascot.webp" width="425" height="365" alt="The CodeOni mascot: a small oni girl peeking over a laptop that shows the codeoni.com wordmark" loading="lazy">
+        <p>CodeOni is two halves. Code is my craft. <strong class="oni">Oni</strong> is the nickname of my daughter, Oneli. I am building this site with her in mind, which is why her three letters are the only ones in colour, and why a small oni peeks over the laptop.</p>
+      </div>
       <p class="mono eyebrow" style="margin-top:34px">Interests</p>
       <ul class="slash">
         <li>Software architecture</li>
@@ -565,9 +591,26 @@ addEventListener('popstate', show);</code></pre>
       </ul>
       <div class="row">
         <a class="btn" href="/projects">Explore projects</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">Connect on LinkedIn</a>
+        <a class="btn ghost" href="/contact">Say hello</a>
         <a class="btn ghost" href="/brand">See the brand system</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="view wrap" data-view="contact" hidden>
+  <div class="view-head">
+    <p class="mono eyebrow">05 / Contact</p>
+    <h1>Say hello.</h1>
+    <p class="lede">Happy to talk about software, careers, or anything you found on this site.</p>
+  </div>
+  <div class="hello panel pop">
+    <img class="mascot" src="/assets/mascot.webp" width="425" height="365" alt="The CodeOni mascot: a small oni girl peeking over a laptop that shows the codeoni.com wordmark" loading="lazy">
+    <div>
+      <h2>LinkedIn is the quickest way.</h2>
+      <p class="muted">Send a message or a connection request and tell me what you are working on.</p>
+      <div class="row"><a class="btn" href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">Message me on LinkedIn</a></div>
     </div>
   </div>
 </section>
@@ -575,14 +618,14 @@ addEventListener('popstate', show);</code></pre>
 <!-- BRAND -->
 <section class="view wrap" data-view="brand" hidden>
   <div class="view-head">
-    <p class="mono eyebrow">05 / The system</p>
+    <p class="mono eyebrow">06 / The system</p>
     <h1>Brand.</h1>
     <p class="lede">The rules this site is built from. Every sample on this page is the live component, so it changes with the theme switch in the header.</p>
   </div>
 
   <div class="sec" style="margin-top:0">
     <h2>Mark and wordmark</h2>
-    <p>One drawing, three surfaces. The ink follows the surface; the accent stays put, except on the accent, where it turns white. The coloured letters in the wordmark are Oni, my daughter's nickname, so they always stand apart from the rest of the word. In running text the name is written CodeOni; the wordmark stays lowercase.</p>
+    <p>The symbol is a brush circle with two horns, around a pair of code brackets: Oni and code in one shape. The ink follows the surface; the brackets take the accent, except on the accent, where they turn white. The coloured letters in the wordmark are Oni, my daughter's nickname, so they always stand apart from the rest of the word. In running text the name is written CodeOni; the wordmark stays lowercase.</p>
     <div class="tiles">
       <div class="tile t-ink"><span class="mono">On ink / primary</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
       <div class="tile t-paper"><span class="mono">On paper</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
@@ -592,23 +635,27 @@ addEventListener('popstate', show);</code></pre>
 
   <div class="sec">
     <h2>Size</h2>
-    <p>The portrait holds down to 48 px. Below that the beard and hair close up, so small sizes switch to the round glyph: the code brackets from the earring, with a pair of horns for Oni. The favicon in this tab is the glyph.</p>
+    <p>The brush circle holds down to 48 px. Below that the stroke thins out, so small sizes switch to the rounded tile: just the horns and the brackets. The favicon in this tab is the tile.</p>
     <div class="ladder panel">
-      <figure><svg width="126" height="132" aria-hidden="true"><use href="#mark"/></svg><figcaption>132 px</figcaption></figure>
-      <figure><svg width="92" height="96" aria-hidden="true"><use href="#mark"/></svg><figcaption>96 px</figcaption></figure>
-      <figure><svg width="46" height="48" aria-hidden="true"><use href="#mark"/></svg><figcaption>48 px<br>smallest portrait</figcaption></figure>
+      <figure><svg width="132" height="132" aria-hidden="true"><use href="#mark"/></svg><figcaption>132 px</figcaption></figure>
+      <figure><svg width="96" height="96" aria-hidden="true"><use href="#mark"/></svg><figcaption>96 px</figcaption></figure>
+      <figure><svg width="48" height="48" aria-hidden="true"><use href="#mark"/></svg><figcaption>48 px<br>smallest circle</figcaption></figure>
       <span class="rule" aria-hidden="true"></span>
-      <figure><svg width="31" height="32" aria-hidden="true"><use href="#mark"/></svg><figcaption>32 px<br>too small</figcaption></figure>
-      <figure><svg width="15" height="16" aria-hidden="true"><use href="#mark"/></svg><figcaption>16 px<br>a blot</figcaption></figure>
-      <span class="rule" aria-hidden="true"></span>
-      <figure><svg width="32" height="32" aria-hidden="true"><use href="#glyph"/></svg><figcaption>32 px<br>use the glyph</figcaption></figure>
+      <figure><svg width="48" height="48" aria-hidden="true"><use href="#glyph"/></svg><figcaption>48 px<br>app icon</figcaption></figure>
+      <figure><svg width="32" height="32" aria-hidden="true"><use href="#glyph"/></svg><figcaption>32 px</figcaption></figure>
       <figure><svg width="16" height="16" aria-hidden="true"><use href="#glyph"/></svg><figcaption>16 px<br>favicon</figcaption></figure>
     </div>
   </div>
 
   <div class="sec">
+    <h2>Mascot</h2>
+    <p>The mascot is a small oni peeking over a laptop. She is for friendly moments: the About and Contact pages, stickers and cards. She is a picture, not the logo, so she always sits on her own dark tile and never shrinks below 120 px.</p>
+    <div class="panel" style="max-width:340px;padding:14px"><img class="mascot" src="/assets/mascot.webp" width="425" height="365" alt="The CodeOni mascot: a small oni girl peeking over a laptop that shows the codeoni.com wordmark" loading="lazy"></div>
+  </div>
+
+  <div class="sec">
     <h2>Colour</h2>
-    <p>Ink, paper and one accent, with the working tones around them. The accent comes in three schemes: Ember, the original orange, plus Apricot and Dusk, which are gentler on the eye. Switch with the dots in the header. Ratios below are measured from this page in the current theme; 4.5:1 is the pass mark for body text.</p>
+    <p>Ink, paper and one accent, with the working tones around them. The accent comes in three schemes: Ember, the original orange, plus Sakura and Twilight. Switch with the dots in the footer. Ratios below are measured from this page in the current theme; 4.5:1 is the pass mark for body text.</p>
     <div class="swatches" id="swatches"></div>
     <div class="tablewrap">
       <table>
@@ -635,7 +682,7 @@ addEventListener('popstate', show);</code></pre>
 
   <div class="sec">
     <h2>Parts</h2>
-    <p>One container shape: an ink border, square corners, and a hard accent offset for the single thing on a page that matters most.</p>
+    <p>One container shape: an ink border, soft corners, and a hard accent offset for the single thing on a page that matters most.</p>
     <div class="row" style="margin-bottom:24px">
       <a class="btn" href="/brand">Primary action</a>
       <a class="btn ghost" href="/brand">Secondary</a>
@@ -651,12 +698,13 @@ addEventListener('popstate', show);</code></pre>
 
   <div class="sec">
     <h2>Names</h2>
-    <p>Each section has a plain name in the navigation and a second name used as its label. Keep both.</p>
+    <p>Each section has one plain name, used in the navigation and as its label.</p>
     <div class="names">
       <div class="panel"><span class="mono eyebrow">01</span><strong>Projects</strong></div>
       <div class="panel"><span class="mono eyebrow">02</span><strong>Blog</strong></div>
       <div class="panel"><span class="mono eyebrow">03</span><strong>Playground</strong></div>
       <div class="panel"><span class="mono eyebrow">04</span><strong>About</strong></div>
+      <div class="panel"><span class="mono eyebrow">05</span><strong>Contact</strong></div>
     </div>
   </div>
 </section>
@@ -668,12 +716,12 @@ addEventListener('popstate', show);</code></pre>
     <svg aria-hidden="true"><use href="#mark"/></svg>
     <span class="muted">Build in public. Learn in public.</span>
     <nav aria-label="Footer">
-      <a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/playground">Playground</a><a href="/about">About</a><a href="/brand">Brand</a><a href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">LinkedIn</a>
+      <a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/playground">Playground</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/brand">Brand</a><a href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">LinkedIn</a>
     </nav>
     <div class="schemes" role="group" aria-label="Colour scheme">
       <button type="button" data-scheme="ember" style="--c:#FF8B24" aria-label="Ember colour scheme" title="Ember" aria-pressed="true"></button>
-      <button type="button" data-scheme="apricot" style="--c:#F2B37E" aria-label="Apricot colour scheme" title="Apricot" aria-pressed="false"></button>
-      <button type="button" data-scheme="dusk" style="--c:#B9A7F5" aria-label="Dusk colour scheme" title="Dusk" aria-pressed="false"></button>
+      <button type="button" data-scheme="sakura" style="--c:#FF9CB0" aria-label="Sakura colour scheme" title="Sakura" aria-pressed="false"></button>
+      <button type="button" data-scheme="twilight" style="--c:#AFC7FF" aria-label="Twilight colour scheme" title="Twilight" aria-pressed="false"></button>
     </div>
   </div>
 </footer>
@@ -704,11 +752,11 @@ addEventListener('popstate', show);</code></pre>
 
   var SKEY = 'codeoni-scheme';
   function setScheme(s){
-    if (['apricot','dusk'].indexOf(s) < 0) s = 'ember';
+    if (['sakura','twilight'].indexOf(s) < 0) s = 'ember';
     if (s === 'ember') root.removeAttribute('data-scheme'); else root.setAttribute('data-scheme', s);
     document.querySelectorAll('.schemes [data-scheme]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.scheme === s)); });
     var accent = getComputedStyle(root).getPropertyValue('--accent').trim();
-    $('favicon').href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M5.5 12C4.5 7.5 6 3.5 9 .5 8.8 4 9.8 6.5 12.5 9ZM26.5 12c1-4.5-.5-8.5-3.5-11.5.2 3.5-.8 6-3.5 8.5Z" fill="' + accent + '"/><circle cx="16" cy="18.5" r="13" fill="#10111A"/><path d="M12.5 13.5 8 18.5l4.5 5M19.5 13.5l4.5 5-4.5 5M17.5 12.5l-3 12" fill="none" stroke="' + accent + '" stroke-width="2.4"/></svg>');
+    $('favicon').href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect x="2" y="2" width="124" height="124" rx="30" fill="#14121E"/><path d="M25 54 Q12 33 33 15 Q27 35 46 43 L35 57Z M103 54 Q116 33 95 15 Q101 35 82 43 L93 57Z" fill="' + accent + '"/><path d="M45 66 L27 80 L45 94 M83 66 L101 80 L83 94 M73 59 L55 101" fill="none" stroke="' + accent + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>');
   }
   document.querySelectorAll('.schemes [data-scheme]').forEach(function(b){
     b.addEventListener('click', function(){ setScheme(b.dataset.scheme); store(SKEY, b.dataset.scheme); paintColour(); });
@@ -716,11 +764,11 @@ addEventListener('popstate', show);</code></pre>
   setScheme(store(SKEY));
 
   /* ---------- router ---------- */
-  var ROUTES = {'/':'home', '/projects':'projects', '/blog':'blog', '/playground':'playground', '/playground/reversi':'playground', '/playground/four-in-a-row':'playground', '/playground/dots-and-boxes':'playground', '/about':'about', '/brand':'brand', '/blog/one-page-no-build-step':'post-site'};
+  var ROUTES = {'/':'home', '/projects':'projects', '/blog':'blog', '/playground':'playground', '/playground/reversi':'playground', '/playground/four-in-a-row':'playground', '/playground/dots-and-boxes':'playground', '/about':'about', '/contact':'contact', '/brand':'brand', '/blog/one-page-no-build-step':'post-site'};
   var GAME_AT = {'/playground/reversi':'reversi', '/playground/four-in-a-row':'four', '/playground/dots-and-boxes':'dots'};
   var GAME_TITLE = {reversi:'Reversi', four:'Four in a row', dots:'Dots and boxes'};
   function pathOf(p){ return p.replace(/\/+$/, '') || '/'; }
-  var TITLES = {projects:'Projects', blog:'Blog', playground:'Playground', about:'About', brand:'Brand', 'post-site':'One page, no build step'};
+  var TITLES = {projects:'Projects', blog:'Blog', playground:'Playground', about:'About', contact:'Contact', brand:'Brand', 'post-site':'One page, no build step'};
   function show(){
     var name = ROUTES[pathOf(location.pathname)];
     if (!name) { name = 'home'; history.replaceState(null, '', '/'); }

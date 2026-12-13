@@ -13,7 +13,8 @@ const PAGES = {
   '/playground/four-in-a-row': ['Four in a row · Playground', 'Drop discs and line up four, against Oni or a friend.'],
   '/playground/dots-and-boxes': ['Dots and boxes · Playground', 'Draw lines, close boxes and claim the board, against Oni or a friend.'],
   '/about': ['About', 'About Pasan Ratnayake, the software engineer behind CodeOni, and where the name comes from.'],
-  '/brand': ['Brand', 'The CodeOni logo, colours and type.']
+  '/contact': ['Contact', 'Get in touch with Pasan Ratnayake.'],
+  '/brand': ['Brand', 'The CodeOni symbol, mascot, colours and type.']
 };
 const HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -21,7 +22,7 @@ const HEADERS = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
 };
-const NOT_FOUND = '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · ' + SITE + '</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;text-align:center;background:#10111A;color:#F4F1EC;font:1.1rem system-ui,sans-serif"><h1 style="margin:0">Page not found</h1><p style="margin:0">There is nothing at this address.</p><p><a href="/" style="color:#FF8B24">Go to the home page</a></p></body></html>';
+const NOT_FOUND = '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · ' + SITE + '</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;text-align:center;background:#14121E;color:#F8F3ED;font:1.1rem system-ui,sans-serif"><h1 style="margin:0">Page not found</h1><p style="margin:0">There is nothing at this address.</p><p><a href="/" style="color:#FF8B24">Go to the home page</a></p></body></html>';
 
 function withHeaders(response, extra) {
   const out = new Response(response.body, response);
