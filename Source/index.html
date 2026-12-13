@@ -345,6 +345,8 @@ footer{border-top:2px solid var(--text);padding-block:28px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 footer svg{width:30px;height:30px}
 footer .copy{font-size:.9rem;color:var(--muted)}
+footer .visits{margin-left:auto;font:400 .78rem var(--font-mono)}
+footer .visits:empty{display:none}
 
 /* phone: bottom tab bar, single column */
 .tabs{display:none}
@@ -780,6 +782,7 @@ addEventListener('popstate', show);</code></pre>
   <div class="wrap">
     <svg aria-hidden="true"><use href="#mark"/></svg>
     <p class="copy">&copy; 2026 Pasan Ratnayake. All rights reserved.</p>
+    <p class="copy visits" id="visits"></p>
   </div>
 </footer>
 

@@ -35,8 +35,31 @@ function withHeaders(response, extra) {
   return out;
 }
 
+const BOT = /bot|crawl|spider|slurp|preview|fetch|curl|wget|python|java|http|monitor|headless|scan|lighthouse|facebookexternalhit|whatsapp/i;
+const UPSERT = 'INSERT INTO visits (kind, n) VALUES (?, 1) ON CONFLICT (kind) DO UPDATE SET n = n + 1';
+
+/* Counts this page load on the live site and returns the totals. A failure here must never break a page. */
+async function visits(request, url, env, ctx) {
+  try {
+    const agent = request.headers.get('User-Agent') || '';
+    const kind = !agent || BOT.test(agent) ? 'bot' : 'human';
+    const live = url.origin === ORIGIN && request.method === 'GET';
+    const read = () => env.DB.prepare('SELECT kind, n FROM visits').all();
+    let rows;
+    try { rows = (await read()).results; }
+    catch {
+      await env.DB.exec('CREATE TABLE IF NOT EXISTS visits (kind TEXT PRIMARY KEY, n INTEGER NOT NULL)');
+      rows = (await read()).results;
+    }
+    const total = { human: 0, bot: 0 };
+    for (const row of rows) total[row.kind] = row.n;
+    if (live) { total[kind]++; ctx.waitUntil(env.DB.prepare(UPSERT).bind(kind).run()); }
+    return total;
+  } catch { return null; }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.hostname === 'www.codeoni.com') {
       return Response.redirect(ORIGIN + url.pathname + url.search, 301);
@@ -55,6 +78,7 @@ export default {
     const title = name ? name + ' · ' + SITE : SITE;
     const address = ORIGIN + url.pathname;
     const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+    const total = await visits(request, url, env, ctx);
     const html = await env.ASSETS.fetch(new Request(new URL('/', url), request));
     const content = (value) => ({ element(e) { e.setAttribute('content', value); } });
     return withHeaders(new HTMLRewriter()
@@ -64,6 +88,7 @@ export default {
       .on('meta[property="og:description"]', content(description))
       .on('meta[property="og:url"]', content(address))
       .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', address); } })
+      .on('#visits', { element(e) { if (total) e.setInnerContent(total.human.toLocaleString('en') + (total.human === 1 ? ' visit · ' : ' visits · ') + total.bot.toLocaleString('en') + (total.bot === 1 ? ' bot' : ' bots')); } })
       .on('script', { element(e) { e.setAttribute('nonce', nonce); } })
       .transform(html), { 'Content-Security-Policy': CSP + "; script-src 'self' 'nonce-" + nonce + "'" });
   }
