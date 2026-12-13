@@ -13,7 +13,6 @@ const PAGES = {
   '/playground/four-in-a-row': ['Four in a row · Playground', 'Drop discs and line up four, against Oni or a friend.'],
   '/playground/dots-and-boxes': ['Dots and boxes · Playground', 'Draw lines, close boxes and claim the board, against Oni or a friend.'],
   '/about': ['About', 'About Pasan Ratnayake, the software engineer behind CodeOni, and where the name comes from.'],
-  '/contact': ['Contact', 'Get in touch with Pasan Ratnayake.'],
   '/brand': ['Brand', 'The CodeOni symbol, mascot, colours and type.']
 };
 const HEADERS = {
