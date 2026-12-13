@@ -19,7 +19,9 @@ const PAGES = {
 const MOVED = {
   '/blog/one-page-no-build-step': '/blog/hello-i-am-pasan'
 };
+const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 const HEADERS = {
+  'Content-Security-Policy': CSP,
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -52,6 +54,7 @@ export default {
     const [name, description] = page;
     const title = name ? name + ' · ' + SITE : SITE;
     const address = ORIGIN + url.pathname;
+    const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
     const html = await env.ASSETS.fetch(new Request(new URL('/', url), request));
     const content = (value) => ({ element(e) { e.setAttribute('content', value); } });
     return withHeaders(new HTMLRewriter()
@@ -61,6 +64,7 @@ export default {
       .on('meta[property="og:description"]', content(description))
       .on('meta[property="og:url"]', content(address))
       .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', address); } })
-      .transform(html));
+      .on('script', { element(e) { e.setAttribute('nonce', nonce); } })
+      .transform(html), { 'Content-Security-Policy': CSP + "; script-src 'self' 'nonce-" + nonce + "'" });
   }
 };
