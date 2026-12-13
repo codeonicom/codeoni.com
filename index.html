@@ -451,10 +451,10 @@ footer a:hover{color:var(--text)}
     <h1>One page, no build step.</h1>
     <p class="meta mono">Draft / 3 minute read</p>
 
-    <p>This site is one HTML page, three images, three web fonts and a small script for each game. There is no framework, no bundler and nothing to install. The files in the repository are the files that get served: merging a change to the main branch is the deploy.</p>
+    <p>This site is one HTML page, a handful of images, three web fonts and a small script for each game. There is no framework, no bundler and nothing to install. The files in the repository are the files that get served: merging a change to the main branch is the deploy.</p>
 
     <h2>The router is a path and a loop</h2>
-    <p>Every page is a <code>&lt;section&gt;</code> with a name. One function reads the address, shows the matching section and hides the rest. Links are ordinary anchors with real paths. A small click handler swaps the section without reloading, and the host is told to answer every path with this one file, so back, forward and bookmarks all work.</p>
+    <p>Every page is a <code>&lt;section&gt;</code> with a name. One function reads the address, shows the matching section and hides the rest. Links are ordinary anchors with real paths. A small click handler swaps the section without reloading, and a few lines on the host answer every known path with this one file, and a 404 for anything else, so back, forward and bookmarks all work.</p>
 <pre><code>function show() {
   const name = ROUTES[location.pathname] || 'home';
   for (const v of document.querySelectorAll('[data-view]'))
@@ -463,7 +463,7 @@ footer a:hover{color:var(--text)}
 addEventListener('popstate', show);</code></pre>
 
     <h2>Two themes, one set of names</h2>
-    <p>Nothing on the page names a colour directly. Every rule asks for a role, such as <code>--text</code> or <code>--surface</code>, and each theme answers with its own value. Orange is the exception that needed a second role: it works as a fill on both themes, but as text on paper it drops to 2.3:1 contrast. Text that has to be read uses a darker shade in the light theme. The accent itself can be swapped: Ember, Apricot and Dusk are three sets of values for the same two roles, chosen with the dots in the header.</p>
+    <p>Nothing on the page names a colour directly. Every rule asks for a role, such as <code>--text</code> or <code>--surface</code>, and each theme answers with its own value. Orange is the exception that needed a second role: it works as a fill on both themes, but as text on paper it drops to 2.3:1 contrast. Text that has to be read uses a darker shade in the light theme. The accent itself can be swapped: Ember, Apricot and Dusk are three sets of values for the same two roles, chosen with the dots in the footer.</p>
 
     <blockquote>A brand colour is a fill first. Check it before you set words in it.</blockquote>
 
@@ -471,7 +471,7 @@ addEventListener('popstate', show);</code></pre>
     <p>The portrait mark is traced to two vector paths, one for ink and one for orange. Ink follows the text colour, so the same drawing serves dark and light surfaces. Below 48 pixels the beard and hair close up into a blot, so favicons and avatars use a small round glyph instead: the code brackets from the earring, with a pair of horns for Oni.</p>
 
     <h2>A game with no server</h2>
-    <p>The playground has three board games: Reversi, Four in a row, and Dots and boxes. Reversi, on a six by six grid, came first. Its rules fit in one function that walks eight directions from a square and collects the discs it would flip. The computer scores each legal move by the squares it takes, with corners worth most, and plays the best one. The playground opens on a tile for each game. Each game has its own address, and its rules sit in a small script of their own that is fetched only when that game is opened. Online rooms need a server, and that is the next note.</p>
+    <p>The playground has three board games: Reversi, Four in a row, and Dots and boxes. Reversi, on a six by six grid, came first. Its rules fit in one function that walks eight directions from a square and collects the discs it would flip. The computer scores each legal move by the squares it takes, with corners worth most, and plays the best one. The playground opens on a tile for each game. Each game has its own address, and its rules sit in a small script of their own that is fetched only when that game is opened. Online rooms need a server, so they are not here yet.</p>
   </article>
 </section>
 
