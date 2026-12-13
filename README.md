@@ -35,3 +35,9 @@ The site runs on Cloudflare Workers. Cloudflare builds and deploys every push to
 1. Add a `<section data-view="name">` to `index.html`.
 2. Add its address to `ROUTES` and its title to `TITLES` in the script at the bottom of `index.html`.
 3. Add its address, title and description to `PAGES` in `worker.js`.
+
+## Copyright
+
+Copyright © 2026 Pasan Ratnayake. All rights reserved.
+
+Everything in this repository, including the code, images, artwork and text, is the property of the author. None of it may be copied, modified, distributed or used without prior written permission. See [LICENSE](LICENSE).
