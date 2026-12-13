@@ -1,0 +1,38 @@
+/* The brand page: logo tiles, colour swatches, contrast table and type samples. */
+/* brand */
+.sec{margin-top:64px}
+.sec>h2{font-size:1.9rem;font-weight:800;margin-bottom:6px}
+.sec>p{color:var(--muted);max-width:66ch;margin-bottom:24px}
+.tile{padding:26px;display:grid;gap:18px;justify-items:center;border:2px solid var(--text);border-radius:10px}
+.tile svg{width:min(150px,62%);aspect-ratio:1}
+.tile .mono{justify-self:start}
+.t-ink{background:#14121E;color:#F8F3ED}
+.t-paper{background:#FFFFFF;color:#14121E}
+.t-orange{background:var(--accent);color:#14121E;--mark-accent:#FFFFFF}
+.t-orange .word b{color:#FFFFFF}.t-orange .word i,.t-ink .word i,.t-paper .word i{color:inherit;opacity:.75}
+.ladder{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-end;padding:28px}
+.ladder figure{margin:0;display:grid;gap:10px;justify-items:center}
+.ladder figcaption{font:400 .78rem var(--font-mono);color:var(--muted);text-align:center}
+.ladder .bad{position:relative}
+.ladder .rule{align-self:stretch;width:2px;background:var(--text)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.sw{border:2px solid var(--text);border-radius:10px;overflow:hidden;background:var(--surface)}
+.sw i{display:block;height:84px;border-bottom:2px solid var(--text)}
+.sw div{padding:12px;display:grid;gap:2px}
+.sw code{font:400 .8rem var(--font-mono);color:var(--muted)}
+.sw small{color:var(--muted);font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.96rem}
+.tablewrap{overflow-x:auto;margin-top:24px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+th{font:600 .74rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.pair{display:inline-block;padding:5px 10px;border:1.5px solid var(--line);font-weight:600}
+.ok-y{color:var(--text)}.ok-n{color:var(--accent-text);font-weight:600}
+.types{display:grid;gap:0;border-top:2px solid var(--text)}
+.types>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:22px 4px;border-bottom:1.5px solid var(--line);align-items:baseline}
+.sp-d{font:800 clamp(2.2rem,5vw,3.6rem)/1 var(--font-display);letter-spacing:-.03em}
+.sp-b{font-size:1.1rem;max-width:60ch}
+.sp-m{font:400 .95rem/1.6 var(--font-mono)}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.names div{padding:18px;display:grid;gap:6px}
+.names strong{font:700 1.3rem var(--font-display)}

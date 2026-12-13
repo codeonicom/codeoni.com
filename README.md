@@ -8,10 +8,14 @@ Live at [codeoni.com](https://codeoni.com).
 
 | Path | What it is |
 |---|---|
-| `Source/index.html` | The whole site: every page, the styles and the script that switches between pages |
-| `Source/worker.js` | A small server script. It gives each page its own title and description, answers unknown addresses with a 404, and redirects `www` |
-| `Source/assets/games/` | One script per game, fetched only when that game is opened |
-| `Source/assets/` | Images, the symbol and the mascot, as served by the site |
+| `Source/index.html` | The content of every page. Each page is one `<section data-view="...">` |
+| `Source/assets/styles/` | The styles, one file per page or part of the site. `theme.css` holds the colours and fonts |
+| `Source/assets/scripts/` | The scripts that run in the browser, one file per feature. `main.js` starts them |
+| `Source/assets/scripts/site-pages.js` | The list of pages: address, title and description. The browser and the server both read it |
+| `Source/assets/games/` | The rules of each game, fetched only when that game is opened |
+| `Source/assets/` | Images, fonts, the symbol and the mascot, as served by the site |
+| `Source/worker.js` | The server script. It redirects old addresses, answers unknown addresses with a 404, and fills in each page on its way out |
+| `Source/worker/` | The parts of the server script: redirects, security headers, the visit counter, the 404 page and the page response |
 | `Assets/` | Brand kit files and design mockups. Reference only; not served |
 | `wrangler.jsonc` | Cloudflare Workers configuration. It serves the `Source` folder |
 
@@ -34,8 +38,8 @@ The site runs on Cloudflare Workers. Cloudflare builds and deploys every push to
 ## Adding a page
 
 1. Add a `<section data-view="name">` to `Source/index.html`.
-2. Add its address to `ROUTES` and its title to `TITLES` in the script at the bottom of `Source/index.html`.
-3. Add its address, title and description to `PAGES` in `Source/worker.js`.
+2. Add its address, view name, title and description to `PAGES` in `Source/assets/scripts/site-pages.js`.
+3. If it needs its own styles, add a file to `Source/assets/styles/` and link it in the `<head>` of `Source/index.html`, before `phone.css`.
 
 ## Copyright
 

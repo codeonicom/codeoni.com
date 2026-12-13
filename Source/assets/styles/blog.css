@@ -1,0 +1,25 @@
+/* The blog list and the article layout. */
+/* blog */
+.blog{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;align-items:start}
+.feature{padding:32px;display:grid;gap:18px;text-decoration:none}
+.feature h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800}
+.feature p{color:var(--muted);max-width:52ch}
+.posts{display:grid;gap:0;border-top:2px solid var(--text)}
+.posts li{list-style:none;padding:16px 4px;border-bottom:1.5px solid var(--line);display:grid;gap:4px}
+.posts{margin:12px 0 0;padding:0}
+.posts strong{font:700 1.15rem/1.2 var(--font-display)}
+.posts small{display:flex;justify-content:space-between;color:var(--muted);font-size:.86rem}
+
+/* article */
+.article{max-width:68ch;margin-inline:auto}
+.article h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-block:14px 18px}
+.article .meta{color:var(--muted);padding-bottom:22px;border-bottom:2px solid var(--text);margin-bottom:30px}
+.article h2{font-size:1.6rem;margin-block:38px 10px}
+.article h3{font-size:1.2rem;margin-block:30px 8px}
+.article p{margin-bottom:18px}
+.article pre{background:var(--surface);border:2px solid var(--text);box-shadow:6px 6px 0 var(--accent);padding:18px;overflow-x:auto;font:400 .86rem/1.65 var(--font-mono);margin-block:24px 30px;border-radius:10px}
+.article blockquote{margin:30px 0;padding-left:20px;border-left:6px solid var(--accent);font:700 1.5rem/1.2 var(--font-display)}
+.article code{font-family:var(--font-mono);font-size:.9em;background:var(--surface-2);padding:1px 5px}
+.article pre code{background:none;padding:0;font-size:inherit}
+.back{display:inline-block;margin-bottom:26px;text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--text)}

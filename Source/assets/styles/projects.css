@@ -1,0 +1,11 @@
+/* The projects page: filter buttons and card artwork. */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{font:600 .92rem/1 var(--font-body);padding:11px 16px;border:2px solid var(--text);background:transparent;color:var(--text);border-radius:10px;cursor:pointer}
+.chip span{font:400 .78rem var(--font-mono);margin-left:6px;opacity:.7}
+.chip:hover{background:var(--surface-2)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+#project-grid .mini-board{--s:13px}
+.nodes{display:flex;align-items:center}
+.nodes i{width:46px;height:30px;border:2px solid var(--accent);background:var(--bg)}
+.nodes b{width:26px;height:2px;background:var(--accent)}
+.note{margin-top:28px;font-size:.92rem;color:var(--muted)}

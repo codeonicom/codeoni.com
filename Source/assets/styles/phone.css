@@ -1,0 +1,30 @@
+/* Small screens: the bottom tab bar and single-column layouts. Loaded last so it can adjust the files above. Also turns motion off for people who ask for less of it. */
+/* phone: bottom tab bar, single column */
+.tabs{display:none}
+@media (max-width:860px){
+  .nav{display:none}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0 0;z-index:30;background:var(--bg);border-top:2px solid var(--text);padding-bottom:env(safe-area-inset-bottom)}
+  .tabs a{text-align:center;text-decoration:none;padding:13px 2px 12px;font:600 .62rem var(--font-mono);letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+  .tabs a[aria-current="page"]{color:var(--on-accent);background:var(--accent)}
+  body{padding-bottom:52px}
+  .view{padding-block:36px 64px}
+  .hero,.blog,.about{grid-template-columns:minmax(0,1fr)}
+  .hero{gap:56px;padding-bottom:56px}
+  .game{grid-template-columns:minmax(0,1fr);gap:18px}
+  .game .side{display:contents}
+  .game .side>*{order:3}
+  .game .side>:first-child{order:0}
+  .game .board{order:1}
+  .game .status{order:2}
+  [data-view="playground"]:has(#game-stage:not([hidden])) .view-head{display:none}
+  .board{justify-self:center}
+  .home-tiles{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .types>div{grid-template-columns:minmax(0,1fr);gap:8px}
+  .about{gap:32px}
+  .namecard{grid-template-columns:minmax(0,1fr)}
+  .namecard .mascot{max-width:240px}
+  .idcard{max-width:340px}
+}
+@media (max-width:420px){.wrap{padding-inline:16px}.word{font-size:1.25rem}.game,.feature{padding:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
