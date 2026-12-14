@@ -2,7 +2,6 @@
 /* home hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-block:24px 72px}
 .hero h1{font-size:clamp(3.2rem,8.2vw,6.6rem);font-weight:800;letter-spacing:-.04em;line-height:.92}
-.hero h1 em{font-style:normal;color:var(--accent)}
 .hero .tagline{font:500 .95rem/1.3 var(--font-display);letter-spacing:.1em;margin-top:16px}
 .hero .lede{font-size:1.25rem;color:var(--muted);max-width:44ch;margin-block:26px 32px}
 .stage{position:relative;justify-self:center;width:min(100%,430px);padding:0 0 46px 34px}

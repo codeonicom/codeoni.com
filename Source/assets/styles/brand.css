@@ -13,7 +13,6 @@
 .ladder{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-end;padding:28px}
 .ladder figure{margin:0;display:grid;gap:10px;justify-items:center}
 .ladder figcaption{font:400 .78rem var(--font-mono);color:var(--muted);text-align:center}
-.ladder .bad{position:relative}
 .ladder .rule{align-self:stretch;width:2px;background:var(--text)}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
 .sw{border:2px solid var(--text);border-radius:10px;overflow:hidden;background:var(--surface)}

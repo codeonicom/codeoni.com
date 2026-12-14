@@ -4,11 +4,6 @@
 .feature{padding:32px;display:grid;gap:18px;text-decoration:none}
 .feature h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800}
 .feature p{color:var(--muted);max-width:52ch}
-.posts{display:grid;gap:0;border-top:2px solid var(--text)}
-.posts li{list-style:none;padding:16px 4px;border-bottom:1.5px solid var(--line);display:grid;gap:4px}
-.posts{margin:12px 0 0;padding:0}
-.posts strong{font:700 1.15rem/1.2 var(--font-display)}
-.posts small{display:flex;justify-content:space-between;color:var(--muted);font-size:.86rem}
 
 /* article */
 .article{max-width:68ch;margin-inline:auto}
