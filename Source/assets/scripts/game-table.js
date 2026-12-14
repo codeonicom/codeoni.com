@@ -15,6 +15,8 @@
 //   draw(board, visitorCanMove, player, onMove)   fill the board with buttons
 //   resetMatch()             optional: forget scores kept across games
 import { byId } from './dom.js';
+import { gameCountName } from './site-pages.js';
+import { addOne, showCount } from './counts.js';
 
 const PLAYER_ONE = 1; // the visitor, or the first of two players
 const PLAYER_TWO = 2; // Oni, or the second of two players
@@ -36,6 +38,7 @@ let isOver;
 let winner;                 // a player, or 0 for a draw
 let againstOni = true;
 let oniMoveTimer;
+let movesMade;              // in the game on the table; the first move counts it as played
 
 /* ---------- toolkit handed to each rules file ---------- */
 
@@ -108,6 +111,8 @@ function putOnTable(id) {
   byId('game-title').textContent = game.title;
   byId('game-blurb').textContent = game.blurb;
   byId('score-unit').textContent = game.unit;
+  byId('game-plays').dataset.count = gameCountName(id);
+  showCount(gameCountName(id));
   startNewGame();
 }
 
@@ -120,6 +125,7 @@ function startNewGame() {
   turn = PLAYER_ONE;
   isOver = false;
   winner = null;
+  movesMade = 0;
   drawTable('');
 }
 
@@ -131,6 +137,8 @@ function isOnisTurn() {
 function playMove(move) {
   if (isOver) return;
   const player = turn;
+  if (movesMade === 0) addOne(gameCountName(game.id)); // the first move makes it a game played
+  movesMade++;
   const movesAgain = game.play(move, player);
   const result = game.result(); // null while the game is still going
   let note = '';
