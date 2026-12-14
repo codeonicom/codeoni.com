@@ -11,6 +11,7 @@ import { addOneOncePerVisit } from './counts.js';
 import { pageData } from './page-data.js';
 import { showLinksPage } from './links-page.js';
 import { showLinkPage } from './link-page.js';
+import { showBlogPage } from './blog-search.js';
 
 /* "/about/" and "/about" are the same page. */
 function withoutTrailingSlash(path) {
@@ -52,6 +53,7 @@ function showCurrentPage() {
   }
   if (page.game) openGame(page.game);
   if (page.posted) addOneOncePerVisit(postCountName(currentPath())); // a blog post was opened
+  if (page.view === 'blog') showBlogPage();
   if (page.view === 'links') showLinksPage();
   if (page.view === 'link') showLinkPage();
   // The owner's page is loaded only when it is shown, so visitors never download it.
@@ -71,7 +73,7 @@ function onLinkClick(event) {
   if (!isClickOnSitePage(event, link)) return;
 
   event.preventDefault();
-  // The part after "?" is kept: the Links page reads what to show from it.
+  // The part after "?" is kept: the Links and Blog pages read what to show from it.
   const address = withoutTrailingSlash(link.pathname) + link.search;
   if (address !== currentPath() + location.search) history.pushState(null, '', address);
   showCurrentPage();

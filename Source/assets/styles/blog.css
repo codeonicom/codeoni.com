@@ -6,6 +6,12 @@
 .feature p{color:var(--muted);max-width:52ch}
 .feature .meta{color:var(--muted)}
 .blog .plist{margin-top:14px}
+/* the search box and tag filters above the list, and what they find (drawn by blog-search.js) */
+.blog-results{width:100%;max-width:720px}
+.blog-results .plist{margin-top:14px}
+.links-tools .chip .tally{font:400 .78rem var(--font-mono);opacity:.75}
+/* a post's tags, under its date */
+.post-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 
 /* article: the heading runs the full width of the page, then the text sits beside a list of other posts */
 .article h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-block:14px 18px}

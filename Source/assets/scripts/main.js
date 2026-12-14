@@ -6,6 +6,7 @@ import { drawMiniBoards } from './mini-boards.js';
 import { drawBrandColours, startCopyColoursButton } from './brand-colours.js';
 import { showAllCounts } from './counts.js';
 import { startReactions } from './reactions.js';
+import { startPostTags } from './blog-search.js';
 import { startPageRouter } from './page-router.js';
 
 startThemeControls(drawBrandColours); // the brand page shows the colours in use, so it redraws when they change
@@ -14,4 +15,5 @@ drawMiniBoards();
 startCopyColoursButton();
 showAllCounts();
 startReactions();
+startPostTags();
 startPageRouter(); // last, because it shows the page and may open a game

@@ -7,6 +7,7 @@
 //   menu         which menu item to highlight, when it is not the view itself
 //   game         which game to open, on a game's own page
 //   posted       for a blog post, the day it was published, as year-month-day
+//   tags         for a blog post, what it is about, in lower case with dashes (see blog-search.js)
 
 export const SITE_NAME = 'CodeOni · Pasan Ratnayake';
 export const SITE_ADDRESS = 'https://codeoni.com';
@@ -31,6 +32,7 @@ export const PAGES = {
     view: 'post-links',
     menu: 'blog',
     posted: '2026-12-14',
+    tags: ['building-this-site', 'links', 'video'],
     title: 'A home for links worth keeping',
     description: 'How the Links page of CodeOni works: a short page for every saved link, addresses cleaned of trackers, and notes tied to moments in a video.'
   },
@@ -38,6 +40,7 @@ export const PAGES = {
     view: 'post-admin-access',
     menu: 'blog',
     posted: '2026-12-14',
+    tags: ['building-this-site', 'security', 'cloudflare'],
     title: 'An admin page with no password',
     description: 'How CodeOni keeps its admin page to one person without storing a password: Cloudflare Access at the door, and a signed pass the site checks for itself.'
   },
@@ -45,6 +48,7 @@ export const PAGES = {
     view: 'post-guests',
     menu: 'blog',
     posted: '2026-12-14',
+    tags: ['building-this-site', 'security', 'privacy'],
     title: 'Guest accounts without signing up',
     description: 'How CodeOni remembers which reaction you chose on a post without asking you to sign up: one cookie, a fingerprint in the database, and forgetting after 30 days.'
   },
@@ -52,6 +56,7 @@ export const PAGES = {
     view: 'post-visit-counter',
     menu: 'blog',
     posted: '2026-12-14',
+    tags: ['building-this-site', 'cloudflare', 'database'],
     title: 'How the visit counter works',
     description: 'How the footer of CodeOni counts visits by people and bots: a database with two rows, one function on the server and an empty tag in the page.'
   },
@@ -59,6 +64,7 @@ export const PAGES = {
     view: 'post-hosting',
     menu: 'blog',
     posted: '2026-12-14',
+    tags: ['building-this-site', 'cloudflare', 'hosting'],
     title: 'This site costs nothing to host',
     description: 'What the free plan on Cloudflare gives a personal site: generous limits, publishing in one step, no server to look after and no surprise bills.'
   },
@@ -66,6 +72,7 @@ export const PAGES = {
     view: 'post-hello',
     menu: 'blog',
     posted: '2026-12-13',
+    tags: ['personal'],
     title: 'Hello, I am Pasan',
     description: 'Pasan Ratnayake says hello: who he is, what CodeOni is for and where the name comes from.'
   },

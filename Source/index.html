@@ -188,7 +188,8 @@
     <h1>Ideas worth sharing.</h1>
     <p class="lede">Software architecture, engineering lessons and things I am learning.</p>
   </div>
-  <div class="blog">
+  <div id="blog-tools"></div>
+  <div class="blog" id="blog-latest">
     <a class="feature panel pop" href="/blog/a-home-for-links-worth-keeping">
       <span class="mono eyebrow">Latest / building this site</span>
       <h2>A home for links worth keeping.</h2>
@@ -816,6 +817,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
       <button class="chip" type="button" aria-pressed="false">Reaction</button>
       <span class="reactions"><button class="chip" type="button" aria-pressed="false" aria-label="Icon reaction with a tooltip" data-tip="Tooltip"><span aria-hidden="true">👍</span><span class="tally">3</span></button></span>
       <input class="input" type="text" placeholder="Text field" aria-label="Sample text field" style="max-width:220px">
+      <a class="tag" href="/blog">Tag link</a>
       <span class="tag fill">Live</span><span class="tag">Concept</span>
     </div>
     <div class="grid">
