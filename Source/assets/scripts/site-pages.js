@@ -122,11 +122,13 @@ export function fullTitle(page) {
 }
 
 const DAYS_A_POST_STAYS_NEW = 7;
+const MOST_POSTS_ON_HOME_PAGE = 3;
 const MILLISECONDS_IN_A_DAY = 24 * 60 * 60 * 1000;
 
 /*
- * The addresses of the blog posts the home page should show: every post from
- * the last seven days, or just the newest one when none is that recent.
+ * The addresses of the blog posts the home page should show: the posts from
+ * the last seven days, three at most, or just the newest one when none is
+ * that recent.
  * "newOnes" tells the two cases apart.
  */
 export function postsForHomePage(now) {
@@ -136,7 +138,7 @@ export function postsForHomePage(now) {
   const daysOld = (path) => (now - Date.parse(PAGES[path].posted)) / MILLISECONDS_IN_A_DAY;
 
   const recent = posts.filter((path) => daysOld(path) < DAYS_A_POST_STAYS_NEW);
-  return recent.length ? { paths: recent, newOnes: true } : { paths: posts.slice(0, 1), newOnes: false };
+  return recent.length ? { paths: recent.slice(0, MOST_POSTS_ON_HOME_PAGE), newOnes: true } : { paths: posts.slice(0, 1), newOnes: false };
 }
 
 /* The names under which plays of a game and views of a blog post are counted. */

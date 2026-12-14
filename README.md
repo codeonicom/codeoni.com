@@ -49,7 +49,7 @@ The site runs on Cloudflare Workers. Cloudflare builds and deploys every push to
 4. To show its view count, put `<span class="views" data-count="post:/blog/its-address"></span>` wherever the count should appear. Views are counted without any further step.
 5. For reaction buttons, put `<div class="reactions" data-reactions="/blog/its-address"></div>` at the end of the post's text.
 
-The home page shows the posts from the last seven days, or the newest one when none is that recent. The server works this out from `posted`.
+The home page shows the posts from the last seven days, three at most, or the newest one when none is that recent. The server works this out from `posted`.
 
 The blog page has a search box and a row of tags. The search reads the full text of every post, which is already in the page, so a new post is searchable without any further step. What is shown lives in the address, such as `/blog?tag=cloudflare` or `/blog?q=cookie`. The code is in `Source/assets/scripts/blog-search.js`.
 
