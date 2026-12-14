@@ -27,6 +27,27 @@ export const PAGES = {
     title: 'Blog',
     description: 'Notes on software architecture, engineering lessons and things Pasan is learning.'
   },
+  '/blog/a-home-for-links-worth-keeping': {
+    view: 'post-links',
+    menu: 'blog',
+    posted: '2026-12-14',
+    title: 'A home for links worth keeping',
+    description: 'How the Links page of CodeOni works: a short page for every saved link, addresses cleaned of trackers, and notes tied to moments in a video.'
+  },
+  '/blog/an-admin-page-with-no-password': {
+    view: 'post-admin-access',
+    menu: 'blog',
+    posted: '2026-12-14',
+    title: 'An admin page with no password',
+    description: 'How CodeOni keeps its admin page to one person without storing a password: Cloudflare Access at the door, and a signed pass the site checks for itself.'
+  },
+  '/blog/guest-accounts-without-signing-up': {
+    view: 'post-guests',
+    menu: 'blog',
+    posted: '2026-12-14',
+    title: 'Guest accounts without signing up',
+    description: 'How CodeOni remembers which reaction you chose on a post without asking you to sign up: one cookie, a fingerprint in the database, and forgetting after 30 days.'
+  },
   '/blog/how-the-visit-counter-works': {
     view: 'post-visit-counter',
     menu: 'blog',

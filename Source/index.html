@@ -124,6 +124,9 @@
       <h2><a href="/blog">Blog</a></h2>
       <p class="muted">Notes on software, and on how this site is built.</p>
       <ul class="plist no-pic">
+        <li data-home-post="/blog/a-home-for-links-worth-keeping"><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026 · 4 minute read</small></span></a></li>
+        <li data-home-post="/blog/an-admin-page-with-no-password"><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026 · 4 minute read</small></span></a></li>
+        <li data-home-post="/blog/guest-accounts-without-signing-up"><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026 · 4 minute read</small></span></a></li>
         <li data-home-post="/blog/how-the-visit-counter-works"><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026 · 4 minute read</small></span></a></li>
         <li data-home-post="/blog/this-site-costs-nothing-to-host"><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026 · 3 minute read</small></span></a></li>
         <li data-home-post="/blog/hello-i-am-pasan"><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small>13 Dec 2026 · 2 minute read</small></span></a></li>
@@ -178,16 +181,19 @@
     <p class="lede">Software architecture, engineering lessons and things I am learning.</p>
   </div>
   <div class="blog">
-    <a class="feature panel pop" href="/blog/how-the-visit-counter-works">
-      <span class="mono eyebrow">Latest / how it works</span>
-      <h2>How the visit counter works.</h2>
-      <p>The small line in the footer that counts people and bots: a database with two rows, one function on the server and an empty tag in the page.</p>
-      <span class="mono meta"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span></span>
+    <a class="feature panel pop" href="/blog/a-home-for-links-worth-keeping">
+      <span class="mono eyebrow">Latest / building this site</span>
+      <h2>A home for links worth keeping.</h2>
+      <p>Every link I save gets a short page of its own, with why it is worth opening and notes tied to moments in a video. Here is how that is built.</p>
+      <span class="mono meta"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/a-home-for-links-worth-keeping"></span></span>
       <span class="btn small" style="justify-self:start">Read the post</span>
     </a>
     <div>
       <p class="mono eyebrow">Earlier posts</p>
       <ul class="plist no-pic">
+      <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/an-admin-page-with-no-password"></span></small></span></a></li>
+      <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/guest-accounts-without-signing-up"></span></small></span></a></li>
+      <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span></small></span></a></li>
       <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small><time datetime="2026-12-14">14 December 2026</time> · 3 minute read<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span></small></span></a></li>
       <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small><time datetime="2026-12-13">13 December 2026</time> · 2 minute read<span class="views" data-count="post:/blog/hello-i-am-pasan"></span></small></span></a></li>
       </ul>
@@ -196,6 +202,217 @@
 </section>
 
 <!-- BLOG POSTS: newest first. Each post is one section. To add a post, see the README. -->
+<section class="view wrap" data-view="post-links" hidden>
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">Building this site</p>
+    <h1>A home for links worth keeping.</h1>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/a-home-for-links-worth-keeping"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>I keep finding articles, talks and tools that are worth passing on. A bare address in a chat says nothing about why it is worth opening, and for an hour-long video it does not say which five minutes matter. So this site now has a <a href="/links">Links</a> page, and every link on it has a short page of its own.</p>
+
+        <h2>One short page per link</h2>
+        <p>A saved link gets an address such as <code>codeoni.com/u/k3f9xa</code>. That page shows what the link is, who made it, why I think it is worth your time, and my notes. For a video, the notes carry times, the video plays right there, and clicking a time jumps to that moment.</p>
+        <p>If you only want the destination, add <code>?go</code> to the short address and it sends you straight there.</p>
+
+        <h2>Codes you can read aloud</h2>
+        <p>The code is six characters, picked at random. The alphabet leaves out the characters people mix up: there is no <code>i</code>, <code>l</code> or <code>o</code>, and no <code>0</code> or <code>1</code>.</p>
+<pre><code>const CODE_CHARACTERS = 'abcdefghjkmnpqrstuvwxyz23456789';
+const CODE_LENGTH = 6;</code></pre>
+        <p>Thirty-one characters in six places give about 887 million codes, which is plenty for one person's reading list.</p>
+
+        <h2>Cleaning the address first</h2>
+        <p>Addresses copied from a share button carry extras that only exist to track who clicked. Before a link is saved, the server removes them:</p>
+<pre><code>https://youtu.be/jNQXAC9IVRw?si=abc123&amp;t=5
+https://www.youtube.com/watch?v=jNQXAC9IVRw</code></pre>
+        <p>There are two rules. The first: only names on a list are removed, such as <code>utm_source</code>, <code>fbclid</code> and <code>si</code>. Guessing would break links, because some sites need their extra parts to show the right page. The second: every shape of YouTube address becomes the same one, so the same video cannot be saved twice under two addresses.</p>
+        <p>The editor shows what was removed, so nothing disappears without me seeing it. The cleaner is the first part of this site with tests, because it is the kind of code where a small change can break an old case without anyone noticing.</p>
+
+        <h2>The video plays on the page</h2>
+        <p>The player comes from YouTube's no-cookie address, and it is only loaded after you press play. Until then nothing from YouTube is fetched.</p>
+        <p>The page needs to know where the video is, and to move it. The usual way is to load YouTube's player script. I did not want a script from another site running in my pages, so the page talks to the player frame directly, with messages:</p>
+<pre><code>send({ event: 'listening', id: 1, channel: 'widget' });
+send({ event: 'command', func: 'seekTo', args: [seconds, true] });</code></pre>
+        <p>Once the frame is told someone is listening, it reports the current time about once a second. The page only accepts those messages from the player's own address and its own frame.</p>
+
+        <h2>Notes without typing times</h2>
+        <p>This is the part I wanted most. In the editor, the video sits above a button that reads "Add note at 12:34", and the time on the button follows the video. Press it, type the note, press Enter for the next one. I never type a time.</p>
+        <p>Each note also has a play button that jumps back to its moment, which makes it easy to check a note against what was actually said.</p>
+
+        <h2>Finding things again</h2>
+        <p>The <a href="/links">Links</a> page has a search box and can group by topic, site, type or author. Whatever you are looking at is written into the address, such as <code>/links?by=topic</code> or <code>/links?topic=caching</code>, so a view can be shared as easily as a link.</p>
+
+        <h2>Private means not found</h2>
+        <p>A link can be marked private. To everyone else its page, its short address and <code>?go</code> all answer "not found", the same as a code that does not exist. Nobody can tell a private link from one that was never there.</p>
+
+        <h2>Only I can add links</h2>
+        <p>Links are added on an admin page that only I can open, and it has no password. That is its own story: <a href="/blog/an-admin-page-with-no-password">An admin page with no password</a>.</p>
+        <p>Even so, the server does not trust what the admin page sends. Every field is cut down to a known shape and size before it is saved, and the address is cleaned again on the way in.</p>
+
+        <blockquote>A link is worth more with the reason attached.</blockquote>
+
+        <h2>What comes next</h2>
+        <p>Different kinds of links deserve different treatment: an article could show its reading time, a repository its language. I also want a button that reads the page and suggests a title, topics and a summary for me to correct, which will be my excuse to learn how to build a tool around an AI model.</p>
+        <div class="reactions" data-reactions="/blog/a-home-for-links-worth-keeping"></div>
+      </div>
+      <aside class="article-side" aria-label="More posts">
+        <p class="mono eyebrow">More posts</p>
+        <ul class="plist no-pic">
+          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small>13 Dec 2026</small></span></a></li>
+        </ul>
+        <a class="more mono" href="/blog">All posts -&gt;</a>
+      </aside>
+    </div>
+  </article>
+</section>
+
+<section class="view wrap" data-view="post-admin-access" hidden>
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>An admin page with no password.</h1>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/an-admin-page-with-no-password"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>The <a href="/links">Links</a> page needs somewhere for me to add links, and that place must be mine alone. The obvious answer is a login form. I did not want one.</p>
+        <p>A login form means storing passwords safely, a way to reset them, and protection against someone guessing all night. That is a lot of careful code for a site with exactly one user.</p>
+
+        <h2>Someone else at the door</h2>
+        <p>This site already runs on Cloudflare, which has a service called Access. It stands in front of chosen addresses and asks for a sign-in before a request ever reaches my code. For one person it is free at the time of writing.</p>
+        <p>The setup is two decisions:</p>
+        <p><strong>Which addresses to guard.</strong> Everything under <code>/admin</code>, and everything under <code>/api/admin</code>, which is where the admin page sends its changes.</p>
+        <p><strong>Who may pass.</strong> One rule: allow, and a single email address.</p>
+        <p>Everyone else is stopped at Cloudflare's sign-in page and never touches the site.</p>
+
+        <h2>The pass</h2>
+        <p>When I sign in, Access attaches a pass to each of my requests, in a header named <code>Cf-Access-Jwt-Assertion</code>. The pass is a JSON Web Token: three pieces of text joined by dots. The first says how it was signed, the second says who it is for and when it expires, and the third is a signature over the other two.</p>
+        <p>The signature is the point. Cloudflare signs with a private key that only it holds, and publishes the matching public keys. Anyone can check a pass. Nobody else can make one.</p>
+
+        <h2>Why the site checks again</h2>
+        <p>If Access stops everyone at the door, why check anything inside? Because the door is a setting in a dashboard. If I ever remove the rule by mistake, or add an admin address the rule does not cover, the site would be open and nothing would tell me.</p>
+        <p>So the site trusts nobody by default and checks the pass itself:</p>
+<pre><code>const signatureIsGenuine = await crypto.subtle.verify(
+  'RSASSA-PKCS1-v1_5', key, fromBase64Url(signaturePart), signedText);
+if (!signatureIsGenuine) return false;
+
+return audiences.includes(audience) &amp;&amp;
+  payload.iss === 'https://' + teamDomain &amp;&amp;
+  typeof payload.exp === 'number' &amp;&amp; payload.exp &gt; nowInSeconds;</code></pre>
+        <p>That is four questions. Did Cloudflare really sign it? Was it issued for this application, and not some other one? Did it come from my Access account? Has it expired?</p>
+
+        <h2>Two settings, neither a secret</h2>
+        <p>The site needs to know which Access account to trust, and which application. Those are two lines of configuration, and both are safe to keep in the code. One is visible in the address of the sign-in page. The other only names the application.</p>
+        <p>While they are empty, nobody is the owner. The links tool went live that way: the public page worked, and the admin page was closed to everyone, including me, until Access was set up.</p>
+
+        <h2>Any doubt means no</h2>
+        <p>The whole check sits inside a safety net. A missing pass, a pass that will not parse, keys that cannot be fetched: every one of them ends in the same answer.</p>
+<pre><code>} catch {
+  return false;
+}</code></pre>
+        <p>The answer to a stranger is also deliberately dull. The admin page does not say "forbidden". It says "not found", exactly like an address that does not exist.</p>
+        <p>There is one more check for changes. A request that saves or deletes must come from the site's own pages, so another website cannot make my browser do it behind my back.</p>
+
+        <h2>What tripped me up</h2>
+        <p>The first time I tried to sign in, Access told me "That account does not have access" before I had typed anything. The only sign-in method on offer was my Cloudflare account, which my browser was already signed in to, and the rule listed a different email address than that account uses. Adding the right address fixed it.</p>
+        <p>If you see that message, compare the email in the rule with the email of the account you are signing in with.</p>
+
+        <h2>Testing a lock</h2>
+        <p>A lock that has only been tried with the right key has not been tested. The check has tests that make their own signing key and then try a missing pass, a forged one, one altered after signing, an expired one, one for another application, one from another account and one with no signature at all. All are refused. The genuine one is accepted.</p>
+
+        <blockquote>The safest password is the one you never had to store.</blockquote>
+
+        <p>Visitors here do not need any of this. They get something lighter, which I wrote about in <a href="/blog/guest-accounts-without-signing-up">Guest accounts without signing up</a>.</p>
+        <div class="reactions" data-reactions="/blog/an-admin-page-with-no-password"></div>
+      </div>
+      <aside class="article-side" aria-label="More posts">
+        <p class="mono eyebrow">More posts</p>
+        <ul class="plist no-pic">
+          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small>13 Dec 2026</small></span></a></li>
+        </ul>
+        <a class="more mono" href="/blog">All posts -&gt;</a>
+      </aside>
+    </div>
+  </article>
+</section>
+
+<section class="view wrap" data-view="post-guests" hidden>
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>Guest accounts without signing up.</h1>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/guest-accounts-without-signing-up"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>Under every post on this site there are five small buttons: useful, love it, fun, made me think, and not for me. Pick one and it stays picked when you come back. For that, the site has to recognise you. It does so without asking for a name, an email or a password.</p>
+
+        <h2>A guest is made when you do something</h2>
+        <p>Reading a page creates nothing. The first time you press a reaction, the server makes a guest account for you. Most visitors never press anything, so most visitors never get a cookie.</p>
+
+        <h2>A secret for you, a fingerprint for me</h2>
+        <p>The server makes a long random secret and hands it to your browser in a cookie. In the database it stores a fingerprint of that secret, a one-way hash, and uses it as the account's id. The secret itself is never stored.</p>
+<pre><code>const secret = toHex(crypto.getRandomValues(new Uint8Array(32)));
+const accountId = await accountIdFor(secret); // its SHA-256 fingerprint</code></pre>
+        <p>When you return, your browser sends the secret back, the server takes the fingerprint again and finds your account. The reason for the extra step: a copy of the database is not enough to pretend to be anyone, because a fingerprint cannot be turned back into the secret.</p>
+
+        <h2>A cookie that keeps to itself</h2>
+<pre><code>__Host-guest=...; Path=/; HttpOnly; Secure; SameSite=Lax</code></pre>
+        <p><strong>HttpOnly</strong> means scripts in the page cannot read it. <strong>Secure</strong> means it only travels over an encrypted connection. <strong>SameSite=Lax</strong> means other websites cannot make your browser send it along with their own requests. The <strong>__Host-</strong> at the front of the name makes browsers accept it only from this exact site.</p>
+        <p>It is the only cookie this site sets for a visitor, and it holds nothing about you. It is a random number.</p>
+
+        <h2>One reaction per post</h2>
+        <p>The table that records reactions is keyed by account and post together, so there is room for exactly one row for you on each post.</p>
+<pre><code>PRIMARY KEY (account, post)</code></pre>
+        <p>Press the same button again and the reaction is taken back. Press a different one and it is swapped. The totals next to the buttons are kept separately, as plain running counts, so showing them never needs to know who reacted.</p>
+
+        <h2>Forgetting on purpose</h2>
+        <p>A guest who has not visited for 30 days is deleted, along with the record of which reactions were theirs. The totals stay: the post keeps its count, and the site no longer knows whose it was.</p>
+        <p>To know when you were last here, the server notes the day. Writing to the database on every page would be wasteful, so it writes at most once a day per guest:</p>
+<pre><code>UPDATE accounts SET last_seen = ?
+WHERE id = ? AND last_seen &lt; ?  -- only when the last note is over a day old</code></pre>
+        <p>The clearing out happens whenever a new guest is created. There is no scheduled job to look after.</p>
+
+        <h2>Who is allowed to react</h2>
+        <p>A reaction is only accepted from the site's own pages, and not from anything that looks like a bot. That keeps the counts from being pushed up by a script on another site.</p>
+
+        <h2>The bug that taught me something</h2>
+        <p>After the first version went live, reacting worked, but reloading the page sometimes showed the old counts and the old choice. Nothing was wrong in the database. The browser was asking "has this page changed?", and the server was answering "no", because the file the page is built from had not changed. Only what the server writes into it had.</p>
+        <p>The fix was to tell browsers the truth: these pages are different for every visitor, so do not keep a copy.</p>
+<pre><code>Cache-Control: private, no-store</code></pre>
+
+        <h2>What it is not</h2>
+        <p><strong>It is not a login.</strong> Clear your cookies, or open the site in another browser, and you are a new guest.</p>
+        <p><strong>It does not follow you.</strong> The cookie is never sent to any other site, and no other site's cookies are used here.</p>
+        <p><strong>It may grow.</strong> Each account is marked as a guest, so that one day a guest can become a full account and keep what they did.</p>
+
+        <blockquote>Ask for nothing until you need something.</blockquote>
+
+        <p>Guests are for visitors. For the one page only I may open, the site uses something stricter: <a href="/blog/an-admin-page-with-no-password">An admin page with no password</a>.</p>
+        <div class="reactions" data-reactions="/blog/guest-accounts-without-signing-up"></div>
+      </div>
+      <aside class="article-side" aria-label="More posts">
+        <p class="mono eyebrow">More posts</p>
+        <ul class="plist no-pic">
+          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small>13 Dec 2026</small></span></a></li>
+        </ul>
+        <a class="more mono" href="/blog">All posts -&gt;</a>
+      </aside>
+    </div>
+  </article>
+</section>
+
 <section class="view wrap" data-view="post-visit-counter" hidden>
   <article class="article">
     <a class="back mono" href="/blog">&lt;- Blog</a>
@@ -262,6 +479,9 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
         <ul class="plist no-pic">
+          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
           <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
           <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small>13 Dec 2026</small></span></a></li>
         </ul>
@@ -319,6 +539,9 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
         <ul class="plist no-pic">
+          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
           <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
           <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small>13 Dec 2026</small></span></a></li>
         </ul>
@@ -357,6 +580,9 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
         <ul class="plist no-pic">
+          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
           <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
           <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
         </ul>
