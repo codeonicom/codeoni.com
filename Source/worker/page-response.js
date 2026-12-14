@@ -1,7 +1,7 @@
 // Builds the response for a page. Every page is the same file, index.html,
 // filled in on its way out: the title and description for this address, the
 // right section showing, the visit totals, and a pass on each script tag.
-import { SITE_ADDRESS, fullTitle, menuItemFor } from '../assets/scripts/site-pages.js';
+import { SITE_ADDRESS, fullTitle, menuItemFor, postsForHomePage } from '../assets/scripts/site-pages.js';
 import { createScriptPass, contentRulesAllowingScripts, withSecurityHeaders } from './security-headers.js';
 import { countVisit, visitTotalsText } from './visit-counter.js';
 
@@ -26,6 +26,7 @@ export async function pageResponse(request, url, page, env, ctx) {
   const scriptPass = createScriptPass();
   const visitTotals = await countVisit(request, url, env, ctx);
   const indexHtml = await env.ASSETS.fetch(new Request(new URL('/', url), request));
+  const homePosts = postsForHomePage(Date.now());
 
   const filledIn = new HTMLRewriter()
     // What search engines and link previews read.
@@ -41,6 +42,9 @@ export async function pageResponse(request, url, page, env, ctx) {
     .on('[data-nav]', markCurrentIf((tag) => tag.getAttribute('data-nav') === menuItemFor(page)))
     .on('#game-hub', showOnlyIf(() => !page.game))
     .on('#game-stage', showOnlyIf(() => Boolean(page.game)))
+    // The blog tile on the home page lists every post. Keep this week's, or the newest one.
+    .on('[data-home-post]', showOnlyIf((tag) => homePosts.paths.includes(tag.getAttribute('data-home-post'))))
+    .on('#home-posts-label', setText(homePosts.newOnes ? 'New this week' : 'Latest post'))
     // The footer line. It stays empty, and hidden, when there are no totals.
     .on('#visits', { element(tag) { if (visitTotals) tag.setInnerContent(visitTotalsText(visitTotals)); } })
     .on('script', setAttribute('nonce', scriptPass))

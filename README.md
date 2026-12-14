@@ -41,6 +41,18 @@ The site runs on Cloudflare Workers. Cloudflare builds and deploys every push to
 2. Add its address, view name, title and description to `PAGES` in `Source/assets/scripts/site-pages.js`.
 3. If it needs its own styles, add a file to `Source/assets/styles/` and link it in the `<head>` of `Source/index.html`, before `phone.css`.
 
+## Adding a blog post
+
+1. Add a `<section data-view="post-name">` to `Source/index.html`, above the other posts. Copy an existing post for the layout.
+2. Add its address to `PAGES` in `Source/assets/scripts/site-pages.js`, with `menu: 'blog'` and `posted` set to the day it is published.
+3. Add it to the list on the blog page, to the "More posts" list of the other posts, and to the blog tile on the home page as `<li data-home-post="/blog/its-address">`.
+
+The home page shows the posts from the last seven days, or the newest one when none is that recent. The server works this out from `posted`.
+
+## Design changes
+
+The Brand page (`/brand`) is the design specification for the site. When the look or layout changes, update that page in the same change.
+
 ## Copyright
 
 Copyright © 2026 Pasan Ratnayake. All rights reserved.

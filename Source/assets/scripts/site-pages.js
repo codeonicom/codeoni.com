@@ -6,6 +6,7 @@
 //   description  the summary search engines and link previews show
 //   menu         which menu item to highlight, when it is not the view itself
 //   game         which game to open, on a game's own page
+//   posted       for a blog post, the day it was published, as year-month-day
 
 export const SITE_NAME = 'CodeOni · Pasan Ratnayake';
 export const SITE_ADDRESS = 'https://codeoni.com';
@@ -26,11 +27,26 @@ export const PAGES = {
     title: 'Blog',
     description: 'Notes on software architecture, engineering lessons and things Pasan is learning.'
   },
+  '/blog/how-the-visit-counter-works': {
+    view: 'post-visit-counter',
+    menu: 'blog',
+    posted: '2026-12-14',
+    title: 'How the visit counter works',
+    description: 'How the footer of CodeOni counts visits by people and bots: a database with two rows, one function on the server and an empty tag in the page.'
+  },
+  '/blog/this-site-costs-nothing-to-host': {
+    view: 'post-hosting',
+    menu: 'blog',
+    posted: '2026-12-14',
+    title: 'This site costs nothing to host',
+    description: 'What the free plan on Cloudflare gives a personal site: generous limits, publishing in one step, no server to look after and no surprise bills.'
+  },
   '/blog/hello-i-am-pasan': {
     view: 'post-hello',
     menu: 'blog',
+    posted: '2026-12-13',
     title: 'Hello, I am Pasan',
-    description: 'Who Pasan Ratnayake is, why he built CodeOni and, for the curious, how the site is put together.'
+    description: 'Pasan Ratnayake says hello: who he is, what CodeOni is for and where the name comes from.'
   },
   '/playground': {
     view: 'playground',
@@ -70,6 +86,24 @@ export const PAGES = {
 /* The full browser tab title for a page, such as "Blog · CodeOni · Pasan Ratnayake". */
 export function fullTitle(page) {
   return page.title ? page.title + ' · ' + SITE_NAME : SITE_NAME;
+}
+
+const DAYS_A_POST_STAYS_NEW = 7;
+const MILLISECONDS_IN_A_DAY = 24 * 60 * 60 * 1000;
+
+/*
+ * The addresses of the blog posts the home page should show: every post from
+ * the last seven days, or just the newest one when none is that recent.
+ * "newOnes" tells the two cases apart.
+ */
+export function postsForHomePage(now) {
+  const posts = Object.keys(PAGES)
+    .filter((path) => PAGES[path].posted)
+    .sort((a, b) => PAGES[b].posted.localeCompare(PAGES[a].posted)); // newest first
+  const daysOld = (path) => (now - Date.parse(PAGES[path].posted)) / MILLISECONDS_IN_A_DAY;
+
+  const recent = posts.filter((path) => daysOld(path) < DAYS_A_POST_STAYS_NEW);
+  return recent.length ? { paths: recent, newOnes: true } : { paths: posts.slice(0, 1), newOnes: false };
 }
 
 /* The menu item to highlight while a page is showing. */

@@ -4,17 +4,24 @@
 .feature{padding:32px;display:grid;gap:18px;text-decoration:none}
 .feature h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800}
 .feature p{color:var(--muted);max-width:52ch}
+.feature .meta{color:var(--muted)}
+.blog .plist{margin-top:14px}
 
-/* article */
-.article{max-width:68ch;margin-inline:auto}
+/* article: the heading runs the full width of the page, then the text sits beside a list of other posts */
 .article h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-block:14px 18px}
 .article .meta{color:var(--muted);padding-bottom:22px;border-bottom:2px solid var(--text);margin-bottom:30px}
-.article h2{font-size:1.6rem;margin-block:38px 10px}
-.article h3{font-size:1.2rem;margin-block:30px 8px}
-.article p{margin-bottom:18px}
-.article pre{background:var(--surface);border:2px solid var(--text);box-shadow:6px 6px 0 var(--accent);padding:18px;overflow-x:auto;font:400 .86rem/1.65 var(--font-mono);margin-block:24px 30px;border-radius:10px}
-.article blockquote{margin:30px 0;padding-left:20px;border-left:6px solid var(--accent);font:700 1.5rem/1.2 var(--font-display)}
-.article code{font-family:var(--font-mono);font-size:.9em;background:var(--surface-2);padding:1px 5px}
-.article pre code{background:none;padding:0;font-size:inherit}
+.article-body h2{font-size:1.6rem;margin-block:38px 10px}
+.article-body h3{font-size:1.2rem;margin-block:30px 8px}
+.article-body p{margin-bottom:18px}
+.article-body pre{background:var(--surface);border:2px solid var(--text);box-shadow:6px 6px 0 var(--accent);padding:18px;overflow-x:auto;font:400 .86rem/1.65 var(--font-mono);margin-block:24px 30px;border-radius:10px}
+.article-body blockquote{margin:30px 0;padding-left:20px;border-left:6px solid var(--accent);font:700 1.5rem/1.2 var(--font-display)}
+.article-body code{font-family:var(--font-mono);font-size:.9em;background:var(--surface-2);padding:1px 5px}
+.article-body pre code{background:none;padding:0;font-size:inherit}
+.article-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:56px;align-items:start}
+.article-body{font-size:1.125rem;max-width:80ch}
+.article-side{position:sticky;top:96px;display:grid;gap:14px}
+.article-side .plist{margin:0}
+.article-side .more{justify-self:start;color:var(--accent-text);text-decoration:none}
+.article-side .more:hover{text-decoration:underline}
 .back{display:inline-block;margin-bottom:26px;text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--text)}

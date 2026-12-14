@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/assets/styles/about.css">
 <link rel="stylesheet" href="/assets/styles/brand.css">
 <link rel="stylesheet" href="/assets/styles/phone.css">
+<link rel="stylesheet" href="/assets/styles/wide.css">
 <script src="/assets/scripts/apply-saved-look.js"></script>
 </head>
 <body>
@@ -48,6 +49,7 @@
       <a href="/blog" data-nav="blog">Blog</a>
       <a href="/playground" data-nav="playground">Playground</a>
       <a href="/about" data-nav="about">About</a>
+      <a href="/brand" data-nav="brand">Brand</a>
     </nav>
     <div class="theme-menu" id="theme-menu">
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between dark and light theme" aria-describedby="theme-pop">
@@ -116,12 +118,15 @@
       <a class="more mono" href="/projects">All projects -&gt;</a>
     </article>
     <article class="htile panel pop">
-      <span class="mono eyebrow">02 / Blog · Latest post</span>
-      <h2><a href="/blog/hello-i-am-pasan">Hello, I am Pasan.</a></h2>
-      <p class="muted">Who I am, why I built this site and, for the curious, how it is put together.</p>
-      <p class="quote">A site that is only serious is not much of a picture of me.</p>
-      <p class="mono meta">3 minute read</p>
-      <a class="more mono" href="/blog/hello-i-am-pasan">Read the post -&gt;</a>
+      <span class="mono eyebrow">02 / Blog · <span id="home-posts-label">Latest posts</span></span>
+      <h2><a href="/blog">Blog</a></h2>
+      <p class="muted">Notes on software, and on how this site is built.</p>
+      <ul class="plist no-pic">
+        <li data-home-post="/blog/how-the-visit-counter-works"><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026 · 4 minute read</small></span></a></li>
+        <li data-home-post="/blog/this-site-costs-nothing-to-host"><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026 · 3 minute read</small></span></a></li>
+        <li data-home-post="/blog/hello-i-am-pasan"><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small>13 Dec 2026 · 2 minute read</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
     </article>
     <article class="htile panel">
       <span class="mono eyebrow">03 / Playground</span>
@@ -171,64 +176,188 @@
     <p class="lede">Software architecture, engineering lessons and things I am learning.</p>
   </div>
   <div class="blog">
-    <a class="feature panel pop" href="/blog/hello-i-am-pasan">
-      <span class="mono eyebrow">Latest / introduction</span>
-      <h2>Hello, I am Pasan.</h2>
-      <p>Who I am, why I built this site and, for the curious, how it is put together: one page, no framework, three board games and no server.</p>
+    <a class="feature panel pop" href="/blog/how-the-visit-counter-works">
+      <span class="mono eyebrow">Latest / how it works</span>
+      <h2>How the visit counter works.</h2>
+      <p>The small line in the footer that counts people and bots: a database with two rows, one function on the server and an empty tag in the page.</p>
+      <span class="mono meta"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read</span>
       <span class="btn small" style="justify-self:start">Read the post</span>
     </a>
+    <div>
+      <p class="mono eyebrow">Earlier posts</p>
+      <ul class="plist no-pic">
+      <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small><time datetime="2026-12-14">14 December 2026</time> · 3 minute read</small></span></a></li>
+      <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small><time datetime="2026-12-13">13 December 2026</time> · 2 minute read</small></span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<!-- ARTICLE -->
+<!-- BLOG POSTS: newest first. Each post is one section. To add a post, see the README. -->
+<section class="view wrap" data-view="post-visit-counter" hidden>
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>How the visit counter works.</h1>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read</p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>At the bottom of every page there is a small line such as <code>204 visits · 46 bots</code>. This post explains how it gets there. It is the most technical post on the site so far, but the whole feature is four small pieces, and nothing runs in your browser.</p>
+
+        <h2>The four pieces</h2>
+        <p>The counter needs somewhere to keep two numbers, some code to change them, and a spot on the page to show them.</p>
+        <p><strong>1. A database, attached with one line.</strong> The site runs on Cloudflare, whose small database is called D1. One line of configuration asks for a database and gives it the name <code>DB</code>. There is no password and no connection string to look after.</p>
+<pre><code>"d1_databases": [{ "binding": "DB" }]</code></pre>
+        <p><strong>2. A table with two rows.</strong> The table never grows. It holds one row for people and one for bots, each with a running total.</p>
+<pre><code>CREATE TABLE IF NOT EXISTS visits (
+  kind TEXT PRIMARY KEY,
+  n    INTEGER NOT NULL
+)</code></pre>
+        <p><strong>3. A function on the server.</strong> A short script answers every request for a page before the page is sent. It decides whether the visitor is a person or a bot, reads the two totals and adds one.</p>
+        <p><strong>4. An empty tag in the page.</strong> The footer contains a paragraph with nothing in it. The server writes the totals into that tag as the page goes out.</p>
+<pre><code>&lt;p class="copy visits" id="visits"&gt;&lt;/p&gt;</code></pre>
+
+        <h2>Person or bot?</h2>
+        <p>Every request says what software sent it, in a header called <code>User-Agent</code>. Search engines and link previewers usually name themselves there. If the header is missing, or contains one of a list of telltale words, the visit counts as a bot.</p>
+<pre><code>const BOT_WORDS = /bot|crawl|spider|curl|python|headless|.../i;
+
+function visitorKind(request) {
+  const userAgent = request.headers.get('User-Agent') || '';
+  return !userAgent || BOT_WORDS.test(userAgent) ? 'bot' : 'human';
+}</code></pre>
+        <p>This is a guess, and I treat it as one. A bot that pretends to be an ordinary browser is counted as a person.</p>
+
+        <h2>Adding one, safely</h2>
+        <p>The obvious way to count is to read the number, add one and write it back. That breaks when two visitors arrive at the same moment: both read 41, and both write 42. So the adding is left to the database, in a single statement that either creates the row at 1 or adds 1 to the row that is there.</p>
+<pre><code>INSERT INTO visits (kind, n) VALUES (?, 1)
+ON CONFLICT (kind) DO UPDATE SET n = n + 1</code></pre>
+        <p>The visitor should not have to wait for that write. The server sends the page straight away and finishes saving in the background:</p>
+<pre><code>totals[kind]++;
+ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
+
+        <h2>Putting the number on the page</h2>
+        <p>The page never asks for the count. The server already has the totals by the time it sends the page, so it finds the empty tag and fills it in on the way out.</p>
+<pre><code>.on('#visits', {
+  element(tag) {
+    if (visitTotals) tag.setInnerContent(visitTotalsText(visitTotals));
+  }
+})</code></pre>
+        <p>I chose this over a script in the browser for three reasons. Most bots do not run scripts, so a browser-side counter would never see them. The number arrives with the page, with no second request and no blank spot that fills in a moment later. And it works for a visitor who has scripts turned off.</p>
+
+        <h2>It must never break a page</h2>
+        <p>A visit counter is decoration. If the database is slow, down or over its daily allowance, the page still has to load. The whole function sits inside a safety net that returns nothing when anything goes wrong. The tag then stays empty, and one style rule hides an empty tag.</p>
+<pre><code>footer .visits:empty { display: none }</code></pre>
+
+        <blockquote>A feature that is nice to have should fail without anyone noticing.</blockquote>
+
+        <h2>What it does not do</h2>
+        <p><strong>It counts page loads, not people.</strong> Refresh three times and you have added three.</p>
+        <p><strong>It does not count clicks inside the site.</strong> Moving from one page to another here does not reload anything, so only the first page of a visit is counted.</p>
+        <p><strong>It only counts the real site.</strong> Preview copies and my own machine show the totals without adding to them.</p>
+        <p>None of this needs a paid plan. I wrote about that in <a href="/blog/this-site-costs-nothing-to-host">This site costs nothing to host</a>.</p>
+      </div>
+      <aside class="article-side" aria-label="More posts">
+        <p class="mono eyebrow">More posts</p>
+        <ul class="plist no-pic">
+          <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small>13 Dec 2026</small></span></a></li>
+        </ul>
+        <a class="more mono" href="/blog">All posts -&gt;</a>
+      </aside>
+    </div>
+  </article>
+</section>
+
+<section class="view wrap" data-view="post-hosting" hidden>
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">Building this site</p>
+    <h1>This site costs nothing to host.</h1>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 3 minute read</p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>This site runs on Cloudflare, on the free plan. There is no server to rent and no monthly bill. The only thing I pay for is the domain name.</p>
+        <p>"Free" often means slow, limited or awkward. This is none of those. Here is what I get.</p>
+
+        <h2>Free covers a lot</h2>
+        <p>These are the daily allowances on the free plan at the time of writing:</p>
+        <p><strong>100,000 page requests a day.</strong> A personal site would need a very good day to get near that.</p>
+        <p><strong>Images, fonts, styles and scripts are not counted at all.</strong> They are served free, with no limit.</p>
+        <p><strong>A database with 5 GB of space,</strong> five million rows read and one hundred thousand rows written a day. The visit counter in the footer uses one read and one write per page.</p>
+
+        <h2>Publishing is one step</h2>
+        <p>The code for this site lives on GitHub. When a change is merged, Cloudflare picks it up, builds the site and puts it live about a minute later. There is nothing to upload and no deploy button to remember.</p>
+        <p>Every unfinished change also gets its own private preview address. I can open a new version of the site on my phone, play with it and decide I do not like it, all before a single visitor sees it. I have already thrown away one idea that way.</p>
+
+        <h2>There is no server to look after</h2>
+        <p>A server of your own needs updates, restarts, renewed certificates and somebody awake when it falls over. Here there is nothing to patch and nothing to restart.</p>
+        <p>Secure connections are on from the first minute. The stricter settings, such as refusing old and weak ways of connecting, are switches in a dashboard and took a few minutes to turn on.</p>
+
+        <h2>A database without the chores</h2>
+        <p>When I wanted a visit counter, the site needed a database. I added one line to a configuration file, and Cloudflare created the database on the next publish. No passwords to store and no connection to manage. If you want the details, read <a href="/blog/how-the-visit-counter-works">How the visit counter works</a>.</p>
+
+        <h2>It is close to whoever is visiting</h2>
+        <p>The site is not sitting on one machine in one country. Cloudflare serves it from data centres around the world, so a visitor is answered from somewhere near them. I did nothing to earn that. It is simply how the platform works.</p>
+
+        <h2>No surprise bills</h2>
+        <p>This is my favourite part. The free plan has no card attached to it. If the site ever goes past a daily allowance, the feature that ran out stops until the next day. It does not quietly start charging.</p>
+        <p>I build with that in mind. The visit counter is written so that if the database says no, the page loads anyway and the counter simply is not shown.</p>
+
+        <blockquote>The worst thing that can happen on a busy day is that a counter goes quiet.</blockquote>
+
+        <h2>Room to grow</h2>
+        <p>If one of the games here ever gets popular enough to need more, the paid plan starts at five dollars a month and raises every limit by a wide margin. That is a problem I would be delighted to have.</p>
+
+        <h2>The honest part</h2>
+        <p>The allowances are real limits, and code written for Cloudflare does not move to another host without some rework. For a personal site that wants to be fast, safe and cheap, I think that is a very good trade.</p>
+        <p>If you have been putting off building your own corner of the internet because of the cost or the upkeep, that excuse is gone. Mine cost me a domain name.</p>
+      </div>
+      <aside class="article-side" aria-label="More posts">
+        <p class="mono eyebrow">More posts</p>
+        <ul class="plist no-pic">
+          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small>13 Dec 2026</small></span></a></li>
+        </ul>
+        <a class="more mono" href="/blog">All posts -&gt;</a>
+      </aside>
+    </div>
+  </article>
+</section>
+
 <section class="view wrap" data-view="post-hello" hidden>
   <article class="article">
     <a class="back mono" href="/blog">&lt;- Blog</a>
     <p class="mono eyebrow">Introduction</p>
     <h1>Hello, I am Pasan.</h1>
-    <p class="meta mono">3 minute read</p>
+    <p class="meta mono"><time datetime="2026-12-13">13 December 2026</time> · 2 minute read</p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>Hi! I am Pasan, a software engineer, and this is my website. I am more excited about it than is reasonable for a handful of web pages.</p>
+        <p>I like building things, and I like understanding how things work. Most of what I build and learn never leaves my laptop or my head. Now it has a home.</p>
 
-    <p>I am a software engineer. I like building things, and I like understanding how things work. Those are two different hobbies, and I have both.</p>
-    <p>Most of what I build and learn never leaves my laptop or my head. This site is where it gets a home.</p>
+        <h2>What this place is for</h2>
+        <p><strong>Sharing what I learn.</strong> I enjoy helping people get into software development and move forward in their careers. Writing things down is the version of that which still works when I am not in the room.</p>
+        <p><strong>Keeping what I build.</strong> Projects, small tools and experiments tend to disappear when they have no address. Now they have one.</p>
+        <p><strong>Playing.</strong> The <a href="/playground">playground</a> has three board games you can play right now, against a friend or against Oni. They are here because building them was fun, and because a site that is only serious is not much of a picture of me.</p>
 
-    <h2>Why I built it</h2>
-    <p><strong>Somewhere to share what I learn.</strong> I enjoy helping people get into software development and move forward in their careers. Writing things down is the version of that which still works when I am not in the room.</p>
-    <p><strong>Somewhere to keep what I build.</strong> Projects, small tools and experiments tend to disappear when they have no address. Now they have one.</p>
-    <p><strong>Somewhere to play.</strong> The <a href="/playground">playground</a> has three board games you can play right now. They are here because building them was fun, and because a site that is only serious is not much of a picture of me.</p>
+        <h2>The name</h2>
+        <p>CodeOni is two halves. Code is my craft. Oni is the nickname of my daughter, Oneli. I am building this site with her in mind, which is why her three letters are the only ones in colour, and why a small oni peeks over the laptop.</p>
 
-    <h2>The name</h2>
-    <p>CodeOni is two halves. Code is my craft. Oni is the nickname of my daughter, Oneli. I am building this site with her in mind, which is why her three letters are the only ones in colour, and why a small oni peeks over the laptop.</p>
-
-    <h2>What to expect</h2>
-    <p>Notes on software architecture and engineering, written as plainly as I can manage. Small tools, when I need one and think you might too. More games. There is no schedule: I will post when I have something worth your time.</p>
-    <p>If something here is useful, or wrong, <a href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">tell me on LinkedIn</a>.</p>
-
-    <h2>For the curious: how it is built</h2>
-    <p>The rest of this post is technical. Skip it freely.</p>
-    <p>This site is one HTML page, a handful of images, three web fonts and a small script for each game. There is no framework, no bundler and nothing to install. The files in the repository are the files that get served: merging a change to the main branch is the deploy.</p>
-
-    <h3>The router is a path and a loop</h3>
-    <p>Every page is a <code>&lt;section&gt;</code> with a name. One function reads the address, shows the matching section and hides the rest. Links are ordinary anchors with real paths. A small click handler swaps the section without reloading, and a few lines on the host answer every known path with this one file, and a 404 for anything else, so back, forward and bookmarks all work.</p>
-<pre><code>function show() {
-  const name = ROUTES[location.pathname] || 'home';
-  for (const v of document.querySelectorAll('[data-view]'))
-    v.hidden = v.dataset.view !== name;
-}
-addEventListener('popstate', show);</code></pre>
-
-    <h3>Two themes, one set of names</h3>
-    <p>Nothing on the page names a colour directly. Every rule asks for a role, such as <code>--text</code> or <code>--surface</code>, and each theme answers with its own value. Orange is the exception that needed a second role: it works as a fill on both themes, but as text on paper it drops to 2.2:1 contrast. Text that has to be read uses a darker shade in the light theme. The accent itself can be swapped: Ember, Sakura and Twilight are three sets of values for the same two roles, chosen from the menu under the theme button.</p>
-
-    <blockquote>A brand colour is a fill first. Check it before you set words in it.</blockquote>
-
-    <h3>A logo that knows its size</h3>
-    <p>The symbol is a brush circle with two horns around a pair of code brackets. The ink follows the text colour, so the same drawing serves dark and light surfaces, and the brackets take the accent. Below 48 pixels the brush stroke thins out, so favicons and app icons use a rounded tile with just the horns and the brackets.</p>
-
-    <h3>A game with no server</h3>
-    <p>The playground has three board games: Reversi, Four in a row, and Dots and boxes. Reversi, on a six by six grid, came first. Its rules fit in one function that walks eight directions from a square and collects the discs it would flip. The computer scores each legal move by the squares it takes, with corners worth most, and plays the best one. The playground opens on a tile for each game. Each game has its own address, and its rules sit in a small script of their own that is fetched only when that game is opened. Online rooms need a server, so they are not here yet.</p>
-
-    <h3>Why so little</h3>
-    <p>The pages are mostly words and pictures, so a framework would add weight without solving a problem I have. One file is easy to reason about while the site is this small. When the blog outgrows it, the pages will move to a generator and the games will keep their own scripts.</p>
+        <h2>What comes next</h2>
+        <p>More games. Small tools, when I need one and think you might too. Notes on software and on building this site, written as plainly as I can manage. There is no schedule: I will post when I have something worth your time.</p>
+        <p>I have already written two of those notes: <a href="/blog/this-site-costs-nothing-to-host">why this site costs nothing to host</a>, and <a href="/blog/how-the-visit-counter-works">how the visit counter in the footer works</a>.</p>
+        <p>If something here is useful, or wrong, <a href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">tell me on LinkedIn</a>.</p>
+        <p>Thank you for stopping by. Now go and <a href="/playground">try to beat Oni</a>.</p>
+      </div>
+      <aside class="article-side" aria-label="More posts">
+        <p class="mono eyebrow">More posts</p>
+        <ul class="plist no-pic">
+          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
+        </ul>
+        <a class="more mono" href="/blog">All posts -&gt;</a>
+      </aside>
+    </div>
   </article>
 </section>
 
@@ -337,7 +466,7 @@ addEventListener('popstate', show);</code></pre>
   <div class="view-head">
     <p class="mono eyebrow">05 / The system</p>
     <h1>Brand.</h1>
-    <p class="lede">The rules this site is built from. Every sample on this page is the live component, so it changes with the theme switch in the header.</p>
+    <p class="lede">The design specification for this site, kept up to date as the site changes. Every sample on this page is the live component, so it changes with the theme switch in the header.</p>
   </div>
 
   <div class="sec" style="margin-top:0">
@@ -398,6 +527,23 @@ addEventListener('popstate', show);</code></pre>
   </div>
 
   <div class="sec">
+    <h2>Layout</h2>
+    <p>One centred column that widens in steps. On large screens the text grows with the page, so the proportions stay the same.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Screen</th><th>Window width</th><th>Page width</th><th>Body text</th><th>What changes</th></tr></thead>
+        <tbody>
+          <tr><td>Phone</td><td class="num">up to 860</td><td>Full width</td><td class="num">17</td><td>One column, menu as a bar at the bottom</td></tr>
+          <tr><td>Desktop</td><td class="num">861 to 1999</td><td class="num">1180</td><td class="num">17</td><td>Menu in the header; home banner from 1024</td></tr>
+          <tr><td>Wide</td><td class="num">2000 to 2999</td><td class="num">1560</td><td class="num">19</td><td>Everything scales up by an eighth</td></tr>
+          <tr><td>Ultra-wide</td><td class="num">3000 and up</td><td class="num">1880</td><td class="num">21</td><td>Everything scales up by a quarter</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Sizes are in CSS pixels. A blog post keeps its text to about 80 characters a line and puts other posts beside it.</p>
+  </div>
+
+  <div class="sec">
     <h2>Parts</h2>
     <p>One container shape: an ink border, soft corners, and a hard accent offset for the single thing on a page that matters most.</p>
     <div class="row" style="margin-bottom:24px">
@@ -421,6 +567,7 @@ addEventListener('popstate', show);</code></pre>
       <div class="panel"><span class="mono eyebrow">02</span><strong>Blog</strong></div>
       <div class="panel"><span class="mono eyebrow">03</span><strong>Playground</strong></div>
       <div class="panel"><span class="mono eyebrow">04</span><strong>About</strong></div>
+      <div class="panel"><span class="mono eyebrow">05</span><strong>Brand</strong></div>
     </div>
   </div>
 </section>
@@ -441,6 +588,7 @@ addEventListener('popstate', show);</code></pre>
   <a href="/blog" data-nav="blog">Blog</a>
   <a href="/playground" data-nav="playground">Playground</a>
   <a href="/about" data-nav="about">About</a>
+  <a href="/brand" data-nav="brand">Brand</a>
 </nav>
 
 <script type="module" src="/assets/scripts/main.js"></script>
