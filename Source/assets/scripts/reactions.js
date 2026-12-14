@@ -33,16 +33,22 @@ function createElement(tagName, className, text) {
   return element;
 }
 
-/* One button: the symbol, the label and how many people chose it. */
+/*
+ * One button: the symbol and how many people chose it. The label is not
+ * written on the button. It pops up as a tooltip (drawn by blog.css from
+ * data-tip) and is the name screen readers announce.
+ */
 function reactionButton(post, reaction, onProblem) {
   const total = countFor(reactionCountName(post, reaction.kind));
   const button = createElement('button', 'chip');
   button.type = 'button';
   button.setAttribute('aria-pressed', String(myReactions[post] === reaction.kind));
+  button.setAttribute('aria-label', reaction.label + (total ? ', ' + total.toLocaleString('en') : ''));
+  button.dataset.tip = reaction.label;
 
   const symbol = createElement('span', '', reaction.symbol);
   symbol.setAttribute('aria-hidden', 'true');
-  button.append(symbol, reaction.label, createElement('span', 'tally', total ? total.toLocaleString('en') : ''));
+  button.append(symbol, createElement('span', 'tally', total ? total.toLocaleString('en') : ''));
 
   button.addEventListener('click', () => sendReaction(post, reaction.kind, onProblem));
   return button;

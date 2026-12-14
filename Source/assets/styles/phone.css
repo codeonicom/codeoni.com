@@ -10,6 +10,9 @@
   .view{padding-block:36px 64px}
   .hero,.blog,.about,.article-columns{grid-template-columns:minmax(0,1fr)}
   .article-side{position:static}
+  /* five reaction buttons fit on one line */
+  .reactions .row{gap:7px}
+  .reactions .chip{padding:8px 10px;gap:6px}
   .hero{gap:56px;padding-bottom:56px}
   .game{grid-template-columns:minmax(0,1fr);gap:18px}
   .game .side{display:contents}

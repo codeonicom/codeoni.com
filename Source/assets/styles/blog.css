@@ -24,9 +24,15 @@
 .article-side .more{justify-self:start;color:var(--accent-text);text-decoration:none}
 .article-side .more:hover{text-decoration:underline}
 /* reactions at the end of a post, drawn by reactions.js with the chip button from base.css */
-.reactions{margin-top:44px;padding-top:26px;border-top:2px solid var(--text);display:grid;gap:14px}
+[data-reactions]{margin-top:44px;padding-top:26px;border-top:2px solid var(--text);display:grid;gap:14px}
 .reactions:empty{display:none}
-.reactions .chip{display:inline-flex;align-items:center;gap:8px}
+.reactions .chip{display:inline-flex;align-items:center;gap:8px;position:relative;font-size:1.2rem;padding:9px 13px}
+/* the tooltip: the reaction's name on a small tilted note that pops up above the button */
+.reactions .chip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 11px);z-index:2;padding:7px 11px;border-radius:10px;background:var(--accent);color:var(--on-accent);font:700 .8rem/1 var(--font-body);white-space:nowrap;box-shadow:3px 3px 0 var(--text);pointer-events:none;opacity:0;transform:translate(-50%,8px) rotate(0) scale(.6);transform-origin:50% 100%;transition:opacity .12s,transform .22s cubic-bezier(.3,1.7,.5,1)}
+.reactions .chip::before{content:"";position:absolute;left:50%;bottom:calc(100% + 5px);z-index:2;width:10px;height:10px;background:var(--accent);pointer-events:none;opacity:0;transform:translate(-50%,8px) rotate(45deg) scale(.6);transition:opacity .12s,transform .22s cubic-bezier(.3,1.7,.5,1)}
+.reactions .chip:hover::after,.reactions .chip:focus-visible::after{opacity:1;transform:translate(-50%,0) rotate(-3deg) scale(1)}
+.reactions .chip:hover::before,.reactions .chip:focus-visible::before{opacity:1;transform:translate(-50%,0) rotate(45deg) scale(1)}
+@media (prefers-reduced-motion:reduce){.reactions .chip::after,.reactions .chip::before{transition:none}}
 .reactions .tally{font:400 .78rem var(--font-mono);opacity:.75}
 .reactions .tally:empty{display:none}
 .reactions small{color:var(--muted);font-size:.86rem}
