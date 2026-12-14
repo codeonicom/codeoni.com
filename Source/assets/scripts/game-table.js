@@ -2,8 +2,18 @@
 // it is, the scores, the status line, Oni's moves and the "New game" button.
 //
 // The rules of each game are in their own file under /assets/games/, fetched
-// only when that game's page is opened. A rules file adds itself by calling
-// CodeOniGames.register(id, makeRules), and gets the toolkit below to work with.
+// only when that game's page is opened. A rules file exports one function. The
+// table calls it with the toolkit below and gets back the game:
+//
+//   start()                  set up a new game
+//   canMove(player)          false when the player has to pass
+//   play(move, player)       make a move; returns true if the same player goes again
+//   score(player)            the number shown in the score panel
+//   result()                 null while playing; then the winner, or 0 for a draw
+//   endText(winner)          the end of the "... wins" sentence
+//   oniMove()                the move Oni chooses
+//   draw(board, visitorCanMove, player, onMove)   fill the board with buttons
+//   resetMatch()             optional: forget scores kept across games
 import { byId } from './dom.js';
 
 const PLAYER_ONE = 1; // the visitor, or the first of two players
@@ -59,16 +69,7 @@ function resultByScore(hasWinner) {
   return ' ' + Math.max(one, two) + ' to ' + Math.min(one, two) + '.';
 }
 
-// The short names are the ones the rules files use.
-const toolkit = {
-  A: PLAYER_ONE,
-  B: PLAYER_TWO,
-  other: otherPlayer,
-  label: playerName,
-  el: createElement,
-  disc: createDisc,
-  byScore: resultByScore
-};
+const toolkit = { PLAYER_ONE, PLAYER_TWO, otherPlayer, playerName, createElement, createDisc, resultByScore };
 
 /* ---------- loading a game ---------- */
 
@@ -91,24 +92,18 @@ export function openGame(id) {
 
   if (requestedFiles[id]) return;
   requestedFiles[id] = true;
-  const script = document.createElement('script');
-  script.src = RULES_FILES[id];
-  script.onerror = () => {
+  import(RULES_FILES[id]).then((rulesFile) => {
+    loadedGames[id] = rulesFile.default(toolkit);
+    if (wantedGameId === id) putOnTable(id);
+  }, () => {
     requestedFiles[id] = false;
     if (wantedGameId === id) byId('status').textContent = 'The game could not be loaded. Check your connection and reload the page.';
-  };
-  document.head.appendChild(script);
-}
-
-/* Called by a rules file once it has loaded. */
-function registerGame(id, makeRules) {
-  loadedGames[id] = makeRules(toolkit);
-  if (wantedGameId === id) putOnTable(id);
+  });
 }
 
 function putOnTable(id) {
   game = loadedGames[id];
-  if (game.clear) game.clear();
+  if (game.resetMatch) game.resetMatch();
   byId('game-eyebrow').textContent = game.eyebrow;
   byId('game-title').textContent = game.title;
   byId('game-blurb').textContent = game.blurb;
@@ -121,7 +116,7 @@ function putOnTable(id) {
 function startNewGame() {
   if (!game) return;
   clearTimeout(oniMoveTimer);
-  game.init();
+  game.start();
   turn = PLAYER_ONE;
   isOver = false;
   winner = null;
@@ -136,8 +131,8 @@ function isOnisTurn() {
 function playMove(move) {
   if (isOver) return;
   const player = turn;
-  const movesAgain = game.apply(move, player);
-  const result = game.done(); // null while the game is still going
+  const movesAgain = game.play(move, player);
+  const result = game.result(); // null while the game is still going
   let note = '';
 
   if (result !== null) {
@@ -151,7 +146,7 @@ function playMove(move) {
 
   drawTable(note);
   if (!isOver && isOnisTurn()) {
-    oniMoveTimer = setTimeout(() => playMove(game.cpu()), ONI_THINKING_TIME);
+    oniMoveTimer = setTimeout(() => playMove(game.oniMove()), ONI_THINKING_TIME);
   }
 }
 
@@ -184,14 +179,13 @@ function statusText(note) {
 
 function setOpponent(playAgainstOni) {
   againstOni = playAgainstOni;
-  if (game && game.clear) game.clear();
+  if (game && game.resetMatch) game.resetMatch();
   byId('mode-cpu').setAttribute('aria-pressed', String(playAgainstOni));
   byId('mode-two').setAttribute('aria-pressed', String(!playAgainstOni));
   startNewGame();
 }
 
 export function startGameTable() {
-  window.CodeOniGames = { register: registerGame };
   byId('mode-cpu').addEventListener('click', () => setOpponent(true));
   byId('mode-two').addEventListener('click', () => setOpponent(false));
   byId('new-game').addEventListener('click', startNewGame);

@@ -1,46 +1,167 @@
-/* Reversi, 6 by 6. Loaded only on this game's page. */
-CodeOniGames.register('reversi', function(kit){
-  var A = kit.A, B = kit.B, el = kit.el, disc = kit.disc, label = kit.label, byScore = kit.byScore;
-  var DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
-  var WEIGHT = [[40,-8,6,6,-8,40],[-8,-14,1,1,-14,-8],[6,1,2,2,1,6],[6,1,2,2,1,6],[-8,-14,1,1,-14,-8],[40,-8,6,6,-8,40]];
-  var reversi = {
-    id: 'reversi', eyebrow: 'Board game / Reversi 6x6', title: 'Can you beat Oni?', unit: 'Discs',
-    blurb: 'Trap a line of the other colour between two of yours and it flips. Most discs at the end wins. The computer plays as Oni. She likes corners.',
-    hint: 'Dashed circles show where you can play.',
-    init: function(){ var g = this.g = []; for (var r = 0; r < 6; r++) g.push([0,0,0,0,0,0]); g[2][2] = B; g[3][3] = B; g[2][3] = A; g[3][2] = A; this.last = null; },
-    flips: function(r, c, p){
-      var g = this.g, out = []; if (g[r][c]) return out;
-      DIRS.forEach(function(d){
-        var line = [], y = r + d[0], x = c + d[1];
-        while (y >= 0 && y < 6 && x >= 0 && x < 6 && g[y][x] && g[y][x] !== p){ line.push([y, x]); y += d[0]; x += d[1]; }
-        if (line.length && y >= 0 && y < 6 && x >= 0 && x < 6 && g[y][x] === p) out = out.concat(line);
-      });
-      return out;
-    },
-    moves: function(p){ var m = []; for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++){ var f = this.flips(r, c, p); if (f.length) m.push({r:r, c:c, f:f}); } return m; },
-    canMove: function(p){ return this.moves(p).length > 0; },
-    apply: function(m, p){ var g = this.g; this.flips(m.r, m.c, p).forEach(function(s){ g[s[0]][s[1]] = p; }); g[m.r][m.c] = p; this.last = m; return false; },
-    score: function(p){ var n = 0; this.g.forEach(function(row){ row.forEach(function(v){ if (v === p) n++; }); }); return n; },
-    done: function(){ if (this.canMove(A) || this.canMove(B)) return null; var a = this.score(A), b = this.score(B); return a === b ? 0 : a > b ? A : B; },
-    endText: byScore,
-    cpu: function(){
-      var best = null, top = -1e9;
-      this.moves(B).forEach(function(m){ var s = WEIGHT[m.r][m.c] + m.f.length; m.f.forEach(function(q){ s += WEIGHT[q[0]][q[1]] * 0.25; }); if (s > top){ top = s; best = m; } });
-      return best;
-    },
-    draw: function(board, human, p, go){
-      var self = this, legal = human ? this.moves(p) : [];
-      for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++) (function(r, c){
-        var v = self.g[r][c], isLast = self.last && self.last.r === r && self.last.c === c;
-        var ok = legal.some(function(m){ return m.r === r && m.c === c; });
-        var b = el('button', 'cell' + (ok ? ' ok' : '') + (isLast ? ' last' : ''));
-        b.setAttribute('aria-label', 'Row ' + (r + 1) + ', column ' + (c + 1) + ', ' + (v ? label(v) : ok ? 'empty, playable' : 'empty'));
-        if (!ok) b.setAttribute('aria-disabled', 'true');
-        if (v) b.appendChild(disc(v, !isLast));
-        if (ok) b.addEventListener('click', function(){ go({r:r, c:c}); });
-        board.appendChild(b);
-      })(r, c);
+// The rules of Reversi on a 6 by 6 board, and how Oni chooses her moves.
+// Fetched by game-table.js only when the game's page is opened.
+//
+// A move is { row, column }. Placing a disc flips every straight line of the
+// other player's discs that ends up trapped between the new disc and another
+// of your own.
+
+const SIZE = 6;
+const EMPTY = 0;
+
+// The eight ways a line can run from a square: [rows down, columns right].
+const DIRECTIONS = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+
+// How much Oni wants each square. Corners can never be flipped back, so they
+// are worth the most. The squares next to a corner hand it to the other player.
+const SQUARE_VALUE = [
+  [40, -8, 6, 6, -8, 40],
+  [-8, -14, 1, 1, -14, -8],
+  [6, 1, 2, 2, 1, 6],
+  [6, 1, 2, 2, 1, 6],
+  [-8, -14, 1, 1, -14, -8],
+  [40, -8, 6, 6, -8, 40]
+];
+// A flipped disc counts for a quarter of the square it sits on.
+const FLIPPED_SQUARE_SHARE = 0.25;
+
+function isOnBoard(row, column) {
+  return row >= 0 && row < SIZE && column >= 0 && column < SIZE;
+}
+
+export default function createReversi(toolkit) {
+  const { PLAYER_ONE, PLAYER_TWO, playerName, createElement, createDisc, resultByScore } = toolkit;
+
+  let squares;  // squares[row][column] is EMPTY or the player whose disc is there
+  let lastMove; // the newest disc, so the board can mark it
+
+  function start() {
+    squares = [];
+    for (let row = 0; row < SIZE; row++) squares.push([EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY]);
+    squares[2][2] = PLAYER_TWO;
+    squares[3][3] = PLAYER_TWO;
+    squares[2][3] = PLAYER_ONE;
+    squares[3][2] = PLAYER_ONE;
+    lastMove = null;
+  }
+
+  /* The squares that would flip if the player put a disc here. Empty when the move is not allowed. */
+  function discsFlippedBy(row, column, player) {
+    let flipped = [];
+    if (squares[row][column] !== EMPTY) return flipped;
+
+    for (const [rowStep, columnStep] of DIRECTIONS) {
+      // Walk away from the square over the other player's discs...
+      const line = [];
+      let r = row + rowStep;
+      let c = column + columnStep;
+      while (isOnBoard(r, c) && squares[r][c] !== EMPTY && squares[r][c] !== player) {
+        line.push([r, c]);
+        r += rowStep;
+        c += columnStep;
+      }
+      // ...and they flip only if the walk ends on one of the player's own discs.
+      const endsOnOwnDisc = isOnBoard(r, c) && squares[r][c] === player;
+      if (line.length && endsOnOwnDisc) flipped = flipped.concat(line);
     }
+    return flipped;
+  }
+
+  /* Every move the player may make, each with the squares it would flip. */
+  function allowedMoves(player) {
+    const moves = [];
+    for (let row = 0; row < SIZE; row++) {
+      for (let column = 0; column < SIZE; column++) {
+        const flips = discsFlippedBy(row, column, player);
+        if (flips.length) moves.push({ row, column, flips });
+      }
+    }
+    return moves;
+  }
+
+  function canMove(player) {
+    return allowedMoves(player).length > 0;
+  }
+
+  /* Places the disc and flips the trapped ones. Returns false: the turn always passes on. */
+  function play(move, player) {
+    for (const [row, column] of discsFlippedBy(move.row, move.column, player)) squares[row][column] = player;
+    squares[move.row][move.column] = player;
+    lastMove = move;
+    return false;
+  }
+
+  /* The number of discs the player has on the board. */
+  function score(player) {
+    let discs = 0;
+    for (const row of squares) for (const square of row) if (square === player) discs++;
+    return discs;
+  }
+
+  /* null while someone can still move; then the winner, or 0 for a draw. */
+  function result() {
+    if (canMove(PLAYER_ONE) || canMove(PLAYER_TWO)) return null;
+    const one = score(PLAYER_ONE);
+    const two = score(PLAYER_TWO);
+    if (one === two) return 0;
+    return one > two ? PLAYER_ONE : PLAYER_TWO;
+  }
+
+  /* Oni takes the move worth the most: a good square, and many discs flipped on good squares. */
+  function oniMove() {
+    let bestMove = null;
+    let bestValue = -1e9;
+    for (const move of allowedMoves(PLAYER_TWO)) {
+      let value = SQUARE_VALUE[move.row][move.column] + move.flips.length;
+      for (const [row, column] of move.flips) value += SQUARE_VALUE[row][column] * FLIPPED_SQUARE_SHARE;
+      if (value > bestValue) {
+        bestValue = value;
+        bestMove = move;
+      }
+    }
+    return bestMove;
+  }
+
+  function squareDescription(row, column, isAllowed) {
+    const owner = squares[row][column];
+    const contents = owner ? playerName(owner) : isAllowed ? 'empty, playable' : 'empty';
+    return 'Row ' + (row + 1) + ', column ' + (column + 1) + ', ' + contents;
+  }
+
+  /* Draws one button per square. Squares the player may take are clickable. */
+  function draw(board, visitorCanMove, player, onMove) {
+    const allowed = visitorCanMove ? allowedMoves(player) : [];
+
+    for (let row = 0; row < SIZE; row++) {
+      for (let column = 0; column < SIZE; column++) {
+        const owner = squares[row][column];
+        const isAllowed = allowed.some((move) => move.row === row && move.column === column);
+        const isNewest = Boolean(lastMove) && lastMove.row === row && lastMove.column === column;
+
+        const square = createElement('button', 'cell' + (isAllowed ? ' ok' : '') + (isNewest ? ' last' : ''));
+        square.setAttribute('aria-label', squareDescription(row, column, isAllowed));
+        if (!isAllowed) square.setAttribute('aria-disabled', 'true');
+        // Only the newest disc pops in; the rest are drawn still.
+        if (owner) square.appendChild(createDisc(owner, !isNewest));
+        if (isAllowed) square.addEventListener('click', () => onMove({ row, column }));
+        board.appendChild(square);
+      }
+    }
+  }
+
+  return {
+    id: 'reversi',
+    eyebrow: 'Board game / Reversi 6x6',
+    title: 'Can you beat Oni?',
+    blurb: 'Trap a line of the other colour between two of yours and it flips. Most discs at the end wins. The computer plays as Oni. She likes corners.',
+    unit: 'Discs',
+    hint: 'Dashed circles show where you can play.',
+    start,
+    canMove,
+    play,
+    score,
+    result,
+    endText: resultByScore,
+    oniMove,
+    draw
   };
-  return reversi;
-});
+}
