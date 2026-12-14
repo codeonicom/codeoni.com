@@ -106,6 +106,24 @@ export function postsForHomePage(now) {
   return recent.length ? { paths: recent, newOnes: true } : { paths: posts.slice(0, 1), newOnes: false };
 }
 
+/* The names under which plays of a game and views of a blog post are counted. */
+export function gameCountName(gameId) {
+  return 'game:' + gameId;
+}
+export function postCountName(path) {
+  return 'post:' + path;
+}
+
+/* Every name the site counts: one for each game and one for each blog post. */
+export function countNames() {
+  const names = [];
+  for (const [path, page] of Object.entries(PAGES)) {
+    if (page.game) names.push(gameCountName(page.game));
+    if (page.posted) names.push(postCountName(path));
+  }
+  return names;
+}
+
 /* The menu item to highlight while a page is showing. */
 export function menuItemFor(page) {
   return page.menu || page.view;

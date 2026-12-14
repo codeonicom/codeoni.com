@@ -10,7 +10,8 @@ const READ_TOTALS = 'SELECT kind, n FROM visits';
 // Starts the row at 1, or adds 1 when the row is already there.
 const ADD_ONE_VISIT = 'INSERT INTO visits (kind, n) VALUES (?, 1) ON CONFLICT (kind) DO UPDATE SET n = n + 1';
 
-function visitorKind(request) {
+/* 'bot' for automated visitors, 'human' for everyone else. A guess, based on how the visitor names itself. */
+export function visitorKind(request) {
   const userAgent = request.headers.get('User-Agent') || '';
   return !userAgent || BOT_WORDS.test(userAgent) ? 'bot' : 'human';
 }

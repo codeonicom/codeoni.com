@@ -23,6 +23,10 @@ p{margin:0}
 .chip{font:600 .92rem/1 var(--font-body);padding:11px 16px;border:2px solid var(--text);background:transparent;color:var(--text);border-radius:10px;cursor:pointer}
 .chip:hover{background:var(--surface-2)}
 .chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+/* play and view counts, filled in by counts.js. Nothing shows until there is a number. */
+[data-count]:empty{display:none}
+.views:not(:empty)::before{content:" · "}
+.plays{color:var(--muted)}
 .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 
 /* panel: the one container shape */

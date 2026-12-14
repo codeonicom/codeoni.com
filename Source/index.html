@@ -180,14 +180,14 @@
       <span class="mono eyebrow">Latest / how it works</span>
       <h2>How the visit counter works.</h2>
       <p>The small line in the footer that counts people and bots: a database with two rows, one function on the server and an empty tag in the page.</p>
-      <span class="mono meta"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read</span>
+      <span class="mono meta"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span></span>
       <span class="btn small" style="justify-self:start">Read the post</span>
     </a>
     <div>
       <p class="mono eyebrow">Earlier posts</p>
       <ul class="plist no-pic">
-      <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small><time datetime="2026-12-14">14 December 2026</time> · 3 minute read</small></span></a></li>
-      <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small><time datetime="2026-12-13">13 December 2026</time> · 2 minute read</small></span></a></li>
+      <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small><time datetime="2026-12-14">14 December 2026</time> · 3 minute read<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span></small></span></a></li>
+      <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small><time datetime="2026-12-13">13 December 2026</time> · 2 minute read<span class="views" data-count="post:/blog/hello-i-am-pasan"></span></small></span></a></li>
       </ul>
     </div>
   </div>
@@ -199,7 +199,7 @@
     <a class="back mono" href="/blog">&lt;- Blog</a>
     <p class="mono eyebrow">How it works</p>
     <h1>How the visit counter works.</h1>
-    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read</p>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span></p>
     <div class="article-columns">
       <div class="article-body">
         <p>At the bottom of every page there is a small line such as <code>204 visits · 46 bots</code>. This post explains how it gets there. It is the most technical post on the site so far, but the whole feature is four small pieces, and nothing runs in your browser.</p>
@@ -273,7 +273,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
     <a class="back mono" href="/blog">&lt;- Blog</a>
     <p class="mono eyebrow">Building this site</p>
     <h1>This site costs nothing to host.</h1>
-    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 3 minute read</p>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 3 minute read<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span></p>
     <div class="article-columns">
       <div class="article-body">
         <p>This site runs on Cloudflare, on the free plan. There is no server to rent and no monthly bill. The only thing I pay for is the domain name.</p>
@@ -329,7 +329,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
     <a class="back mono" href="/blog">&lt;- Blog</a>
     <p class="mono eyebrow">Introduction</p>
     <h1>Hello, I am Pasan.</h1>
-    <p class="meta mono"><time datetime="2026-12-13">13 December 2026</time> · 2 minute read</p>
+    <p class="meta mono"><time datetime="2026-12-13">13 December 2026</time> · 2 minute read<span class="views" data-count="post:/blog/hello-i-am-pasan"></span></p>
     <div class="article-columns">
       <div class="article-body">
         <p>Hi! I am Pasan, a software engineer, and this is my website. I am more excited about it than is reasonable for a handful of web pages.</p>
@@ -375,6 +375,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
         <h3>Reversi</h3>
         <p class="muted">Trap a line of the other colour and it flips. Most discs wins.</p>
         <div class="art"><div class="mini-board" data-cols="6" data-pat="........a.....ab...bba.....a........"></div></div>
+        <p class="mono plays" data-count="game:reversi"></p>
         <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
       </a>
       <a class="card panel pop" href="/playground/four-in-a-row">
@@ -382,6 +383,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
         <h3>Four in a row</h3>
         <p class="muted">Drop discs into columns. First to line up four wins.</p>
         <div class="art"><div class="mini-board" data-cols="7" data-pat=".................a......ab....bab...abba.."></div></div>
+        <p class="mono plays" data-count="game:four"></p>
         <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
       </a>
       <a class="card panel pop" href="/playground/dots-and-boxes">
@@ -389,6 +391,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
         <h3>Dots and boxes</h3>
         <p class="muted">Draw one line a turn. Close a box to claim it and go again.</p>
         <div class="art"><div class="mini-board" data-cols="4" data-pat="xx.yx..y...y...."></div></div>
+        <p class="mono plays" data-count="game:dots"></p>
         <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
       </a>
     </div>
@@ -401,6 +404,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
         <p class="mono eyebrow" id="game-eyebrow"></p>
         <h2 id="game-title"></h2>
         <p class="muted" id="game-blurb"></p>
+        <p class="mono plays" id="game-plays" data-count=""></p>
       </div>
       <div class="seg" role="group" aria-label="Opponent">
         <button type="button" id="mode-cpu" aria-pressed="true">Against Oni</button>

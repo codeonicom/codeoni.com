@@ -1,10 +1,11 @@
 // Moves between pages without reloading. Every page is a <section data-view>
 // in index.html; the router shows the one for the current address and hides
 // the rest. The list of pages is in site-pages.js.
-import { PAGES, fullTitle, menuItemFor } from './site-pages.js';
+import { PAGES, fullTitle, menuItemFor, postCountName } from './site-pages.js';
 import { byId, all } from './dom.js';
 import { openGame } from './game-table.js';
 import { drawBrandColours } from './brand-colours.js';
+import { addOneOncePerVisit } from './counts.js';
 
 /* "/about/" and "/about" are the same page. */
 function withoutTrailingSlash(path) {
@@ -40,6 +41,7 @@ function showCurrentPage() {
     byId('game-stage').hidden = !page.game;
   }
   if (page.game) openGame(page.game);
+  if (page.posted) addOneOncePerVisit(postCountName(currentPath())); // a blog post was opened
 }
 
 /* A plain left click on a link to one of this site's pages. */
