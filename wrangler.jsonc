@@ -9,10 +9,10 @@
   },
   "d1_databases": [{ "binding": "DB" }],
   // Which Cloudflare Access account guards the admin pages (see Source/worker/admin-access.js).
-  // While these are empty, the admin pages are closed to everyone.
+  // Neither value is a secret. If they are emptied, the admin pages are closed to everyone.
   "vars": {
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": ""
+    "ACCESS_TEAM_DOMAIN": "orange-dream-dca9.cloudflareaccess.com",
+    "ACCESS_AUD": "a54c84f1653ebeacff6ab982f87e1341f9f072e51d9689da85783a2dedc34286"
   },
   "previews": {}
 }
