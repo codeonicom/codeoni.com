@@ -35,7 +35,6 @@
 @media (prefers-reduced-motion:reduce){.reactions .chip::after,.reactions .chip::before{transition:none}}
 .reactions .tally{font:400 .78rem var(--font-mono);opacity:.75}
 .reactions .tally:empty{display:none}
-.reactions small{color:var(--muted);font-size:.86rem}
 .reactions .problem{color:var(--accent-text);font-weight:600}
 .reactions .problem:empty{display:none}
 .back{display:inline-block;margin-bottom:26px;text-decoration:none;color:var(--muted)}

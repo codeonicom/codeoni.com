@@ -69,8 +69,7 @@ function drawReactions(container, problem) {
   container.replaceChildren(
     createElement('p', 'mono eyebrow', 'What did you think?'),
     buttons,
-    status,
-    createElement('small', '', 'Reacting saves one cookie so your choice is remembered. It is forgotten after 30 days without a visit.')
+    status
   );
 }
 
