@@ -255,6 +255,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
         <p><strong>It does not count clicks inside the site.</strong> Moving from one page to another here does not reload anything, so only the first page of a visit is counted.</p>
         <p><strong>It only counts the real site.</strong> Preview copies and my own machine show the totals without adding to them.</p>
         <p>None of this needs a paid plan. I wrote about that in <a href="/blog/this-site-costs-nothing-to-host">This site costs nothing to host</a>.</p>
+        <div class="reactions" data-reactions="/blog/how-the-visit-counter-works"></div>
       </div>
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
@@ -311,6 +312,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
         <h2>The honest part</h2>
         <p>The allowances are real limits, and code written for Cloudflare does not move to another host without some rework. For a personal site that wants to be fast, safe and cheap, I think that is a very good trade.</p>
         <p>If you have been putting off building your own corner of the internet because of the cost or the upkeep, that excuse is gone. Mine cost me a domain name.</p>
+        <div class="reactions" data-reactions="/blog/this-site-costs-nothing-to-host"></div>
       </div>
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
@@ -348,6 +350,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
         <p>I have already written two of those notes: <a href="/blog/this-site-costs-nothing-to-host">why this site costs nothing to host</a>, and <a href="/blog/how-the-visit-counter-works">how the visit counter in the footer works</a>.</p>
         <p>If something here is useful, or wrong, <a href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">tell me on LinkedIn</a>.</p>
         <p>Thank you for stopping by. Now go and <a href="/playground">try to beat Oni</a>.</p>
+        <div class="reactions" data-reactions="/blog/hello-i-am-pasan"></div>
       </div>
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
@@ -553,8 +556,8 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
     <div class="row" style="margin-bottom:24px">
       <a class="btn" href="/brand">Primary action</a>
       <a class="btn ghost" href="/brand">Secondary</a>
-      <button class="chip" type="button" aria-pressed="true">Filter on</button>
-      <button class="chip" type="button" aria-pressed="false">Filter off</button>
+      <button class="chip" type="button" aria-pressed="true">Reaction, chosen</button>
+      <button class="chip" type="button" aria-pressed="false">Reaction</button>
       <span class="tag fill">Live</span><span class="tag">Concept</span>
     </div>
     <div class="grid">

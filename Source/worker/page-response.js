@@ -6,6 +6,8 @@ import { SITE_ADDRESS, fullTitle, menuItemFor, postsForHomePage } from '../asset
 import { createScriptPass, contentRulesAllowingScripts, withSecurityHeaders } from './security-headers.js';
 import { countVisit, visitTotalsText } from './visit-counter.js';
 import { readCounts } from './counters.js';
+import { myReactions } from './reactions.js';
+import { noteSeen } from './guests.js';
 
 /* Small helpers that describe one change to an HTML tag. */
 const setText = (text) => ({ element(tag) { tag.setInnerContent(text); } });
@@ -27,9 +29,14 @@ export async function pageResponse(request, url, page, env, ctx) {
   const address = SITE_ADDRESS + url.pathname;
   const scriptPass = createScriptPass();
   const visitTotals = await countVisit(request, url, env, ctx);
-  const indexHtml = await env.ASSETS.fetch(new Request(new URL('/', url), request));
+  // Asked for afresh, without the browser's "only if it changed" headers: the
+  // file may be the same as last time, but what is filled in below is not.
+  const indexHtml = await env.ASSETS.fetch(new URL('/', url));
   const homePosts = postsForHomePage(Date.now());
   const counts = await readCounts(env);
+  // Only a visitor with a guest cookie has reactions to look up or a visit to record.
+  const reactionsOfThisVisitor = await myReactions(request, env);
+  await noteSeen(request, env, ctx);
 
   const filledIn = new HTMLRewriter()
     // What search engines and link previews read.
@@ -50,12 +57,18 @@ export async function pageResponse(request, url, page, env, ctx) {
     .on('#home-posts-label', setText(homePosts.newOnes ? 'New this week' : 'Latest post'))
     // Play and view counts travel on the <html> tag. counts.js reads them and shows them.
     .on('html', setAttribute('data-counts', JSON.stringify(counts)))
+    // So do this visitor's own reactions. reactions.js marks them as chosen.
+    .on('html', setAttribute('data-my-reactions', JSON.stringify(reactionsOfThisVisitor)))
     // The footer line. It stays empty, and hidden, when there are no totals.
     .on('#visits', { element(tag) { if (visitTotals) tag.setInnerContent(visitTotalsText(visitTotals)); } })
     .on('script', setAttribute('nonce', scriptPass))
     .transform(indexHtml);
 
-  return withSecurityHeaders(filledIn, {
-    'Content-Security-Policy': contentRulesAllowingScripts(scriptPass)
+  const response = withSecurityHeaders(filledIn, {
+    'Content-Security-Policy': contentRulesAllowingScripts(scriptPass),
+    // Every page is made for one visitor at one moment, so nobody may keep a copy to reuse.
+    'Cache-Control': 'private, no-store'
   });
+  response.headers.delete('ETag'); // the file's fingerprint says nothing about the filled-in page
+  return response;
 }

@@ -23,5 +23,14 @@
 .article-side .plist{margin:0}
 .article-side .more{justify-self:start;color:var(--accent-text);text-decoration:none}
 .article-side .more:hover{text-decoration:underline}
+/* reactions at the end of a post, drawn by reactions.js with the chip button from base.css */
+.reactions{margin-top:44px;padding-top:26px;border-top:2px solid var(--text);display:grid;gap:14px}
+.reactions:empty{display:none}
+.reactions .chip{display:inline-flex;align-items:center;gap:8px}
+.reactions .tally{font:400 .78rem var(--font-mono);opacity:.75}
+.reactions .tally:empty{display:none}
+.reactions small{color:var(--muted);font-size:.86rem}
+.reactions .problem{color:var(--accent-text);font-weight:600}
+.reactions .problem:empty{display:none}
 .back{display:inline-block;margin-bottom:26px;text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--text)}

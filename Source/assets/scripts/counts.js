@@ -29,6 +29,14 @@ function countText(name, total) {
   return number + (total === 1 ? ' view' : ' views');
 }
 
+/* For other scripts that keep totals here, such as reactions.js. */
+export function countFor(name) {
+  return counts[name] || 0;
+}
+export function setCount(name, total) {
+  counts[name] = total;
+}
+
 /* Writes the total into every tag that asks for this name. */
 export function showCount(name) {
   for (const tag of all('[data-count="' + name + '"]')) tag.textContent = countText(name, counts[name]);
