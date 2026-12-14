@@ -15,7 +15,7 @@ Live at [codeoni.com](https://codeoni.com).
 | `Source/assets/games/` | The rules of each game, fetched only when that game is opened |
 | `Source/assets/` | Images, fonts, the symbol and the mascot, as served by the site |
 | `Source/worker.js` | The server script. It redirects old addresses, answers unknown addresses with a 404, and fills in each page on its way out |
-| `Source/worker/` | The parts of the server script: redirects, security headers, the visit counter, play and view counts, guest accounts, reactions, the 404 page and the page response |
+| `Source/worker/` | The parts of the server script: redirects, security headers, the visit counter, play and view counts, guest accounts, reactions, saved links and their admin check, the 404 page and the page response |
 | `Assets/` | Brand kit files and design mockups. Reference only; not served |
 | `wrangler.jsonc` | Cloudflare Workers configuration. It serves the `Source` folder |
 
@@ -56,6 +56,26 @@ The home page shows the posts from the last seven days, or the newest one when n
 A visitor becomes a guest the first time they react to a post. The server sets one cookie, `__Host-guest`, holding a random secret, and stores only a fingerprint of it. A guest not seen for 30 days is deleted along with the record of which reactions were theirs; the totals stay. The details are in `Source/worker/guests.js`, and the tables are listed in `Source/worker/database.js`.
 
 The reactions on offer are listed in `Source/assets/scripts/reaction-kinds.js`.
+
+## Links
+
+Saved links live at `/links`, and each has a short page at `/u/<code>`. Adding `?go` to a short address opens the saved page directly. Addresses are cleaned of tracking parameters before they are saved; the rules are in `Source/worker/clean-address.js`.
+
+Links are added and edited at `/admin/links`, which only the owner can open. The site has no passwords: the admin pages sit behind Cloudflare Access, and `Source/worker/admin-access.js` checks the signed pass Access attaches. Two values in `wrangler.jsonc` say which Access account to trust, `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`. While they are empty the admin pages are closed to everyone.
+
+To open the admin pages on your own computer:
+
+```
+npx wrangler dev --var ADMIN_LOCAL:yes
+```
+
+## Tests
+
+The address cleaner and the admin check have tests. They need nothing installed beyond Node:
+
+```
+node --test tests
+```
 
 ## Design changes
 

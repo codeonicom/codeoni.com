@@ -71,6 +71,11 @@ export const PAGES = {
     title: 'Dots and boxes · Playground',
     description: 'Draw lines, close boxes and claim the board, against Oni or a friend.'
   },
+  '/links': {
+    view: 'links',
+    title: 'Links',
+    description: 'Articles, videos and tools Pasan found worth keeping, with notes on why. Search them or group them by topic, site, type or author.'
+  },
   '/about': {
     view: 'about',
     title: 'About',

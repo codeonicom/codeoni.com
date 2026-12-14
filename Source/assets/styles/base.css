@@ -20,7 +20,7 @@ p{margin:0}
 .btn.ghost{background:transparent;color:var(--text);box-shadow:none}
 .btn.ghost:hover{background:var(--surface-2);transform:none}
 .btn.small{padding:10px 14px;font-size:.92rem;box-shadow:3px 3px 0 var(--text)}
-.chip{font:600 .92rem/1 var(--font-body);padding:11px 16px;border:2px solid var(--text);background:transparent;color:var(--text);border-radius:10px;cursor:pointer}
+.chip{font:600 .92rem/1 var(--font-body);padding:11px 16px;border:2px solid var(--text);background:transparent;color:var(--text);border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
 .chip:hover{background:var(--surface-2)}
 .chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 /* play and view counts, filled in by counts.js. Nothing shows until there is a number. */

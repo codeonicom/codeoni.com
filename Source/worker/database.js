@@ -1,10 +1,11 @@
-// The database tables used by guest accounts and reactions, and a helper that
+// The database tables used by guest accounts, reactions and saved links, and a helper that
 // creates them the first time they are needed.
 //
 //   accounts   one row per visitor who has done something worth remembering.
 //              kind is 'guest' for now; a guest can later become a full account.
 //   reactions  one row per account per blog post: the reaction that account chose.
 //   counters   running totals by name (also used by worker/counters.js).
+//   links      one row per saved link (see worker/links.js).
 //
 // Times are stored as seconds since 1970.
 
@@ -12,7 +13,8 @@ const CREATE_TABLES = [
   "CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, kind TEXT NOT NULL DEFAULT 'guest', created INTEGER NOT NULL, last_seen INTEGER NOT NULL)",
   'CREATE INDEX IF NOT EXISTS accounts_by_last_seen ON accounts (kind, last_seen)',
   'CREATE TABLE IF NOT EXISTS reactions (account TEXT NOT NULL, post TEXT NOT NULL, kind TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (account, post))',
-  'CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, n INTEGER NOT NULL)'
+  'CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, n INTEGER NOT NULL)',
+  "CREATE TABLE IF NOT EXISTS links (code TEXT PRIMARY KEY, url TEXT NOT NULL UNIQUE, title TEXT NOT NULL, site TEXT NOT NULL, author TEXT NOT NULL DEFAULT '', type TEXT NOT NULL, topics TEXT NOT NULL DEFAULT '[]', summary TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '[]', private INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL)"
 ];
 
 export function secondsNow() {

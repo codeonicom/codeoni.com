@@ -1,11 +1,16 @@
 // Moves between pages without reloading. Every page is a <section data-view>
 // in index.html; the router shows the one for the current address and hides
-// the rest. The list of pages is in site-pages.js.
+// the rest. The list of pages is in site-pages.js. A page whose address is
+// not fixed, such as one saved link, is described by the server instead (see
+// page-data.js).
 import { PAGES, fullTitle, menuItemFor, postCountName } from './site-pages.js';
 import { byId, all } from './dom.js';
 import { openGame } from './game-table.js';
 import { drawBrandColours } from './brand-colours.js';
 import { addOneOncePerVisit } from './counts.js';
+import { pageData } from './page-data.js';
+import { showLinksPage } from './links-page.js';
+import { showLinkPage } from './link-page.js';
 
 /* "/about/" and "/about" are the same page. */
 function withoutTrailingSlash(path) {
@@ -16,9 +21,14 @@ function currentPath() {
   return withoutTrailingSlash(location.pathname);
 }
 
+/* The page at an address: one from the list, or the one the server described for this address. */
+function pageAt(path) {
+  return PAGES[path] || (pageData.path === path ? pageData.page : null);
+}
+
 /* Shows the page for the address now in the address bar. */
 function showCurrentPage() {
-  let page = PAGES[currentPath()];
+  let page = pageAt(currentPath());
   if (!page) {
     page = PAGES['/'];
     history.replaceState(null, '', '/');
@@ -42,6 +52,10 @@ function showCurrentPage() {
   }
   if (page.game) openGame(page.game);
   if (page.posted) addOneOncePerVisit(postCountName(currentPath())); // a blog post was opened
+  if (page.view === 'links') showLinksPage();
+  if (page.view === 'link') showLinkPage();
+  // The owner's page is loaded only when it is shown, so visitors never download it.
+  if (page.view === 'admin-links') import('./admin-links.js').then((adminLinks) => adminLinks.showAdminLinks());
 }
 
 /* A plain left click on a link to one of this site's pages. */
@@ -57,8 +71,9 @@ function onLinkClick(event) {
   if (!isClickOnSitePage(event, link)) return;
 
   event.preventDefault();
-  const path = withoutTrailingSlash(link.pathname);
-  if (path !== currentPath()) history.pushState(null, '', path);
+  // The part after "?" is kept: the Links page reads what to show from it.
+  const address = withoutTrailingSlash(link.pathname) + link.search;
+  if (address !== currentPath() + location.search) history.pushState(null, '', address);
   showCurrentPage();
 }
 

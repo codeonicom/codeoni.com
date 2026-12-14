@@ -1,0 +1,393 @@
+// The owner's page for adding and editing saved links, at /admin/links.
+// Only loaded when that page is shown; the server refuses everyone else.
+//
+// Two screens, chosen by the address:
+//   /admin/links              paste an address to add it, and the list of links
+//   /admin/links?edit=<code>  the editor for one link
+//
+// Adding goes: paste -> the server cleans the address and suggests a title ->
+// the editor opens with those filled in -> Save.
+//
+// For a video the editor shows the player beside the notes. "Add note at 12:34"
+// stamps a note with wherever the video is up to, so a time never has to be typed.
+import { byId } from './dom.js';
+import { element } from './page-data.js';
+import { LINK_TYPES, formatTime, parseTime } from './link-kinds.js';
+import { createVideoPlayer } from './video-player.js';
+import { copyButton, videoIdOf } from './link-page.js';
+
+const ADMIN_PAGE = '/admin/links';
+const API = '/api/admin/links';
+
+let hasUnsavedChanges = false;
+window.addEventListener('beforeunload', (event) => {
+  if (hasUnsavedChanges) event.preventDefault(); // the browser asks before leaving
+});
+
+/* Calls the server and returns { ok, status, data }. Never throws. */
+async function callServer(method, path, body) {
+  try {
+    const response = await fetch(path, { method, body: body ? JSON.stringify(body) : undefined });
+    return { ok: response.ok, status: response.status, data: await response.json() };
+  } catch {
+    return { ok: false, status: 0, data: { error: 'The server could not be reached.' } };
+  }
+}
+
+function goTo(address) {
+  history.pushState(null, '', address);
+  showAdminLinks();
+}
+
+/* A labelled form field. The hint is optional. */
+function field(label, input, hint) {
+  const wrapper = element('label', 'field');
+  wrapper.append(element('span', '', label), input);
+  if (hint) wrapper.append(element('small', '', hint));
+  return wrapper;
+}
+
+function textInput(value, placeholder) {
+  const input = element('input', 'input');
+  input.type = 'text';
+  input.value = value || '';
+  if (placeholder) input.placeholder = placeholder;
+  return input;
+}
+
+/* ---------- the first screen: add a link, and the list ---------- */
+
+function addBox(status) {
+  const address = element('input', 'input');
+  address.type = 'url';
+  address.placeholder = 'Paste an address, such as https://…';
+  address.setAttribute('aria-label', 'The address to save');
+  address.required = true;
+
+  const add = element('button', 'btn', 'Add');
+  add.type = 'submit';
+
+  const form = element('form', 'add-box');
+  form.append(address, add);
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    add.disabled = true;
+    status.textContent = 'Cleaning the address and looking up its title…';
+    const reply = await callServer('POST', API + '/preview', { url: address.value });
+    add.disabled = false;
+    if (!reply.ok) {
+      status.textContent = reply.data.error;
+      return;
+    }
+    if (reply.data.existing) {
+      goTo(ADMIN_PAGE + '?edit=' + reply.data.existing + '&was=saved');
+      return;
+    }
+    const draft = {
+      code: null, url: reply.data.url, removed: reply.data.removed,
+      title: reply.data.details.title, author: reply.data.details.author, type: reply.data.details.type,
+      topics: [], summary: '', notes: [], isPrivate: false
+    };
+    showEditor(draft);
+  });
+  setTimeout(() => address.focus(), 0);
+  return form;
+}
+
+function linkRow(link) {
+  const row = element('li', 'panel admin-row');
+  const title = element('a', '', link.title);
+  title.href = ADMIN_PAGE + '?edit=' + link.code;
+  title.addEventListener('click', (event) => {
+    event.preventDefault();
+    goTo(title.getAttribute('href'));
+  });
+  const about = element('span', 'mono muted', link.site + ' · /u/' + link.code);
+  if (link.isPrivate) about.append(' ', element('span', 'tag', 'Private'));
+  const name = element('strong');
+  name.append(title);
+  const text = element('div');
+  text.append(name, about);
+  const view = element('a', 'chip', 'View');
+  view.href = '/u/' + link.code;
+  row.append(text, view);
+  return row;
+}
+
+async function showList() {
+  const root = byId('admin-links');
+  const status = element('p', 'muted');
+  status.setAttribute('role', 'status');
+  const list = element('ul', 'admin-list');
+  list.append(element('li', 'muted', 'Loading…'));
+
+  const head = element('div', 'view-head');
+  head.append(element('p', 'mono eyebrow', 'Owner only'), element('h1', '', 'Manage links.'));
+  const browse = element('a', 'back mono', '<- The public Links page');
+  browse.href = '/links';
+  root.replaceChildren(browse, head, addBox(status), status, element('h2', 'group-title', 'Saved links'), list);
+
+  const reply = await callServer('GET', '/api/links');
+  if (!reply.ok) {
+    list.replaceChildren(element('li', 'muted', reply.data.error || 'The links could not be loaded.'));
+    return;
+  }
+  const rows = reply.data.links.map(linkRow);
+  list.replaceChildren(...(rows.length ? rows : [element('li', 'muted', 'Nothing saved yet. Paste an address above to add the first one.')]));
+}
+
+/* ---------- the editor ---------- */
+
+/* One note: its time (for a video), its text, and a button to remove it. */
+function noteRow(note, { player, onChange, onEnter }) {
+  const row = element('li', 'note-row');
+  if (player) {
+    const time = element('input', 'input time');
+    time.type = 'text';
+    time.value = note.at === null ? '' : formatTime(note.at);
+    time.placeholder = '0:00';
+    time.setAttribute('aria-label', 'Time in the video');
+    time.addEventListener('change', () => {
+      note.at = time.value.trim() ? parseTime(time.value) : null;
+      time.value = note.at === null ? '' : formatTime(note.at);
+      onChange();
+    });
+    const jump = element('button', 'chip icon', '▶');
+    jump.type = 'button';
+    jump.title = 'Play from this time';
+    jump.setAttribute('aria-label', 'Play from this time');
+    jump.addEventListener('click', () => { if (note.at !== null) player.seekTo(note.at); });
+    row.append(time, jump);
+  }
+
+  const text = element('input', 'input');
+  text.type = 'text';
+  text.value = note.text;
+  text.placeholder = 'What happens here, or what you noticed';
+  text.setAttribute('aria-label', 'Note');
+  text.addEventListener('input', () => {
+    note.text = text.value;
+    onChange();
+  });
+  text.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault(); // Enter adds the next note instead of saving the form
+    onEnter();
+  });
+
+  const remove = element('button', 'chip icon', '✕');
+  remove.type = 'button';
+  remove.title = 'Remove this note';
+  remove.setAttribute('aria-label', 'Remove this note');
+  remove.addEventListener('click', () => onChange(note));
+
+  row.append(text, remove);
+  row.focusText = () => text.focus();
+  return row;
+}
+
+/* The notes editor. Returns its element; it changes link.notes in place. */
+function notesEditor(link, player, markChanged) {
+  const list = element('ol', 'note-rows');
+  const add = element('button', 'btn small');
+  add.type = 'button';
+  const setAddLabel = () => { add.textContent = player ? '＋ Add note at ' + formatTime(player.currentTime()) : '＋ Add note'; };
+  setAddLabel();
+  if (player) player.onTimeChange(setAddLabel);
+
+  function draw(focusNote) {
+    const rows = link.notes.map((note) => {
+      const row = noteRow(note, {
+        player,
+        onChange(removed) {
+          markChanged();
+          if (removed) {
+            link.notes = link.notes.filter((other) => other !== removed);
+            draw();
+          }
+        },
+        onEnter: addNote
+      });
+      if (note === focusNote) setTimeout(row.focusText, 0);
+      return row;
+    });
+    list.replaceChildren(...rows);
+    list.hidden = !rows.length;
+  }
+
+  function addNote() {
+    const note = { at: player ? Math.floor(player.currentTime()) : null, text: '' };
+    link.notes.push(note);
+    // Timed notes stay in the order of the video.
+    if (player) link.notes.sort((first, second) => (first.at ?? Infinity) - (second.at ?? Infinity));
+    markChanged();
+    draw(note);
+  }
+  add.addEventListener('click', addNote);
+  draw();
+
+  const hint = player
+    ? 'Play the video, and press the button when something is worth noting. Press Enter in a note to add the next one.'
+    : 'Press Enter in a note to add the next one.';
+  const editor = element('div', 'notes-editor');
+  // The button sits right under the video, above the list, so it never moves away as notes are added.
+  editor.append(element('h2', 'group-title', player ? 'Notes, by time' : 'Notes'), element('p', 'muted', hint), add, list);
+  return editor;
+}
+
+function showEditor(link, message) {
+  const root = byId('admin-links');
+  const isNew = !link.code;
+  const videoId = videoIdOf(link);
+  hasUnsavedChanges = isNew;
+
+  const status = element('p', 'save-status muted', message || '');
+  status.setAttribute('role', 'status');
+  const markChanged = () => {
+    hasUnsavedChanges = true;
+    status.textContent = 'Not saved yet.';
+  };
+
+  const back = element('a', 'back mono', '<- All links');
+  back.href = ADMIN_PAGE;
+  back.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (hasUnsavedChanges && !confirm('Leave without saving your changes?')) return;
+    hasUnsavedChanges = false;
+    goTo(ADMIN_PAGE);
+  });
+
+  // The address, as it will be saved, and what cleaning took out of it.
+  const address = element('a', '', link.url);
+  address.href = link.url;
+  address.target = '_blank';
+  address.rel = 'noopener';
+  const addressLine = element('p', 'saved-address');
+  addressLine.append(address);
+  const removed = link.removed && link.removed.length
+    ? element('p', 'muted', 'Cleaned: removed ' + link.removed.join(', ') + '.')
+    : null;
+
+  // The fields.
+  const title = textInput(link.title, 'The title');
+  title.required = true;
+  const author = textInput(link.author, videoId ? 'The channel' : 'Who wrote or made it');
+  const type = element('select', 'input');
+  for (const entry of LINK_TYPES) {
+    const option = element('option', '', entry.label);
+    option.value = entry.type;
+    option.selected = entry.type === link.type;
+    type.append(option);
+  }
+  const topics = textInput(link.topics.join(', '), 'caching, performance');
+  const summary = element('textarea', 'input');
+  summary.value = link.summary;
+  summary.placeholder = 'Why it is worth someone’s time. A blank line starts a new paragraph.';
+  const isPrivate = element('input');
+  isPrivate.type = 'checkbox';
+  isPrivate.checked = link.isPrivate;
+  const privateLine = element('label', 'check');
+  privateLine.append(isPrivate, element('span', '', 'Private: only I can see it'));
+  for (const input of [title, author, type, topics, summary, isPrivate]) input.addEventListener('input', markChanged);
+
+  // The video and its notes.
+  let player = null;
+  const media = element('div', 'editor-media');
+  if (videoId) {
+    const screen = element('div', 'player');
+    player = createVideoPlayer(screen, videoId, { title: link.title });
+    media.append(screen);
+  }
+  media.append(notesEditor(link, player, markChanged));
+
+  const save = element('button', 'btn', isNew ? 'Save link' : 'Save changes');
+  save.type = 'submit';
+  const actions = element('div', 'row editor-actions');
+  actions.append(save, status);
+
+  const details = element('div', 'editor-fields');
+  details.append(
+    field('Title', title),
+    field(videoId ? 'Channel' : 'Author', author),
+    field('Type', type),
+    field('Topics', topics, 'Separate them with commas.'),
+    field('What I like about it', summary),
+    privateLine
+  );
+
+  const form = element('form', 'editor' + (videoId ? ' with-video' : ''));
+  // A video's player and notes come first, since that is where the time is spent. Otherwise the fields do.
+  form.append(...(videoId ? [media, details] : [details, media]), actions);
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    save.disabled = true;
+    status.textContent = 'Saving…';
+    const fields = {
+      url: link.url, title: title.value, author: author.value, type: type.value,
+      topics: topics.value.split(','), summary: summary.value, notes: link.notes, isPrivate: isPrivate.checked
+    };
+    const reply = link.code ? await callServer('PUT', API + '/' + link.code, fields) : await callServer('POST', API, fields);
+    save.disabled = false;
+    if (!reply.ok) {
+      status.textContent = reply.data.error || 'It could not be saved.';
+      return;
+    }
+    hasUnsavedChanges = false;
+    if (link.code) {
+      // Stay exactly where we are, so a playing video is not interrupted.
+      topics.value = reply.data.link.topics.join(', ');
+      status.textContent = 'Saved.';
+      return;
+    }
+    // A new link now has its code: show it under its own address, with its short link.
+    history.replaceState(null, '', ADMIN_PAGE + '?edit=' + reply.data.link.code);
+    showEditor(reply.data.link, 'Saved.');
+  });
+
+  const head = element('div', 'view-head');
+  head.append(element('p', 'mono eyebrow', isNew ? 'New link' : 'Edit link'), element('h1', '', isNew ? 'Add a link.' : 'Edit link.'));
+  const parts = [back, head, addressLine];
+  if (removed) parts.push(removed);
+
+  if (!isNew) {
+    // Sharing and removing only make sense once the link exists.
+    const shortAddress = location.origin + '/u/' + link.code;
+    const view = element('a', 'chip', 'View its page');
+    view.href = '/u/' + link.code;
+    const remove = element('button', 'chip danger', 'Delete');
+    remove.type = 'button';
+    remove.addEventListener('click', async () => {
+      if (!confirm('Delete "' + link.title + '" and its notes? This cannot be undone.')) return;
+      const reply = await callServer('DELETE', API + '/' + link.code);
+      if (!reply.ok) {
+        status.textContent = reply.data.error || 'It could not be deleted.';
+        return;
+      }
+      hasUnsavedChanges = false;
+      goTo(ADMIN_PAGE);
+    });
+    const share = element('div', 'row');
+    share.append(element('span', 'mono muted', shortAddress.replace(/^https?:\/\//, '')), copyButton('Copy short link', shortAddress), view, remove);
+    parts.push(share);
+  }
+  parts.push(form);
+  root.replaceChildren(...parts);
+  if (isNew) setTimeout(() => (title.value ? summary : title).focus(), 0);
+}
+
+/* Shows the screen the address asks for. */
+export async function showAdminLinks() {
+  const query = new URLSearchParams(location.search);
+  const code = query.get('edit');
+  if (!code) {
+    await showList();
+    return;
+  }
+  const reply = await callServer('GET', '/api/links');
+  const link = reply.ok ? reply.data.links.find((candidate) => candidate.code === code) : null;
+  if (!link) {
+    await showList();
+    return;
+  }
+  showEditor(link, query.get('was') === 'saved' ? 'This address was already saved. Here it is.' : '');
+}

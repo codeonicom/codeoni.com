@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/styles/projects.css">
 <link rel="stylesheet" href="/assets/styles/blog.css">
 <link rel="stylesheet" href="/assets/styles/playground.css">
+<link rel="stylesheet" href="/assets/styles/links.css">
 <link rel="stylesheet" href="/assets/styles/about.css">
 <link rel="stylesheet" href="/assets/styles/brand.css">
 <link rel="stylesheet" href="/assets/styles/phone.css">
@@ -48,6 +49,7 @@
       <a href="/projects" data-nav="projects">Projects</a>
       <a href="/blog" data-nav="blog">Blog</a>
       <a href="/playground" data-nav="playground">Playground</a>
+      <a href="/links" data-nav="links">Links</a>
       <a href="/about" data-nav="about">About</a>
       <a href="/brand" data-nav="brand">Brand</a>
     </nav>
@@ -426,10 +428,30 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
   </div>
 </section>
 
+<!-- LINKS: drawn by links-page.js -->
+<section class="view wrap" data-view="links" hidden>
+  <div class="view-head">
+    <p class="mono eyebrow">04 / Links</p>
+    <h1>Worth keeping.</h1>
+    <p class="lede">Articles, videos and tools I found worth my time, with notes on why.</p>
+  </div>
+  <div id="links-browser"></div>
+</section>
+
+<!-- ONE LINK: drawn by link-page.js -->
+<section class="view wrap" data-view="link" hidden>
+  <article class="link-page" id="link-page"></article>
+</section>
+
+<!-- MANAGE LINKS, for the owner only: drawn by admin-links.js -->
+<section class="view wrap" data-view="admin-links" hidden>
+  <div id="admin-links"></div>
+</section>
+
 <!-- ABOUT -->
 <section class="view wrap" data-view="about" hidden>
   <div class="view-head">
-    <p class="mono eyebrow">04 / About</p>
+    <p class="mono eyebrow">05 / About</p>
     <h1>Hello, I am Pasan.</h1>
     <p class="lede">Software Engineer · Builder · Curious Human</p>
   </div>
@@ -471,7 +493,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
 <!-- BRAND -->
 <section class="view wrap" data-view="brand" hidden>
   <div class="view-head">
-    <p class="mono eyebrow">05 / The system</p>
+    <p class="mono eyebrow">06 / The system</p>
     <h1>Brand.</h1>
     <p class="lede">The design specification for this site, kept up to date as the site changes. Every sample on this page is the live component, so it changes with the theme switch in the header.</p>
   </div>
@@ -559,6 +581,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
       <button class="chip" type="button" aria-pressed="true">Reaction, chosen</button>
       <button class="chip" type="button" aria-pressed="false">Reaction</button>
       <span class="reactions"><button class="chip" type="button" aria-pressed="false" aria-label="Icon reaction with a tooltip" data-tip="Tooltip"><span aria-hidden="true">👍</span><span class="tally">3</span></button></span>
+      <input class="input" type="text" placeholder="Text field" aria-label="Sample text field" style="max-width:220px">
       <span class="tag fill">Live</span><span class="tag">Concept</span>
     </div>
     <div class="grid">
@@ -574,8 +597,9 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
       <div class="panel"><span class="mono eyebrow">01</span><strong>Projects</strong></div>
       <div class="panel"><span class="mono eyebrow">02</span><strong>Blog</strong></div>
       <div class="panel"><span class="mono eyebrow">03</span><strong>Playground</strong></div>
-      <div class="panel"><span class="mono eyebrow">04</span><strong>About</strong></div>
-      <div class="panel"><span class="mono eyebrow">05</span><strong>Brand</strong></div>
+      <div class="panel"><span class="mono eyebrow">04</span><strong>Links</strong></div>
+      <div class="panel"><span class="mono eyebrow">05</span><strong>About</strong></div>
+      <div class="panel"><span class="mono eyebrow">06</span><strong>Brand</strong></div>
     </div>
   </div>
 </section>
@@ -595,10 +619,12 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
   <a href="/projects" data-nav="projects">Projects</a>
   <a href="/blog" data-nav="blog">Blog</a>
   <a href="/playground" data-nav="playground">Playground</a>
+  <a href="/links" data-nav="links">Links</a>
   <a href="/about" data-nav="about">About</a>
   <a href="/brand" data-nav="brand">Brand</a>
 </nav>
 
+<script type="application/json" id="page-data">{}</script>
 <script type="module" src="/assets/scripts/main.js"></script>
 </body>
 </html>

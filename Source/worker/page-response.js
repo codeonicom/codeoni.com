@@ -2,6 +2,10 @@
 // filled in on its way out: the title and description for this address, the
 // right section showing, the visit totals, the play and view counts, and a
 // pass on each script tag.
+//
+// A page whose address is not fixed (see link-pages.js) passes "extras":
+//   pageData        what the page's scripts need to draw it, sent in the "page-data" tag
+//   hideFromSearch  asks search engines not to list the page
 import { SITE_ADDRESS, fullTitle, menuItemFor, postsForHomePage } from '../assets/scripts/site-pages.js';
 import { createScriptPass, contentRulesAllowingScripts, withSecurityHeaders } from './security-headers.js';
 import { countVisit, visitTotalsText } from './visit-counter.js';
@@ -24,7 +28,12 @@ const markCurrentIf = (isCurrent) => ({
   }
 });
 
-export async function pageResponse(request, url, page, env, ctx) {
+/* JSON that is safe to place inside a <script> tag: no "<" that could end the tag early. */
+function jsonForScriptTag(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
+export async function pageResponse(request, url, page, env, ctx, extras = {}) {
   const title = fullTitle(page);
   const address = SITE_ADDRESS + url.pathname;
   const scriptPass = createScriptPass();
@@ -59,6 +68,7 @@ export async function pageResponse(request, url, page, env, ctx) {
     .on('html', setAttribute('data-counts', JSON.stringify(counts)))
     // So do this visitor's own reactions. reactions.js marks them as chosen.
     .on('html', setAttribute('data-my-reactions', JSON.stringify(reactionsOfThisVisitor)))
+    .on('#page-data', { element(tag) { tag.setInnerContent(jsonForScriptTag(extras.pageData || {}), { html: true }); } })
     // The footer line. It stays empty, and hidden, when there are no totals.
     .on('#visits', { element(tag) { if (visitTotals) tag.setInnerContent(visitTotalsText(visitTotals)); } })
     .on('script', setAttribute('nonce', scriptPass))
@@ -67,7 +77,8 @@ export async function pageResponse(request, url, page, env, ctx) {
   const response = withSecurityHeaders(filledIn, {
     'Content-Security-Policy': contentRulesAllowingScripts(scriptPass),
     // Every page is made for one visitor at one moment, so nobody may keep a copy to reuse.
-    'Cache-Control': 'private, no-store'
+    'Cache-Control': 'private, no-store',
+    ...(extras.hideFromSearch ? { 'X-Robots-Tag': 'noindex' } : {})
   });
   response.headers.delete('ETag'); // the file's fingerprint says nothing about the filled-in page
   return response;
