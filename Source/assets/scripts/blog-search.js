@@ -117,9 +117,9 @@ export function startPostTags() {
     if (!meta || !post.tags.length) continue;
     const tags = element('span', 'post-tags');
     for (const tag of post.tags) {
-      const link = element('a', 'tag', tag);
+      const link = element('a', 'tag', topicName(tag));
       link.href = addressFor({ tag });
-      link.setAttribute('aria-label', 'Posts tagged ' + tag);
+      link.setAttribute('aria-label', 'Posts about ' + topicName(tag));
       tags.append(link);
     }
     meta.append(tags);
