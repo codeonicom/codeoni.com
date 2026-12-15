@@ -9,7 +9,7 @@ import { startReactions } from './reactions.js';
 import { startPostTags } from './blog-search.js';
 import { startPageRouter } from './page-router.js';
 
-startThemeControls(drawBrandColours); // the brand page shows the colours in use, so it redraws when they change
+startThemeControls(drawBrandColours); // the specification shows the colours in use, so it redraws when they change
 startGameTable();
 drawMiniBoards();
 startCopyColoursButton();

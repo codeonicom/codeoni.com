@@ -45,7 +45,7 @@ function showCurrentPage() {
   document.title = fullTitle(page);
   window.scrollTo(0, 0);
 
-  if (page.view === 'brand') drawBrandColours();
+  if (page.view === 'project-codeoni') drawBrandColours();
   if (page.view === 'playground') {
     // The playground shows either the list of games or one game.
     byId('game-hub').hidden = Boolean(page.game);

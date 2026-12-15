@@ -1,4 +1,4 @@
-/* Large screens. The page gets wider and everything on it a little bigger, so a wide monitor is not mostly empty margin. Sizes across the site are set relative to the root text size, so raising it here scales the whole design together. The brand page lists these steps under "Layout". */
+/* Large screens. The page gets wider and everything on it a little bigger, so a wide monitor is not mostly empty margin. Sizes across the site are set relative to the root text size, so raising it here scales the whole design together. The specification on the codeoni.com project page lists these steps under "Layout". */
 
 /* wide: from 2000 pixels */
 @media (min-width:2000px){

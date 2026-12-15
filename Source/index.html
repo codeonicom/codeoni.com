@@ -51,7 +51,6 @@
       <a href="/playground" data-nav="playground">Playground</a>
       <a href="/links" data-nav="links">Links</a>
       <a href="/about" data-nav="about">About</a>
-      <a href="/brand" data-nav="brand">Brand</a>
     </nav>
     <div class="theme-menu" id="theme-menu">
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between dark and light theme" aria-describedby="theme-pop">
@@ -115,8 +114,9 @@
       <p class="muted">Side projects and experiments, each with somewhere to try it.</p>
       <ul class="plist">
         <li><a href="/playground"><span class="pic"><span class="mini-board" data-cols="6" data-pat="........a.....ab...bba.....a........"></span></span><span><strong>Board games</strong><small>Three games · Playable</small></span></a></li>
-        <li><a href="/brand"><span class="pic"><svg aria-hidden="true"><use href="#mark"/></svg></span><span><strong>codeoni.com</strong><small>This site and its brand · Live</small></span></a></li>
+        <li><a href="/projects/codeoni"><span class="pic"><svg aria-hidden="true"><use href="#mark"/></svg></span><span><strong>codeoni.com</strong><small>This site and its brand · Live</small></span></a></li>
         <li><a href="/links"><span class="pic"><span class="mono" aria-hidden="true" style="color:var(--accent);font-weight:700">/u</span></span><span><strong>Links</strong><small>Saved links with notes · Live</small></span></a></li>
+        <li><a href="/projects/dink"><span class="pic"><span class="mono" aria-hidden="true" style="color:var(--accent);font-weight:700">7·4·2</span></span><span><strong>Dink</strong><small>Pickleball scorekeeper · Live</small></span></a></li>
       </ul>
       <a class="more mono" href="/projects">All projects -&gt;</a>
     </article>
@@ -163,7 +163,7 @@
       <div class="art"><div class="mini-board" data-cols="6" data-pat="........a.....ab...bba.....a........"></div></div>
       <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
     </a>
-    <a class="card panel" href="/brand">
+    <a class="card panel" href="/projects/codeoni">
       <span class="mono eyebrow">Personal / design</span>
       <h3>codeoni.com</h3>
       <p class="muted">This site and the brand behind it.</p>
@@ -177,8 +177,211 @@
       <div class="art"><span>codeoni.com/u/<strong style="color:var(--accent)">k3f9xa</strong></span></div>
       <div class="foot"><span class="tag fill">Live</span><span class="mono">Browse -&gt;</span></div>
     </a>
+    <a class="card panel" href="/projects/dink">
+      <span class="mono eyebrow">Personal / tool</span>
+      <h3>Dink</h3>
+      <p class="muted">A pickleball scorekeeper for your phone.</p>
+      <div class="art"><div class="mini-score" aria-hidden="true"><b>7</b><b>4</b><i>2</i></div></div>
+      <div class="foot"><span class="tag fill">Live</span><span class="mono">Read more -&gt;</span></div>
+    </a>
   </div>
   <p class="note">Build in public. Learn in public.</p>
+</section>
+
+<!-- PROJECT PAGES: one section per project, at /projects/its-name. To add one, see the README. -->
+<section class="view wrap" data-view="project-dink" hidden>
+  <div class="view-head project-head">
+    <p class="mono eyebrow"><a href="/projects">01 / Projects</a> / Dink</p>
+    <div class="project-title">
+      <h1>Dink.</h1>
+      <div class="row">
+        <a class="btn" href="https://dink.codeoni.com" target="_blank" rel="noopener">Open Dink -&gt;</a>
+        <a class="btn ghost" href="https://github.com/codeonicom/dink" target="_blank" rel="noopener">Source -&gt;</a>
+      </div>
+    </div>
+    <p class="lede">A pickleball scorekeeper for your phone.</p>
+  </div>
+  <div class="project">
+    <section class="card panel">
+      <h2>What it does</h2>
+      <p>Dink keeps the score for singles and doubles. It tracks who is serving and from which side, handles side-outs and the 0-0-2 start in doubles, and knows a game has to be won by two. Any point can be undone.</p>
+      <p>The scoreboard is drawn as a court and moves as the score changes. There are five court styles: Court, Neon, Glass, Split and Paper. Each one changes the look of the whole app. A "How to play" guide inside the app explains the rules.</p>
+      <p>Match history and the player list are saved in your browser. There is no account and no server. On a phone it fills the screen. On a desktop it is a centred card with a rail at the side.</p>
+    </section>
+    <section class="card panel">
+      <h2>Why I built it</h2>
+      <p>I play pickleball, and in doubles the hard part of keeping score is the serve: who has it, from which side, and what the third number is. I wanted a scorekeeper that gets the serving rules right, so I built one.</p>
+    </section>
+    <section class="card panel">
+      <h2>How it is built</h2>
+      <p>React 19, TypeScript, Vite, Tailwind v4 and Zustand. The scoring rules are a pure function with unit tests, kept apart from the screens. It started as a single HTML file and was rebuilt.</p>
+      <p>Dink lives in its own repository, with its own look and its own versions. This page only describes it.</p>
+    </section>
+    <section class="card panel">
+      <h2>Versions</h2>
+      <p class="muted">No posts about its versions yet.</p>
+    </section>
+  </div>
+</section>
+
+<section class="view wrap" data-view="project-codeoni" hidden>
+  <div class="view-head project-head">
+    <p class="mono eyebrow"><a href="/projects">01 / Projects</a> / codeoni.com</p>
+    <div class="project-title">
+      <h1>codeoni.com</h1>
+    </div>
+    <p class="lede">This site: a home for my projects, my notes and a few small games.</p>
+  </div>
+  <div class="project">
+    <section class="card panel">
+      <h2>What it is</h2>
+      <p>CodeOni is my personal site. It is three things in one place: somewhere to share what I know, a playground for games and experiments, and a home for my projects and tools.</p>
+      <p>Today that means a <a href="/blog">blog</a>, three board games in the <a href="/playground">playground</a>, a page of <a href="/links">links</a> worth keeping, and a page for each project. Further down, this page holds the design specification the site is built to.</p>
+    </section>
+    <section class="card panel">
+      <h2>Why I built it</h2>
+      <p>I like building things, and I like understanding how things work. Most of what I build and learn never left my laptop or my head. Projects, small tools and experiments tend to disappear when they have no address. Now they have one.</p>
+      <p>The name is two halves. Code is my craft. Oni is the nickname of my daughter, Oneli, and I am building this site with her in mind.</p>
+    </section>
+    <section class="card panel">
+      <h2>How it is built</h2>
+      <p>There is no framework and no build step. The files I write are the files that get served. Every page is one section of a single HTML file, with one style file per page and one script file per feature.</p>
+      <p>It runs on Cloudflare Workers, on the free plan. A small server script fills in each page on its way out, and a database keeps the visit counter, the play and view counts, guest accounts, reactions and saved links. A merged change is live about a minute later.</p>
+    </section>
+    <section class="card panel">
+      <h2>Versions</h2>
+      <p class="muted">Posts about building this site, newest first.</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
+        <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
+        <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
+        <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+        <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="sec">
+    <div class="mono eyebrow" style="margin-bottom:10px">The system</div>
+    <h2>Specification</h2>
+    <p>The design specification for this site, kept up to date as the site changes. Every sample on this page is the live component, so it changes with the theme switch in the header.</p>
+  </div>
+
+  <div class="sec" style="margin-top:0">
+    <h2>Mark and wordmark</h2>
+    <p>The symbol is a brush circle with two horns, around a pair of code brackets: Oni and code in one shape. The ink follows the surface; the brackets take the accent, except on the accent, where they turn white. The coloured letters in the wordmark are Oni, my daughter's nickname, so they always stand apart from the rest of the word. In running text the name is written CodeOni; the wordmark stays lowercase.</p>
+    <div class="tiles">
+      <div class="tile t-ink"><span class="mono">On ink / primary</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
+      <div class="tile t-paper"><span class="mono">On paper</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
+      <div class="tile t-orange"><span class="mono">On accent</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Size</h2>
+    <p>The brush circle holds down to 48 px. Below that the stroke thins out, so small sizes switch to the rounded tile: just the horns and the brackets. The favicon in this tab is the tile.</p>
+    <div class="ladder panel">
+      <figure><svg width="132" height="132" aria-hidden="true"><use href="#mark"/></svg><figcaption>132 px</figcaption></figure>
+      <figure><svg width="96" height="96" aria-hidden="true"><use href="#mark"/></svg><figcaption>96 px</figcaption></figure>
+      <figure><svg width="48" height="48" aria-hidden="true"><use href="#mark"/></svg><figcaption>48 px<br>smallest circle</figcaption></figure>
+      <span class="rule" aria-hidden="true"></span>
+      <figure><svg width="48" height="48" aria-hidden="true"><use href="#glyph"/></svg><figcaption>48 px<br>app icon</figcaption></figure>
+      <figure><svg width="32" height="32" aria-hidden="true"><use href="#glyph"/></svg><figcaption>32 px</figcaption></figure>
+      <figure><svg width="16" height="16" aria-hidden="true"><use href="#glyph"/></svg><figcaption>16 px<br>favicon</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Mascot</h2>
+    <p>The mascot is a small oni peeking over a laptop. She is for friendly moments: the About page, stickers and cards. She is a picture, not the logo, so she always sits on her own dark tile and never shrinks below 120 px.</p>
+    <div class="panel" style="max-width:340px;padding:14px"><img class="mascot" src="/assets/mascot.webp" width="425" height="365" alt="The CodeOni mascot: a small oni girl peeking over a laptop that shows the codeoni.com wordmark" loading="lazy"></div>
+  </div>
+
+  <div class="sec">
+    <h2>Colour</h2>
+    <p>Ink, paper and one accent, with the working tones around them. The accent comes in three schemes: Ember, the original orange, plus Sakura and Twilight. Switch from the menu under the theme button in the header. Ratios below are measured from this page in the current theme; 4.5:1 is the pass mark for body text.</p>
+    <div class="swatches" id="swatches"></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Pairing</th><th>Sample</th><th>Contrast</th><th>Body text</th></tr></thead>
+        <tbody id="contrast"></tbody>
+      </table>
+    </div>
+    <div class="row" style="margin-top:22px">
+      <button class="btn small" type="button" id="copy-tokens">Copy tokens as CSS</button>
+      <span class="muted" id="copy-status" role="status"></span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Type</h2>
+    <p>Three voices: a display face with some bite, a quiet body face, and a mono for labels and anything that is code.</p>
+    <div class="types">
+      <div><span class="mono muted">Display<br>Bricolage Grotesque 800</span><span class="sp-d">Code. Build. Play. Create.</span></div>
+      <div><span class="mono muted">Body<br>Instrument Sans 400</span><span class="sp-b">I build things, chase ideas and help developers grow.</span></div>
+      <div><span class="mono muted">Label<br>JetBrains Mono 600</span><span class="mono eyebrow">01 / Projects</span></div>
+      <div><span class="mono muted">Code<br>JetBrains Mono 400</span><span class="sp-m">const codeoni = 'code' + 'oni'; // my craft + my daughter</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Layout</h2>
+    <p>One centred column that widens in steps. On large screens the text grows with the page, so the proportions stay the same.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Screen</th><th>Window width</th><th>Page width</th><th>Body text</th><th>What changes</th></tr></thead>
+        <tbody>
+          <tr><td>Phone</td><td class="num">up to 860</td><td>Full width</td><td class="num">17</td><td>One column, menu as a bar at the bottom</td></tr>
+          <tr><td>Desktop</td><td class="num">861 to 1999</td><td class="num">1180</td><td class="num">17</td><td>Menu in the header; home banner from 1024</td></tr>
+          <tr><td>Wide</td><td class="num">2000 to 2999</td><td class="num">1560</td><td class="num">19</td><td>Everything scales up by an eighth</td></tr>
+          <tr><td>Ultra-wide</td><td class="num">3000 and up</td><td class="num">1880</td><td class="num">21</td><td>Everything scales up by a quarter</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Sizes are in CSS pixels. A blog post keeps its text to about 80 characters a line and puts other posts beside it.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Project page</h2>
+    <p>Every project has a page at /projects/its-name, and Projects stays marked in the menu. The label above the name links back to Projects. Beside the name sit the ways out: a primary button that opens the project and a secondary one for its source, each only when there is somewhere to go. Under the heading, four panels in a fixed order, two to a row on a desktop and one to a row on a phone. Versions lists the blog posts about the project's larger rounds of work, or says in one line that there are none. A project keeps its own look in its own place; its page here is drawn in this site's look.</p>
+    <div class="project">
+      <div class="card panel"><span class="mono eyebrow">Panel 1</span><h3>What it does</h3><p class="muted">What the project is, in plain words.</p></div>
+      <div class="card panel"><span class="mono eyebrow">Panel 2</span><h3>Why I built it</h3><p class="muted">A few sentences, in the first person.</p></div>
+      <div class="card panel"><span class="mono eyebrow">Panel 3</span><h3>How it is built</h3><p class="muted">The tools it is made with, and where it lives.</p></div>
+      <div class="card panel"><span class="mono eyebrow">Panel 4</span><h3>Versions</h3><p class="muted">Links to blog posts, newest first.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Parts</h2>
+    <p>One container shape: an ink border, soft corners, and a hard accent offset for the single thing on a page that matters most.</p>
+    <div class="row" style="margin-bottom:24px">
+      <a class="btn" href="/projects/codeoni">Primary action</a>
+      <a class="btn ghost" href="/projects/codeoni">Secondary</a>
+      <button class="chip" type="button" aria-pressed="true">Reaction, chosen</button>
+      <button class="chip" type="button" aria-pressed="false">Reaction</button>
+      <span class="reactions"><button class="chip" type="button" aria-pressed="false" aria-label="Icon reaction with a tooltip" data-tip="Tooltip"><span aria-hidden="true">👍</span><span class="tally">3</span></button></span>
+      <input class="input" type="text" placeholder="Text field" aria-label="Sample text field" style="max-width:220px">
+      <a class="tag" href="/blog">Tag link</a>
+      <span class="tag fill">Live</span><span class="tag">Concept</span>
+    </div>
+    <div class="grid">
+      <div class="card panel"><span class="mono eyebrow">Panel</span><h3>Standard</h3><p class="muted">Cards, lists and anything that repeats.</p></div>
+      <div class="card panel pop"><span class="mono eyebrow">Panel / pop</span><h3>Featured</h3><p class="muted">One per page. The offset is the emphasis.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Names</h2>
+    <p>Each section has one plain name, used in the navigation and as its label.</p>
+    <div class="names">
+      <div class="panel"><span class="mono eyebrow">01</span><strong>Projects</strong></div>
+      <div class="panel"><span class="mono eyebrow">02</span><strong>Blog</strong></div>
+      <div class="panel"><span class="mono eyebrow">03</span><strong>Playground</strong></div>
+      <div class="panel"><span class="mono eyebrow">04</span><strong>Links</strong></div>
+      <div class="panel"><span class="mono eyebrow">05</span><strong>About</strong></div>
+    </div>
+  </div>
 </section>
 
 <!-- BLOG -->
@@ -719,123 +922,8 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
       <div class="row">
         <a class="btn" href="/projects">Explore projects</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">Connect on LinkedIn</a>
-        <a class="btn ghost" href="/brand">See the brand system</a>
+        <a class="btn ghost" href="/projects/codeoni">See the brand system</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- BRAND -->
-<section class="view wrap" data-view="brand" hidden>
-  <div class="view-head">
-    <p class="mono eyebrow">06 / The system</p>
-    <h1>Brand.</h1>
-    <p class="lede">The design specification for this site, kept up to date as the site changes. Every sample on this page is the live component, so it changes with the theme switch in the header.</p>
-  </div>
-
-  <div class="sec" style="margin-top:0">
-    <h2>Mark and wordmark</h2>
-    <p>The symbol is a brush circle with two horns, around a pair of code brackets: Oni and code in one shape. The ink follows the surface; the brackets take the accent, except on the accent, where they turn white. The coloured letters in the wordmark are Oni, my daughter's nickname, so they always stand apart from the rest of the word. In running text the name is written CodeOni; the wordmark stays lowercase.</p>
-    <div class="tiles">
-      <div class="tile t-ink"><span class="mono">On ink / primary</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
-      <div class="tile t-paper"><span class="mono">On paper</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
-      <div class="tile t-orange"><span class="mono">On accent</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>Size</h2>
-    <p>The brush circle holds down to 48 px. Below that the stroke thins out, so small sizes switch to the rounded tile: just the horns and the brackets. The favicon in this tab is the tile.</p>
-    <div class="ladder panel">
-      <figure><svg width="132" height="132" aria-hidden="true"><use href="#mark"/></svg><figcaption>132 px</figcaption></figure>
-      <figure><svg width="96" height="96" aria-hidden="true"><use href="#mark"/></svg><figcaption>96 px</figcaption></figure>
-      <figure><svg width="48" height="48" aria-hidden="true"><use href="#mark"/></svg><figcaption>48 px<br>smallest circle</figcaption></figure>
-      <span class="rule" aria-hidden="true"></span>
-      <figure><svg width="48" height="48" aria-hidden="true"><use href="#glyph"/></svg><figcaption>48 px<br>app icon</figcaption></figure>
-      <figure><svg width="32" height="32" aria-hidden="true"><use href="#glyph"/></svg><figcaption>32 px</figcaption></figure>
-      <figure><svg width="16" height="16" aria-hidden="true"><use href="#glyph"/></svg><figcaption>16 px<br>favicon</figcaption></figure>
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>Mascot</h2>
-    <p>The mascot is a small oni peeking over a laptop. She is for friendly moments: the About page, stickers and cards. She is a picture, not the logo, so she always sits on her own dark tile and never shrinks below 120 px.</p>
-    <div class="panel" style="max-width:340px;padding:14px"><img class="mascot" src="/assets/mascot.webp" width="425" height="365" alt="The CodeOni mascot: a small oni girl peeking over a laptop that shows the codeoni.com wordmark" loading="lazy"></div>
-  </div>
-
-  <div class="sec">
-    <h2>Colour</h2>
-    <p>Ink, paper and one accent, with the working tones around them. The accent comes in three schemes: Ember, the original orange, plus Sakura and Twilight. Switch from the menu under the theme button in the header. Ratios below are measured from this page in the current theme; 4.5:1 is the pass mark for body text.</p>
-    <div class="swatches" id="swatches"></div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Pairing</th><th>Sample</th><th>Contrast</th><th>Body text</th></tr></thead>
-        <tbody id="contrast"></tbody>
-      </table>
-    </div>
-    <div class="row" style="margin-top:22px">
-      <button class="btn small" type="button" id="copy-tokens">Copy tokens as CSS</button>
-      <span class="muted" id="copy-status" role="status"></span>
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>Type</h2>
-    <p>Three voices: a display face with some bite, a quiet body face, and a mono for labels and anything that is code.</p>
-    <div class="types">
-      <div><span class="mono muted">Display<br>Bricolage Grotesque 800</span><span class="sp-d">Code. Build. Play. Create.</span></div>
-      <div><span class="mono muted">Body<br>Instrument Sans 400</span><span class="sp-b">I build things, chase ideas and help developers grow.</span></div>
-      <div><span class="mono muted">Label<br>JetBrains Mono 600</span><span class="mono eyebrow">01 / Projects</span></div>
-      <div><span class="mono muted">Code<br>JetBrains Mono 400</span><span class="sp-m">const codeoni = 'code' + 'oni'; // my craft + my daughter</span></div>
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>Layout</h2>
-    <p>One centred column that widens in steps. On large screens the text grows with the page, so the proportions stay the same.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Screen</th><th>Window width</th><th>Page width</th><th>Body text</th><th>What changes</th></tr></thead>
-        <tbody>
-          <tr><td>Phone</td><td class="num">up to 860</td><td>Full width</td><td class="num">17</td><td>One column, menu as a bar at the bottom</td></tr>
-          <tr><td>Desktop</td><td class="num">861 to 1999</td><td class="num">1180</td><td class="num">17</td><td>Menu in the header; home banner from 1024</td></tr>
-          <tr><td>Wide</td><td class="num">2000 to 2999</td><td class="num">1560</td><td class="num">19</td><td>Everything scales up by an eighth</td></tr>
-          <tr><td>Ultra-wide</td><td class="num">3000 and up</td><td class="num">1880</td><td class="num">21</td><td>Everything scales up by a quarter</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Sizes are in CSS pixels. A blog post keeps its text to about 80 characters a line and puts other posts beside it.</p>
-  </div>
-
-  <div class="sec">
-    <h2>Parts</h2>
-    <p>One container shape: an ink border, soft corners, and a hard accent offset for the single thing on a page that matters most.</p>
-    <div class="row" style="margin-bottom:24px">
-      <a class="btn" href="/brand">Primary action</a>
-      <a class="btn ghost" href="/brand">Secondary</a>
-      <button class="chip" type="button" aria-pressed="true">Reaction, chosen</button>
-      <button class="chip" type="button" aria-pressed="false">Reaction</button>
-      <span class="reactions"><button class="chip" type="button" aria-pressed="false" aria-label="Icon reaction with a tooltip" data-tip="Tooltip"><span aria-hidden="true">👍</span><span class="tally">3</span></button></span>
-      <input class="input" type="text" placeholder="Text field" aria-label="Sample text field" style="max-width:220px">
-      <a class="tag" href="/blog">Tag link</a>
-      <span class="tag fill">Live</span><span class="tag">Concept</span>
-    </div>
-    <div class="grid">
-      <div class="card panel"><span class="mono eyebrow">Panel</span><h3>Standard</h3><p class="muted">Cards, lists and anything that repeats.</p></div>
-      <div class="card panel pop"><span class="mono eyebrow">Panel / pop</span><h3>Featured</h3><p class="muted">One per page. The offset is the emphasis.</p></div>
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>Names</h2>
-    <p>Each section has one plain name, used in the navigation and as its label.</p>
-    <div class="names">
-      <div class="panel"><span class="mono eyebrow">01</span><strong>Projects</strong></div>
-      <div class="panel"><span class="mono eyebrow">02</span><strong>Blog</strong></div>
-      <div class="panel"><span class="mono eyebrow">03</span><strong>Playground</strong></div>
-      <div class="panel"><span class="mono eyebrow">04</span><strong>Links</strong></div>
-      <div class="panel"><span class="mono eyebrow">05</span><strong>About</strong></div>
-      <div class="panel"><span class="mono eyebrow">06</span><strong>Brand</strong></div>
     </div>
   </div>
 </section>
@@ -857,7 +945,6 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
   <a href="/playground" data-nav="playground">Playground</a>
   <a href="/links" data-nav="links">Links</a>
   <a href="/about" data-nav="about">About</a>
-  <a href="/brand" data-nav="brand">Brand</a>
 </nav>
 
 <script type="application/json" id="page-data">{}</script>

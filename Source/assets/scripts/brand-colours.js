@@ -1,6 +1,7 @@
-// The colour section of the brand page. It reads the colours the page is
-// using right now, draws a swatch for each, and measures how readable each
-// text and background pair is. It redraws when the theme or accent changes.
+// The colour section of the specification, on the codeoni.com project page.
+// It reads the colours the page is using right now, draws a swatch for each,
+// and measures how readable each text and background pair is. It redraws when
+// the theme or accent changes.
 import { root, byId } from './dom.js';
 
 const COLOURS = [

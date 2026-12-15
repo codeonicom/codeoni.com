@@ -23,6 +23,18 @@ export const PAGES = {
     title: 'Projects',
     description: 'Side projects and experiments by Pasan Ratnayake.'
   },
+  '/projects/dink': {
+    view: 'project-dink',
+    menu: 'projects',
+    title: 'Dink · Projects',
+    description: 'Dink is a pickleball scorekeeper for your phone: singles and doubles, who is serving and from which side, and match history saved in the browser.'
+  },
+  '/projects/codeoni': {
+    view: 'project-codeoni',
+    menu: 'projects',
+    title: 'codeoni.com · Projects',
+    description: 'What CodeOni is, why it exists and how it is built, with its design specification: the symbol, mascot, colours, type and layout.'
+  },
   '/blog': {
     view: 'blog',
     title: 'Blog',
@@ -108,11 +120,6 @@ export const PAGES = {
     view: 'about',
     title: 'About',
     description: 'About Pasan Ratnayake, the software engineer behind CodeOni, and where the name comes from.'
-  },
-  '/brand': {
-    view: 'brand',
-    title: 'Brand',
-    description: 'The CodeOni symbol, mascot, colours and type.'
   }
 };
 
