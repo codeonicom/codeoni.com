@@ -126,6 +126,21 @@ export const PAGES = {
 };
 
 /* The full browser tab title for a page, such as "Blog · CodeOni · Pasan Ratnayake". */
+/*
+ * Blog posts that belong together. Each series is the addresses of its posts
+ * in reading order; a post goes in one series at most. blog-series.js turns
+ * this into the links between the posts.
+ */
+export const SERIES = {
+  'Building this site': [
+    '/blog/this-site-costs-nothing-to-host',
+    '/blog/how-the-visit-counter-works',
+    '/blog/guest-accounts-without-signing-up',
+    '/blog/an-admin-page-with-no-password',
+    '/blog/a-home-for-links-worth-keeping'
+  ]
+};
+
 export function fullTitle(page) {
   return page.title ? page.title + ' · ' + SITE_NAME : SITE_NAME;
 }

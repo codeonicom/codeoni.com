@@ -59,10 +59,13 @@ The page for this site, `/projects/codeoni`, also holds the design specification
 3. Add it as the first row of the list on the blog page: copy the row marked `latest`, with its title, one sentence saying what it is about, the day and the reading time. Then take `latest panel pop` and the "Latest" label off the row that was first. Add it also to the "More posts" list of the other posts, and to the blog tile on the home page as `<li data-home-post="/blog/its-address">`.
 4. To show its view count, put `<span class="views" data-count="post:/blog/its-address"></span>` wherever the count should appear, and `<span class="reacted" data-reacted="/blog/its-address"></span>` after it for the short tally of reactions. Both go on the post's date line and on its row in the blog list. Views are counted without any further step.
 5. For reaction buttons, put `<div class="reactions" data-reactions="/blog/its-address"></div>` at the end of the post's text.
+6. If it is part of a series, add its address to that series in `SERIES` in `Source/assets/scripts/site-pages.js`, at its place in the reading order. A new series is a new name there with its list of addresses.
 
 The home page shows the posts from the last seven days, three at most, or the newest one when none is that recent. The server works this out from `posted`.
 
 The blog page has the list of posts beside a side panel with a search box and the topics. A search or a topic hides the rows that do not match. The search reads the full text of every post, which is already in the page, so a new post is searchable without any further step. What is shown lives in the address, such as `/blog?tag=cloudflare` or `/blog?q=cookie`. The code is in `Source/assets/scripts/blog-search.js`.
+
+A series is a group of posts meant to be read in order. Each post is still a page of its own. A post in a series says which part it is above its text, lists every part in its side panel, and links to the previous and the next part after its text; its row on the blog page names the series and the part. All of it is drawn from `SERIES` by `Source/assets/scripts/blog-series.js`, so nothing in a post's own markup changes when a part is added.
 
 ## Counts
 

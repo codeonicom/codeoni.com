@@ -10,6 +10,8 @@
   .view{padding-block:36px 64px}
   .hero,.blog,.about,.article-columns{grid-template-columns:minmax(0,1fr)}
   .article-side{position:static}
+  .series-steps{grid-template-columns:1fr}
+  .series-steps .next{grid-column:auto}
   .blog{gap:26px}
   .blog-side{position:static;order:-1}
   .blog-side .topics{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}

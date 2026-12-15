@@ -51,5 +51,20 @@ a.post:hover strong{text-decoration:underline;text-decoration-color:var(--accent
 .reactions .tally:empty{display:none}
 .reactions .problem{color:var(--accent-text);font-weight:600}
 .reactions .problem:empty{display:none}
+/* a series: the line above a post's text, the box in the side panel, and the previous and next links (all drawn by blog-series.js) */
+.series-line{color:var(--muted)}
+.series{display:grid;gap:8px;padding:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px}
+.series>strong{font:700 1.15rem/1.2 var(--font-display)}
+.series ol{margin:4px 0 0;padding-left:1.5em;display:grid;gap:7px;font-size:.95rem;line-height:1.35;color:var(--muted)}
+.series a{color:var(--prose);text-decoration:none}
+.series a:hover{text-decoration:underline}
+.series [aria-current]{font-weight:700;color:var(--accent-text)}
+.series-steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.series-steps:empty{display:none}
+.series-steps a{display:grid;gap:6px;align-content:start;padding:14px 16px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;text-decoration:none}
+.series-steps a:hover{border-color:var(--text)}
+.series-steps strong{font:700 1.05rem/1.25 var(--font-display)}
+.series-steps .next{grid-column:2;text-align:right}
+.in-series::before{content:" · "}
 .back{display:inline-block;margin-bottom:26px;text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--text)}
