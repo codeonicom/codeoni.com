@@ -4,7 +4,7 @@
 .posts{list-style:none;margin:0;padding:0;display:grid}
 .post{display:grid;gap:8px;padding:22px 4px;text-decoration:none;border-bottom:1.5px solid var(--line)}
 .post strong{font:700 1.4rem/1.2 var(--font-display)}
-.post .summary{color:var(--muted);max-width:68ch}
+.post .summary{color:var(--muted)}
 .post small{color:var(--muted)}
 a.post:hover strong{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
 .post.latest{padding:28px;gap:12px;margin:0 8px 14px 0}
