@@ -8,6 +8,7 @@
 //   game         which game to open, on a game's own page
 //   posted       for a blog post, the day it was published, as year-month-day
 //   tags         for a blog post, what it is about, in lower case with dashes (see blog-search.js)
+//   tool         for a tool on this site, its name: opening the page counts as a visit to the tool
 
 export const SITE_NAME = 'CodeOni · Pasan Ratnayake';
 export const SITE_ADDRESS = 'https://codeoni.com';
@@ -113,6 +114,7 @@ export const PAGES = {
   },
   '/links': {
     view: 'links',
+    tool: 'links',
     title: 'Links',
     description: 'Articles, videos and tools Pasan found worth keeping, with notes on why. Search them or group them by topic, site, type or author.'
   },
@@ -148,22 +150,44 @@ export function postsForHomePage(now) {
   return recent.length ? { paths: recent.slice(0, MOST_POSTS_ON_HOME_PAGE), newOnes: true } : { paths: posts.slice(0, 1), newOnes: false };
 }
 
-/* The names under which plays of a game and views of a blog post are counted. */
+/*
+ * Tools that live at their own address and keep their totals here. Each one
+ * reports to /api/counts itself. "from" is the only address allowed to add to
+ * its totals, and "counts" lists what it reports.
+ */
+export const OUTSIDE_TOOLS = {
+  dink: { from: 'https://dink.codeoni.com', counts: ['visits', 'games'] }
+};
+
+/* The names under which plays of a game, views of a blog post and the totals of a tool are counted. */
 export function gameCountName(gameId) {
   return 'game:' + gameId;
 }
 export function postCountName(path) {
   return 'post:' + path;
 }
+export function toolCountName(tool, what) {
+  return 'tool:' + tool + ':' + what;
+}
 
-/* Every name the site counts: one for each game and one for each blog post. */
+/* Every name the site counts: one for each game, each blog post and each tool on this site, and what each outside tool reports. */
 export function countNames() {
   const names = [];
   for (const [path, page] of Object.entries(PAGES)) {
     if (page.game) names.push(gameCountName(page.game));
     if (page.posted) names.push(postCountName(path));
+    if (page.tool) names.push(toolCountName(page.tool, 'visits'));
+  }
+  for (const [tool, details] of Object.entries(OUTSIDE_TOOLS)) {
+    for (const what of details.counts) names.push(toolCountName(tool, what));
   }
   return names;
+}
+
+/* The address that may add to a total: the tool's own address for an outside tool, otherwise this site. */
+export function addressThatCounts(name, thisSite) {
+  const tool = name.startsWith('tool:') ? OUTSIDE_TOOLS[name.split(':')[1]] : null;
+  return tool ? tool.from : thisSite;
 }
 
 /* The menu item to highlight while a page is showing. */

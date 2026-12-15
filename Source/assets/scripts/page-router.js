@@ -3,7 +3,7 @@
 // the rest. The list of pages is in site-pages.js. A page whose address is
 // not fixed, such as one saved link, is described by the server instead (see
 // page-data.js).
-import { PAGES, fullTitle, menuItemFor, postCountName } from './site-pages.js';
+import { PAGES, fullTitle, menuItemFor, postCountName, toolCountName } from './site-pages.js';
 import { byId, all } from './dom.js';
 import { openGame } from './game-table.js';
 import { drawBrandColours } from './brand-colours.js';
@@ -53,6 +53,7 @@ function showCurrentPage() {
   }
   if (page.game) openGame(page.game);
   if (page.posted) addOneOncePerVisit(postCountName(currentPath())); // a blog post was opened
+  if (page.tool) addOneOncePerVisit(toolCountName(page.tool, 'visits')); // a tool was opened
   if (page.view === 'blog') showBlogPage();
   if (page.view === 'links') showLinksPage();
   if (page.view === 'link') showLinkPage();

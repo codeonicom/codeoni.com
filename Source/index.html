@@ -175,6 +175,7 @@
       <h3>Links</h3>
       <p class="muted">Links worth keeping, each with a short page and my notes.</p>
       <div class="art"><span>codeoni.com/u/<strong style="color:var(--accent)">k3f9xa</strong></span></div>
+      <p class="mono plays" data-count="tool:links:visits"></p>
       <div class="foot"><span class="tag fill">Live</span><span class="mono">Browse -&gt;</span></div>
     </a>
     <a class="card panel" href="/projects/dink">
@@ -182,6 +183,7 @@
       <h3>Dink</h3>
       <p class="muted">A pickleball scorekeeper for your phone.</p>
       <div class="art"><div class="mini-score" aria-hidden="true"><b>7</b><b>4</b><i>2</i></div></div>
+      <p class="mono plays" data-count="tool:dink:games"></p>
       <div class="foot"><span class="tag fill">Live</span><span class="mono">Read more -&gt;</span></div>
     </a>
   </div>
@@ -216,6 +218,8 @@
         </div>
         <dl class="facts">
           <div><dt>Built</dt><dd>May to June 2026</dd></div>
+          <div><dt>Visits</dt><dd data-count="tool:dink:visits" data-plain></dd></div>
+          <div><dt>Games played</dt><dd data-count="tool:dink:games" data-plain></dd></div>
           <div><dt>Court styles</dt><dd>5</dd></div>
           <div><dt>License</dt><dd>MIT</dd></div>
           <div><dt>Made with</dt><dd>React 19<br>TypeScript<br>Vite<br>Tailwind v4<br>Zustand</dd></div>
@@ -344,7 +348,7 @@
 
   <div class="sec">
     <h2>Project page</h2>
-    <p>Every project has a page at /projects/its-name, and Projects stays marked in the menu. It is laid out like a blog post: a link back to Projects, the name, one line saying what the project is, then the text beside a side panel. The text says what the project does, why I built it and how it is built. The side panel holds the ways out, a primary button that opens the project and a secondary one for its source, then a short list of facts, and the blog posts about the project. Anything with nothing to show is left out. A project keeps its own look in its own place; its page here is drawn in this site's look.</p>
+    <p>Every project has a page at /projects/its-name, and Projects stays marked in the menu. It is laid out like a blog post: a link back to Projects, the name, one line saying what the project is, then the text beside a side panel. The text says what the project does, why I built it and how it is built. The side panel holds the ways out, a primary button that opens the project and a secondary one for its source, then a short list of facts, among them how often the project was visited and used, and the blog posts about the project. Anything with nothing to show is left out. A project keeps its own look in its own place; its page here is drawn in this site's look.</p>
     <div class="panel" style="max-width:300px;display:grid;gap:14px">
       <div class="project-links"><span class="btn">Open it -&gt;</span><span class="btn ghost">Source -&gt;</span></div>
       <dl class="facts">

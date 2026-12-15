@@ -64,6 +64,15 @@ The home page shows the posts from the last seven days, three at most, or the ne
 
 The blog page has a search box and a row of tags. The search reads the full text of every post, which is already in the page, so a new post is searchable without any further step. What is shown lives in the address, such as `/blog?tag=cloudflare` or `/blog?q=cookie`. The code is in `Source/assets/scripts/blog-search.js`.
 
+## Counts
+
+The site keeps a total for each game (plays), each blog post (views) and each tool (visits). Any tag with `data-count="a name"` shows the total for that name; add `data-plain` to show the number alone. A tag stays empty until there is something to count.
+
+- A tool on this site is counted when its page is opened: give its entry in `PAGES` a `tool` name, and its total is `tool:<name>:visits`.
+- A tool that lives at its own address reports its own totals by sending the same request to `/api/counts`. List it in `OUTSIDE_TOOLS` in `Source/assets/scripts/site-pages.js` with the address it runs at; only that address can add to its totals. Dink reports `tool:dink:visits` and `tool:dink:games`.
+
+The code is in `Source/worker/counters.js` and `Source/assets/scripts/counts.js`.
+
 ## Guest accounts
 
 A visitor becomes a guest the first time they react to a post. The server sets one cookie, `__Host-guest`, holding a random secret, and stores only a fingerprint of it. A guest not seen for 30 days is deleted along with the record of which reactions were theirs; the totals stay. The details are in `Source/worker/guests.js`, and the tables are listed in `Source/worker/database.js`.
@@ -84,7 +93,7 @@ npx wrangler dev --var ADMIN_LOCAL:yes
 
 ## Tests
 
-The address cleaner and the admin check have tests. They need nothing installed beyond Node:
+The address cleaner, the admin check, the home page posts and the counts have tests. They need nothing installed beyond Node:
 
 ```
 node --test tests

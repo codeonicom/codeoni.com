@@ -1,9 +1,14 @@
-// Play counts for the games and view counts for the blog posts.
+// Play counts for the games, view counts for the blog posts and the totals of the tools.
 //
 // The totals arrive with the page: the server puts them on the <html> tag as
 // data-counts. Any tag with data-count="a name" shows the total for that name:
 //
 //   <p data-count="game:reversi"></p>   ->   Played 128 times
+//
+// A tag that also has data-plain shows the number alone, for places that
+// already say what is counted:
+//
+//   <dd data-count="tool:dink:games" data-plain></dd>   ->   128
 //
 // When a game is played or a post is opened, the page tells the server with a
 // POST request to /api/counts. The server (worker/counters.js) adds one and
@@ -26,6 +31,8 @@ function countText(name, total) {
   if (!total) return '';
   const number = total.toLocaleString('en');
   if (name.startsWith('game:')) return 'Played ' + number + (total === 1 ? ' time' : ' times');
+  if (name.endsWith(':games')) return number + (total === 1 ? ' game played' : ' games played');
+  if (name.endsWith(':visits')) return number + (total === 1 ? ' visit' : ' visits');
   return number + (total === 1 ? ' view' : ' views');
 }
 
@@ -39,7 +46,10 @@ export function setCount(name, total) {
 
 /* Writes the total into every tag that asks for this name. */
 export function showCount(name) {
-  for (const tag of all('[data-count="' + name + '"]')) tag.textContent = countText(name, counts[name]);
+  for (const tag of all('[data-count="' + name + '"]')) {
+    const total = counts[name];
+    tag.textContent = 'plain' in tag.dataset ? (total ? total.toLocaleString('en') : '') : countText(name, total);
+  }
 }
 
 export function showAllCounts() {
