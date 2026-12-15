@@ -47,6 +47,22 @@ export const PAGES = {
     title: 'Blog',
     description: 'Notes on software architecture, engineering lessons and things Pasan is learning.'
   },
+  '/blog/a-game-room-on-cloudflare': {
+    view: 'post-game-room',
+    menu: 'blog',
+    posted: '2026-12-15',
+    tags: ['bingo', 'cloudflare', 'real-time'],
+    title: 'A game room on Cloudflare',
+    description: 'How Bingo, a live game for two, runs on the free plan of Cloudflare: a Durable Object per game as the referee, WebSockets for live updates, and an alarm for the turn clock.'
+  },
+  '/blog/every-tool-gets-its-own-home': {
+    view: 'post-tool-homes',
+    menu: 'blog',
+    posted: '2026-12-15',
+    tags: ['building-this-site', 'projects'],
+    title: 'Every tool gets its own home',
+    description: 'Why the bigger tools on CodeOni live in their own repositories at their own addresses, what a project page is, and how a tool elsewhere adds to the counts shown here.'
+  },
   '/blog/a-home-for-links-worth-keeping': {
     view: 'post-links',
     menu: 'blog',
@@ -143,7 +159,8 @@ export const SERIES = {
     '/blog/how-the-visit-counter-works',
     '/blog/guest-accounts-without-signing-up',
     '/blog/an-admin-page-with-no-password',
-    '/blog/a-home-for-links-worth-keeping'
+    '/blog/a-home-for-links-worth-keeping',
+    '/blog/every-tool-gets-its-own-home'
   ]
 };
 
