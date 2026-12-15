@@ -41,6 +41,17 @@ The site runs on Cloudflare Workers. Cloudflare builds and deploys every push to
 2. Add its address, view name, title and description to `PAGES` in `Source/assets/scripts/site-pages.js`.
 3. If it needs its own styles, add a file to `Source/assets/styles/` and link it in the `<head>` of `Source/index.html`, before `phone.css`.
 
+## Adding a project page
+
+A project page describes one project: what it is, why it was built, how it is built and its versions. The project itself can live anywhere, with its own look; the page only describes it and links to it.
+
+1. Add a `<section data-view="project-name">` to `Source/index.html`, next to the other project pages. Copy an existing one for the layout. Leave out the "Open" or "Source" button when there is nothing to link to.
+2. Add its address, `/projects/name`, to `PAGES` in `Source/assets/scripts/site-pages.js`, with `menu: 'projects'`.
+3. Add a card for it to the grid on the Projects page, and a line to the projects tile on the home page.
+4. Under "Versions", link the blog posts about the project's larger rounds of work. When there are none, say so in one line.
+
+The page for this site, `/projects/codeoni`, also holds the design specification (see "Design changes").
+
 ## Adding a blog post
 
 1. Add a `<section data-view="post-name">` to `Source/index.html`, above the other posts. Copy an existing post for the layout.
@@ -81,7 +92,7 @@ node --test tests
 
 ## Design changes
 
-The Brand page (`/brand`) is the design specification for the site. When the look or layout changes, update that page in the same change.
+The design specification for the site is the "Specification" part of the codeoni.com project page (`/projects/codeoni`). When the look or layout changes, update that page in the same change.
 
 ## Copyright
 
