@@ -25,7 +25,8 @@ p{margin:0}
 .chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 /* play and view counts, filled in by counts.js. Nothing shows until there is a number. */
 [data-count]:empty{display:none}
-.views:not(:empty)::before{content:" · "}
+.views:not(:empty)::before,.reacted:not(:empty)::before{content:" · "}
+.reacted{white-space:nowrap}
 .plays{color:var(--muted)}
 .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 

@@ -360,7 +360,7 @@
 
   <div class="sec">
     <h2>Blog page</h2>
-    <p>The posts are one list, newest first, beside a side panel, the same two columns as a post and a project page. Each row is a title, one sentence saying what the post is about, then the day and the reading time in short form. Only the newest post is a featured panel. The side panel holds the search box and the topics, one to a line with how many posts each has; the chosen topic is marked with an accent bar. Searching or choosing a topic hides the rows that do not match and says how many are left. On a phone the side panel sits above the list, and the topics become one row that scrolls sideways.</p>
+    <p>The posts are one list, newest first, beside a side panel, the same two columns as a post and a project page. Each row is a title, one sentence saying what the post is about, then the day and the reading time in short form, followed by its views and the reactions it has had, when there are any. Only the newest post is a featured panel. The side panel holds the search box and the topics, one to a line with how many posts each has; the chosen topic is marked with an accent bar. Searching or choosing a topic hides the rows that do not match and says how many are left. On a phone the side panel sits above the list, and the topics become one row that scrolls sideways.</p>
     <div class="blog" style="max-width:860px">
       <ul class="posts">
         <li><span class="post latest panel pop"><span class="mono eyebrow">Latest</span><strong>The newest post.</strong><span class="summary">One sentence saying what it is about.</span><small class="mono">14 Dec 2026 · 4 min</small></span></li>
@@ -418,12 +418,12 @@
     <div>
       <p class="mono eyebrow" id="blog-count" aria-live="polite" hidden></p>
       <ul class="posts" id="blog-posts">
-        <li><a class="post latest panel pop" href="/blog/a-home-for-links-worth-keeping"><span class="mono eyebrow">Latest</span><strong>A home for links worth keeping.</strong><span class="summary">Every link I save gets a short page of its own, with why it is worth opening and notes tied to moments in a video. Here is how that is built.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/a-home-for-links-worth-keeping"></span></small></a></li>
-        <li><a class="post" href="/blog/an-admin-page-with-no-password"><strong>An admin page with no password.</strong><span class="summary">How CodeOni keeps its admin page to one person without storing a password: Cloudflare Access at the door, and a signed pass the site checks for itself.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/an-admin-page-with-no-password"></span></small></a></li>
-        <li><a class="post" href="/blog/guest-accounts-without-signing-up"><strong>Guest accounts without signing up.</strong><span class="summary">How CodeOni remembers which reaction you chose on a post without asking you to sign up: one cookie, a fingerprint in the database, and forgetting after 30 days.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/guest-accounts-without-signing-up"></span></small></a></li>
-        <li><a class="post" href="/blog/how-the-visit-counter-works"><strong>How the visit counter works.</strong><span class="summary">How the footer of CodeOni counts visits by people and bots: a database with two rows, one function on the server and an empty tag in the page.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span></small></a></li>
-        <li><a class="post" href="/blog/this-site-costs-nothing-to-host"><strong>This site costs nothing to host.</strong><span class="summary">What the free plan on Cloudflare gives a personal site: generous limits, publishing in one step, no server to look after and no surprise bills.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 3 min<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span></small></a></li>
-        <li><a class="post" href="/blog/hello-i-am-pasan"><strong>Hello, I am Pasan.</strong><span class="summary">Pasan Ratnayake says hello: who he is, what CodeOni is for and where the name comes from.</span><small class="mono"><time datetime="2026-12-13">13 Dec 2026</time> · 2 min<span class="views" data-count="post:/blog/hello-i-am-pasan"></span></small></a></li>
+        <li><a class="post latest panel pop" href="/blog/a-home-for-links-worth-keeping"><span class="mono eyebrow">Latest</span><strong>A home for links worth keeping.</strong><span class="summary">Every link I save gets a short page of its own, with why it is worth opening and notes tied to moments in a video. Here is how that is built.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/a-home-for-links-worth-keeping"></span><span class="reacted" data-reacted="/blog/a-home-for-links-worth-keeping"></span></small></a></li>
+        <li><a class="post" href="/blog/an-admin-page-with-no-password"><strong>An admin page with no password.</strong><span class="summary">How CodeOni keeps its admin page to one person without storing a password: Cloudflare Access at the door, and a signed pass the site checks for itself.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/an-admin-page-with-no-password"></span><span class="reacted" data-reacted="/blog/an-admin-page-with-no-password"></span></small></a></li>
+        <li><a class="post" href="/blog/guest-accounts-without-signing-up"><strong>Guest accounts without signing up.</strong><span class="summary">How CodeOni remembers which reaction you chose on a post without asking you to sign up: one cookie, a fingerprint in the database, and forgetting after 30 days.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/guest-accounts-without-signing-up"></span><span class="reacted" data-reacted="/blog/guest-accounts-without-signing-up"></span></small></a></li>
+        <li><a class="post" href="/blog/how-the-visit-counter-works"><strong>How the visit counter works.</strong><span class="summary">How the footer of CodeOni counts visits by people and bots: a database with two rows, one function on the server and an empty tag in the page.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span><span class="reacted" data-reacted="/blog/how-the-visit-counter-works"></span></small></a></li>
+        <li><a class="post" href="/blog/this-site-costs-nothing-to-host"><strong>This site costs nothing to host.</strong><span class="summary">What the free plan on Cloudflare gives a personal site: generous limits, publishing in one step, no server to look after and no surprise bills.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 3 min<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span><span class="reacted" data-reacted="/blog/this-site-costs-nothing-to-host"></span></small></a></li>
+        <li><a class="post" href="/blog/hello-i-am-pasan"><strong>Hello, I am Pasan.</strong><span class="summary">Pasan Ratnayake says hello: who he is, what CodeOni is for and where the name comes from.</span><small class="mono"><time datetime="2026-12-13">13 Dec 2026</time> · 2 min<span class="views" data-count="post:/blog/hello-i-am-pasan"></span><span class="reacted" data-reacted="/blog/hello-i-am-pasan"></span></small></a></li>
       </ul>
     </div>
     <aside class="blog-side" id="blog-tools" aria-label="Search and topics"></aside>
@@ -436,7 +436,7 @@
     <a class="back mono" href="/blog">&lt;- Blog</a>
     <p class="mono eyebrow">Building this site</p>
     <h1>A home for links worth keeping.</h1>
-    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/a-home-for-links-worth-keeping"></span></p>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/a-home-for-links-worth-keeping"></span><span class="reacted" data-reacted="/blog/a-home-for-links-worth-keeping"></span></p>
     <div class="article-columns">
       <div class="article-body">
         <p>I keep finding articles, talks and tools that are worth passing on. A bare address in a chat says nothing about why it is worth opening, and for an hour-long video it does not say which five minutes matter. So this site now has a <a href="/links">Links</a> page, and every link on it has a short page of its own.</p>
@@ -505,7 +505,7 @@ send({ event: 'command', func: 'seekTo', args: [seconds, true] });</code></pre>
     <a class="back mono" href="/blog">&lt;- Blog</a>
     <p class="mono eyebrow">How it works</p>
     <h1>An admin page with no password.</h1>
-    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/an-admin-page-with-no-password"></span></p>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/an-admin-page-with-no-password"></span><span class="reacted" data-reacted="/blog/an-admin-page-with-no-password"></span></p>
     <div class="article-columns">
       <div class="article-body">
         <p>The <a href="/links">Links</a> page needs somewhere for me to add links, and that place must be mine alone. The obvious answer is a login form. I did not want one.</p>
@@ -578,7 +578,7 @@ return audiences.includes(audience) &amp;&amp;
     <a class="back mono" href="/blog">&lt;- Blog</a>
     <p class="mono eyebrow">How it works</p>
     <h1>Guest accounts without signing up.</h1>
-    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/guest-accounts-without-signing-up"></span></p>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/guest-accounts-without-signing-up"></span><span class="reacted" data-reacted="/blog/guest-accounts-without-signing-up"></span></p>
     <div class="article-columns">
       <div class="article-body">
         <p>Under every post on this site there are five small buttons: useful, love it, fun, made me think, and not for me. Pick one and it stays picked when you come back. For that, the site has to recognise you. It does so without asking for a name, an email or a password.</p>
@@ -647,7 +647,7 @@ WHERE id = ? AND last_seen &lt; ?  -- only when the last note is over a day old<
     <a class="back mono" href="/blog">&lt;- Blog</a>
     <p class="mono eyebrow">How it works</p>
     <h1>How the visit counter works.</h1>
-    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span></p>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span><span class="reacted" data-reacted="/blog/how-the-visit-counter-works"></span></p>
     <div class="article-columns">
       <div class="article-body">
         <p>At the bottom of every page there is a small line such as <code>204 visits · 46 bots</code>. This post explains how it gets there. It is the most technical post on the site so far, but the whole feature is four small pieces, and nothing runs in your browser.</p>
@@ -725,7 +725,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
     <a class="back mono" href="/blog">&lt;- Blog</a>
     <p class="mono eyebrow">Building this site</p>
     <h1>This site costs nothing to host.</h1>
-    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 3 minute read<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span></p>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 3 minute read<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span><span class="reacted" data-reacted="/blog/this-site-costs-nothing-to-host"></span></p>
     <div class="article-columns">
       <div class="article-body">
         <p>This site runs on Cloudflare, on the free plan. There is no server to rent and no monthly bill. The only thing I pay for is the domain name.</p>
@@ -785,7 +785,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
     <a class="back mono" href="/blog">&lt;- Blog</a>
     <p class="mono eyebrow">Introduction</p>
     <h1>Hello, I am Pasan.</h1>
-    <p class="meta mono"><time datetime="2026-12-13">13 December 2026</time> · 2 minute read<span class="views" data-count="post:/blog/hello-i-am-pasan"></span></p>
+    <p class="meta mono"><time datetime="2026-12-13">13 December 2026</time> · 2 minute read<span class="views" data-count="post:/blog/hello-i-am-pasan"></span><span class="reacted" data-reacted="/blog/hello-i-am-pasan"></span></p>
     <div class="article-columns">
       <div class="article-body">
         <p>Hi! I am Pasan, a software engineer, and this is my website. I am more excited about it than is reasonable for a handful of web pages.</p>

@@ -1,8 +1,13 @@
-// The reaction buttons at the end of each blog post.
+// The reaction buttons at the end of each blog post, and the short tally of
+// reactions shown beside a post's date.
 //
-// A post asks for them with an empty tag naming its address:
+// A post asks for the buttons with an empty tag naming its address:
 //
 //   <div class="reactions" data-reactions="/blog/hello-i-am-pasan"></div>
+//
+// and any tag asks for the tally the same way:
+//
+//   <span class="reacted" data-reacted="/blog/hello-i-am-pasan"></span>   ->   👍 2  ❤️ 1
 //
 // The totals arrive with the page, along with the other counts (see
 // counts.js), and so does this visitor's own choice for each post. A click
@@ -73,8 +78,30 @@ function drawReactions(container, problem) {
   );
 }
 
+/*
+ * The short tally for one post: each reaction someone has chosen with how many
+ * chose it, such as "👍 2  ❤️ 1". Nothing is shown until there is a reaction.
+ */
+function showTally(post) {
+  const chosen = REACTIONS
+    .map((reaction) => ({ ...reaction, total: countFor(reactionCountName(post, reaction.kind)) }))
+    .filter((reaction) => reaction.total);
+  for (const tag of all('[data-reacted="' + post + '"]')) {
+    tag.textContent = chosen.map((reaction) => reaction.symbol + ' ' + reaction.total.toLocaleString('en')).join('  ');
+    // Screen readers get the names the symbols stand for.
+    if (chosen.length) {
+      tag.setAttribute('role', 'img');
+      tag.setAttribute('aria-label', 'Reactions: ' + chosen.map((reaction) => reaction.total.toLocaleString('en') + ' ' + reaction.label).join(', '));
+    } else {
+      tag.removeAttribute('role');
+      tag.removeAttribute('aria-label');
+    }
+  }
+}
+
 function drawReactionsFor(post) {
   for (const container of all('[data-reactions="' + post + '"]')) drawReactions(container, '');
+  showTally(post);
 }
 
 /* Sends the reaction, then redraws with what the server says is now true. */
@@ -92,4 +119,5 @@ function sendReaction(post, kind, onProblem) {
 
 export function startReactions() {
   for (const container of all('[data-reactions]')) drawReactions(container, '');
+  for (const post of new Set(all('[data-reacted]').map((tag) => tag.dataset.reacted))) showTally(post);
 }
