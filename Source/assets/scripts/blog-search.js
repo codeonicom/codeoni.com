@@ -1,4 +1,4 @@
-// Tags on blog posts, and the search box and tag filters on the Blog page.
+// Tags on blog posts, and the search box and topics beside the list on the Blog page.
 //
 // A post's tags are listed with the post in site-pages.js. What the Blog page
 // is showing lives in the address, so any view can be shared:
@@ -7,12 +7,11 @@
 //   /blog?q=cookie             posts that mention the word, anywhere in their text
 //
 // Nothing is fetched: every post is already in the page, so the search reads
-// the posts' own text.
+// the posts' own text. The list of posts is in index.html; a search or a topic
+// hides the rows that do not match.
 import { PAGES } from './site-pages.js';
 import { byId } from './dom.js';
 import { element } from './page-data.js';
-
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /* Every post, newest first: { path, title, posted, tags, text }. "text" is everything the search looks through. */
 const posts = Object.keys(PAGES)
@@ -45,21 +44,15 @@ function readView() {
   return { q: query.get('q') || '', tag: query.get('tag') || '' };
 }
 
-/* "2026-12-14" as "14 December 2026". */
-function longDay(day) {
-  const [year, month, date] = day.split('-').map(Number);
-  return date + ' ' + MONTHS[month - 1] + ' ' + year;
-}
-
 function matches(post, view) {
   if (view.tag && !post.tags.includes(view.tag)) return false;
   return view.q.toLowerCase().split(/\s+/).filter(Boolean).every((word) => post.text.includes(word));
 }
 
 /* Changes what is shown, and the address with it. */
-function changeView(changes, { keepFocus = false } = {}) {
+function changeView(changes) {
   history.replaceState(null, '', addressFor({ ...readView(), ...changes }));
-  drawBlog(keepFocus);
+  showMatchingPosts();
 }
 
 /* Every tag in use with how many posts carry it, most used first. */
@@ -69,70 +62,52 @@ function tagCounts() {
   return [...counts].sort((first, second) => second[1] - first[1] || first[0].localeCompare(second[0]));
 }
 
-function toolbar(view) {
+/* "building-this-site" as "Building this site". */
+function topicName(tag) {
+  const words = tag.replace(/-/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/* The side panel: the search box, then every topic with how many posts it has. */
+function sidePanel(view) {
   const search = element('input', 'input');
   search.type = 'search';
   search.placeholder = 'Search the posts…';
   search.setAttribute('aria-label', 'Search the posts');
   search.value = view.q;
-  search.addEventListener('input', () => changeView({ q: search.value.trim() }, { keepFocus: true }));
+  search.addEventListener('input', () => changeView({ q: search.value.trim() }));
 
-  const tags = element('div', 'row');
-  tags.setAttribute('role', 'group');
-  tags.setAttribute('aria-label', 'Show only posts with a tag');
+  const topics = element('ul', 'topics');
+  topics.setAttribute('aria-label', 'Show only posts on a topic');
   for (const [tag, count] of tagCounts()) {
-    const button = element('button', 'chip', tag);
+    const button = element('button', '', topicName(tag));
     button.type = 'button';
-    button.setAttribute('aria-pressed', String(view.tag === tag));
+    button.dataset.tag = tag;
     button.append(' ', element('span', 'tally', String(count)));
-    // Pressing the tag that is already chosen lets go of it.
-    button.addEventListener('click', () => changeView({ tag: view.tag === tag ? '' : tag }));
-    tags.append(button);
-  }
-
-  const tools = element('div', 'links-tools');
-  tools.append(search, tags);
-  return tools;
-}
-
-function resultsList(shown) {
-  const results = element('div', 'blog-results');
-  results.setAttribute('aria-live', 'polite');
-  const count = shown.length === 1 ? '1 post' : shown.length + ' posts';
-  results.append(element('p', 'mono eyebrow', shown.length ? count : 'No posts match that.'));
-
-  const list = element('ul', 'plist no-pic');
-  for (const post of shown) {
-    const link = element('a');
-    link.href = post.path;
-    const words = element('span');
-    words.append(element('strong', '', post.title + '.'), element('small', '', [longDay(post.posted), ...post.tags].join(' · ')));
-    link.append(words);
+    // Pressing the topic that is already chosen lets go of it.
+    button.addEventListener('click', () => changeView({ tag: readView().tag === tag ? '' : tag }));
     const item = element('li');
-    item.append(link);
-    list.append(item);
+    item.append(button);
+    topics.append(item);
   }
-  if (shown.length) results.append(list);
-  return results;
+  return [search, element('p', 'mono eyebrow', 'Topics'), topics];
 }
 
-function drawBlog(keepFocus) {
+/* Hides the rows that do not match the search and the topic, marks the chosen topic, and says how many posts are left. */
+function showMatchingPosts() {
   const view = readView();
-  const isFiltering = Boolean(view.q || view.tag);
+  const shown = new Set(posts.filter((post) => matches(post, view)).map((post) => post.path));
+  for (const row of byId('blog-posts').children) row.hidden = !shown.has(row.querySelector('a').getAttribute('href'));
+  for (const button of byId('blog-tools').querySelectorAll('[data-tag]')) button.setAttribute('aria-pressed', String(button.dataset.tag === view.tag));
 
-  // With nothing asked for, the page shows its usual layout. A search or a tag swaps it for the matching posts.
-  byId('blog-latest').hidden = isFiltering;
-  const results = isFiltering ? resultsList(posts.filter((post) => matches(post, view))) : element('div', 'blog-results');
-  results.hidden = !isFiltering;
-
-  // While typing, only the results are redrawn, so the search box keeps its place and focus.
-  const tools = byId('blog-tools');
-  if (keepFocus && tools.querySelector('.blog-results')) tools.querySelector('.blog-results').replaceWith(results);
-  else tools.replaceChildren(toolbar(view), results);
+  const count = byId('blog-count');
+  count.hidden = !(view.q || view.tag);
+  count.textContent = shown.size === 0 ? 'No posts match that.' : shown.size === 1 ? '1 post' : shown.size + ' posts';
 }
 
 export function showBlogPage() {
-  drawBlog(false);
+  byId('blog-tools').replaceChildren(...sidePanel(readView()));
+  showMatchingPosts();
 }
 
 /* Puts each post's tags under its date, each one a link to the posts that share it. */

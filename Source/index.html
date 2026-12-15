@@ -359,6 +359,24 @@
   </div>
 
   <div class="sec">
+    <h2>Blog page</h2>
+    <p>The posts are one list, newest first, beside a side panel, the same two columns as a post and a project page. Each row is a title, one sentence saying what the post is about, then the day and the reading time in short form. Only the newest post is a featured panel. The side panel holds the search box and the topics, one to a line with how many posts each has; the chosen topic is marked with an accent bar. Searching or choosing a topic hides the rows that do not match and says how many are left. On a phone the side panel sits above the list, and the topics become one row that scrolls sideways.</p>
+    <div class="blog" style="max-width:860px">
+      <ul class="posts">
+        <li><span class="post latest panel pop"><span class="mono eyebrow">Latest</span><strong>The newest post.</strong><span class="summary">One sentence saying what it is about.</span><small class="mono">14 Dec 2026 · 4 min</small></span></li>
+        <li><span class="post"><strong>An earlier post.</strong><span class="summary">One sentence saying what it is about.</span><small class="mono">13 Dec 2026 · 2 min</small></span></li>
+      </ul>
+      <div class="blog-side" style="position:static">
+        <span class="input" style="color:var(--muted)">Search the posts…</span>
+        <ul class="topics">
+          <li><button type="button" aria-pressed="true">A chosen topic <span class="tally">5</span></button></li>
+          <li><button type="button" aria-pressed="false">Another topic <span class="tally">2</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
     <h2>Parts</h2>
     <p>One container shape: an ink border, soft corners, and a hard accent offset for the single thing on a page that matters most.</p>
     <div class="row" style="margin-bottom:24px">
@@ -395,27 +413,20 @@
   <div class="view-head">
     <p class="mono eyebrow">02 / Blog</p>
     <h1>Ideas worth sharing.</h1>
-    <p class="lede">Software architecture, engineering lessons and things I am learning.</p>
   </div>
-  <div id="blog-tools"></div>
-  <div class="blog" id="blog-latest">
-    <a class="feature panel pop" href="/blog/a-home-for-links-worth-keeping">
-      <span class="mono eyebrow">Latest / building this site</span>
-      <h2>A home for links worth keeping.</h2>
-      <p>Every link I save gets a short page of its own, with why it is worth opening and notes tied to moments in a video. Here is how that is built.</p>
-      <span class="mono meta"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/a-home-for-links-worth-keeping"></span></span>
-      <span class="btn small" style="justify-self:start">Read the post</span>
-    </a>
+  <div class="blog">
     <div>
-      <p class="mono eyebrow">Earlier posts</p>
-      <ul class="plist no-pic">
-      <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/an-admin-page-with-no-password"></span></small></span></a></li>
-      <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/guest-accounts-without-signing-up"></span></small></span></a></li>
-      <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span></small></span></a></li>
-      <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small><time datetime="2026-12-14">14 December 2026</time> · 3 minute read<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span></small></span></a></li>
-      <li><a href="/blog/hello-i-am-pasan"><span><strong>Hello, I am Pasan.</strong><small><time datetime="2026-12-13">13 December 2026</time> · 2 minute read<span class="views" data-count="post:/blog/hello-i-am-pasan"></span></small></span></a></li>
+      <p class="mono eyebrow" id="blog-count" aria-live="polite" hidden></p>
+      <ul class="posts" id="blog-posts">
+        <li><a class="post latest panel pop" href="/blog/a-home-for-links-worth-keeping"><span class="mono eyebrow">Latest</span><strong>A home for links worth keeping.</strong><span class="summary">Every link I save gets a short page of its own, with why it is worth opening and notes tied to moments in a video. Here is how that is built.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/a-home-for-links-worth-keeping"></span></small></a></li>
+        <li><a class="post" href="/blog/an-admin-page-with-no-password"><strong>An admin page with no password.</strong><span class="summary">How CodeOni keeps its admin page to one person without storing a password: Cloudflare Access at the door, and a signed pass the site checks for itself.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/an-admin-page-with-no-password"></span></small></a></li>
+        <li><a class="post" href="/blog/guest-accounts-without-signing-up"><strong>Guest accounts without signing up.</strong><span class="summary">How CodeOni remembers which reaction you chose on a post without asking you to sign up: one cookie, a fingerprint in the database, and forgetting after 30 days.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/guest-accounts-without-signing-up"></span></small></a></li>
+        <li><a class="post" href="/blog/how-the-visit-counter-works"><strong>How the visit counter works.</strong><span class="summary">How the footer of CodeOni counts visits by people and bots: a database with two rows, one function on the server and an empty tag in the page.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span></small></a></li>
+        <li><a class="post" href="/blog/this-site-costs-nothing-to-host"><strong>This site costs nothing to host.</strong><span class="summary">What the free plan on Cloudflare gives a personal site: generous limits, publishing in one step, no server to look after and no surprise bills.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 3 min<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span></small></a></li>
+        <li><a class="post" href="/blog/hello-i-am-pasan"><strong>Hello, I am Pasan.</strong><span class="summary">Pasan Ratnayake says hello: who he is, what CodeOni is for and where the name comes from.</span><small class="mono"><time datetime="2026-12-13">13 Dec 2026</time> · 2 min<span class="views" data-count="post:/blog/hello-i-am-pasan"></span></small></a></li>
       </ul>
     </div>
+    <aside class="blog-side" id="blog-tools" aria-label="Search and topics"></aside>
   </div>
 </section>
 

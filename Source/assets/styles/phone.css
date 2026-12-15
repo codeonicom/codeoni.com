@@ -10,6 +10,13 @@
   .view{padding-block:36px 64px}
   .hero,.blog,.about,.article-columns{grid-template-columns:minmax(0,1fr)}
   .article-side{position:static}
+  .blog{gap:26px}
+  .blog-side{position:static;order:-1}
+  .topics{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+  .topics button{white-space:nowrap;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px}
+  .topics button[aria-pressed="true"]{padding-left:12px;box-shadow:none;background:var(--text);color:var(--bg);border-color:var(--text)}
+  .topics button[aria-pressed="true"] .tally{color:inherit}
+  .post.latest{padding:20px;margin-right:8px}
   /* five reaction buttons fit on one line */
   .reactions .row{gap:7px}
   .reactions .chip{padding:8px 10px;gap:6px}
@@ -30,5 +37,5 @@
   .namecard .mascot{max-width:240px}
   .idcard{max-width:340px}
 }
-@media (max-width:420px){.wrap{padding-inline:16px}.word{font-size:1.25rem}.game,.feature{padding:20px}}
+@media (max-width:420px){.wrap{padding-inline:16px}.word{font-size:1.25rem}.game{padding:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
