@@ -8,7 +8,7 @@
   .tabs a[aria-current="page"]{color:var(--on-accent);background:var(--accent)}
   body{padding-bottom:52px}
   .view{padding-block:36px 64px}
-  .hero,.blog,.about,.article-columns,.project{grid-template-columns:minmax(0,1fr)}
+  .hero,.blog,.about,.article-columns{grid-template-columns:minmax(0,1fr)}
   .article-side{position:static}
   /* five reaction buttons fit on one line */
   .reactions .row{gap:7px}

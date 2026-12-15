@@ -6,10 +6,10 @@
 .mini-score b,.mini-score i{display:grid;place-items:center;width:38px;height:50px;background:var(--bg);border-radius:6px;font:800 1.6rem/1 var(--font-display);color:var(--text)}
 .mini-score b:first-child{background:var(--accent);color:var(--on-accent)}
 .mini-score i{width:26px;height:36px;font-size:1.1rem;color:var(--muted)}
-/* a project page: the name with its buttons beside it, then four panels */
-.project-head .eyebrow a{text-decoration:none}
-.project-head .eyebrow a:hover{text-decoration:underline}
-.project-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 24px}
-.project{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.project h2{font-size:1.55rem;font-weight:700}
-.project .plist{margin:0}
+/* a project page uses the article layout in blog.css; these are the buttons and facts in its side panel */
+.project-links{display:grid;gap:12px}
+.project-links .btn{justify-content:center}
+.facts{display:grid;margin:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding-block:10px;border-bottom:1px solid var(--line)}
+.facts dt{font:400 .82rem/1.6 var(--font-mono);color:var(--muted)}
+.facts dd{margin:0;text-align:right;font-weight:600}

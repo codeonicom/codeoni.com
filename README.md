@@ -43,12 +43,12 @@ The site runs on Cloudflare Workers. Cloudflare builds and deploys every push to
 
 ## Adding a project page
 
-A project page describes one project: what it is, why it was built, how it is built and its versions. The project itself can live anywhere, with its own look; the page only describes it and links to it.
+A project page describes one project. It is laid out like a blog post, with a side panel for the links and facts. The project itself can live anywhere, with its own look; the page only describes it and links to it.
 
-1. Add a `<section data-view="project-name">` to `Source/index.html`, next to the other project pages. Copy an existing one for the layout. Leave out the "Open" or "Source" button when there is nothing to link to.
+1. Add a `<section data-view="project-name">` to `Source/index.html`, next to the other project pages. Copy an existing one for the layout.
 2. Add its address, `/projects/name`, to `PAGES` in `Source/assets/scripts/site-pages.js`, with `menu: 'projects'`.
 3. Add a card for it to the grid on the Projects page, and a line to the projects tile on the home page.
-4. Under "Versions", link the blog posts about the project's larger rounds of work. When there are none, say so in one line.
+4. In the side panel, put the "Open" and "Source" buttons, the facts (when it was built, what it is made with) and the blog posts about it. Leave out anything there is nothing to show for.
 
 The page for this site, `/projects/codeoni`, also holds the design specification (see "Design changes").
 

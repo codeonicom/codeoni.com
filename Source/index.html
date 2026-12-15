@@ -190,76 +190,77 @@
 
 <!-- PROJECT PAGES: one section per project, at /projects/its-name. To add one, see the README. -->
 <section class="view wrap" data-view="project-dink" hidden>
-  <div class="view-head project-head">
-    <p class="mono eyebrow"><a href="/projects">01 / Projects</a> / Dink</p>
-    <div class="project-title">
-      <h1>Dink.</h1>
-      <div class="row">
-        <a class="btn" href="https://dink.codeoni.com" target="_blank" rel="noopener">Open Dink -&gt;</a>
-        <a class="btn ghost" href="https://github.com/codeonicom/dink" target="_blank" rel="noopener">Source -&gt;</a>
+  <article class="article">
+    <a class="back mono" href="/projects">&lt;- Projects</a>
+    <p class="mono eyebrow">Personal / tool</p>
+    <h1>Dink.</h1>
+    <p class="meta mono">A pickleball scorekeeper for your phone</p>
+    <div class="article-columns">
+      <div class="article-body">
+        <h2>What it does</h2>
+        <p>Dink keeps the score for singles and doubles. It tracks who is serving and from which side, handles side-outs and the 0-0-2 start in doubles, and can require a win by two. Any point can be undone.</p>
+        <p>The scoreboard is drawn as a court and moves as the score changes. There are five court styles: Court, Neon, Glass, Split and Paper. Each one changes the look of the whole app. A "How to play" guide inside the app explains the rules.</p>
+        <p>Match history and the player list are saved in your browser. There is no account and no server. On a phone it fills the screen. On a desktop it is a centred card with a rail at the side.</p>
+
+        <h2>Why I built it</h2>
+        <p>I play pickleball, and in doubles the hard part of keeping score is the serve: who has it, from which side, and what the third number is. I wanted a scorekeeper that gets the serving rules right, so I built one.</p>
+
+        <h2>How it is built</h2>
+        <p>The scoring rules are a pure function with unit tests, kept apart from the screens. It started as a single HTML file and was rebuilt.</p>
+        <p>Dink lives in its own repository, with its own look and its own versions. This page only describes it.</p>
       </div>
+      <aside class="article-side" aria-label="About this project">
+        <div class="project-links">
+          <a class="btn" href="https://dink.codeoni.com" target="_blank" rel="noopener">Open Dink -&gt;</a>
+          <a class="btn ghost" href="https://github.com/codeonicom/dink" target="_blank" rel="noopener">Source -&gt;</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Built</dt><dd>May to June 2026</dd></div>
+          <div><dt>Court styles</dt><dd>5</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Made with</dt><dd>React 19<br>TypeScript<br>Vite<br>Tailwind v4<br>Zustand</dd></div>
+        </dl>
+      </aside>
     </div>
-    <p class="lede">A pickleball scorekeeper for your phone.</p>
-  </div>
-  <div class="project">
-    <section class="card panel">
-      <h2>What it does</h2>
-      <p>Dink keeps the score for singles and doubles. It tracks who is serving and from which side, handles side-outs and the 0-0-2 start in doubles, and can require a win by two. Any point can be undone.</p>
-      <p>The scoreboard is drawn as a court and moves as the score changes. There are five court styles: Court, Neon, Glass, Split and Paper. Each one changes the look of the whole app. A "How to play" guide inside the app explains the rules.</p>
-      <p>Match history and the player list are saved in your browser. There is no account and no server. On a phone it fills the screen. On a desktop it is a centred card with a rail at the side.</p>
-    </section>
-    <section class="card panel">
-      <h2>Why I built it</h2>
-      <p>I play pickleball, and in doubles the hard part of keeping score is the serve: who has it, from which side, and what the third number is. I wanted a scorekeeper that gets the serving rules right, so I built one.</p>
-    </section>
-    <section class="card panel">
-      <h2>How it is built</h2>
-      <p>React 19, TypeScript, Vite, Tailwind v4 and Zustand. The scoring rules are a pure function with unit tests, kept apart from the screens. It started as a single HTML file and was rebuilt.</p>
-      <p>Dink lives in its own repository, with its own look and its own versions. This page only describes it.</p>
-    </section>
-    <section class="card panel">
-      <h2>Versions</h2>
-      <p class="muted">No posts about its versions yet.</p>
-    </section>
-  </div>
+  </article>
 </section>
 
 <section class="view wrap" data-view="project-codeoni" hidden>
-  <div class="view-head project-head">
-    <p class="mono eyebrow"><a href="/projects">01 / Projects</a> / codeoni.com</p>
-    <div class="project-title">
-      <h1>codeoni.com</h1>
+  <article class="article">
+    <a class="back mono" href="/projects">&lt;- Projects</a>
+    <p class="mono eyebrow">Personal / design</p>
+    <h1>codeoni.com</h1>
+    <p class="meta mono">This site: a home for my projects, my notes and a few small games</p>
+    <div class="article-columns">
+      <div class="article-body">
+        <h2>What it is</h2>
+        <p>CodeOni is my personal site. It is three things in one place: somewhere to share what I know, a playground for games and experiments, and a home for my projects and tools.</p>
+        <p>Today that means a <a href="/blog">blog</a>, three board games in the <a href="/playground">playground</a>, a page of <a href="/links">links</a> worth keeping, and a page for each project. Further down, this page holds the design specification the site is built to.</p>
+
+        <h2>Why I built it</h2>
+        <p>I like building things, and I like understanding how things work. Most of what I build and learn never left my laptop or my head. Projects, small tools and experiments tend to disappear when they have no address. Now they have one.</p>
+        <p>The name is two halves. Code is my craft. Oni is the nickname of my daughter, Oneli, and I am building this site with her in mind.</p>
+
+        <h2>How it is built</h2>
+        <p>There is no framework and no build step. The files I write are the files that get served. Every page is one section of a single HTML file, with one style file per page and one script file per feature.</p>
+        <p>A small server script fills in each page on its way out, and a database keeps the visit counter, the play and view counts, guest accounts, reactions and saved links. A merged change is live about a minute later.</p>
+      </div>
+      <aside class="article-side" aria-label="About this project">
+        <dl class="facts">
+          <div><dt>Online since</dt><dd>December 2026</dd></div>
+          <div><dt>Made with</dt><dd>HTML, CSS, JavaScript<br>No framework<br>Cloudflare Workers<br>Cloudflare D1</dd></div>
+        </dl>
+        <p class="mono eyebrow">Posts about building it</p>
+        <ul class="plist no-pic">
+          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
+        </ul>
+      </aside>
     </div>
-    <p class="lede">This site: a home for my projects, my notes and a few small games.</p>
-  </div>
-  <div class="project">
-    <section class="card panel">
-      <h2>What it is</h2>
-      <p>CodeOni is my personal site. It is three things in one place: somewhere to share what I know, a playground for games and experiments, and a home for my projects and tools.</p>
-      <p>Today that means a <a href="/blog">blog</a>, three board games in the <a href="/playground">playground</a>, a page of <a href="/links">links</a> worth keeping, and a page for each project. Further down, this page holds the design specification the site is built to.</p>
-    </section>
-    <section class="card panel">
-      <h2>Why I built it</h2>
-      <p>I like building things, and I like understanding how things work. Most of what I build and learn never left my laptop or my head. Projects, small tools and experiments tend to disappear when they have no address. Now they have one.</p>
-      <p>The name is two halves. Code is my craft. Oni is the nickname of my daughter, Oneli, and I am building this site with her in mind.</p>
-    </section>
-    <section class="card panel">
-      <h2>How it is built</h2>
-      <p>There is no framework and no build step. The files I write are the files that get served. Every page is one section of a single HTML file, with one style file per page and one script file per feature.</p>
-      <p>It runs on Cloudflare Workers, on the free plan. A small server script fills in each page on its way out, and a database keeps the visit counter, the play and view counts, guest accounts, reactions and saved links. A merged change is live about a minute later.</p>
-    </section>
-    <section class="card panel">
-      <h2>Versions</h2>
-      <p class="muted">Posts about building this site, newest first.</p>
-      <ul class="plist no-pic">
-        <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
-        <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
-        <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
-        <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
-        <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
-      </ul>
-    </section>
-  </div>
+  </article>
 
   <div class="sec">
     <div class="mono eyebrow" style="margin-bottom:10px">The system</div>
@@ -343,12 +344,13 @@
 
   <div class="sec">
     <h2>Project page</h2>
-    <p>Every project has a page at /projects/its-name, and Projects stays marked in the menu. The label above the name links back to Projects. Beside the name sit the ways out: a primary button that opens the project and a secondary one for its source, each only when there is somewhere to go. Under the heading, four panels in a fixed order, two to a row on a desktop and one to a row on a phone. Versions lists the blog posts about the project's larger rounds of work, or says in one line that there are none. A project keeps its own look in its own place; its page here is drawn in this site's look.</p>
-    <div class="project">
-      <div class="card panel"><span class="mono eyebrow">Panel 1</span><h3>What it does</h3><p class="muted">What the project is, in plain words.</p></div>
-      <div class="card panel"><span class="mono eyebrow">Panel 2</span><h3>Why I built it</h3><p class="muted">A few sentences, in the first person.</p></div>
-      <div class="card panel"><span class="mono eyebrow">Panel 3</span><h3>How it is built</h3><p class="muted">The tools it is made with, and where it lives.</p></div>
-      <div class="card panel"><span class="mono eyebrow">Panel 4</span><h3>Versions</h3><p class="muted">Links to blog posts, newest first.</p></div>
+    <p>Every project has a page at /projects/its-name, and Projects stays marked in the menu. It is laid out like a blog post: a link back to Projects, the name, one line saying what the project is, then the text beside a side panel. The text says what the project does, why I built it and how it is built. The side panel holds the ways out, a primary button that opens the project and a secondary one for its source, then a short list of facts, and the blog posts about the project. Anything with nothing to show is left out. A project keeps its own look in its own place; its page here is drawn in this site's look.</p>
+    <div class="panel" style="max-width:300px;display:grid;gap:14px">
+      <div class="project-links"><span class="btn">Open it -&gt;</span><span class="btn ghost">Source -&gt;</span></div>
+      <dl class="facts">
+        <div><dt>Built</dt><dd>When</dd></div>
+        <div><dt>Made with</dt><dd>One tool<br>to a line</dd></div>
+      </dl>
     </div>
   </div>
 
