@@ -30,6 +30,12 @@ export const PAGES = {
     title: 'Dink · Projects',
     description: 'Dink is a pickleball scorekeeper for your phone: singles and doubles, who is serving and from which side, and match history saved in the browser.'
   },
+  '/projects/bingo': {
+    view: 'project-bingo',
+    menu: 'projects',
+    title: 'Bingo · Projects',
+    description: 'Bingo is a two-player bingo played live with a friend: share a link, take turns calling numbers, and cross out the word first. Built on Cloudflare Durable Objects.'
+  },
   '/projects/codeoni': {
     view: 'project-codeoni',
     menu: 'projects',
@@ -171,7 +177,8 @@ export function postsForHomePage(now) {
  * its totals, and "counts" lists what it reports.
  */
 export const OUTSIDE_TOOLS = {
-  dink: { from: 'https://dink.codeoni.com', counts: ['visits', 'games'] }
+  dink: { from: 'https://dink.codeoni.com', counts: ['visits', 'games'] },
+  bingo: { from: 'https://bingo.codeoni.com', counts: ['visits', 'games'] }
 };
 
 /* The names under which plays of a game, views of a blog post and the totals of a tool are counted. */

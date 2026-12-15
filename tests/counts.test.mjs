@@ -36,6 +36,8 @@ test('counts a visit to each tool on this site and what each outside tool report
   assert.ok(names.includes('tool:links:visits'));
   assert.ok(names.includes('tool:dink:visits'));
   assert.ok(names.includes('tool:dink:games'));
+  assert.ok(names.includes('tool:bingo:visits'));
+  assert.ok(names.includes('tool:bingo:games'));
   assert.ok(names.includes('game:reversi'));
 });
 
