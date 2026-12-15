@@ -33,7 +33,7 @@ p{margin:0}
 /* panel: the one container shape */
 .panel{background:var(--surface);border:2px solid var(--text);border-radius:14px;overflow:hidden}
 .panel.pop{box-shadow:8px 8px 0 var(--accent)}
-.tag{display:inline-block;font:600 .7rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border:1.5px solid currentColor;border-radius:99px}
+.tag{display:inline-block;font:600 .7rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border:1.5px solid var(--edge);border-radius:99px}
 .tag.fill{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 
 /* cards and card grids */

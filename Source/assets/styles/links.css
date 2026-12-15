@@ -1,7 +1,7 @@
 /* The Links page, the page for one saved link, and the owner's page for managing links. */
 
 /* form fields, used by the search box and the editor */
-.input{font:400 1rem/1.4 var(--font-body);padding:11px 13px;border:2px solid var(--text);border-radius:10px;background:var(--surface);color:var(--text);width:100%;min-width:0}
+.input{font:400 1rem/1.4 var(--font-body);padding:11px 13px;border:2px solid var(--edge);border-radius:10px;background:var(--surface);color:var(--text);width:100%;min-width:0}
 .input::placeholder{color:var(--muted);opacity:.8}
 .input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 textarea.input{min-height:170px;resize:vertical}
@@ -28,8 +28,8 @@ a.tag:hover{background:var(--surface-2)}
 .link-page>.back{margin-bottom:0;justify-self:start}
 .link-page h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;line-height:1.05}
 .link-page .meta{color:var(--muted)}
-.link-page .summary{display:grid;gap:12px;margin-top:14px;font-size:1.125rem;max-width:72ch}
-.link-page .summary h2{font-size:1.5rem;font-weight:700}
+.link-page .summary{display:grid;gap:12px;margin-top:14px;font-size:1.125rem;max-width:60ch;color:var(--prose)}
+.link-page .summary h2{font-size:1.5rem;font-weight:700;color:var(--text)}
 .player{aspect-ratio:16/9;width:100%;background:var(--surface-2);border:2px solid var(--text);border-radius:14px;overflow:hidden;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:0}
 .player:has(iframe){display:block;background:#000}
 .player iframe{width:100%;height:100%;border:0;display:block}

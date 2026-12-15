@@ -12,10 +12,10 @@
   .article-side{position:static}
   .blog{gap:26px}
   .blog-side{position:static;order:-1}
-  .topics{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-  .topics button{white-space:nowrap;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px}
-  .topics button[aria-pressed="true"]{padding-left:12px;box-shadow:none;background:var(--text);color:var(--bg);border-color:var(--text)}
-  .topics button[aria-pressed="true"] .tally{color:inherit}
+  .blog-side .topics{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+  .blog-side .topics button{white-space:nowrap;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px}
+  .blog-side .topics button[aria-pressed="true"]{padding-left:12px;box-shadow:none;background:var(--text);color:var(--bg);border-color:var(--text)}
+  .blog-side .topics button[aria-pressed="true"] .tally{color:inherit}
   .post.latest{padding:20px;margin-right:8px}
   /* five reaction buttons fit on one line */
   .reactions .row{gap:7px}

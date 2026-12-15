@@ -11,17 +11,17 @@ a.post:hover strong{text-decoration:underline;text-decoration-color:var(--accent
 .post.latest strong{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800}
 #blog-count{margin-bottom:18px}
 .blog-side{position:sticky;top:96px;display:grid;gap:18px}
-.topics{list-style:none;margin:0;padding:0;display:grid}
-.topics button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;padding:11px 4px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:500 1rem/1.3 var(--font-body);text-align:left;cursor:pointer}
-.topics button:hover{background:var(--surface-2)}
-.topics button[aria-pressed="true"]{font-weight:700;padding-left:14px;box-shadow:inset 4px 0 0 var(--accent)}
-.topics .tally{font:400 .78rem var(--font-mono);color:var(--muted)}
+.blog-side .topics{list-style:none;margin:0;padding:0;display:grid}
+.blog-side .topics button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;padding:11px 4px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:500 1rem/1.3 var(--font-body);text-align:left;cursor:pointer}
+.blog-side .topics button:hover{background:var(--surface-2)}
+.blog-side .topics button[aria-pressed="true"]{font-weight:700;padding-left:14px;box-shadow:inset 4px 0 0 var(--accent)}
+.blog-side .topics .tally{font:400 .78rem var(--font-mono);color:var(--muted)}
 /* a post's tags, under its date */
 .post-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 
 /* article: the heading runs the full width of the page, then the text sits beside a list of other posts */
 .article h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-block:14px 18px}
-.article .meta{color:var(--muted);padding-bottom:22px;border-bottom:2px solid var(--text);margin-bottom:30px}
+.article .meta{color:var(--muted);padding-bottom:22px;border-bottom:2px solid var(--edge);margin-bottom:30px}
 .article-body h2{font-size:1.6rem;margin-block:38px 10px}
 .article-body h3{font-size:1.2rem;margin-block:30px 8px}
 .article-body p{margin-bottom:18px}
@@ -30,13 +30,15 @@ a.post:hover strong{text-decoration:underline;text-decoration-color:var(--accent
 .article-body code{font-family:var(--font-mono);font-size:.9em;background:var(--surface-2);padding:1px 5px}
 .article-body pre code{background:none;padding:0;font-size:inherit}
 .article-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:56px;align-items:start}
-.article-body{font-size:1.125rem;max-width:80ch}
+/* 60ch is about 75 letters a line, because most letters are narrower than the "0" that ch measures */
+.article-body{font-size:1.125rem;max-width:60ch;color:var(--prose)}
+.article-body :is(h2,h3,strong,blockquote){color:var(--text)}
 .article-side{position:sticky;top:96px;display:grid;gap:14px}
 .article-side .plist{margin:0}
 .article-side .more{justify-self:start;color:var(--accent-text);text-decoration:none}
 .article-side .more:hover{text-decoration:underline}
 /* reactions at the end of a post, drawn by reactions.js with the chip button from base.css */
-[data-reactions]{margin-top:44px;padding-top:26px;border-top:2px solid var(--text);display:grid;gap:14px}
+[data-reactions]{margin-top:44px;padding-top:26px;border-top:2px solid var(--edge);display:grid;gap:14px}
 .reactions:empty{display:none}
 .reactions .chip{display:inline-flex;align-items:center;gap:8px;position:relative;font-size:1.2rem;padding:9px 13px}
 /* the tooltip: the reaction's name on a small tilted note that pops up above the button */

@@ -9,7 +9,9 @@ const COLOURS = [
   { variable: '--surface', name: 'Surface', usedFor: 'Panels' },
   { variable: '--surface-2', name: 'Surface 2', usedFor: 'Wells, board squares' },
   { variable: '--line', name: 'Line', usedFor: 'Hairlines' },
-  { variable: '--text', name: 'Text', usedFor: 'Words, borders' },
+  { variable: '--text', name: 'Text', usedFor: 'Headings, panel borders' },
+  { variable: '--prose', name: 'Reading text', usedFor: 'Long passages' },
+  { variable: '--edge', name: 'Edge', usedFor: 'Tags, text boxes, rules' },
   { variable: '--muted', name: 'Muted', usedFor: 'Secondary words' },
   { variable: '--accent', name: 'Accent', usedFor: 'Fills, offsets' },
   { variable: '--accent-text', name: 'Accent as text', usedFor: 'Labels, links' }
@@ -17,6 +19,7 @@ const COLOURS = [
 
 const TEXT_ON_BACKGROUND_PAIRS = [
   { text: '--text', background: '--bg', name: 'Text on background' },
+  { text: '--prose', background: '--bg', name: 'Reading text on background' },
   { text: '--muted', background: '--bg', name: 'Muted on background' },
   { text: '--text', background: '--surface', name: 'Text on surface' },
   { text: '--accent-text', background: '--bg', name: 'Accent text on background' },
