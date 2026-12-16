@@ -1,4 +1,4 @@
-# codeoni.com
+# CodeOni Website
 
 The personal site of Pasan Ratnayake: projects, notes on building software, and a few small games to play in the browser.
 
