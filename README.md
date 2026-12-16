@@ -86,6 +86,8 @@ The reactions on offer are listed in `Source/assets/scripts/reaction-kinds.js`.
 
 Saved links live at `/links`, and each has a short page at `/u/<code>`. Adding `?go` to a short address opens the saved page directly. Addresses are cleaned of tracking parameters before they are saved; the rules are in `Source/worker/clean-address.js`.
 
+A YouTube or Facebook video plays on its link's page. Only YouTube's player says where it is up to, so only notes on YouTube videos carry times. A Facebook video must be public, and needs its full address (`/reel/…`, `/watch/?v=…` or `/<page>/videos/…`), not a "share" address.
+
 Links are added and edited at `/admin/links`, which only the owner can open. The site has no passwords: the admin pages sit behind Cloudflare Access, and `Source/worker/admin-access.js` checks the signed pass Access attaches. Two values in `wrangler.jsonc` say which Access account to trust, `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`. While they are empty the admin pages are closed to everyone.
 
 To open the admin pages on your own computer:
@@ -96,7 +98,7 @@ npx wrangler dev --var ADMIN_LOCAL:yes
 
 ## Tests
 
-The address cleaner, the admin check, the home page posts and the counts have tests. They need nothing installed beyond Node:
+The address cleaner, the Facebook video addresses, the admin check, the home page posts and the counts have tests. They need nothing installed beyond Node:
 
 ```
 node --test tests

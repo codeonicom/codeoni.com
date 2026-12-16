@@ -1,4 +1,5 @@
-// A YouTube player inside the page that this site's scripts can talk to: ask
+// The players for saved videos. Most of this file is the YouTube player, which
+// this site's scripts can talk to: ask
 // where the video is up to, and jump to a time.
 //
 // The player is YouTube's own, in a frame, loaded from its no-cookie address.
@@ -6,6 +7,22 @@
 // pass messages. The player reports its position in messages, and accepts
 // commands such as "seekTo" the same way.
 const PLAYER_SITE = 'https://www.youtube-nocookie.com';
+
+/*
+ * Puts Facebook's own player for a video in the container. Unlike YouTube's it
+ * cannot be asked for its position without running Facebook's script in the
+ * page, so notes on these videos carry no times. The size says which shape to
+ * fill: without it the player leaves a white gap when the video is another shape.
+ */
+export function createFacebookPlayer(container, address, { title = 'Video', autoplay = false } = {}) {
+  const options = new URLSearchParams({ href: address, width: '1280', height: '720', show_text: 'false', autoplay: String(autoplay) });
+  const frame = document.createElement('iframe');
+  frame.src = 'https://www.facebook.com/plugins/video.php?' + options;
+  frame.title = title;
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  container.replaceChildren(frame);
+}
 
 /*
  * Puts a player for the video in the container and returns:

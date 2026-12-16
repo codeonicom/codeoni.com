@@ -6,8 +6,8 @@
 // with textContent, never as HTML, so nothing saved in a link can run as code.
 import { byId } from './dom.js';
 import { pageData, element } from './page-data.js';
-import { formatTime, typeLabel, youtubeAddressAt } from './link-kinds.js';
-import { createVideoPlayer } from './video-player.js';
+import { facebookVideo, formatTime, typeLabel, youtubeAddressAt } from './link-kinds.js';
+import { createFacebookPlayer, createVideoPlayer } from './video-player.js';
 
 /* The video id in a cleaned YouTube address, or null. Links are saved as youtube.com/watch?v=<id>. */
 export function videoIdOf(link) {
@@ -35,13 +35,14 @@ export function copyButton(label, text) {
   return button;
 }
 
-/* The player area: a "play here" panel that becomes the player when asked. */
-function videoArea(link, videoId) {
+/* The player area: a "play here" panel that becomes the player when asked. Give it a YouTube id or a Facebook video's address. */
+function videoArea(link, videoId, facebook) {
   const area = element('div', 'player');
   let player = null;
 
   function startPlayer(startAt) {
-    if (player) player.seekTo(startAt);
+    if (facebook) createFacebookPlayer(area, facebook, { title: link.title, autoplay: true });
+    else if (player) player.seekTo(startAt);
     else player = createVideoPlayer(area, videoId, { title: link.title, autoplay: true, startAt });
     area.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
@@ -49,12 +50,14 @@ function videoArea(link, videoId) {
   const playHere = element('button', 'btn', '▶  Play it here');
   playHere.type = 'button';
   playHere.addEventListener('click', () => startPlayer(0));
-  area.append(playHere, element('small', 'muted', 'The player comes from YouTube and loads when you press play.'));
+  area.append(playHere, element('small', 'muted', 'The player comes from ' + (facebook ? 'Facebook' : 'YouTube') + ' and loads when you press play.'));
   return { area, startPlayer };
 }
 
 function notesList(link, videoId, startPlayer) {
-  const list = element('ol', 'notes');
+  // Without any times there is no column to line up, so the text sits close to its mark.
+  const hasTimes = videoId && link.notes.some((note) => note.at !== null);
+  const list = element('ol', hasTimes ? 'notes' : 'notes untimed');
   for (const note of link.notes) {
     const item = element('li');
     if (note.at !== null && videoId) {
@@ -84,6 +87,7 @@ export function showLinkPage() {
   page.dataset.code = link.code;
 
   const videoId = videoIdOf(link);
+  const facebook = facebookVideo(link.url);
   const shortAddress = location.origin + '/u/' + link.code;
 
   const back = element('a', 'back mono', '<- Links');
@@ -93,7 +97,7 @@ export function showLinkPage() {
   const meta = element('p', 'meta mono', facts);
   if (link.isPrivate) meta.append(' ', element('span', 'tag', 'Private'));
 
-  const open = element('a', 'btn', (videoId ? 'Watch on YouTube' : 'Open on ' + link.site) + ' ->');
+  const open = element('a', 'btn', (videoId ? 'Watch on YouTube' : facebook ? 'Watch on Facebook' : 'Open on ' + link.site) + ' ->');
   open.href = link.url;
   open.rel = 'noopener';
   const actions = element('div', 'row');
@@ -114,8 +118,8 @@ export function showLinkPage() {
   const parts = [back, element('p', 'mono eyebrow', typeLabel(link.type) + ' / ' + link.site), element('h1', '', link.title), meta, actions, topics];
 
   let startPlayer = () => {};
-  if (videoId) {
-    const video = videoArea(link, videoId);
+  if (videoId || facebook) {
+    const video = videoArea(link, videoId, facebook);
     startPlayer = video.startPlayer;
     parts.push(video.area);
   }

@@ -2,6 +2,7 @@
 // form: a title, an author and a guess at the type. Everything found here is
 // only a suggestion. The owner checks it before saving.
 import { youtubeVideoId, siteOf } from './clean-address.js';
+import { facebookVideo } from '../assets/scripts/link-kinds.js';
 
 const TIME_ALLOWED = 8000; // milliseconds to wait for the other site
 const MOST_TEXT_KEPT = 300;
@@ -12,6 +13,7 @@ const SITE_TYPES = {
 };
 
 function guessType(address) {
+  if (facebookVideo(address)) return 'video';
   return SITE_TYPES[siteOf(address)] || 'article';
 }
 

@@ -10,10 +10,11 @@
 //
 // For a video the editor shows the player beside the notes. "Add note at 12:34"
 // stamps a note with wherever the video is up to, so a time never has to be typed.
+// Facebook's player does not say where it is up to, so those notes have no times.
 import { byId } from './dom.js';
 import { element } from './page-data.js';
-import { LINK_TYPES, formatTime, parseTime } from './link-kinds.js';
-import { createVideoPlayer } from './video-player.js';
+import { LINK_TYPES, facebookVideo, formatTime, parseTime } from './link-kinds.js';
+import { createFacebookPlayer, createVideoPlayer } from './video-player.js';
 import { copyButton, videoIdOf } from './link-page.js';
 
 const ADMIN_PAGE = '/admin/links';
@@ -95,7 +96,7 @@ function addBox(status) {
 }
 
 function linkRow(link) {
-  const row = element('li', 'panel admin-row');
+  const row = element('li', 'admin-row');
   const title = element('a', '', link.title);
   title.href = ADMIN_PAGE + '?edit=' + link.code;
   title.addEventListener('click', (event) => {
@@ -118,14 +119,14 @@ async function showList() {
   const root = byId('admin-links');
   const status = element('p', 'muted');
   status.setAttribute('role', 'status');
-  const list = element('ul', 'admin-list');
+  const list = element('ul', 'panel admin-list');
   list.append(element('li', 'muted', 'Loading…'));
 
   const head = element('div', 'view-head');
   head.append(element('p', 'mono eyebrow', 'Owner only'), element('h1', '', 'Manage links.'));
   const browse = element('a', 'back mono', '<- The public Links page');
   browse.href = '/links';
-  root.replaceChildren(browse, head, addBox(status), status, element('h2', 'group-title', 'Saved links'), list);
+  root.replaceChildren(browse, head, addBox(status), status, element('h2', 'group-title list-title', 'Saved links'), list);
 
   const reply = await callServer('GET', '/api/links');
   if (!reply.ok) {
@@ -235,10 +236,25 @@ function notesEditor(link, player, markChanged) {
   return editor;
 }
 
+/* One line of the address panel: what the address is, the address as a link, and an optional button. */
+function addressLine(label, text, href, button) {
+  const address = element('a', '', text);
+  address.href = href;
+  address.target = '_blank';
+  address.rel = 'noopener';
+  address.title = text; // a long address is cut short on screen
+  const line = element('div');
+  line.append(element('span', 'muted', label), address);
+  if (button) line.append(button);
+  return line;
+}
+
 function showEditor(link, message) {
   const root = byId('admin-links');
   const isNew = !link.code;
   const videoId = videoIdOf(link);
+  const facebook = facebookVideo(link.url);
+  const hasVideo = Boolean(videoId || facebook);
   hasUnsavedChanges = isNew;
 
   const status = element('p', 'save-status muted', message || '');
@@ -258,12 +274,8 @@ function showEditor(link, message) {
   });
 
   // The address, as it will be saved, and what cleaning took out of it.
-  const address = element('a', '', link.url);
-  address.href = link.url;
-  address.target = '_blank';
-  address.rel = 'noopener';
-  const addressLine = element('p', 'saved-address');
-  addressLine.append(address);
+  const addresses = element('div', 'panel addresses');
+  addresses.append(addressLine('Original', link.url.replace(/^https?:\/\/(www\.)?/, ''), link.url));
   const removed = link.removed && link.removed.length
     ? element('p', 'muted', 'Cleaned: removed ' + link.removed.join(', ') + '.')
     : null;
@@ -271,7 +283,7 @@ function showEditor(link, message) {
   // The fields.
   const title = textInput(link.title, 'The title');
   title.required = true;
-  const author = textInput(link.author, videoId ? 'The channel' : 'Who wrote or made it');
+  const author = textInput(link.author, hasVideo ? 'The channel' : 'Who wrote or made it');
   const type = element('select', 'input');
   for (const entry of LINK_TYPES) {
     const option = element('option', '', entry.label);
@@ -297,6 +309,10 @@ function showEditor(link, message) {
     const screen = element('div', 'player');
     player = createVideoPlayer(screen, videoId, { title: link.title });
     media.append(screen);
+  } else if (facebook) {
+    const screen = element('div', 'player');
+    createFacebookPlayer(screen, facebook, { title: link.title });
+    media.append(screen);
   }
   media.append(notesEditor(link, player, markChanged));
 
@@ -308,16 +324,16 @@ function showEditor(link, message) {
   const details = element('div', 'editor-fields');
   details.append(
     field('Title', title),
-    field(videoId ? 'Channel' : 'Author', author),
+    field(hasVideo ? 'Channel' : 'Author', author),
     field('Type', type),
     field('Topics', topics, 'Separate them with commas.'),
     field('What I like about it', summary),
     privateLine
   );
 
-  const form = element('form', 'editor' + (videoId ? ' with-video' : ''));
+  const form = element('form', 'editor' + (hasVideo ? ' with-video' : ''));
   // A video's player and notes come first, since that is where the time is spent. Otherwise the fields do.
-  form.append(...(videoId ? [media, details] : [details, media]), actions);
+  form.append(...(hasVideo ? [media, details] : [details, media]), actions);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     save.disabled = true;
@@ -346,14 +362,13 @@ function showEditor(link, message) {
 
   const head = element('div', 'view-head');
   head.append(element('p', 'mono eyebrow', isNew ? 'New link' : 'Edit link'), element('h1', '', isNew ? 'Add a link.' : 'Edit link.'));
-  const parts = [back, head, addressLine];
+  const parts = [back, head, addresses];
   if (removed) parts.push(removed);
 
   if (!isNew) {
     // Sharing and removing only make sense once the link exists.
     const shortAddress = location.origin + '/u/' + link.code;
-    const view = element('a', 'chip', 'View its page');
-    view.href = '/u/' + link.code;
+    addresses.append(addressLine('Short link', shortAddress.replace(/^https?:\/\//, ''), '/u/' + link.code, copyButton('Copy', shortAddress)));
     const remove = element('button', 'chip danger', 'Delete');
     remove.type = 'button';
     remove.addEventListener('click', async () => {
@@ -366,9 +381,7 @@ function showEditor(link, message) {
       hasUnsavedChanges = false;
       goTo(ADMIN_PAGE);
     });
-    const share = element('div', 'row');
-    share.append(element('span', 'mono muted', shortAddress.replace(/^https?:\/\//, '')), copyButton('Copy short link', shortAddress), view, remove);
-    parts.push(share);
+    actions.append(remove);
   }
   parts.push(form);
   root.replaceChildren(...parts);
