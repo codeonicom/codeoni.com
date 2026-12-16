@@ -52,3 +52,14 @@ export function facebookVideo(address) {
   if (parts[1] === 'videos' && isId(last)) return site + '/' + parts[0] + '/videos/' + last + '/';
   return null;
 }
+
+/* Whether a link gets a picture of its page: articles, and the front page of any website. Videos have a player instead. */
+export function wantsSnapshot(link) {
+  const { pathname, search } = new URL(link.url);
+  return link.type === 'article' || (link.type !== 'video' && pathname === '/' && !search);
+}
+
+/* The address of a link's picture. The time in it makes a new picture show at once. */
+export function snapshotAddress(link) {
+  return '/u/' + link.code + '/snapshot?taken=' + link.snapshot;
+}

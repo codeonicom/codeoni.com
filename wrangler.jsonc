@@ -8,6 +8,8 @@
     "run_worker_first": ["/*", "!/assets/*"]
   },
   "d1_databases": [{ "binding": "DB" }],
+  // Takes the pictures of saved pages (see Source/worker/snapshots.js).
+  "browser": { "binding": "BROWSER" },
   // Which Cloudflare Access account guards the admin pages (see Source/worker/admin-access.js).
   // Neither value is a secret. If they are emptied, the admin pages are closed to everyone.
   "vars": {

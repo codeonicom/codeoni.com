@@ -6,7 +6,8 @@
 // A link looks like this once read:
 //
 //   { code, url, title, site, author, type, topics: ['caching'],
-//     summary, notes: [{ at: 754, text: '...' }], isPrivate, created, updated }
+//     summary, notes: [{ at: 754, text: '...' }], isPrivate, created, updated,
+//     snapshot: when its picture was taken, or null }
 //
 // "at" is a time in a video, in seconds, or null for a note without a time.
 import { LINK_TYPES } from '../assets/scripts/link-kinds.js';
@@ -17,6 +18,7 @@ import { siteOf } from './clean-address.js';
 const CODE_CHARACTERS = 'abcdefghjkmnpqrstuvwxyz23456789';
 const CODE_LENGTH = 6;
 const COLUMNS = 'code, url, title, site, author, type, topics, summary, notes, private, created, updated';
+const READ_LINKS = 'SELECT ' + COLUMNS + ', (SELECT taken FROM link_snapshots WHERE link_snapshots.code = links.code) AS snapshot FROM links';
 
 function newCode() {
   const randomBytes = crypto.getRandomValues(new Uint8Array(CODE_LENGTH));
@@ -31,7 +33,7 @@ function fromRow(row) {
   return {
     code: row.code, url: row.url, title: row.title, site: row.site, author: row.author, type: row.type,
     topics: JSON.parse(row.topics), summary: row.summary, notes: JSON.parse(row.notes),
-    isPrivate: Boolean(row.private), created: row.created, updated: row.updated
+    isPrivate: Boolean(row.private), created: row.created, updated: row.updated, snapshot: row.snapshot
   };
 }
 
@@ -70,17 +72,17 @@ export function tidyLinkFields(input) {
 /* Every link, newest first. Private ones only when asked for. */
 export async function listLinks(env, { includePrivate }) {
   const where = includePrivate ? '' : ' WHERE private = 0';
-  const { results } = await withTables(env, () => env.DB.prepare('SELECT ' + COLUMNS + ' FROM links' + where + ' ORDER BY created DESC').all());
+  const { results } = await withTables(env, () => env.DB.prepare(READ_LINKS + where + ' ORDER BY created DESC').all());
   return results.map(fromRow);
 }
 
 export async function linkByCode(env, code) {
-  const row = await withTables(env, () => env.DB.prepare('SELECT ' + COLUMNS + ' FROM links WHERE code = ?').bind(code).first());
+  const row = await withTables(env, () => env.DB.prepare(READ_LINKS + ' WHERE code = ?').bind(code).first());
   return row ? fromRow(row) : null;
 }
 
 export async function linkByUrl(env, url) {
-  const row = await withTables(env, () => env.DB.prepare('SELECT ' + COLUMNS + ' FROM links WHERE url = ?').bind(url).first());
+  const row = await withTables(env, () => env.DB.prepare(READ_LINKS + ' WHERE url = ?').bind(url).first());
   return row ? fromRow(row) : null;
 }
 
@@ -102,5 +104,8 @@ export async function updateLink(env, code, fields) {
 }
 
 export async function deleteLink(env, code) {
-  await env.DB.prepare('DELETE FROM links WHERE code = ?').bind(code).run();
+  await withTables(env, () => env.DB.batch([
+    env.DB.prepare('DELETE FROM link_snapshots WHERE code = ?').bind(code),
+    env.DB.prepare('DELETE FROM links WHERE code = ?').bind(code)
+  ]));
 }

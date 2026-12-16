@@ -34,6 +34,10 @@ a.tag:hover{background:var(--surface-2)}
 .player:has(iframe){display:block;background:#000}
 .player iframe{width:100%;height:100%;border:0;display:block}
 .player small{max-width:34ch;padding-inline:16px}
+.snapshot{margin:0;display:grid;gap:8px}
+.snapshot a{display:block}
+.snapshot img{display:block;width:100%;height:auto;border:2px solid var(--text);border-radius:14px;background:var(--surface-2)}
+.snapshot figcaption{font-size:.88rem}
 .notes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .notes li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;align-items:baseline}
 .notes.untimed li{grid-template-columns:auto minmax(0,1fr);gap:10px}
@@ -59,8 +63,8 @@ a.tag:hover{background:var(--surface-2)}
 .addresses a:hover{text-decoration:underline}
 .addresses .chip{padding:8px 12px}
 .editor{display:grid;gap:28px;margin-top:26px;max-width:760px}
-.editor-fields,.editor-media,.notes-editor{display:grid;gap:16px;align-content:start}
-.notes-editor .group-title{margin-top:0}
+.editor-fields,.editor-media,.notes-editor,.snapshot-editor{display:grid;gap:16px;align-content:start}
+.notes-editor .group-title,.snapshot-editor .group-title{margin-top:0}
 .notes-editor>.btn{justify-self:start}
 .note-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .note-row{display:flex;gap:8px;align-items:center}

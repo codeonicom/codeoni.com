@@ -6,7 +6,7 @@
 // with textContent, never as HTML, so nothing saved in a link can run as code.
 import { byId } from './dom.js';
 import { pageData, element } from './page-data.js';
-import { facebookVideo, formatTime, typeLabel, youtubeAddressAt } from './link-kinds.js';
+import { facebookVideo, formatTime, snapshotAddress, typeLabel, youtubeAddressAt } from './link-kinds.js';
 import { createFacebookPlayer, createVideoPlayer } from './video-player.js';
 
 /* The video id in a cleaned YouTube address, or null. Links are saved as youtube.com/watch?v=<id>. */
@@ -52,6 +52,22 @@ function videoArea(link, videoId, facebook) {
   playHere.addEventListener('click', () => startPlayer(0));
   area.append(playHere, element('small', 'muted', 'The player comes from ' + (facebook ? 'Facebook' : 'YouTube') + ' and loads when you press play.'));
   return { area, startPlayer };
+}
+
+/* The picture of the saved page, which opens the page itself. */
+export function snapshotFigure(link) {
+  const picture = element('img');
+  picture.src = snapshotAddress(link);
+  picture.alt = 'How ' + link.site + ' looked when it was saved';
+  picture.width = 1280;
+  picture.height = 800;
+  const open = element('a');
+  open.href = link.url;
+  open.rel = 'noopener';
+  open.append(picture);
+  const figure = element('figure', 'snapshot');
+  figure.append(open, element('figcaption', 'muted', 'Snapshot taken ' + dateText(link.snapshot)));
+  return figure;
 }
 
 function notesList(link, videoId, startPlayer) {
@@ -122,7 +138,7 @@ export function showLinkPage() {
     const video = videoArea(link, videoId, facebook);
     startPlayer = video.startPlayer;
     parts.push(video.area);
-  }
+  } else if (link.snapshot) parts.push(snapshotFigure(link));
   if (link.summary) {
     const summary = element('div', 'summary');
     summary.append(element('h2', '', 'Why it is worth your time'));

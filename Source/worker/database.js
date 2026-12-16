@@ -6,6 +6,7 @@
 //   reactions  one row per account per blog post: the reaction that account chose.
 //   counters   running totals by name (also used by worker/counters.js).
 //   links      one row per saved link (see worker/links.js).
+//   link_snapshots  a picture of a saved page, for links that have one (see worker/snapshots.js).
 //
 // Times are stored as seconds since 1970.
 
@@ -14,7 +15,8 @@ const CREATE_TABLES = [
   'CREATE INDEX IF NOT EXISTS accounts_by_last_seen ON accounts (kind, last_seen)',
   'CREATE TABLE IF NOT EXISTS reactions (account TEXT NOT NULL, post TEXT NOT NULL, kind TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (account, post))',
   'CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, n INTEGER NOT NULL)',
-  "CREATE TABLE IF NOT EXISTS links (code TEXT PRIMARY KEY, url TEXT NOT NULL UNIQUE, title TEXT NOT NULL, site TEXT NOT NULL, author TEXT NOT NULL DEFAULT '', type TEXT NOT NULL, topics TEXT NOT NULL DEFAULT '[]', summary TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '[]', private INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL)"
+  "CREATE TABLE IF NOT EXISTS links (code TEXT PRIMARY KEY, url TEXT NOT NULL UNIQUE, title TEXT NOT NULL, site TEXT NOT NULL, author TEXT NOT NULL DEFAULT '', type TEXT NOT NULL, topics TEXT NOT NULL DEFAULT '[]', summary TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '[]', private INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL)",
+  'CREATE TABLE IF NOT EXISTS link_snapshots (code TEXT PRIMARY KEY, image BLOB NOT NULL, taken INTEGER NOT NULL)'
 ];
 
 export function secondsNow() {

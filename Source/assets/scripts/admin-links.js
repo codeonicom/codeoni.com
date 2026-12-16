@@ -13,9 +13,9 @@
 // Facebook's player does not say where it is up to, so those notes have no times.
 import { byId } from './dom.js';
 import { element } from './page-data.js';
-import { LINK_TYPES, facebookVideo, formatTime, parseTime } from './link-kinds.js';
+import { LINK_TYPES, facebookVideo, formatTime, parseTime, wantsSnapshot } from './link-kinds.js';
 import { createFacebookPlayer, createVideoPlayer } from './video-player.js';
-import { copyButton, videoIdOf } from './link-page.js';
+import { copyButton, snapshotFigure, videoIdOf } from './link-page.js';
 
 const ADMIN_PAGE = '/admin/links';
 const API = '/api/admin/links';
@@ -236,6 +236,41 @@ function notesEditor(link, player, markChanged) {
   return editor;
 }
 
+/* The picture of the saved page, with buttons to take it again or remove it. */
+function snapshotEditor(link, takeNow) {
+  const box = element('div', 'snapshot-editor');
+  const status = element('span', 'muted');
+  status.setAttribute('role', 'status');
+
+  async function change(method, waiting) {
+    for (const button of box.querySelectorAll('button')) button.disabled = true;
+    status.textContent = waiting;
+    const reply = await callServer(method, API + '/' + link.code + '/snapshot');
+    if (reply.ok) link.snapshot = reply.data.snapshot;
+    draw(reply.ok ? '' : reply.data.error);
+  }
+
+  function button(label, method, waiting) {
+    const made = element('button', 'chip', label);
+    made.type = 'button';
+    made.addEventListener('click', () => change(method, waiting));
+    return made;
+  }
+
+  function draw(message) {
+    status.textContent = message;
+    const row = element('div', 'row');
+    row.append(button(link.snapshot ? 'Take again' : 'Take a snapshot', 'POST', 'Taking a picture of the page…'));
+    if (link.snapshot) row.append(button('Remove', 'DELETE', 'Removing…'));
+    row.append(status);
+    box.replaceChildren(element('h2', 'group-title', 'Snapshot'), ...(link.snapshot ? [snapshotFigure(link)] : []), row);
+  }
+
+  draw('');
+  if (takeNow) change('POST', 'Taking a picture of the page…');
+  return box;
+}
+
 /* One line of the address panel: what the address is, the address as a link, and an optional button. */
 function addressLine(label, text, href, button) {
   const address = element('a', '', text);
@@ -249,7 +284,7 @@ function addressLine(label, text, href, button) {
   return line;
 }
 
-function showEditor(link, message) {
+function showEditor(link, message, { takeSnapshot = false } = {}) {
   const root = byId('admin-links');
   const isNew = !link.code;
   const videoId = videoIdOf(link);
@@ -314,6 +349,7 @@ function showEditor(link, message) {
     createFacebookPlayer(screen, facebook, { title: link.title });
     media.append(screen);
   }
+  if (!isNew && wantsSnapshot(link)) media.append(snapshotEditor(link, takeSnapshot));
   media.append(notesEditor(link, player, markChanged));
 
   const save = element('button', 'btn', isNew ? 'Save link' : 'Save changes');
@@ -357,7 +393,7 @@ function showEditor(link, message) {
     }
     // A new link now has its code: show it under its own address, with its short link.
     history.replaceState(null, '', ADMIN_PAGE + '?edit=' + reply.data.link.code);
-    showEditor(reply.data.link, 'Saved.');
+    showEditor(reply.data.link, 'Saved.', { takeSnapshot: true });
   });
 
   const head = element('div', 'view-head');
