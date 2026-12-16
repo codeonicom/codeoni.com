@@ -2,9 +2,9 @@
 
 // What a page is allowed to load: only files from this site. Scripts are not
 // listed here, so no script may run unless a page adds its own script rule.
-// The one outside exception is the YouTube player, which a saved video's page
-// may show in a frame. It is loaded from YouTube's no-cookie address.
-const CONTENT_RULES = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+// The only outside exceptions are the YouTube and Facebook players, which a saved
+// video's page may show in a frame. YouTube's comes from its no-cookie address.
+const CONTENT_RULES = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 
 const SECURITY_HEADERS = {
   'Content-Security-Policy': CONTENT_RULES,

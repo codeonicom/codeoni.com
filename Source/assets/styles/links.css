@@ -34,22 +34,37 @@ a.tag:hover{background:var(--surface-2)}
 .player:has(iframe){display:block;background:#000}
 .player iframe{width:100%;height:100%;border:0;display:block}
 .player small{max-width:34ch;padding-inline:16px}
+.snapshot{margin:0;display:grid;gap:8px}
+.snapshot a{display:block}
+.snapshot img{display:block;width:100%;height:auto;border:2px solid var(--text);border-radius:14px;background:var(--surface-2)}
+.snapshot figcaption{font-size:.88rem}
 .notes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .notes li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;align-items:baseline}
+.notes.untimed li{grid-template-columns:auto minmax(0,1fr);gap:10px}
 .notes .time{color:var(--accent-text);text-decoration:none;font-size:.9rem;letter-spacing:.02em}
 .notes a.time:hover{text-decoration:underline}
 
 /* the owner's page */
 .add-box{display:flex;gap:12px;align-items:stretch;max-width:760px;margin-bottom:12px}
-.admin-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.admin-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px}
-.admin-row div{display:grid;gap:4px;min-width:0}
+.list-title{margin:34px 0 14px}
+.admin-list{list-style:none;margin:0;padding:0;max-width:760px}
+.admin-list li{padding:11px 16px}
+.admin-list li+li{border-top:1.5px solid var(--line)}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.admin-row div{display:grid;gap:3px;min-width:0}
+.admin-row .chip{padding:8px 12px;flex:none}
+.admin-row .mono{letter-spacing:.02em;text-transform:none}
 .admin-row strong a{text-decoration:none}
 .admin-row strong a:hover{text-decoration:underline}
-.saved-address{overflow-wrap:anywhere;font-family:var(--font-mono);font-size:.9rem}
+.addresses{max-width:760px;padding:4px 18px}
+.addresses>div{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:14px;align-items:center;min-height:54px}
+.addresses>div+div{border-top:1.5px solid var(--line)}
+.addresses a{font-family:var(--font-mono);font-size:.9rem;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addresses a:hover{text-decoration:underline}
+.addresses .chip{padding:8px 12px}
 .editor{display:grid;gap:28px;margin-top:26px;max-width:760px}
-.editor-fields,.editor-media,.notes-editor{display:grid;gap:16px;align-content:start}
-.notes-editor .group-title{margin-top:0}
+.editor-fields,.editor-media,.notes-editor,.snapshot-editor{display:grid;gap:16px;align-content:start}
+.notes-editor .group-title,.snapshot-editor .group-title{margin-top:0}
 .notes-editor>.btn{justify-self:start}
 .note-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .note-row{display:flex;gap:8px;align-items:center}
@@ -58,6 +73,7 @@ a.tag:hover{background:var(--surface-2)}
 .chip.danger{border-color:var(--accent-text);color:var(--accent-text)}
 .editor-actions{position:sticky;bottom:0;background:var(--bg);padding-block:14px;border-top:2px solid var(--text);z-index:5}
 .save-status{font-weight:600}
+.editor-actions .danger{margin-left:auto}
 /* with a video: the player and its notes on the left stay in view while the fields scroll */
 @media (min-width:1100px){
   .editor.with-video{max-width:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
@@ -65,6 +81,8 @@ a.tag:hover{background:var(--surface-2)}
 }
 @media (max-width:860px){
   .add-box{flex-direction:column}
+  .addresses>div{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding-block:10px}
+  .addresses span{grid-column:1/-1;font-size:.88rem}
   .editor-actions{bottom:46px}
   .notes li{grid-template-columns:4.2em minmax(0,1fr);gap:10px}
 }

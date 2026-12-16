@@ -86,7 +86,11 @@ The reactions on offer are listed in `Source/assets/scripts/reaction-kinds.js`.
 
 Saved links live at `/links`, and each has a short page at `/u/<code>`. Adding `?go` to a short address opens the saved page directly. Addresses are cleaned of tracking parameters before they are saved; the rules are in `Source/worker/clean-address.js`.
 
+A YouTube or Facebook video plays on its link's page. Only YouTube's player says where it is up to, so only notes on YouTube videos carry times. A Facebook video must be public, and needs its full address (`/reel/…`, `/watch/?v=…` or `/<page>/videos/…`), not a "share" address.
+
 Links are added and edited at `/admin/links`, which only the owner can open. The site has no passwords: the admin pages sit behind Cloudflare Access, and `Source/worker/admin-access.js` checks the signed pass Access attaches. Two values in `wrangler.jsonc` say which Access account to trust, `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`. While they are empty the admin pages are closed to everyone.
+
+When an article or the front page of a website is saved, Cloudflare's own browser takes a picture of it (`Source/worker/snapshots.js`), which is kept in the database and shown on the link's page. The owner can take it again or remove it in the editor, since some sites show a robot check instead. Links saved before this have no picture until one is taken there. It uses the browser hours in the Workers plan, a few seconds for each picture.
 
 To open the admin pages on your own computer:
 
@@ -94,9 +98,11 @@ To open the admin pages on your own computer:
 npx wrangler dev --var ADMIN_LOCAL:yes
 ```
 
+Pictures are taken by a browser on your own computer then. If it does not start, add `"remote": true` to `browser` in `wrangler.jsonc` while testing, to use Cloudflare's.
+
 ## Tests
 
-The address cleaner, the admin check, the home page posts and the counts have tests. They need nothing installed beyond Node:
+The address cleaner, the Facebook video addresses, the pictures of saved pages, the admin check, the home page posts and the counts have tests. They need nothing installed beyond Node:
 
 ```
 node --test tests

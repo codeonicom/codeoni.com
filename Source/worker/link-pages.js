@@ -2,7 +2,8 @@
 // their addresses are not fixed:
 //
 //   /u/<code>       the page for one saved link. Adding ?go skips the page and
-//                   opens the saved address directly.
+//                   opens the saved address directly. Adding /snapshot gives
+//                   the picture of the saved page, when there is one.
 //   /admin/links    where the owner adds and edits links.
 //
 // Both are still index.html, filled in by page-response.js. What the page
@@ -12,9 +13,12 @@ import { isAdmin } from './admin-access.js';
 import { isCode, linkByCode } from './links.js';
 import { notFoundResponse } from './not-found-page.js';
 import { pageResponse } from './page-response.js';
+import { withSecurityHeaders } from './security-headers.js';
+import { snapshotImage } from './snapshots.js';
 import { typeLabel } from '../assets/scripts/link-kinds.js';
 
 const LINK_PATH = '/u/';
+const SNAPSHOT_PART = '/snapshot';
 
 function firstWords(text, longest) {
   const oneLine = text.replace(/\s+/g, ' ').trim();
@@ -32,8 +36,19 @@ export function isLinkPagePath(path) {
   return path.startsWith(LINK_PATH);
 }
 
+/* The picture of a link's page. Its address changes when it is taken again, so a public one can be kept for long. */
+async function snapshotResponse(env, link) {
+  const image = await snapshotImage(env, link.code);
+  if (!image) return notFoundResponse();
+  return withSecurityHeaders(new Response(image), {
+    'Content-Type': 'image/webp',
+    'Cache-Control': link.isPrivate ? 'private, no-store' : 'public, max-age=86400'
+  });
+}
+
 export async function linkPageResponse(request, url, env, ctx) {
-  const code = url.pathname.slice(LINK_PATH.length);
+  const isSnapshot = url.pathname.endsWith(SNAPSHOT_PART);
+  const code = url.pathname.slice(LINK_PATH.length, isSnapshot ? -SNAPSHOT_PART.length : undefined);
   if (!isCode(code)) return notFoundResponse();
 
   let link;
@@ -46,6 +61,7 @@ export async function linkPageResponse(request, url, env, ctx) {
   // A private link does not exist as far as anyone but the owner can tell.
   if (!link || (link.isPrivate && !isOwner)) return notFoundResponse();
 
+  if (isSnapshot) return snapshotResponse(env, link);
   if (url.searchParams.has('go')) return Response.redirect(link.url, 302);
 
   const page = { view: 'link', menu: 'links', title: link.title, description: descriptionOf(link) };

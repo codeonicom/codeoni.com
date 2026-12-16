@@ -36,3 +36,30 @@ export function parseTime(text) {
 export function youtubeAddressAt(videoId, seconds) {
   return 'https://www.youtube.com/watch?v=' + videoId + (seconds ? '&t=' + Math.floor(seconds) + 's' : '');
 }
+
+/* The address Facebook's player needs for the video at an address, or null when it is not one Facebook video. */
+export function facebookVideo(address) {
+  const url = new URL(address);
+  if (!/^((www|m|web)\.)?facebook\.com$/.test(url.hostname)) return null;
+  const site = 'https://www.facebook.com';
+  const isId = (text) => /^\d+$/.test(text || '');
+  const parts = url.pathname.split('/').filter(Boolean);
+  const last = parts[parts.length - 1];
+
+  if ((parts[0] === 'reel' || parts[0] === 'reels') && isId(parts[1])) return site + '/reel/' + parts[1] + '/';
+  if ((parts[0] === 'watch' || parts[0] === 'video.php') && isId(url.searchParams.get('v'))) return site + '/watch/?v=' + url.searchParams.get('v');
+  // facebook.com/<page>/videos/<id>, sometimes with the title before the id.
+  if (parts[1] === 'videos' && isId(last)) return site + '/' + parts[0] + '/videos/' + last + '/';
+  return null;
+}
+
+/* Whether a link gets a picture of its page: articles, and the front page of any website. Videos have a player instead. */
+export function wantsSnapshot(link) {
+  const { pathname, search } = new URL(link.url);
+  return link.type === 'article' || (link.type !== 'video' && pathname === '/' && !search);
+}
+
+/* The address of a link's picture. The time in it makes a new picture show at once. */
+export function snapshotAddress(link) {
+  return '/u/' + link.code + '/snapshot?taken=' + link.snapshot;
+}

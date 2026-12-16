@@ -8,11 +8,14 @@
 //     POST   /api/admin/links             { url, ...fields } -> saves a new link
 //     PUT    /api/admin/links/<code>      { ...fields } -> changes a link
 //     DELETE /api/admin/links/<code>      removes a link
+//     POST   /api/admin/links/<code>/snapshot   takes a picture of the link's page
+//     DELETE /api/admin/links/<code>/snapshot   removes the picture
 import { isAdmin } from './admin-access.js';
 import { cleanAddress } from './clean-address.js';
 import { lookUpDetails } from './link-details.js';
 import { createLink, deleteLink, isCode, linkByCode, linkByUrl, listLinks, tidyLinkFields, updateLink } from './links.js';
 import { withSecurityHeaders } from './security-headers.js';
+import { removeSnapshot, takeSnapshot } from './snapshots.js';
 
 const ADMIN_PATH = '/api/admin/links';
 
@@ -68,6 +71,17 @@ async function changeLink(env, code, body) {
   return jsonResponse({ link: await updateLink(env, code, fields) });
 }
 
+async function changeSnapshot(env, code, method) {
+  const link = await linkByCode(env, code);
+  if (!link) return jsonResponse({ error: 'There is no link with that code.' }, 404);
+  if (method === 'DELETE') {
+    await removeSnapshot(env, code);
+    return jsonResponse({ snapshot: null });
+  }
+  const taken = await takeSnapshot(env, link);
+  return taken ? jsonResponse({ snapshot: taken }) : jsonResponse({ error: 'A picture of that page could not be taken.' }, 502);
+}
+
 /* Everything under /api/admin/links */
 export async function adminLinksResponse(request, url, env) {
   // Answered as "not found" so the address gives nothing away to anyone else.
@@ -75,7 +89,7 @@ export async function adminLinksResponse(request, url, env) {
   // A change must come from this site's own pages, never from a form on another site.
   if (request.headers.get('Origin') !== url.origin) return jsonResponse({ error: 'Changes are made from the site itself.' }, 403);
 
-  const rest = url.pathname.slice(ADMIN_PATH.length); // '', '/preview' or '/<code>'
+  const rest = url.pathname.slice(ADMIN_PATH.length); // '', '/preview', '/<code>' or '/<code>/snapshot'
   const { method } = request;
   try {
     if (method === 'POST' && (rest === '' || rest === '/preview')) {
@@ -84,8 +98,10 @@ export async function adminLinksResponse(request, url, env) {
       return rest === '' ? await saveNewLink(env, body) : await previewLink(env, body);
     }
 
-    const code = rest.slice(1);
-    if (!isCode(code)) return jsonResponse({ error: 'Not found.' }, 404);
+    const [code, part] = rest.slice(1).split('/');
+    if (!isCode(code) || (part !== undefined && part !== 'snapshot')) return jsonResponse({ error: 'Not found.' }, 404);
+    if (part && (method === 'POST' || method === 'DELETE')) return await changeSnapshot(env, code, method);
+    if (part) return jsonResponse({ error: 'That is not something this address does.' }, 405);
     if (method === 'PUT') {
       const body = await readJsonBody(request);
       if (!body) return jsonResponse({ error: 'The request was not understood.' }, 400);
