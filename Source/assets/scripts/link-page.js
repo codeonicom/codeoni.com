@@ -35,23 +35,19 @@ export function copyButton(label, text) {
   return button;
 }
 
-/* The player area: a "play here" panel that becomes the player when asked. Give it a YouTube id or a Facebook video's address. */
+/* The player, loaded and waiting for play to be pressed. Give it a YouTube id or a Facebook video's address. */
 function videoArea(link, videoId, facebook) {
   const area = element('div', 'player');
-  let player = null;
-
-  function startPlayer(startAt) {
-    if (facebook) createFacebookPlayer(area, facebook, { title: link.title, autoplay: true });
-    else if (player) player.seekTo(startAt);
-    else player = createVideoPlayer(area, videoId, { title: link.title, autoplay: true, startAt });
+  if (facebook) {
+    createFacebookPlayer(area, facebook, { title: link.title });
+    return { area, playFrom: () => {} }; // notes on a Facebook video have no times to play from
+  }
+  const player = createVideoPlayer(area, videoId, { title: link.title });
+  function playFrom(seconds) {
+    player.seekTo(seconds);
     area.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
-
-  const playHere = element('button', 'btn', '▶  Play it here');
-  playHere.type = 'button';
-  playHere.addEventListener('click', () => startPlayer(0));
-  area.append(playHere, element('small', 'muted', 'The player comes from ' + (facebook ? 'Facebook' : 'YouTube') + ' and loads when you press play.'));
-  return { area, startPlayer };
+  return { area, playFrom };
 }
 
 /* The picture of the saved page, which opens the page itself. */
@@ -70,7 +66,7 @@ export function snapshotFigure(link) {
   return figure;
 }
 
-function notesList(link, videoId, startPlayer) {
+function notesList(link, videoId, playFrom) {
   // Without any times there is no column to line up, so the text sits close to its mark.
   const hasTimes = videoId && link.notes.some((note) => note.at !== null);
   const list = element('ol', hasTimes ? 'notes' : 'notes untimed');
@@ -84,7 +80,7 @@ function notesList(link, videoId, startPlayer) {
       time.addEventListener('click', (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey) return;
         event.preventDefault();
-        startPlayer(note.at);
+        playFrom(note.at);
       });
       item.append(time);
     } else {
@@ -133,10 +129,10 @@ export function showLinkPage() {
 
   const parts = [back, element('p', 'mono eyebrow', typeLabel(link.type) + ' / ' + link.site), element('h1', '', link.title), meta, actions, topics];
 
-  let startPlayer = () => {};
+  let playFrom = () => {};
   if (videoId || facebook) {
     const video = videoArea(link, videoId, facebook);
-    startPlayer = video.startPlayer;
+    playFrom = video.playFrom;
     parts.push(video.area);
   } else if (link.snapshot) parts.push(snapshotFigure(link));
   if (link.summary) {
@@ -147,7 +143,7 @@ export function showLinkPage() {
   }
   if (link.notes.length) {
     const notes = element('div', 'summary');
-    notes.append(element('h2', '', videoId ? 'Notes, by time' : 'Notes'), notesList(link, videoId, startPlayer));
+    notes.append(element('h2', '', videoId ? 'Notes, by time' : 'Notes'), notesList(link, videoId, playFrom));
     parts.push(notes);
   }
 
