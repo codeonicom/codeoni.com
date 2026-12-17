@@ -49,7 +49,7 @@
 .plist .mini-board{--s:6px;gap:2px}
 .plist strong{display:block;font:700 1.08rem/1.2 var(--font-display)}
 .plist small{color:var(--muted);font-size:.86rem}
-.glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.glist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
 .glist a{display:grid;gap:10px;justify-items:center;align-content:end;padding:14px 4px 10px;text-align:center}
 .glist .mono{font-size:.66rem;letter-spacing:.04em}
 .glist .mini-board{--s:9px;gap:2px}
