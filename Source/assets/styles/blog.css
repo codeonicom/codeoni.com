@@ -68,3 +68,47 @@ a.post:hover strong{text-decoration:underline;text-decoration-color:var(--accent
 .in-series::before{content:" · "}
 .back{display:inline-block;margin-bottom:26px;text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--text)}
+/* "On this page", drawn by blog-contents.js. It comes last in the side panel and stays in view while the rest scrolls away. */
+.article-side:has(.contents){position:static;align-self:stretch;display:flex;flex-direction:column}
+.contents{position:sticky;top:96px;margin-top:10px}
+.contents ul{list-style:none;margin:10px 0 0;padding:0;border-left:2px solid var(--line)}
+.contents a{display:block;padding:5px 0 5px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);font-size:.95rem;line-height:1.3;text-decoration:none}
+.contents a:hover{color:var(--text)}
+.contents [aria-current]{color:var(--text);font-weight:600;border-left-color:var(--accent)}
+.article-body h2{scroll-margin-top:100px}
+/* the answer first: what a post says, in a few lines */
+.in-short{background:var(--surface-2);border-left:6px solid var(--accent);border-radius:0 10px 10px 0;padding:18px 20px;margin-bottom:28px}
+.in-short ul{margin:8px 0 0;padding-left:1.15em;display:grid;gap:6px}
+/* code blocks, finished by blog-code.js */
+.code{margin:24px 0 30px}
+.code figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:8px;color:var(--muted)}
+.code figcaption span{text-transform:none;letter-spacing:.02em;font-weight:400;overflow-wrap:anywhere}
+.code pre{margin:0}
+.code-copy{background:none;border:0;padding:4px 0;color:var(--accent-text);cursor:pointer}
+.code-copy:hover{text-decoration:underline}
+.code-comment{color:var(--muted);font-style:italic}
+.code-quote{color:var(--code-quote)}
+.code-keyword{color:var(--accent-text)}
+/* diagrams: drawings in the page itself, so they follow the theme. .hot is the thing the picture is about. */
+.diagram{margin:26px 0 32px}
+.diagram svg{display:block;width:100%;max-width:560px;height:auto;font:500 15px var(--font-body)}
+.diagram figcaption{margin-top:12px;color:var(--muted);font-size:.95rem}
+.diagram rect{fill:var(--surface);stroke:var(--text);stroke-width:2}
+.diagram text{fill:var(--text);text-anchor:middle}
+.diagram .small{font-size:13px;fill:var(--muted)}
+.diagram .start{text-anchor:start}
+.diagram .name{font-weight:600}
+.diagram path{fill:none;stroke:var(--text);stroke-width:2}
+.diagram .faint{stroke:var(--edge);stroke-dasharray:4 6}
+.diagram rect.group{fill:none;stroke:var(--edge);stroke-dasharray:6 6}
+.diagram rect.hot{fill:var(--accent)}
+.diagram text.on-hot{fill:var(--on-accent);font-weight:600}
+.diagram .tip{fill:var(--text);stroke:none}
+/* a demo to press, drawn by its own script */
+.demo{background:var(--surface);border:2px solid var(--text);border-radius:14px;padding:20px;margin:26px 0 32px;display:grid;gap:14px}
+.demo-log{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start;min-height:15.5em;font-size:1rem}
+.demo-log li{padding-left:14px;border-left:4px solid var(--edge)}
+.demo-log .database{border-left-color:var(--accent)}
+.demo-log .lost{border-left-color:transparent;color:var(--muted);font-style:italic}
+.demo-log .mono{color:var(--muted)}
+.demo .demo-result{margin:0;min-height:1.5em;font-weight:700;color:var(--text)}

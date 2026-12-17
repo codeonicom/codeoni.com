@@ -47,6 +47,30 @@ export const PAGES = {
     title: 'Blog',
     description: 'Notes on software architecture, engineering lessons and things Pasan is learning.'
   },
+  '/blog/when-two-players-turn-out-to-be-one': {
+    view: 'post-two-players',
+    menu: 'blog',
+    posted: '2026-12-17',
+    tags: ['bingo', 'database', 'privacy'],
+    title: 'When two players turn out to be one',
+    description: 'How signing in, deleting an account and forgetting unused guests stay right across two databases: notes written in the same transaction, signposts for old ids, and games that outlive a name.'
+  },
+  '/blog/writing-a-game-down-exactly-once': {
+    view: 'post-exactly-once',
+    menu: 'blog',
+    posted: '2026-12-17',
+    tags: ['bingo', 'database', 'cloudflare'],
+    title: 'Writing a game down exactly once',
+    description: 'How Bingo records every finished game once and only once: an outbox in a Durable Object, retries on its single alarm, inserts that are safe to repeat, and tests that fail the write on purpose.'
+  },
+  '/blog/one-account-for-every-game': {
+    view: 'post-one-account',
+    menu: 'blog',
+    posted: '2026-12-17',
+    tags: ['bingo', 'security', 'cloudflare'],
+    title: 'One account for every game',
+    description: 'How one CodeOni account works in every game without any game seeing the sign-in: a separate service, a host-only cookie, and short-lived Ed25519 tickets a game can check by itself.'
+  },
   '/blog/a-game-room-on-cloudflare': {
     view: 'post-game-room',
     menu: 'blog',
@@ -161,6 +185,12 @@ export const SERIES = {
     '/blog/an-admin-page-with-no-password',
     '/blog/a-home-for-links-worth-keeping',
     '/blog/every-tool-gets-its-own-home'
+  ],
+  'Building Bingo': [
+    '/blog/a-game-room-on-cloudflare',
+    '/blog/one-account-for-every-game',
+    '/blog/writing-a-game-down-exactly-once',
+    '/blog/when-two-players-turn-out-to-be-one'
   ]
 };
 

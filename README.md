@@ -67,6 +67,15 @@ The blog page has the list of posts beside a side panel with a search box and th
 
 A series is a group of posts meant to be read in order. Each post is still a page of its own. A post in a series says which part it is above its text, lists every part in its side panel, and links to the previous and the next part after its text; its row on the blog page names the series and the part. All of it is drawn from `SERIES` by `Source/assets/scripts/blog-series.js`, so nothing in a post's own markup changes when a part is added.
 
+### What a post can hold
+
+- `<div class="in-short">`, first in the text: what the post says, in about three lines. Newer posts have one.
+- `<pre data-file="bingo / room.ts"><code>`: the label is optional. The copy button and the colours are added by `Source/assets/scripts/blog-code.js`.
+- `<figure class="diagram">` with an `<svg viewBox="0 0 480 …">` and a caption. Draw with `rect`, `path` and `text`; `class="hot"` fills the one thing that matters with the accent. The colours come from `blog.css`, so a drawing follows the theme. Give the `svg` an `aria-label` that says what it shows. At 480 units wide the words stay readable on a phone.
+- A demo is a tag with `data-demo` and a script of its own, such as `demo-lost-reply.js`. Most posts need none.
+
+The list of headings beside a post is made by `blog-contents.js` from its `<h2>` tags. Each heading can be linked to, such as `/blog/a-post#the-honest-part`.
+
 ## Counts
 
 The site keeps a total for each game (plays), each blog post (views) and each tool (visits). Any tag with `data-count="a name"` shows the total for that name; add `data-plain` to show the number alone. A tag stays empty until there is something to count.

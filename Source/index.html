@@ -126,6 +126,9 @@
       <h2><a href="/blog">Blog</a></h2>
       <p class="muted">Notes on software, and on how this site is built.</p>
       <ul class="plist no-pic">
+        <li data-home-post="/blog/when-two-players-turn-out-to-be-one"><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026 · 6 minute read</small></span></a></li>
+        <li data-home-post="/blog/writing-a-game-down-exactly-once"><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026 · 6 minute read</small></span></a></li>
+        <li data-home-post="/blog/one-account-for-every-game"><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026 · 6 minute read</small></span></a></li>
         <li data-home-post="/blog/a-game-room-on-cloudflare"><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026 · 5 minute read</small></span></a></li>
         <li data-home-post="/blog/every-tool-gets-its-own-home"><a href="/blog/every-tool-gets-its-own-home"><span><strong>Every tool gets its own home.</strong><small>15 Dec 2026 · 3 minute read</small></span></a></li>
         <li data-home-post="/blog/a-home-for-links-worth-keeping"><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026 · 4 minute read</small></span></a></li>
@@ -251,7 +254,8 @@
         <h2>What it does</h2>
         <p>You start a game and send the link to a friend. You each get the numbers 1 to 25 on a 5×5 board, in your own arrangement: shuffled for you, or placed by hand. You take turns calling a number, and a called number is marked on both boards.</p>
         <p>Every row, column or diagonal you complete crosses out a letter of BINGO. Cross out all five first and you win. A turn lasts 30 seconds; if it runs out, a number is called for you.</p>
-        <p>There are no accounts. A refresh or a dropped connection puts you back in your seat, and a game is deleted a day after its last move. The only thing Bingo sends to this site is a count: one when it is opened and one when a game is finished.</p>
+        <p>You can play without signing up: Bingo makes you a guest, and keeps your games and statistics for that browser. Sign in with your email to keep them everywhere, choose a username, and get a public profile with your statistics. Who you are is handled by <a href="https://passport.codeoni.com/privacy">CodeOni Passport</a>, an account for every game here. The only thing Bingo sends to this site is a count: one when it is opened and one when a game is finished.</p>
+        <p>A refresh or a dropped connection puts you back in your seat. You can also play against the computer.</p>
 
         <h2>Why I built it</h2>
         <p>I wanted to know whether a real-time game, with a server, rooms and live updates, could run on Cloudflare without renting a machine. It can. Bingo is the smallest game I could think of that still needs all of those parts.</p>
@@ -259,6 +263,7 @@
         <h2>How it is built</h2>
         <p>Each game is a room, and each room is a Durable Object: a small server that Cloudflare starts for that one game and that both players reach by the room's code. It keeps the game, holds a WebSocket to each player, and is the referee and the clock. Between moves it sleeps, which is why this fits in the free plan.</p>
         <p>The rules are plain functions with unit tests, shared by the server and the app. After every move the room sends each player the whole game from their seat, so the app only draws what it is told. The game is not tied to 5×5: the board is as wide as the word is long, and the app offers only BINGO for now.</p>
+        <p>Finished games between people are written to a database, and never counted twice. The posts in the series <a href="/blog/a-game-room-on-cloudflare">Building Bingo</a> explain the room, the accounts and the records.</p>
         <p>Bingo lives in its own repository, with its own look and its own versions. This page only describes it.</p>
       </div>
       <aside class="article-side" aria-label="About this project">
@@ -272,7 +277,7 @@
           <div><dt>Games played</dt><dd data-count="tool:bingo:games" data-plain></dd></div>
           <div><dt>Players</dt><dd>2</dd></div>
           <div><dt>License</dt><dd>MIT</dd></div>
-          <div><dt>Made with</dt><dd>Cloudflare Workers<br>Durable Objects<br>WebSockets<br>React 19<br>TypeScript<br>Vite</dd></div>
+          <div><dt>Made with</dt><dd>Cloudflare Workers<br>Durable Objects<br>D1<br>WebSockets<br>React 19<br>TypeScript<br>Vite</dd></div>
         </dl>
       </aside>
     </div>
@@ -415,7 +420,7 @@
 
   <div class="sec">
     <h2>Blog page</h2>
-    <p>The posts are one list, newest first, beside a side panel, the same two columns as a post and a project page. Each row is a title, one sentence saying what the post is about, then the day and the reading time in short form, followed by its views and the reactions it has had, when there are any. A post in a series also names the series and its part there. On the post itself, a line above the text says which part it is, a box at the top of the side panel lists every part with the current one in the accent colour, and two boxes after the text lead to the previous and the next part. Only the newest post is a featured panel. The side panel holds the search box and the topics, one to a line with how many posts each has; the chosen topic is marked with an accent bar. Searching or choosing a topic hides the rows that do not match and says how many are left. On a phone the side panel sits above the list, and the topics become one row that scrolls sideways.</p>
+    <p>The posts are one list, newest first, beside a side panel, the same two columns as a post and a project page. Each row is a title, one sentence saying what the post is about, then the day and the reading time in short form, followed by its views and the reactions it has had, when there are any. A post in a series also names the series and its part there. On the post itself, a line above the text says which part it is, a box at the top of the side panel lists every part with the current one in the accent colour, and two boxes after the text lead to the previous and the next part. Only the newest post is a featured panel. The side panel holds the search box and the topics, one to a line with how many posts each has; the chosen topic is marked with an accent bar. Searching or choosing a topic hides the rows that do not match and says how many are left. On a phone the side panel sits above the list, and the topics become one row that scrolls sideways. Each post opens with a box headed "In short", the answer in three lines, for anyone who is only passing. Beside the text, after the series and three other posts, a list of the headings stays in view and marks the one being read; a phone leaves it out. A code block has the file it comes from above it and a Copy button, with comments, quoted text and keywords lightly coloured. An idea with places or an order gets a diagram: outlined boxes in the page's own ink, with the accent filled into the one thing the picture is about, and a caption that says what to notice. A demo is for the rare thing that is best understood by pressing it.</p>
     <div class="blog" style="max-width:860px">
       <ul class="posts">
         <li><span class="post latest panel pop"><span class="mono eyebrow">Latest</span><strong>The newest post.</strong><span class="summary">One sentence saying what it is about.</span><small class="mono">14 Dec 2026 · 4 min</small></span></li>
@@ -478,13 +483,16 @@
     <div>
       <p class="mono eyebrow" id="blog-count" aria-live="polite" hidden></p>
       <ul class="posts" id="blog-posts">
-        <li><a class="post latest panel pop" href="/blog/a-game-room-on-cloudflare"><span class="mono eyebrow">Latest</span><strong>A game room on Cloudflare.</strong><span class="summary">Bingo is a live game for two with a server, rooms and a turn clock, and it runs on the free plan. Each game gets a small server of its own that both players reach by name.</span><small class="mono"><time datetime="2026-12-15">15 Dec 2026</time> · 5 min<span class="views" data-count="post:/blog/a-game-room-on-cloudflare"></span><span class="reacted" data-reacted="/blog/a-game-room-on-cloudflare"></span></small></a></li>
+        <li><a class="post latest panel pop" href="/blog/when-two-players-turn-out-to-be-one"><span class="mono eyebrow">Latest</span><strong>When two players turn out to be one.</strong><span class="summary">Sign in on a second device and two players become one. Delete an account and a player has to leave games that also belong to somebody else. Both happen across two databases that cannot see each other.</span><small class="mono"><time datetime="2026-12-17">17 Dec 2026</time> · 6 min<span class="views" data-count="post:/blog/when-two-players-turn-out-to-be-one"></span><span class="reacted" data-reacted="/blog/when-two-players-turn-out-to-be-one"></span></small></a></li>
+        <li><a class="post" href="/blog/writing-a-game-down-exactly-once"><strong>Writing a game down exactly once.</strong><span class="summary">Saving a finished game sounds like one line of code. Then the database is slow, or it saves the game and the reply gets lost. Here is how a finished game gets written down anyway, and never counted twice.</span><small class="mono"><time datetime="2026-12-17">17 Dec 2026</time> · 6 min<span class="views" data-count="post:/blog/writing-a-game-down-exactly-once"></span><span class="reacted" data-reacted="/blog/writing-a-game-down-exactly-once"></span></small></a></li>
+        <li><a class="post" href="/blog/one-account-for-every-game"><strong>One account for every game.</strong><span class="summary">One account should work in every game I make, but no game should be trusted with it. So accounts live in a passport office of their own, and games get a ticket that lasts ten minutes.</span><small class="mono"><time datetime="2026-12-17">17 Dec 2026</time> · 6 min<span class="views" data-count="post:/blog/one-account-for-every-game"></span><span class="reacted" data-reacted="/blog/one-account-for-every-game"></span></small></a></li>
+        <li><a class="post" href="/blog/a-game-room-on-cloudflare"><strong>A game room on Cloudflare.</strong><span class="summary">Bingo is a live game for two with a server, rooms and a turn clock, and it fits in the free plan. Each game gets a small server of its own that both players reach by name.</span><small class="mono"><time datetime="2026-12-15">15 Dec 2026</time> · 5 min<span class="views" data-count="post:/blog/a-game-room-on-cloudflare"></span><span class="reacted" data-reacted="/blog/a-game-room-on-cloudflare"></span></small></a></li>
         <li><a class="post" href="/blog/every-tool-gets-its-own-home"><strong>Every tool gets its own home.</strong><span class="summary">Dink did not fit inside this site, so it got its own repository, address and look, and a page here that describes it. Here is how a tool somewhere else still reports its numbers.</span><small class="mono"><time datetime="2026-12-15">15 Dec 2026</time> · 3 min<span class="views" data-count="post:/blog/every-tool-gets-its-own-home"></span><span class="reacted" data-reacted="/blog/every-tool-gets-its-own-home"></span></small></a></li>
         <li><a class="post" href="/blog/a-home-for-links-worth-keeping"><strong>A home for links worth keeping.</strong><span class="summary">Every link I save gets a short page of its own, with why it is worth opening and notes tied to moments in a video. Here is how that is built.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/a-home-for-links-worth-keeping"></span><span class="reacted" data-reacted="/blog/a-home-for-links-worth-keeping"></span></small></a></li>
         <li><a class="post" href="/blog/an-admin-page-with-no-password"><strong>An admin page with no password.</strong><span class="summary">The page where I add links has to be mine alone, and I did not want a login form. Cloudflare Access guards the door, and the site checks a signed pass for itself.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/an-admin-page-with-no-password"></span><span class="reacted" data-reacted="/blog/an-admin-page-with-no-password"></span></small></a></li>
         <li><a class="post" href="/blog/guest-accounts-without-signing-up"><strong>Guest accounts without signing up.</strong><span class="summary">The site remembers which reaction you chose without asking for a name, an email or a password: one cookie, a fingerprint in the database, and it forgets you after 30 days.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/guest-accounts-without-signing-up"></span><span class="reacted" data-reacted="/blog/guest-accounts-without-signing-up"></span></small></a></li>
         <li><a class="post" href="/blog/how-the-visit-counter-works"><strong>How the visit counter works.</strong><span class="summary">How the line at the bottom of every page counts people and bots: two rows in a database, one function on the server and an empty tag in the page.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 4 min<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span><span class="reacted" data-reacted="/blog/how-the-visit-counter-works"></span></small></a></li>
-        <li><a class="post" href="/blog/this-site-costs-nothing-to-host"><strong>This site costs nothing to host.</strong><span class="summary">This site runs on the free plan of Cloudflare. No server to rent, no monthly bill, and I only pay for the domain name. Here is what I get.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 3 min<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span><span class="reacted" data-reacted="/blog/this-site-costs-nothing-to-host"></span></small></a></li>
+        <li><a class="post" href="/blog/this-site-costs-nothing-to-host"><strong>This site costs nothing to host.</strong><span class="summary">This site fits in the free plan of Cloudflare, with no server to rent and nothing to look after. Here is what that gets me.</span><small class="mono"><time datetime="2026-12-14">14 Dec 2026</time> · 3 min<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span><span class="reacted" data-reacted="/blog/this-site-costs-nothing-to-host"></span></small></a></li>
         <li><a class="post" href="/blog/hello-i-am-pasan"><strong>Hello, I am Pasan.</strong><span class="summary">Who I am, what this site is for, and where the name CodeOni comes from.</span><small class="mono"><time datetime="2026-12-13">13 Dec 2026</time> · 2 min<span class="views" data-count="post:/blog/hello-i-am-pasan"></span><span class="reacted" data-reacted="/blog/hello-i-am-pasan"></span></small></a></li>
       </ul>
     </div>
@@ -493,6 +501,321 @@
 </section>
 
 <!-- BLOG POSTS: newest first. Each post is one section. To add a post, see the README. -->
+<section class="view wrap" data-view="post-two-players" hidden>
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>When two players turn out to be one.</h1>
+    <p class="meta mono"><time datetime="2026-12-17">17 December 2026</time> · 6 minute read<span class="views" data-count="post:/blog/when-two-players-turn-out-to-be-one"></span><span class="reacted" data-reacted="/blog/when-two-players-turn-out-to-be-one"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>Put the change and the message about the change in one transaction.</li>
+            <li>When an id moves, leave a signpost, because something will still arrive under the old one.</li>
+            <li>A game has two owners. When one leaves, take the name away and keep the game.</li>
+          </ul>
+        </div>
+        <p>You play a few games of Bingo on your phone as a guest. Later you sign in on it, with an account you already use on your laptop. There were two players. It turns out there was only ever one of you.</p>
+        <p>The opposite happens too. Somebody deletes their account, and a player who is in other people's games has to stop existing.</p>
+        <p>Both are easy to describe. Both have to happen in two databases that know nothing about each other.</p>
+
+        <h2>Who knows what</h2>
+        <p>The accounts are in <a href="/blog/one-account-for-every-game">the passport office</a>. The games are in Bingo's own database. Bingo stores an account's id next to each seat, and it cannot look anything up in the accounts. That separation is deliberate, and this is where it sends the bill.</p>
+
+        <h2>A note in the same breath</h2>
+        <p>When you sign in, the passport office moves you to your real account and deletes the guest. If it then told Bingo and the message got lost, the guest's games would belong to an id that no longer exists anywhere. They could be stranded there.</p>
+        <p>So the change and the note about the change are one database transaction:</p>
+<pre data-file="passport / sign-in.ts, shortened"><code>await db.batch([
+  session.statement,                         // sign the browser in
+  mergeNotice(db, guest.id, account.id, now), // tell the games
+  // …delete the guest's sessions and the guest
+]);</code></pre>
+        <p>Either all of it happens or none of it does. The notes are then delivered in order, and each is crossed off only when Bingo says it has it. It is the same idea as <a href="/blog/writing-a-game-down-exactly-once">the waiting list in a game room</a>, pointing the other way.</p>
+        <p>You never wait for any of this. The page answers first and the note is sent afterwards. If Bingo is down, the note stays, and a job that runs every day tries again.</p>
+
+        <h2>Two tabs</h2>
+        <p>There is a nasty case. You have two tabs open as the same guest, and sign in on both at almost the same moment, with two different emails. The second request looked you up while you were still a guest. By the time it acts, the first has turned that guest into a full account. If the second went ahead, it would delete a real account.</p>
+        <p>Checking first does not help, because things can change between the check and the delete. So the condition goes inside each statement:</p>
+<pre data-file="passport / sign-in.ts"><code>DELETE FROM accounts WHERE id = ? AND kind = 'guest'</code></pre>
+        <p>The note carries the same condition, so there is never a note about a merge that did not happen. If the statements did nothing, the sign-in looks again and starts over from what is true now.</p>
+
+        <h2>Leaving a signpost</h2>
+        <p>Bingo hears "this guest is now that account". It moves the guest's games over. But a game may still be going on. The room learned who you are when you joined, so when the game ends in ten minutes it may well write down the old id.</p>
+        <p>Moving the rows is therefore not enough. Bingo also keeps a signpost, a small table that says where an id went. Every game being written looks there first:</p>
+<pre data-file="bingo / records-db.ts"><code>CASE WHEN EXISTS (SELECT 1 FROM merged WHERE from_id = ?)
+     THEN (SELECT to_id FROM merged WHERE from_id = ?)
+     ELSE ? END</code></pre>
+        <figure class="diagram">
+          <svg viewBox="0 0 480 300" role="img" aria-label="Bingo moves the guest's old games to Ann. A game that was still being played is written down later under the guest's id. It finds the signpost and is saved as Ann's.">
+            <rect x="4" y="20" width="150" height="52" rx="8"/><text class="name" x="79" y="42">old games</text><text class="small" x="79" y="60">guest 4c1d</text>
+            <rect x="4" y="196" width="150" height="52" rx="8"/><text class="name" x="79" y="218">a late game</text><text class="small" x="79" y="236">guest 4c1d</text>
+            <path d="M154 46H318"/><path class="tip" d="M328 46l-10 -5v10z"/><text x="240" y="36">moved at once</text>
+            <path d="M154 222H176"/><path class="tip" d="M186 222l-10 -5v10z"/>
+            <rect class="hot" x="188" y="192" width="128" height="60" rx="8"/><text class="on-hot" x="252" y="216">signpost</text><text class="on-hot" x="252" y="236">4c1d is Ann</text>
+            <path d="M316 222H400V86"/><path class="tip" d="M400 74l-5 10h10z"/>
+            <rect x="330" y="20" width="146" height="52" rx="8"/><text class="name" x="403" y="42">Ann's history</text><text class="small" x="403" y="60">both are here</text>
+            <text class="small" x="240" y="284">the late game still uses the old id, and it does not matter</text>
+          </svg>
+          <figcaption>Moving the rows deals with the past. The signpost deals with whatever arrives late.</figcaption>
+        </figure>
+        <p>It is done in SQL, in the same statement as the insert, rather than by asking first in code. Otherwise the merge could land in the gap between asking and writing. That is the second time in this post that "check, then act" was the bug.</p>
+        <p>When an account that others point to moves on, their signposts are moved too. Nobody ever has to follow a chain.</p>
+
+        <h2>Deleting someone from other people's memories</h2>
+        <p>When you delete your account, the simplest thing would be to delete your games. But each of them is also somebody else's game. It would change their record, and take away a win they earned.</p>
+        <p>So the games stay, and you leave them. Your id is replaced everywhere by one made up on the spot that belongs to nobody, and your name is removed:</p>
+<pre data-file="bingo / accounts-db.ts, shortened"><code>UPDATE game_players SET account_id = 'gone-…', name = NULL WHERE account_id = ?</code></pre>
+        <p>Your opponent sees "Deleted player", and their numbers are unchanged. In a game you played as a guest they see "Former guest". Your profile is gone. The same replacement is used for all your games, so one person who left is not counted as ten.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 480 176" role="img" aria-label="Before: a game Ann won and Ben lost. After Ann deletes her account: the same game, won by a deleted player and lost by Ben.">
+            <text class="small" x="102" y="18">before</text><text class="small" x="378" y="18">after</text>
+            <rect x="4" y="28" width="196" height="60" rx="8"/><text class="name" x="102" y="54">Ann</text><text class="small" x="102" y="74">won</text>
+            <rect x="4" y="96" width="196" height="60" rx="8"/><text class="name" x="102" y="122">Ben</text><text class="small" x="102" y="142">lost</text>
+            <path d="M212 92H256"/><path class="tip" d="M268 92l-10 -5v10z"/>
+            <rect class="hot" x="280" y="28" width="196" height="60" rx="8"/><text class="on-hot" x="378" y="54">Deleted player</text><text class="on-hot" x="378" y="74" style="font-size:13px;font-weight:500">won</text>
+            <rect x="280" y="96" width="196" height="60" rx="8"/><text class="name" x="378" y="122">Ben</text><text class="small" x="378" y="142">lost</text>
+          </svg>
+          <figcaption>One game, two owners. Ann leaves it, and Ben's record does not change.</figcaption>
+        </figure>
+        <p>The signpost makes this safe as well. A game still being played when you delete your account is written down later, finds the signpost, and is saved with no name.</p>
+
+        <h2>Guests who never come back</h2>
+        <p>A guest is only a cookie in one browser. Clear it, and nobody can reach that account again, including you. Keeping those for ever would mean keeping data about people with no way for them to ask for its removal. So a guest nobody has used for three months is deleted, in the same way, by the same daily job.</p>
+        <p>A job that deletes accounts while I sleep deserves some suspicion. The three statements that write the notes, end the sessions and delete the guests all pick from the same list, in one transaction. A test checks that the ids in the notes are exactly the ids that were deleted. A full account is never touched, however long ago it was last used, and that is tested too.</p>
+
+        <h2>All of it, or a clear no</h2>
+        <p>With a signed-in account you can download your account and your recorded games. The account is in one database and the games are in the other, so the passport office asks Bingo for them.</p>
+        <p>The first version could give you an incomplete file. If a note about your merge was still waiting, the guest's games were missing, and nothing said so. Now it delivers your own notes first. If that fails, or takes more than eight seconds, you get a page that says to try again instead of a file.</p>
+
+        <blockquote>A file with something missing looks exactly like a file with nothing missing.</blockquote>
+
+        <h2>The honest part</h2>
+        <p>The notes go out in order, apart from your own when you ask for that download, and delivery stops at the first one that fails. That is what makes sure "these two are one" arrives before "forget them". It also means that one note Bingo could never accept would hold up everything behind it. I chose order. The daily log says how many notes are waiting and how old the oldest is, so I can see it if it happens.</p>
+        <p>And something does stay behind. The signpost keeps the old id, a long random value with no name attached, because without it a late game could bring somebody back. The <a href="https://passport.codeoni.com/privacy">privacy page</a> mentions this record for deleted accounts.</p>
+        <p>None of this shows. You sign in, and your games are there. You delete your account, and you are gone. That is how I know it is working.</p>
+        <div class="reactions" data-reactions="/blog/when-two-players-turn-out-to-be-one"></div>
+      </div>
+      <aside class="article-side" aria-label="More posts">
+        <p class="mono eyebrow">More posts</p>
+        <ul class="plist no-pic">
+          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
+        </ul>
+        <a class="more mono" href="/blog">All posts -&gt;</a>
+      </aside>
+    </div>
+  </article>
+</section>
+
+<section class="view wrap" data-view="post-exactly-once" hidden>
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>Writing a game down exactly once.</h1>
+    <p class="meta mono"><time datetime="2026-12-17">17 December 2026</time> · 6 minute read<span class="views" data-count="post:/blog/writing-a-game-down-exactly-once"></span><span class="reacted" data-reacted="/blog/writing-a-game-down-exactly-once"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>You cannot write to two systems in one step, so write down <em>what still has to be sent</em> next to the thing that changed.</li>
+            <li>Try until it works, and make trying again change nothing. Together that is "exactly once".</li>
+            <li>Test the case where it worked and looked as if it did not.</li>
+          </ul>
+        </div>
+        <p>A game of Bingo lives in a room, and a room deletes itself a day after its last move. To show you a history, the game has to be written down somewhere that lasts before that happens.</p>
+        <p>It sounds like one line of code. The game ends, insert a row. This post is about everything that can go wrong with that line.</p>
+
+        <h2>Two places that can disagree</h2>
+        <p>The room is a Durable Object with its own small storage. The history is in D1, Cloudflare's SQL database, where games from every room can be searched together. They are two separate systems, and there is no way to write to both in one step.</p>
+        <p>So there is always a moment in between. The room has saved "finished", and the database has not heard. If the room is restarted in that moment, or the database is slow, the game is gone. Nobody gets an error. A game you won is simply not in your list.</p>
+
+        <h2>Write it down next to the game first</h2>
+        <p>The room cannot save to both, but it can save two things to its own storage at once. So when a game ends, the record of it goes into a waiting list that is stored in the same write as the final state:</p>
+<pre data-file="bingo / room.ts"><code>// The record goes into the same write as the final state,
+// so a game is never finished without one.
+if (finishedNow) keepRecord(saved, now, !!this.env.DB);
+await this.save(saved);
+this.tellEveryone(game);</code></pre>
+        <p>From that point there is no state in which the game is over and the record does not exist. Both players see the result. Only then does the room try the database, and it takes the record off the list once the database has it.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 480 356" role="img" aria-label="When a game ends, the final state and the waiting record go into the room's storage in one write. The room then sends the record to the database, trying again if it fails, and takes it off the list once the database has it.">
+            <rect x="170" y="4" width="140" height="40" rx="8"/><text class="name" x="240" y="30">The game ends</text>
+            <path d="M240 44V74"/><path class="tip" d="M240 84l-5 -10h10z"/>
+            <rect class="group" x="40" y="86" width="400" height="112" rx="12"/><text class="small start" x="56" y="108">the room's storage, one write</text>
+            <rect x="60" y="122" width="170" height="54" rx="8"/><text x="145" y="154">the final state</text>
+            <rect class="hot" x="250" y="122" width="170" height="54" rx="8"/><text class="on-hot" x="335" y="154">record, waiting</text>
+            <path d="M310 176V290"/><path class="tip" d="M310 300l-5 -10h10z"/><text x="246" y="240">try, and</text><text x="246" y="258">try again</text>
+            <path d="M360 302V190"/><path class="tip" d="M360 178l-5 10h10z"/><text class="start" x="372" y="240">got it: off</text><text class="start" x="372" y="258">the list</text>
+            <rect x="220" y="302" width="230" height="46" rx="8"/><text class="name" x="335" y="331">The database</text>
+          </svg>
+          <figcaption>The record exists from the moment the game is over. The database can take its time.</figcaption>
+        </figure>
+        <p>This has a name, the outbox pattern. It works anywhere you need to change one system and tell another.</p>
+
+        <h2>Trying again, on an alarm clock</h2>
+        <p>If the write fails, the record stays on the list and the room sets an alarm: ten seconds, then twenty, then forty, up to an hour apart. A database that does not answer within fifteen seconds counts as failed. Because the list is in storage and not in memory, a restart loses nothing.</p>
+        <p>A Durable Object has exactly one alarm, and by now the room wants it for three things:</p>
+<pre data-file="bingo / saved.ts"><code>const times = [saved.game.deadline ?? Infinity];
+if (waiting(saved)) times.push(saved.retryAt ?? saved.lastActive + RETRY_FIRST_MS);
+else times.push(saved.lastActive + DAY);
+return Math.min(...times);</code></pre>
+        <p>The end of a turn, the next retry, or the day the room is cleared, whichever is first. Look at the <code>else</code>. My first rule was the plain one: the earliest of all three. But a room may not delete itself while a record is waiting. So once its day had passed, the clean-up time would be in the past, the alarm would go off at once, find it could not clean up, and set itself for a time in the past again. A room that could not reach the database would have spun in a circle until it could.</p>
+        <p>The fix is to leave the clean-up out while anything waits. It was caught on paper, before it ever ran.</p>
+
+        <h2>The failure that is not one</h2>
+        <p>Retrying brings a new problem. Suppose the database saves the game, and the reply is lost on the way back. The room sees a failure. It tries again. Now you have won twice.</p>
+        <p>There is no way to prevent that moment. What you can do is make the second try harmless. Every game has an id that is decided before the first try, and inserting a game means "unless it is already there":</p>
+<pre data-file="bingo / records-db.ts, shortened"><code>INSERT OR IGNORE INTO games (id, started_at, finished_at, …) VALUES (?, ?, ?, …)</code></pre>
+        <p>People say "exactly once" as if it were a feature you could switch on. It is really two promises put together: try until it works, and make trying again change nothing.</p>
+        <div class="demo" data-demo="lost-reply"></div>
+        <p>The id needed care too. The obvious choice is the code in the link you share, but codes are short and get used again, and a rematch happens in the same room. So each room has a long random id that is never used again, and a game's id is that plus the number of the round.</p>
+
+        <h2>The row that went backwards</h2>
+        <p>The same write also keeps each player's latest name, so a profile can be found by username. "Latest" is where it went wrong.</p>
+        <p>The room learns your name when you join. Say you join as <code>ann</code>, change your username to <code>ann2</code> in another tab, and then finish the game. The record is newer than the rename, so it wins, and it puts <code>ann</code> back. Your new profile address stops working.</p>
+        <p>The record was new, but what it knew was old. A name is now dated by when the ticket that carried it was issued, not by when the game was written down:</p>
+<pre data-file="bingo / records-db.ts, shortened"><code>ON CONFLICT(account_id) DO UPDATE SET name = excluded.name, …
+WHERE excluded.updated &gt;= players.updated</code></pre>
+        <p>Each piece looked right on its own. It took reading all of them together to see it.</p>
+
+        <h2>Testing the bad day</h2>
+        <p>None of this matters unless it is tested while failing. On a local copy, a test can tell the room to fail its next write in one of two ways: before it happens, or after. The second is the interesting one. The row is saved, and the room is told it was not.</p>
+        <p>The first version of that test could not fail. It checked that there was one row, and the database guarantees one row, whatever the room does. The room could have been stuck retrying forever and the test would have been happy. Now the test plays a second round in the same room and checks that it arrives too. A stuck list would hold it back.</p>
+
+        <blockquote>If a test cannot fail, it is not a test. It is a decoration.</blockquote>
+
+        <h2>The honest part</h2>
+        <p>If the database ever refused one particular record for good, its room would try every hour and never delete itself. I know of nothing that would cause it, so there is no rule for giving up, only an error in the log.</p>
+        <p>Games against the computer are weaker. They are played entirely in your browser, so the browser reports the result. The server replays the calls on both boards and refuses a result that does not follow from them, but somebody determined could still make up a game that does. Those games are counted separately from games against people, and that is as far as I trust them.</p>
+        <p>All of this assumes a player is one person with one id. Then somebody signs in on a second device. That is the next post: <a href="/blog/when-two-players-turn-out-to-be-one">when two players turn out to be one</a>.</p>
+        <div class="reactions" data-reactions="/blog/writing-a-game-down-exactly-once"></div>
+      </div>
+      <aside class="article-side" aria-label="More posts">
+        <p class="mono eyebrow">More posts</p>
+        <ul class="plist no-pic">
+          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
+        </ul>
+        <a class="more mono" href="/blog">All posts -&gt;</a>
+      </aside>
+    </div>
+  </article>
+</section>
+
+<section class="view wrap" data-view="post-one-account" hidden>
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>One account for every game.</h1>
+    <p class="meta mono"><time datetime="2026-12-17">17 December 2026</time> · 6 minute read<span class="views" data-count="post:/blog/one-account-for-every-game"></span><span class="reacted" data-reacted="/blog/one-account-for-every-game"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>One account works in every game, but no game ever sees the cookie that proves it.</li>
+            <li>Games get a signed ticket instead, good for one game and ten minutes, and check it without calling anyone.</li>
+            <li>You are a guest until you sign in, and the game goes on if the accounts are down.</li>
+          </ul>
+        </div>
+        <p><a href="https://bingo.codeoni.com">Bingo</a> started without accounts. Then I wanted a history of my games, and to know how often I beat the person I keep playing. That needs the game to know who you are tomorrow, not only today.</p>
+        <p>I also knew Bingo would not be the last game here. So the question was not "how do I add accounts to Bingo". It was "how does one account work in every game, including the ones I have not written yet".</p>
+
+        <h2>The easy way, and why I did not take it</h2>
+        <p>All my games live under one domain: bingo.codeoni.com, and whatever comes next. A cookie can be set for the whole domain, so every game would receive it, and every game would know who you are. Ten minutes of work.</p>
+        <p>The trouble is what that cookie is. It is the secret that proves you are you. With one shared cookie, every game's server is handed that secret with every request. A mistake in the smallest, silliest game would expose the accounts of all of them.</p>
+        <p>I want to be able to write a careless little game without putting anybody's account at risk. So a game must never see the secret at all.</p>
+
+        <h2>A passport office</h2>
+        <p>Accounts therefore have a home of their own, at <a href="https://passport.codeoni.com">passport.codeoni.com</a>. It is a separate program with a separate database. It is the only thing that signs people in, and the only thing that sees the cookie. The cookie's name makes the browser enforce that:</p>
+<pre data-file="a response header"><code>Set-Cookie: __Host-session=…; Path=/; HttpOnly; Secure; SameSite=Lax</code></pre>
+        <p>A cookie whose name starts with <code>__Host-</code> is tied to the exact host that set it. The browser refuses to share it with a neighbour, even if my own code asks it to by mistake.</p>
+        <p>What a game gets instead is a ticket.</p>
+
+        <h2>A ticket says who you are, and not much else</h2>
+        <p>When you start a game, the page asks the passport office for a ticket and hands it to the game's server. The ticket is a JSON Web Token. Its middle part looks like this:</p>
+<pre data-file="inside a ticket"><code>{
+  "iss": "https://passport.codeoni.com",
+  "aud": "bingo",
+  "sub": "the account's id",
+  "kind": "full",
+  "name": "Ann",
+  "handle": "ann",
+  "iat": 1797456000,
+  "exp": 1797456600
+}</code></pre>
+        <p>It is good for ten minutes and for one game. A ticket for Bingo is useless anywhere else, because every game checks <code>aud</code>. If one leaks, whoever finds it can play as you in that one game, and see your games there. They cannot sign in, change your name or delete anything.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 480 330" role="img" aria-label="The browser sends its cookie to the passport office and gets a ticket back. It sends the ticket to Bingo, which checks the signature by itself. The cookie never goes to Bingo.">
+            <path class="faint" d="M70 46V300M240 46V300M410 46V300"/>
+            <rect x="4" y="4" width="132" height="42" rx="8"/><text class="name" x="70" y="31">Passport office</text>
+            <rect x="174" y="4" width="132" height="42" rx="8"/><text class="name" x="240" y="31">Your browser</text>
+            <rect x="344" y="4" width="132" height="42" rx="8"/><text class="name" x="410" y="31">Bingo</text>
+            <text x="155" y="82">cookie</text><path d="M240 94H80"/><path class="tip" d="M72 94l10 -5v10z"/>
+            <text x="155" y="140">ticket</text><path d="M70 152H230"/><path class="tip" d="M238 152l-10 -5v10z"/>
+            <text x="325" y="190">ticket</text><path d="M240 202H400"/><path class="tip" d="M408 202l-10 -5v10z"/>
+            <rect class="hot" x="330" y="222" width="148" height="46" rx="8"/><text class="on-hot" x="404" y="242">checks the</text><text class="on-hot" x="404" y="259">signature itself</text>
+            <text class="small" x="155" y="278">the cookie never</text><text class="small" x="155" y="295">leaves this side</text>
+          </svg>
+          <figcaption>The cookie goes left and the ticket goes right. No game ever sees the cookie, and Bingo never has to call the passport office.</figcaption>
+        </figure>
+        <h2>Checking a ticket without asking anyone</h2>
+        <p>The passport office signs each ticket with a private key that only it holds. Games hold the matching public key, which can check a signature but cannot make one. So a game never has to call the passport office to check a ticket, and it holds no key worth stealing.</p>
+        <p>The signature is Ed25519, which the Workers runtime has built in. The order of the checks matters:</p>
+<pre data-file="passport / ticket-verify.ts, shortened"><code>if (header.alg !== 'EdDSA' || header.typ !== 'JWT') return null;
+if (!(await crypto.subtle.verify({ name: 'Ed25519' }, key, signature, signedBytes))) return null;
+
+// Only after the signature holds do we trust the payload enough to read it.
+const c = JSON.parse(new TextDecoder().decode(base64UrlDecode(payloadText)));
+if (c.iss !== TICKET_ISSUER || c.aud !== audience) return null;
+if (!(c.exp * 1000 &gt; now)) return null; // run out</code></pre>
+        <p>A token says in its own header how it was signed, and some famous holes came from believing it. Here the answer is fixed. Anything that is not EdDSA is refused before the signature is even looked at.</p>
+
+        <h2>Nobody has to sign up</h2>
+        <p>A form in front of a game is a good way to lose a player. So the first time you start a game, the passport office quietly makes you a guest. A guest is a real account with a history and statistics. The only thing that ties it to you is the cookie in that browser.</p>
+        <p>Opening the page makes nothing. The app first asks "do you know this browser?", and only says "make one if you do not" when a game begins. Otherwise every bot that looked at the page would own an account.</p>
+        <p>If you later sign in with an email that is new here, the guest becomes your account, with the same id, so every game you played is already there. If that email already has an account, the two have to be joined, which is harder and gets <a href="/blog/when-two-players-turn-out-to-be-one">a post of its own</a>.</p>
+
+        <h2>Signing in without a password</h2>
+        <p>You type your email and get a link. One detail took some thought: opening the link does not sign you in. It shows a page with a button, and the button does.</p>
+        <p>Mail programs open links by themselves, to check whether they are dangerous. If opening were enough, the mail scanner would use up the link before you ever saw it.</p>
+
+        <h2>When the passport office is closed</h2>
+        <p>A game should not stop because the accounts are down. If no ticket arrives within four seconds, Bingo seats you anyway, the way it did before there were accounts. You can play the whole game. It is just not recorded for you, and a line on the screen says so.</p>
+
+        <h2>What caught me out</h2>
+        <p>Every form on the passport site was refused in a real browser, and every test passed.</p>
+        <p>The forms only accept a post that comes from the site itself, which they learn from the <code>Origin</code> header. I had also told browsers never to send a referrer, since addresses there can carry sign-in links. It turns out that under that setting, <code>no-referrer</code>, a browser sends the origin of a form as the word <code>null</code>. My tests sent a proper <code>Origin</code>, because I wrote them, and I did not know.</p>
+        <p>The check now also accepts a missing or <code>null</code> origin when the browser says <code>Sec-Fetch-Site: same-origin</code>, a header no page can forge. The referrer setting is now <code>same-origin</code>, which still tells other sites nothing.</p>
+        <p>The check is needed because of something else that surprised me: to a browser, two subdomains are the same site. <code>SameSite=Lax</code> protects the passport office from the rest of the internet, but not from my own games. For those the question has to be "same origin", not "same site".</p>
+
+        <blockquote>A game should know who you are without being trusted with who you are.</blockquote>
+
+        <h2>The honest part</h2>
+        <p>A ticket cannot be taken back. If an account is deleted, a ticket it already holds keeps working until its ten minutes are up. Ten minutes is the price of games never having to ask.</p>
+        <p>And it is one more service to look after, for what is today a single game. I would not have built it for Bingo alone. I built it so the second game can check tickets by copying one file and one public key, and adding one line to the list of games the passport office knows. Keeping its records in step with deleted accounts will take a little more.</p>
+        <p>The <a href="https://github.com/codeonicom/codeoni-passport">source is public</a>. Next: what the game does once it knows who you are, which is <a href="/blog/writing-a-game-down-exactly-once">writing a game down exactly once</a>.</p>
+        <div class="reactions" data-reactions="/blog/one-account-for-every-game"></div>
+      </div>
+      <aside class="article-side" aria-label="More posts">
+        <p class="mono eyebrow">More posts</p>
+        <ul class="plist no-pic">
+          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
+        </ul>
+        <a class="more mono" href="/blog">All posts -&gt;</a>
+      </aside>
+    </div>
+  </article>
+</section>
+
 <section class="view wrap" data-view="post-game-room" hidden>
   <article class="article">
     <a class="back mono" href="/blog">&lt;- Blog</a>
@@ -538,6 +861,7 @@
         <h2>No accounts</h2>
         <p>The room has to know which player is which, or a refresh would cost you your seat. Bingo does it the way this site does for reactions: your browser makes a random secret and keeps it, and the room stores only a fingerprint of that secret next to your seat. I wrote about the idea in <a href="/blog/guest-accounts-without-signing-up">Guest accounts without signing up</a>.</p>
         <p>One side effect: two tabs in the same browser are the same player. To play against yourself you need a second browser, or a private window.</p>
+        <p><strong>Update, 17 December 2026:</strong> Bingo has accounts now, though you still do not have to sign up. The story continues in <a href="/blog/one-account-for-every-game">One account for every game</a>.</p>
 
         <h2>The rules know nothing about any of this</h2>
         <p>The rules of the game are plain functions. They take a game and an action and give back the new game. They do not know about Cloudflare, connections or even the time; the room passes the time in.</p>
@@ -549,18 +873,16 @@
         <blockquote>The server I did not want to rent turned out to be one I could ask for by name.</blockquote>
 
         <h2>The honest part</h2>
-        <p>A Durable Object exists only on Cloudflare. The rules would move to another host unchanged; the room would have to be written again. And a room deletes itself a day after its last move, so there is no history of old games.</p>
+        <p>A Durable Object exists only on Cloudflare. The rules would move to another host unchanged; the room would have to be written again. And a room deletes itself a day after its last move. When I wrote this, that meant no history of old games; since 17 December 2026 a finished game is <a href="/blog/writing-a-game-down-exactly-once">written down first</a>.</p>
         <p>For a small game that should cost nothing and need no looking after, I am happy with that. The <a href="https://github.com/codeonicom/bingo">source is public</a> if you want to read it, and the game is at <a href="https://bingo.codeoni.com">bingo.codeoni.com</a> if you would rather play.</p>
         <div class="reactions" data-reactions="/blog/a-game-room-on-cloudflare"></div>
       </div>
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
         <ul class="plist no-pic">
-          <li><a href="/blog/every-tool-gets-its-own-home"><span><strong>Every tool gets its own home.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
         </ul>
         <a class="more mono" href="/blog">All posts -&gt;</a>
       </aside>
@@ -619,11 +941,9 @@
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
         <ul class="plist no-pic">
-          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
         </ul>
         <a class="more mono" href="/blog">All posts -&gt;</a>
       </aside>
@@ -688,11 +1008,9 @@ send({ event: 'command', func: 'seekTo', args: [seconds, true] });</code></pre>
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
         <ul class="plist no-pic">
-          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/every-tool-gets-its-own-home"><span><strong>Every tool gets its own home.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
         </ul>
         <a class="more mono" href="/blog">All posts -&gt;</a>
       </aside>
@@ -761,11 +1079,9 @@ return audiences.includes(audience) &amp;&amp;
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
         <ul class="plist no-pic">
-          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/every-tool-gets-its-own-home"><span><strong>Every tool gets its own home.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
         </ul>
         <a class="more mono" href="/blog">All posts -&gt;</a>
       </aside>
@@ -830,11 +1146,9 @@ WHERE id = ? AND last_seen &lt; ?  -- only when the last note is over a day old<
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
         <ul class="plist no-pic">
-          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/every-tool-gets-its-own-home"><span><strong>Every tool gets its own home.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
         </ul>
         <a class="more mono" href="/blog">All posts -&gt;</a>
       </aside>
@@ -908,11 +1222,9 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
         <ul class="plist no-pic">
-          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/every-tool-gets-its-own-home"><span><strong>Every tool gets its own home.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
         </ul>
         <a class="more mono" href="/blog">All posts -&gt;</a>
       </aside>
@@ -930,6 +1242,7 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
       <div class="article-body">
         <p>This site runs on Cloudflare, on the free plan. There is no server to rent and no monthly bill. The only thing I pay for is the domain name.</p>
         <p>"Free" often means slow, limited or awkward. This is none of those. Here is what I get.</p>
+        <p><strong>Update, 17 December 2026:</strong> I have since moved to the paid plan, at five dollars a month, for one reason: the games now have <a href="/blog/one-account-for-every-game">accounts</a>, and sending the sign-in emails needs it. This site on its own would still fit in the free plan, so the rest of this post stands.</p>
 
         <h2>Free covers a lot</h2>
         <p>These are the daily allowances on the free plan at the time of writing:</p>
@@ -968,11 +1281,9 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
         <ul class="plist no-pic">
-          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/every-tool-gets-its-own-home"><span><strong>Every tool gets its own home.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
         </ul>
         <a class="more mono" href="/blog">All posts -&gt;</a>
       </aside>
@@ -1009,11 +1320,9 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
       <aside class="article-side" aria-label="More posts">
         <p class="mono eyebrow">More posts</p>
         <ul class="plist no-pic">
-          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/every-tool-gets-its-own-home"><span><strong>Every tool gets its own home.</strong><small>15 Dec 2026</small></span></a></li>
-          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
         </ul>
         <a class="more mono" href="/blog">All posts -&gt;</a>
       </aside>

@@ -10,6 +10,7 @@
   .view{padding-block:36px 64px}
   .hero,.blog,.about,.article-columns{grid-template-columns:minmax(0,1fr)}
   .article-side{position:static}
+  .contents{display:none} /* the side panel comes after the text here, too late for a list of what is in it */
   .series-steps{grid-template-columns:1fr}
   .series-steps .next{grid-column:auto}
   .blog{gap:26px}

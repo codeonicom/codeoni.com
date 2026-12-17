@@ -12,6 +12,7 @@ import { pageData } from './page-data.js';
 import { showLinksPage } from './links-page.js';
 import { showLinkPage } from './link-page.js';
 import { showBlogPage } from './blog-search.js';
+import { showPostContents } from './blog-contents.js';
 
 /* "/about/" and "/about" are the same page. */
 function withoutTrailingSlash(path) {
@@ -43,7 +44,11 @@ function showCurrentPage() {
     else link.removeAttribute('aria-current');
   }
   document.title = fullTitle(page);
-  window.scrollTo(0, 0);
+  showPostContents(all('[data-view]').find((section) => !section.hidden));
+  // An address may name a heading in a post, such as /blog/a-post#the-honest-part.
+  const heading = location.hash && byId(decodeURIComponent(location.hash.slice(1)));
+  if (heading) heading.scrollIntoView();
+  else window.scrollTo(0, 0);
 
   if (page.view === 'project-codeoni') drawBrandColours();
   if (page.view === 'playground') {
@@ -72,11 +77,12 @@ function isClickOnSitePage(event, link) {
 function onLinkClick(event) {
   const link = event.target.closest ? event.target.closest('a[href]') : null;
   if (!isClickOnSitePage(event, link)) return;
+  if (link.hash && withoutTrailingSlash(link.pathname) === currentPath()) return; // to a heading on this page: the browser does it
 
   event.preventDefault();
   // The part after "?" is kept: the Links and Blog pages read what to show from it.
-  const address = withoutTrailingSlash(link.pathname) + link.search;
-  if (address !== currentPath() + location.search) history.pushState(null, '', address);
+  const address = withoutTrailingSlash(link.pathname) + link.search + link.hash;
+  if (address !== currentPath() + location.search + location.hash) history.pushState(null, '', address);
   showCurrentPage();
 }
 
