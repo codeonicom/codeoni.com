@@ -3,6 +3,14 @@
 /* wide: from 2000 pixels */
 @media (min-width:2000px){
   :root{--wrap:1560px;font-size:112.5%}
+  #game-hub .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  /* the panel beside an article grows with the text */
+  .article-columns{grid-template-columns:minmax(0,1fr) 20rem}
+  /* a project page is short, so its text fills the width as two columns */
+  [data-view^="project-"] .article-body{max-width:none;columns:2;column-gap:3.5rem}
+  [data-view^="project-"] .article-body h2{break-after:avoid}
+  [data-view^="project-"] .article-body h2:first-child{margin-top:0}
+  [data-view^="project-"] .article-body p{break-inside:avoid}
 }
 
 /* ultra-wide: from 3000 pixels */

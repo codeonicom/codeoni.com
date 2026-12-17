@@ -138,7 +138,7 @@ export const PAGES = {
   '/playground': {
     view: 'playground',
     title: 'Playground',
-    description: 'Three board games you can play right now in the browser, against Oni or a friend.'
+    description: 'Four games you can play right now in the browser, against the computer or a friend: Bingo, Reversi, Four in a row, and Dots and boxes.'
   },
   '/playground/reversi': {
     view: 'playground',

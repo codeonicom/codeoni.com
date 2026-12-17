@@ -143,8 +143,9 @@
     <article class="htile panel">
       <span class="mono eyebrow">03 / Playground</span>
       <h2><a href="/playground">Playground</a></h2>
-      <p class="muted">Three board games you can play right now, against Oni or a friend.</p>
+      <p class="muted">Four games you can play right now, against the computer or a friend.</p>
       <div class="glist">
+        <a href="https://bingo.codeoni.com" target="_blank" rel="noopener"><span class="mini-board live" data-cols="5" data-pat="y..x.xxxxx..y.x.x..y..y.."></span><span class="mono">Bingo</span></a>
         <a href="/playground/reversi"><span class="mini-board live" data-cols="6" data-pat="........a.....ab...bba.....a........"></span><span class="mono">Reversi</span></a>
         <a href="/playground/four-in-a-row"><span class="mini-board live" data-cols="7" data-pat=".................a......ab....bab...abba.."></span><span class="mono">Four in a row</span></a>
         <a href="/playground/dots-and-boxes"><span class="mini-board live" data-cols="4" data-pat="xx.yx..y...y...."></span><span class="mono">Dots &amp; boxes</span></a>
@@ -294,7 +295,7 @@
       <div class="article-body">
         <h2>What it is</h2>
         <p>CodeOni is my personal site. It is three things in one place: somewhere to share what I know, a playground for games and experiments, and a home for my projects and tools.</p>
-        <p>Today that means a <a href="/blog">blog</a>, three board games in the <a href="/playground">playground</a>, a page of <a href="/links">links</a> worth keeping, and a page for each project. Further down, this page holds the design specification the site is built to.</p>
+        <p>Today that means a <a href="/blog">blog</a>, four games in the <a href="/playground">playground</a>, a page of <a href="/links">links</a> worth keeping, and a page for each project. Further down, this page holds the design specification the site is built to.</p>
 
         <h2>Why I built it</h2>
         <p>I like building things, and I like understanding how things work. Most of what I build and learn never left my laptop or my head. Projects, small tools and experiments tend to disappear when they have no address. Now they have one.</p>
@@ -393,7 +394,7 @@
         <tbody>
           <tr><td>Phone</td><td class="num">up to 860</td><td>Full width</td><td class="num">17</td><td>One column, menu as a bar at the bottom</td></tr>
           <tr><td>Desktop</td><td class="num">861 to 1999</td><td class="num">1180</td><td class="num">17</td><td>Menu in the header; home banner from 1024</td></tr>
-          <tr><td>Wide</td><td class="num">2000 to 2999</td><td class="num">1560</td><td class="num">19</td><td>Everything scales up by an eighth</td></tr>
+          <tr><td>Wide</td><td class="num">2000 to 2999</td><td class="num">1560</td><td class="num">19</td><td>Everything scales up by an eighth; a project page sets its text in two columns</td></tr>
           <tr><td>Ultra-wide</td><td class="num">3000 and up</td><td class="num">1880</td><td class="num">21</td><td>Everything scales up by a quarter</td></tr>
         </tbody>
       </table>
@@ -1340,6 +1341,14 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
   </div>
   <div id="game-hub">
     <div class="grid tiles">
+      <a class="card panel pop" href="https://bingo.codeoni.com" target="_blank" rel="noopener">
+        <span class="mono eyebrow">Live game / 5 by 5</span>
+        <h3>Bingo</h3>
+        <p class="muted">Take turns calling numbers. First to complete five lines wins.</p>
+        <div class="art"><div class="mini-board" data-cols="5" data-pat="y..x.xxxxx..y.x.x..y..y.."></div></div>
+        <p class="mono plays" data-count="tool:bingo:games"></p>
+        <div class="foot"><span class="tag fill">Live</span><span class="mono">Play -&gt;</span></div>
+      </a>
       <a class="card panel pop" href="/playground/reversi">
         <span class="mono eyebrow">Board game / 6 by 6</span>
         <h3>Reversi</h3>

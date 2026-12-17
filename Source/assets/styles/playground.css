@@ -1,5 +1,6 @@
 /* The playground: game tiles, score panel and the three game boards. */
 /* playground */
+@media (min-width:861px){#game-hub .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tiles .card .art{height:168px}
 .tiles .card h3{font-size:1.9rem}
 .game{max-width:860px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:32px;align-items:start}
