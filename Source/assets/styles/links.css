@@ -24,12 +24,14 @@ a.tag{text-decoration:none}
 a.tag:hover{background:var(--surface-2)}
 
 /* the page for one link */
-.link-page{display:grid;gap:18px;max-width:900px}
+.link-page{display:grid;gap:18px}
 .link-page>.back{margin-bottom:0;justify-self:start}
 .link-page h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;line-height:1.05}
 .link-page .meta{color:var(--muted)}
-.link-page .summary{display:grid;gap:12px;margin-top:14px;font-size:1.125rem;max-width:60ch;color:var(--prose)}
+.link-page .summary{display:grid;gap:12px;margin-top:14px;font-size:1.125rem;color:var(--prose)}
 .link-page .summary h2{font-size:1.5rem;font-weight:700;color:var(--text)}
+/* as wide as the page, but never taller than the window */
+.player,.snapshot{max-width:calc(78vh*16/9)}
 .player{aspect-ratio:16/9;width:100%;background:#000;border:2px solid var(--text);border-radius:14px;overflow:hidden}
 .player iframe{width:100%;height:100%;border:0;display:block}
 .snapshot{margin:0;display:grid;gap:8px}

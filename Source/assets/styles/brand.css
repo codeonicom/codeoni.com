@@ -2,7 +2,7 @@
 /* brand */
 .sec{margin-top:64px}
 .sec>h2{font-size:1.9rem;font-weight:800;margin-bottom:6px}
-.sec>p{color:var(--muted);max-width:66ch;margin-bottom:24px}
+.sec>p{color:var(--muted);margin-bottom:24px}
 .tile{padding:26px;display:grid;gap:18px;justify-items:center;border:2px solid var(--text);border-radius:10px}
 .tile svg{width:min(150px,62%);aspect-ratio:1}
 .tile .mono{justify-self:start}
@@ -30,7 +30,7 @@ td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 .types{display:grid;gap:0;border-top:2px solid var(--text)}
 .types>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:22px 4px;border-bottom:1.5px solid var(--line);align-items:baseline}
 .sp-d{font:800 clamp(2.2rem,5vw,3.6rem)/1 var(--font-display);letter-spacing:-.03em}
-.sp-b{font-size:1.1rem;max-width:60ch}
+.sp-b{font-size:1.1rem}
 .sp-m{font:400 .95rem/1.6 var(--font-mono)}
 .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .names div{padding:18px;display:grid;gap:6px}

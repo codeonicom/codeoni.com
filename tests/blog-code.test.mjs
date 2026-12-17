@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 // These files read the page when they load, so give them an empty one.
 globalThis.document = { documentElement: {}, getElementById: () => null, querySelectorAll: () => [] };
 const { codePieces } = await import('../Source/assets/scripts/blog-code.js');
-const { headingId } = await import('../Source/assets/scripts/blog-contents.js');
+const { headingId } = await import('../Source/assets/scripts/page-contents.js');
 const { playLostReply } = await import('../Source/assets/scripts/demo-lost-reply.js');
 
 const kindsIn = (code) => codePieces(code).filter(([kind]) => kind);

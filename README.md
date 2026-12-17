@@ -74,7 +74,7 @@ A series is a group of posts meant to be read in order. Each post is still a pag
 - `<figure class="diagram">` with an `<svg viewBox="0 0 480 …">` and a caption. Draw with `rect`, `path` and `text`; `class="hot"` fills the one thing that matters with the accent. The colours come from `blog.css`, so a drawing follows the theme. Give the `svg` an `aria-label` that says what it shows. At 480 units wide the words stay readable on a phone.
 - A demo is a tag with `data-demo` and a script of its own, such as `demo-lost-reply.js`. Most posts need none.
 
-The list of headings beside a post is made by `blog-contents.js` from its `<h2>` tags. Each heading can be linked to, such as `/blog/a-post#the-honest-part`.
+The list of headings beside a post or a project page is made by `page-contents.js` from its `<h2>` tags. Each heading can be linked to, such as `/blog/a-post#the-honest-part`.
 
 ## Counts
 

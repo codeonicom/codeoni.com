@@ -292,6 +292,7 @@
     <h1>codeoni.com</h1>
     <p class="meta mono">This site: a home for my projects, my notes and a few small games</p>
     <div class="article-columns">
+      <div class="article-main">
       <div class="article-body">
         <h2>What it is</h2>
         <p>CodeOni is my personal site. It is three things in one place: somewhere to share what I know, a playground for games and experiments, and a home for my projects and tools.</p>
@@ -305,22 +306,6 @@
         <p>There is no framework and no build step. The files I write are the files that get served. Every page is one section of a single HTML file, with one style file per page and one script file per feature.</p>
         <p>A small server script fills in each page on its way out, and a database keeps the visit counter, the play and view counts, guest accounts, reactions and saved links. A merged change is live about a minute later.</p>
       </div>
-      <aside class="article-side" aria-label="About this project">
-        <dl class="facts">
-          <div><dt>Online since</dt><dd>December 2026</dd></div>
-          <div><dt>Made with</dt><dd>HTML, CSS, JavaScript<br>No framework<br>Cloudflare Workers<br>Cloudflare D1</dd></div>
-        </dl>
-        <p class="mono eyebrow">Posts about building it</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
-          <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
-        </ul>
-      </aside>
-    </div>
-  </article>
 
   <div class="sec">
     <div class="mono eyebrow" style="margin-bottom:10px">The system</div>
@@ -394,17 +379,17 @@
         <tbody>
           <tr><td>Phone</td><td class="num">up to 860</td><td>Full width</td><td class="num">17</td><td>One column, menu as a bar at the bottom</td></tr>
           <tr><td>Desktop</td><td class="num">861 to 1999</td><td class="num">1180</td><td class="num">17</td><td>Menu in the header; home banner from 1024</td></tr>
-          <tr><td>Wide</td><td class="num">2000 to 2999</td><td class="num">1560</td><td class="num">19</td><td>Everything scales up by an eighth; a project page sets its text in two columns</td></tr>
+          <tr><td>Wide</td><td class="num">2000 to 2999</td><td class="num">1560</td><td class="num">19</td><td>Everything scales up by an eighth; article text a little more</td></tr>
           <tr><td>Ultra-wide</td><td class="num">3000 and up</td><td class="num">1880</td><td class="num">21</td><td>Everything scales up by a quarter</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Sizes are in CSS pixels. A blog post keeps its text to about 75 characters a line and puts other posts beside it. In the dark theme, long passages use the reading text colour, a little dimmer than headings, and tags, text boxes and rules use the edge colour, so neither glares on a dark page. In the light theme both are the same as the text colour.</p>
+    <p class="note">Sizes are in CSS pixels. Text fills the width it is given, on every page. A blog post and a project page put a side panel beside it. In the dark theme, long passages use the reading text colour, a little dimmer than headings, and tags, text boxes and rules use the edge colour, so neither glares on a dark page. In the light theme both are the same as the text colour.</p>
   </div>
 
   <div class="sec">
     <h2>Project page</h2>
-    <p>Every project has a page at /projects/its-name, and Projects stays marked in the menu. It is laid out like a blog post: a link back to Projects, the name, one line saying what the project is, then the text beside a side panel. The text says what the project does, why I built it and how it is built. The side panel holds the ways out, a primary button that opens the project and a secondary one for its source, then a short list of facts, among them how often the project was visited and used, and the blog posts about the project. Anything with nothing to show is left out. A project keeps its own look in its own place; its page here is drawn in this site's look.</p>
+    <p>Every project has a page at /projects/its-name, and Projects stays marked in the menu. It is laid out like a blog post: a link back to Projects, the name, one line saying what the project is, then the text beside a side panel. The text says what the project does, why I built it and how it is built. The side panel holds the ways out, a primary button that opens the project and a secondary one for its source, then a short list of facts, among them how often the project was visited and used, the blog posts about the project, and last a list of the page's headings, which stays in view and marks the one being read. Anything with nothing to show is left out. A project keeps its own look in its own place; its page here is drawn in this site's look.</p>
     <div class="panel" style="max-width:300px;display:grid;gap:14px">
       <div class="project-links"><span class="btn">Open it -&gt;</span><span class="btn ghost">Source -&gt;</span></div>
       <dl class="facts">
@@ -472,6 +457,23 @@
       <div class="panel"><span class="mono eyebrow">05</span><strong>About</strong></div>
     </div>
   </div>
+      </div>
+      <aside class="article-side" aria-label="About this project">
+        <dl class="facts">
+          <div><dt>Online since</dt><dd>December 2026</dd></div>
+          <div><dt>Made with</dt><dd>HTML, CSS, JavaScript<br>No framework<br>Cloudflare Workers<br>Cloudflare D1</dd></div>
+        </dl>
+        <p class="mono eyebrow">Posts about building it</p>
+        <ul class="plist no-pic">
+          <li><a href="/blog/a-home-for-links-worth-keeping"><span><strong>A home for links worth keeping.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/an-admin-page-with-no-password"><span><strong>An admin page with no password.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/guest-accounts-without-signing-up"><span><strong>Guest accounts without signing up.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
+          <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </article>
 </section>
 
 <!-- BLOG -->
