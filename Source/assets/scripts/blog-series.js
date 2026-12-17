@@ -61,10 +61,7 @@ export function startBlogSeries() {
       const post = document.querySelector('[data-view="' + PAGES[path].view + '"]');
       const text = post.querySelector('.article-body');
       text.prepend(element('p', 'series-line mono', partOfSeries + ' · ' + name));
-      const steps = previousAndNext(name, paths, index);
-      const reactions = text.querySelector('.reactions');
-      if (reactions) reactions.before(steps);
-      else text.append(steps);
+      text.append(previousAndNext(name, paths, index));
       post.querySelector('.article-side').prepend(seriesBox(name, paths, path));
 
       const row = document.querySelector('#blog-posts a[href="' + path + '"] small');

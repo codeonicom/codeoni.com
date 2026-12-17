@@ -41,7 +41,7 @@ export function showPageContents(section) {
   watcher = null;
   for (const old of all(HEADINGS + '[id]')) old.removeAttribute('id');
   for (const old of all('.contents')) old.remove();
-  const side = section.querySelector('.article-side');
+  const side = section.querySelector('.side-stay');
   if (!side) return;
 
   const headings = Array.from(section.querySelectorAll(HEADINGS));
@@ -62,6 +62,6 @@ export function showPageContents(section) {
   const box = element('nav', 'contents');
   box.setAttribute('aria-label', 'On this page');
   box.append(element('p', 'mono eyebrow', 'On this page'), list);
-  side.append(box);
+  side.prepend(box);
   watcher = watchHeadings(headings, links, box);
 }

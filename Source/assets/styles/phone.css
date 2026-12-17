@@ -9,7 +9,9 @@
   body{padding-bottom:52px}
   .view{padding-block:36px 64px}
   .hero,.blog,.about,.article-columns{grid-template-columns:minmax(0,1fr)}
-  .article-side{position:static}
+  .side-stay{position:static;max-height:none}
+  .more-posts{margin-top:40px}
+  .more-posts .plist{grid-template-columns:minmax(0,1fr)}
   /* the codeoni.com page: its text, then the side panel, then the specification */
   .article-main{display:contents}
   .article-main .sec{order:1}

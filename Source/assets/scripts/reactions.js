@@ -1,4 +1,4 @@
-// The reaction buttons at the end of each blog post, and the short tally of
+// The reaction buttons beside each blog post, and the short tally of
 // reactions shown beside a post's date.
 //
 // A post asks for the buttons with an empty tag naming its address:

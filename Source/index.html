@@ -239,6 +239,7 @@
           <div><dt>License</dt><dd>MIT</dd></div>
           <div><dt>Made with</dt><dd>React 19<br>TypeScript<br>Vite<br>Tailwind v4<br>Zustand</dd></div>
         </dl>
+        <div class="side-stay"></div>
       </aside>
     </div>
   </article>
@@ -280,6 +281,7 @@
           <div><dt>License</dt><dd>MIT</dd></div>
           <div><dt>Made with</dt><dd>Cloudflare Workers<br>Durable Objects<br>D1<br>WebSockets<br>React 19<br>TypeScript<br>Vite</dd></div>
         </dl>
+        <div class="side-stay"></div>
       </aside>
     </div>
   </article>
@@ -406,7 +408,7 @@
 
   <div class="sec">
     <h2>Blog page</h2>
-    <p>The posts are one list, newest first, beside a side panel, the same two columns as a post and a project page. Each row is a title, one sentence saying what the post is about, then the day and the reading time in short form, followed by its views and the reactions it has had, when there are any. A post in a series also names the series and its part there. On the post itself, a line above the text says which part it is, a box at the top of the side panel lists every part with the current one in the accent colour, and two boxes after the text lead to the previous and the next part. Only the newest post is a featured panel. The side panel holds the search box and the topics, one to a line with how many posts each has; the chosen topic is marked with an accent bar. Searching or choosing a topic hides the rows that do not match and says how many are left. On a phone the side panel sits above the list, and the topics become one row that scrolls sideways. Each post opens with a box headed "In short", the answer in three lines, for anyone who is only passing. Beside the text, after the series and three other posts, a list of the headings stays in view and marks the one being read; a phone leaves it out. A code block has the file it comes from above it and a Copy button, with comments, quoted text and keywords lightly coloured. An idea with places or an order gets a diagram: outlined boxes in the page's own ink, with the accent filled into the one thing the picture is about, and a caption that says what to notice. A demo is for the rare thing that is best understood by pressing it.</p>
+    <p>The posts are one list, newest first, beside a side panel, the same two columns as a post and a project page. Each row is a title, one sentence saying what the post is about, then the day and the reading time in short form, followed by its views and the reactions it has had, when there are any. A post in a series also names the series and its part there. On the post itself, a line above the text says which part it is, a box at the top of the side panel lists every part with the current one in the accent colour, and two boxes after the text lead to the previous and the next part. Only the newest post is a featured panel. The side panel holds the search box and the topics, one to a line with how many posts each has; the chosen topic is marked with an accent bar. Searching or choosing a topic hides the rows that do not match and says how many are left. On a phone the side panel sits above the list, and the topics become one row that scrolls sideways. Each post opens with a box headed "In short", the answer in three lines, for anyone who is only passing. Beside the text, after the series, two things stay in view: a list of the headings, which marks the one being read, and the reaction buttons. A phone leaves the list out and has the buttons after the text. Three other posts follow the whole post, side by side. A code block has the file it comes from above it and a Copy button, with comments, quoted text and keywords lightly coloured. An idea with places or an order gets a diagram: outlined boxes in the page's own ink, with the accent filled into the one thing the picture is about, and a caption that says what to notice. A demo is for the rare thing that is best understood by pressing it.</p>
     <div class="blog" style="max-width:860px">
       <ul class="posts">
         <li><span class="post latest panel pop"><span class="mono eyebrow">Latest</span><strong>The newest post.</strong><span class="summary">One sentence saying what it is about.</span><small class="mono">14 Dec 2026 · 4 min</small></span></li>
@@ -471,6 +473,7 @@
           <li><a href="/blog/how-the-visit-counter-works"><span><strong>How the visit counter works.</strong><small>14 Dec 2026</small></span></a></li>
           <li><a href="/blog/this-site-costs-nothing-to-host"><span><strong>This site costs nothing to host.</strong><small>14 Dec 2026</small></span></a></li>
         </ul>
+        <div class="side-stay"></div>
       </aside>
     </div>
   </article>
@@ -598,18 +601,20 @@
         <p>The notes go out in order, apart from your own when you ask for that download, and delivery stops at the first one that fails. That is what makes sure "these two are one" arrives before "forget them". It also means that one note Bingo could never accept would hold up everything behind it. I chose order. The daily log says how many notes are waiting and how old the oldest is, so I can see it if it happens.</p>
         <p>And something does stay behind. The signpost keeps the old id, a long random value with no name attached, because without it a late game could bring somebody back. The <a href="https://passport.codeoni.com/privacy">privacy page</a> mentions this record for deleted accounts.</p>
         <p>None of this shows. You sign in, and your games are there. You delete your account, and you are gone. That is how I know it is working.</p>
-        <div class="reactions" data-reactions="/blog/when-two-players-turn-out-to-be-one"></div>
       </div>
-      <aside class="article-side" aria-label="More posts">
-        <p class="mono eyebrow">More posts</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
-        </ul>
-        <a class="more mono" href="/blog">All posts -&gt;</a>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/when-two-players-turn-out-to-be-one"></div></div>
       </aside>
     </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
   </article>
 </section>
 
@@ -695,18 +700,20 @@ WHERE excluded.updated &gt;= players.updated</code></pre>
         <p>If the database ever refused one particular record for good, its room would try every hour and never delete itself. I know of nothing that would cause it, so there is no rule for giving up, only an error in the log.</p>
         <p>Games against the computer are weaker. They are played entirely in your browser, so the browser reports the result. The server replays the calls on both boards and refuses a result that does not follow from them, but somebody determined could still make up a game that does. Those games are counted separately from games against people, and that is as far as I trust them.</p>
         <p>All of this assumes a player is one person with one id. Then somebody signs in on a second device. That is the next post: <a href="/blog/when-two-players-turn-out-to-be-one">when two players turn out to be one</a>.</p>
-        <div class="reactions" data-reactions="/blog/writing-a-game-down-exactly-once"></div>
       </div>
-      <aside class="article-side" aria-label="More posts">
-        <p class="mono eyebrow">More posts</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
-        </ul>
-        <a class="more mono" href="/blog">All posts -&gt;</a>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/writing-a-game-down-exactly-once"></div></div>
       </aside>
     </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
   </article>
 </section>
 
@@ -804,18 +811,20 @@ if (!(c.exp * 1000 &gt; now)) return null; // run out</code></pre>
         <p>A ticket cannot be taken back. If an account is deleted, a ticket it already holds keeps working until its ten minutes are up. Ten minutes is the price of games never having to ask.</p>
         <p>And it is one more service to look after, for what is today a single game. I would not have built it for Bingo alone. I built it so the second game can check tickets by copying one file and one public key, and adding one line to the list of games the passport office knows. Keeping its records in step with deleted accounts will take a little more.</p>
         <p>The <a href="https://github.com/codeonicom/codeoni-passport">source is public</a>. Next: what the game does once it knows who you are, which is <a href="/blog/writing-a-game-down-exactly-once">writing a game down exactly once</a>.</p>
-        <div class="reactions" data-reactions="/blog/one-account-for-every-game"></div>
       </div>
-      <aside class="article-side" aria-label="More posts">
-        <p class="mono eyebrow">More posts</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
-        </ul>
-        <a class="more mono" href="/blog">All posts -&gt;</a>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/one-account-for-every-game"></div></div>
       </aside>
     </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
   </article>
 </section>
 
@@ -878,18 +887,20 @@ if (!(c.exp * 1000 &gt; now)) return null; // run out</code></pre>
         <h2>The honest part</h2>
         <p>A Durable Object exists only on Cloudflare. The rules would move to another host unchanged; the room would have to be written again. And a room deletes itself a day after its last move. When I wrote this, that meant no history of old games; since 17 December 2026 a finished game is <a href="/blog/writing-a-game-down-exactly-once">written down first</a>.</p>
         <p>For a small game that should cost nothing and need no looking after, I am happy with that. The <a href="https://github.com/codeonicom/bingo">source is public</a> if you want to read it, and the game is at <a href="https://bingo.codeoni.com">bingo.codeoni.com</a> if you would rather play.</p>
-        <div class="reactions" data-reactions="/blog/a-game-room-on-cloudflare"></div>
       </div>
-      <aside class="article-side" aria-label="More posts">
-        <p class="mono eyebrow">More posts</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
-        </ul>
-        <a class="more mono" href="/blog">All posts -&gt;</a>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/a-game-room-on-cloudflare"></div></div>
       </aside>
     </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
   </article>
 </section>
 
@@ -939,18 +950,20 @@ if (!(c.exp * 1000 &gt; now)) return null; // run out</code></pre>
 
         <h2>The second one was quicker</h2>
         <p>The test of a pattern is the second time you use it. Soon after Dink came <a href="/projects/bingo">Bingo</a>: a new repository, a new address, one section on this site and one line in that list. The page and its counts were the easy part. The game itself is another story, in <a href="/blog/a-game-room-on-cloudflare">A game room on Cloudflare</a>.</p>
-        <div class="reactions" data-reactions="/blog/every-tool-gets-its-own-home"></div>
       </div>
-      <aside class="article-side" aria-label="More posts">
-        <p class="mono eyebrow">More posts</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
-        </ul>
-        <a class="more mono" href="/blog">All posts -&gt;</a>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/every-tool-gets-its-own-home"></div></div>
       </aside>
     </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
   </article>
 </section>
 
@@ -1007,18 +1020,20 @@ send({ event: 'command', func: 'seekTo', args: [seconds, true] });</code></pre>
 
         <h2>What comes next</h2>
         <p>Different kinds of links deserve different treatment: an article could show its reading time, a repository its language. I also want a button that reads the page and suggests a title, topics and a summary for me to correct, which will be my excuse to learn how to build a tool around an AI model.</p>
-        <div class="reactions" data-reactions="/blog/a-home-for-links-worth-keeping"></div>
       </div>
-      <aside class="article-side" aria-label="More posts">
-        <p class="mono eyebrow">More posts</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
-        </ul>
-        <a class="more mono" href="/blog">All posts -&gt;</a>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/a-home-for-links-worth-keeping"></div></div>
       </aside>
     </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
   </article>
 </section>
 
@@ -1078,18 +1093,20 @@ return audiences.includes(audience) &amp;&amp;
         <blockquote>The safest password is the one you never had to store.</blockquote>
 
         <p>Visitors here do not need any of this. They get something lighter, which I wrote about in <a href="/blog/guest-accounts-without-signing-up">Guest accounts without signing up</a>.</p>
-        <div class="reactions" data-reactions="/blog/an-admin-page-with-no-password"></div>
       </div>
-      <aside class="article-side" aria-label="More posts">
-        <p class="mono eyebrow">More posts</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
-        </ul>
-        <a class="more mono" href="/blog">All posts -&gt;</a>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/an-admin-page-with-no-password"></div></div>
       </aside>
     </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
   </article>
 </section>
 
@@ -1145,18 +1162,20 @@ WHERE id = ? AND last_seen &lt; ?  -- only when the last note is over a day old<
         <blockquote>Ask for nothing until you need something.</blockquote>
 
         <p>Guests are for visitors. For the one page only I may open, the site uses something stricter: <a href="/blog/an-admin-page-with-no-password">An admin page with no password</a>.</p>
-        <div class="reactions" data-reactions="/blog/guest-accounts-without-signing-up"></div>
       </div>
-      <aside class="article-side" aria-label="More posts">
-        <p class="mono eyebrow">More posts</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
-        </ul>
-        <a class="more mono" href="/blog">All posts -&gt;</a>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/guest-accounts-without-signing-up"></div></div>
       </aside>
     </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
   </article>
 </section>
 
@@ -1221,18 +1240,20 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
         <p><strong>It does not count clicks inside the site.</strong> Moving from one page to another here does not reload anything, so only the first page of a visit is counted.</p>
         <p><strong>It only counts the real site.</strong> Preview copies and my own machine show the totals without adding to them.</p>
         <p>None of this needs a paid plan. I wrote about that in <a href="/blog/this-site-costs-nothing-to-host">This site costs nothing to host</a>.</p>
-        <div class="reactions" data-reactions="/blog/how-the-visit-counter-works"></div>
       </div>
-      <aside class="article-side" aria-label="More posts">
-        <p class="mono eyebrow">More posts</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
-        </ul>
-        <a class="more mono" href="/blog">All posts -&gt;</a>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/how-the-visit-counter-works"></div></div>
       </aside>
     </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
   </article>
 </section>
 
@@ -1280,18 +1301,20 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
         <h2>The honest part</h2>
         <p>The allowances are real limits, and code written for Cloudflare does not move to another host without some rework. For a personal site that wants to be fast, safe and cheap, I think that is a very good trade.</p>
         <p>If you have been putting off building your own corner of the internet because of the cost or the upkeep, that excuse is gone. Mine cost me a domain name.</p>
-        <div class="reactions" data-reactions="/blog/this-site-costs-nothing-to-host"></div>
       </div>
-      <aside class="article-side" aria-label="More posts">
-        <p class="mono eyebrow">More posts</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
-        </ul>
-        <a class="more mono" href="/blog">All posts -&gt;</a>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/this-site-costs-nothing-to-host"></div></div>
       </aside>
     </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
   </article>
 </section>
 
@@ -1319,18 +1342,20 @@ ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
         <p>I have already written two of those notes: <a href="/blog/this-site-costs-nothing-to-host">why this site costs nothing to host</a>, and <a href="/blog/how-the-visit-counter-works">how the visit counter in the footer works</a>.</p>
         <p>If something here is useful, or wrong, <a href="https://www.linkedin.com/in/pasanr/" target="_blank" rel="me noopener">tell me on LinkedIn</a>.</p>
         <p>Thank you for stopping by. Now go and <a href="/playground">try to beat Oni</a>.</p>
-        <div class="reactions" data-reactions="/blog/hello-i-am-pasan"></div>
       </div>
-      <aside class="article-side" aria-label="More posts">
-        <p class="mono eyebrow">More posts</p>
-        <ul class="plist no-pic">
-          <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
-          <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
-        </ul>
-        <a class="more mono" href="/blog">All posts -&gt;</a>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/hello-i-am-pasan"></div></div>
       </aside>
     </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
   </article>
 </section>
 
