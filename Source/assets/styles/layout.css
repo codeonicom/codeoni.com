@@ -49,7 +49,7 @@ main{flex:1}
 .view>*{animation:rise .38s cubic-bezier(.2,.7,.2,1) both}
 .view>:nth-child(2){animation-delay:.06s}.view>:nth-child(3){animation-delay:.12s}
 .grid>.card{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}.grid>.card:nth-child(2){animation-delay:.07s}.grid>.card:nth-child(3){animation-delay:.14s}.grid>.card:nth-child(4){animation-delay:.21s}
-.view-head p.lede{font-size:1.2rem;color:var(--muted);max-width:56ch}
+.view-head p.lede{font-size:1.2rem;color:var(--muted)}
 
 /* footer */
 footer{border-top:2px solid var(--text);padding-block:28px}

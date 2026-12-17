@@ -58,7 +58,7 @@ The page for this site, `/projects/codeoni`, also holds the design specification
 2. Add its address to `PAGES` in `Source/assets/scripts/site-pages.js`, with `menu: 'blog'`, `posted` set to the day it is published, and `tags` listing what it is about. Reuse existing tags where they fit: each tag becomes a topic beside the list on the blog page.
 3. Add it as the first row of the list on the blog page: copy the row marked `latest`, with its title, one sentence saying what it is about, the day and the reading time. Then take `latest panel pop` and the "Latest" label off the row that was first. Add it also to the "More posts" list of the other posts, and to the blog tile on the home page as `<li data-home-post="/blog/its-address">`.
 4. To show its view count, put `<span class="views" data-count="post:/blog/its-address"></span>` wherever the count should appear, and `<span class="reacted" data-reacted="/blog/its-address"></span>` after it for the short tally of reactions. Both go on the post's date line and on its row in the blog list. Views are counted without any further step.
-5. For reaction buttons, put `<div class="reactions" data-reactions="/blog/its-address"></div>` at the end of the post's text.
+5. For reaction buttons, put `<div class="reactions" data-reactions="/blog/its-address"></div>` inside `side-stay` in the side panel. Three other posts go in `more-posts`, after the columns. Copy both from another post.
 6. If it is part of a series, add its address to that series in `SERIES` in `Source/assets/scripts/site-pages.js`, at its place in the reading order. A new series is a new name there with its list of addresses.
 
 The home page shows the posts from the last seven days, three at most, or the newest one when none is that recent. The server works this out from `posted`.
@@ -74,7 +74,7 @@ A series is a group of posts meant to be read in order. Each post is still a pag
 - `<figure class="diagram">` with an `<svg viewBox="0 0 480 …">` and a caption. Draw with `rect`, `path` and `text`; `class="hot"` fills the one thing that matters with the accent. The colours come from `blog.css`, so a drawing follows the theme. Give the `svg` an `aria-label` that says what it shows. At 480 units wide the words stay readable on a phone.
 - A demo is a tag with `data-demo` and a script of its own, such as `demo-lost-reply.js`. Most posts need none.
 
-The list of headings beside a post is made by `blog-contents.js` from its `<h2>` tags. Each heading can be linked to, such as `/blog/a-post#the-honest-part`.
+The list of headings beside a post or a project page is made by `page-contents.js` from its `<h2>` tags. Each heading can be linked to, such as `/blog/a-post#the-honest-part`.
 
 ## Counts
 

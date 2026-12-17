@@ -12,7 +12,7 @@ import { pageData } from './page-data.js';
 import { showLinksPage } from './links-page.js';
 import { showLinkPage } from './link-page.js';
 import { showBlogPage } from './blog-search.js';
-import { showPostContents } from './blog-contents.js';
+import { showPageContents } from './page-contents.js';
 
 /* "/about/" and "/about" are the same page. */
 function withoutTrailingSlash(path) {
@@ -44,7 +44,7 @@ function showCurrentPage() {
     else link.removeAttribute('aria-current');
   }
   document.title = fullTitle(page);
-  showPostContents(all('[data-view]').find((section) => !section.hidden));
+  showPageContents(all('[data-view]').find((section) => !section.hidden));
   // An address may name a heading in a post, such as /blog/a-post#the-honest-part.
   const heading = location.hash && byId(decodeURIComponent(location.hash.slice(1)));
   if (heading) heading.scrollIntoView();

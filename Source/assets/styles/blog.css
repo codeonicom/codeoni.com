@@ -30,16 +30,23 @@ a.post:hover strong{text-decoration:underline;text-decoration-color:var(--accent
 .article-body code{font-family:var(--font-mono);font-size:.9em;background:var(--surface-2);padding:1px 5px}
 .article-body pre code{background:none;padding:0;font-size:inherit}
 .article-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:56px;align-items:start}
-/* 60ch is about 75 letters a line, because most letters are narrower than the "0" that ch measures */
-.article-body{font-size:1.125rem;max-width:60ch;color:var(--prose)}
+.article-body{font-size:1.125rem;color:var(--prose)}
 .article-body :is(h2,h3,strong,blockquote){color:var(--text)}
-.article-side{position:sticky;top:96px;display:grid;gap:14px}
+.article-side{align-self:stretch;display:flex;flex-direction:column;gap:14px}
+/* the part of the side panel that stays in view while the rest scrolls away: the list of headings and the reactions */
+.side-stay{position:sticky;top:96px;max-height:calc(100vh - 112px);display:flex;flex-direction:column;gap:26px;margin-top:10px}
+.side-stay:empty{display:none}
 .article-side .plist{margin:0}
-.article-side .more{justify-self:start;color:var(--accent-text);text-decoration:none}
-.article-side .more:hover{text-decoration:underline}
-/* reactions at the end of a post, drawn by reactions.js with the chip button from base.css */
-[data-reactions]{margin-top:44px;padding-top:26px;border-top:2px solid var(--edge);display:grid;gap:14px}
+/* other posts, under the whole post */
+.more-posts{margin-top:56px;padding-top:26px;border-top:2px solid var(--edge);display:grid;gap:14px}
+.more-posts .plist{margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.more-posts .more{justify-self:start;color:var(--accent-text);text-decoration:none}
+.more-posts .more:hover{text-decoration:underline}
+/* reactions beside a post, drawn by reactions.js with the chip button from base.css */
+[data-reactions]{flex:none;display:grid;gap:10px}
 .reactions:empty{display:none}
+/* five buttons fit on one line of the side panel */
+@media (min-width:861px){.reactions .row{gap:6px}.reactions .row .chip{gap:4px;padding:7px 6px;font-size:1.05rem}}
 .reactions .chip{display:inline-flex;align-items:center;gap:8px;position:relative;font-size:1.2rem;padding:9px 13px}
 /* the tooltip: the reaction's name on a small tilted note that pops up above the button */
 .reactions .chip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 11px);z-index:2;padding:7px 11px;border-radius:10px;background:var(--accent);color:var(--on-accent);font:700 .8rem/1 var(--font-body);white-space:nowrap;box-shadow:3px 3px 0 var(--text);pointer-events:none;opacity:0;transform:translate(-50%,8px) rotate(0) scale(.6);transform-origin:50% 100%;transition:opacity .12s,transform .22s cubic-bezier(.3,1.7,.5,1)}
@@ -68,14 +75,13 @@ a.post:hover strong{text-decoration:underline;text-decoration-color:var(--accent
 .in-series::before{content:" · "}
 .back{display:inline-block;margin-bottom:26px;text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--text)}
-/* "On this page", drawn by blog-contents.js. It comes last in the side panel and stays in view while the rest scrolls away. */
-.article-side:has(.contents){position:static;align-self:stretch;display:flex;flex-direction:column}
-.contents{position:sticky;top:96px;margin-top:10px}
+/* "On this page", drawn by page-contents.js. In a low window it scrolls by itself. */
+.contents{position:relative;min-height:0;overflow-y:auto;scrollbar-width:thin}
 .contents ul{list-style:none;margin:10px 0 0;padding:0;border-left:2px solid var(--line)}
 .contents a{display:block;padding:5px 0 5px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);font-size:.95rem;line-height:1.3;text-decoration:none}
 .contents a:hover{color:var(--text)}
 .contents [aria-current]{color:var(--text);font-weight:600;border-left-color:var(--accent)}
-.article-body h2{scroll-margin-top:100px}
+:is(.article-body,.sec)>h2{scroll-margin-top:100px}
 /* the answer first: what a post says, in a few lines */
 .in-short{background:var(--surface-2);border-left:6px solid var(--accent);border-radius:0 10px 10px 0;padding:18px 20px;margin-bottom:28px}
 .in-short ul{margin:8px 0 0;padding-left:1.15em;display:grid;gap:6px}
@@ -91,7 +97,7 @@ a.post:hover strong{text-decoration:underline;text-decoration-color:var(--accent
 .code-keyword{color:var(--accent-text)}
 /* diagrams: drawings in the page itself, so they follow the theme. .hot is the thing the picture is about. */
 .diagram{margin:26px 0 32px}
-.diagram svg{display:block;width:100%;max-width:560px;height:auto;font:500 15px var(--font-body)}
+.diagram svg{display:block;width:100%;max-width:45rem;height:auto;font:500 15px var(--font-body)}
 .diagram figcaption{margin-top:12px;color:var(--muted);font-size:.95rem}
 .diagram rect{fill:var(--surface);stroke:var(--text);stroke-width:2}
 .diagram text{fill:var(--text);text-anchor:middle}
