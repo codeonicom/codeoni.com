@@ -9,7 +9,7 @@ function fakeDatabase() {
   const totals = {};
   return {
     totals,
-    prepare(sql) {
+    prepare() {
       return {
         all: async () => ({ results: Object.entries(totals).map(([name, n]) => ({ name, n })) }),
         bind: (name) => ({ first: async () => ({ n: (totals[name] = (totals[name] || 0) + 1) }) })
