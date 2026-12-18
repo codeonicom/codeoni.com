@@ -1,13 +1,12 @@
 // Counts page loads by people and by bots, and keeps the two totals in the
 // database table "visits": one row for "human", one row for "bot".
 import { SITE_ADDRESS } from '../assets/scripts/site-pages.js';
+import { CREATE_VISITS_TABLE } from './database.js';
 
 // Words that appear in the User-Agent header of automated visitors.
 const BOT_WORDS =
   /bot|crawl|spider|slurp|preview|fetch|curl|wget|python|java|http|monitor|headless|scan|lighthouse|facebookexternalhit|whatsapp/i;
 
-const CREATE_TABLE =
-  'CREATE TABLE IF NOT EXISTS visits (kind TEXT PRIMARY KEY, n INTEGER NOT NULL)';
 const READ_TOTALS = 'SELECT kind, n FROM visits';
 // Starts the row at 1, or adds 1 when the row is already there.
 const ADD_ONE_VISIT =
@@ -26,7 +25,7 @@ async function readTotals(database) {
   try {
     rows = await readRows();
   } catch {
-    await database.exec(CREATE_TABLE);
+    await database.exec(CREATE_VISITS_TABLE);
     rows = await readRows();
   }
   const totals = { human: 0, bot: 0 };

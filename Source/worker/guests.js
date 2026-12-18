@@ -11,6 +11,7 @@
 //
 // A guest who has not been seen for 30 days is deleted, together with the
 // record of which reactions were theirs. The reaction totals stay.
+import { cookieValue } from './cookies.js';
 import { secondsNow, withTables } from './database.js';
 
 // The "__Host-" prefix makes browsers accept the cookie only over a secure
@@ -22,12 +23,7 @@ const GUEST_LIFETIME = 30 * ONE_DAY;
 
 /* The secret from the request's cookie, or null when there is none. */
 function secretFrom(request) {
-  const cookies = request.headers.get('Cookie') || '';
-  for (const cookie of cookies.split(';')) {
-    const [name, value] = cookie.trim().split('=');
-    if (name === COOKIE_NAME && /^[0-9a-f]{64}$/.test(value || '')) return value;
-  }
-  return null;
+  return cookieValue(request, COOKIE_NAME, (value) => /^[0-9a-f]{64}$/.test(value || ''));
 }
 
 function toHex(bytes) {

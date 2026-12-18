@@ -4,17 +4,25 @@
 //   accounts   one row per visitor who has done something worth remembering.
 //              kind is 'guest' for now; a guest can later become a full account.
 //   reactions  one row per account per blog post: the reaction that account chose.
-//   counters   running totals by name (also used by worker/counters.js).
+//   counters   running totals by name (see worker/counters.js).
+//   visits     page loads by people and by bots: one row per kind (see worker/visit-counter.js).
+//              Not in CREATE_TABLES: the visit counter creates it by itself when it is missing.
 //   links      one row per saved link (see worker/links.js).
 //   link_snapshots  a picture of a saved page, for links that have one (see worker/snapshots.js).
 //
 // Times are stored as seconds since 1970.
 
+// The two tables that the counting code creates by itself, each with its own retry.
+export const CREATE_COUNTERS_TABLE =
+  'CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, n INTEGER NOT NULL)';
+export const CREATE_VISITS_TABLE =
+  'CREATE TABLE IF NOT EXISTS visits (kind TEXT PRIMARY KEY, n INTEGER NOT NULL)';
+
 const CREATE_TABLES = [
   "CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, kind TEXT NOT NULL DEFAULT 'guest', created INTEGER NOT NULL, last_seen INTEGER NOT NULL)",
   'CREATE INDEX IF NOT EXISTS accounts_by_last_seen ON accounts (kind, last_seen)',
   'CREATE TABLE IF NOT EXISTS reactions (account TEXT NOT NULL, post TEXT NOT NULL, kind TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (account, post))',
-  'CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, n INTEGER NOT NULL)',
+  CREATE_COUNTERS_TABLE,
   "CREATE TABLE IF NOT EXISTS links (code TEXT PRIMARY KEY, url TEXT NOT NULL UNIQUE, title TEXT NOT NULL, site TEXT NOT NULL, author TEXT NOT NULL DEFAULT '', type TEXT NOT NULL, topics TEXT NOT NULL DEFAULT '[]', summary TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '[]', private INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL)",
   'CREATE TABLE IF NOT EXISTS link_snapshots (code TEXT PRIMARY KEY, image BLOB NOT NULL, taken INTEGER NOT NULL)'
 ];

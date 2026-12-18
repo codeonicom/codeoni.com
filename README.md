@@ -26,7 +26,7 @@ There is no framework and no build step. The files in this repository are the fi
 
 ## Run it locally
 
-You need Node.js 22.19 or newer. From the repository folder:
+The project is developed and checked on Windows, macOS and Linux. You need Node.js 22.19 or newer (`.node-version` names the version the checks use). From the repository folder:
 
 ```
 npm install
@@ -38,6 +38,14 @@ Then open http://localhost:4173.
 ## Deploy
 
 The site runs on Cloudflare Workers. Cloudflare builds and deploys every push to `main`, and builds a preview for every pull request.
+
+## Deploying your own copy
+
+A copy of this repository needs three things the repository cannot provide. They are named in `wrangler.jsonc`:
+
+- A D1 database, bound as `DB` in the `d1_databases` entry. The tables are created the first time they are needed, so there is no set-up step.
+- Cloudflare's Browser Rendering, bound as `BROWSER`. It takes the pictures of saved pages (see "Links").
+- A Cloudflare Access application for the admin pages, at `/admin/links` and `/api/admin/links`. Put the team domain and the application's audience tag in `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`. The values in the repository belong to the author's account, so replace them. While they are empty the admin pages are closed to everyone (see `Source/worker/admin-access.js`).
 
 ## Adding a page
 
@@ -115,7 +123,23 @@ Pictures are taken by a browser on your own computer then. If it does not start,
 
 ## Tests
 
-The address cleaner, the Facebook video addresses, the pictures of saved pages, the admin check, the home page posts, the counts and the blog posts have tests. The blog post test checks that every post in `PAGES` has its section, its row in the blog list and its entry on the home page tile, and that none of those is left without a post.
+Each file in `tests/` covers one part of the site:
+
+- `admin-access.test.mjs`: the owner check, against passes signed with a key made for the test
+- `blog-code.test.mjs`: the colouring of code in posts, the heading addresses and the lost-reply demo
+- `blog-posts.test.mjs`: that every post in `PAGES` has its section, its row in the blog list and its entry on the home page tile, and that none of those is left without a post
+- `blog-series.test.mjs`: that every part of a series is a post, and that a post is in one series at most
+- `clean-address.test.mjs`: the cleaning of saved addresses: tracking parameters, YouTube shapes and what is refused
+- `counts.test.mjs`: what the site counts and which address may add to each total
+- `facebook-video.test.mjs`: the Facebook video addresses that can be played
+- `home-posts.test.mjs`: which posts the home page shows
+- `reactions.test.mjs`: reading, adding, swapping and taking back reactions, and the requests that are refused
+- `redirects.test.mjs`: the `www` address, trailing slashes and moved pages
+- `security-headers.test.mjs`: the security headers and the script pass made for each page
+- `snapshots.test.mjs`: the pictures of saved pages
+- `visit-counter.test.mjs`: telling people from bots, counting page loads and the footer text
+
+The tests that touch the database use a small stand-in written in the test file, so none of them needs a Cloudflare account.
 
 ```
 npm test
@@ -123,13 +147,13 @@ npm test
 
 ## Check your changes
 
-Before opening a pull request, run:
+Before opening a pull request, run `npm run check`. It runs the three checks below (lint, format check, tests) and stops at the first that fails. Each can also be run on its own:
 
 - `npm test` for the tests
 - `npm run lint` for ESLint, which finds mistakes in the scripts
 - `npm run format` to format the scripts and styles with Prettier (`npm run format:check` only reports). `Source/index.html` is left as written
 
-The same three run on every pull request.
+The same three run on every pull request, on Windows, macOS and Linux.
 
 ## Design changes
 
