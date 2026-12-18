@@ -324,6 +324,115 @@ function addressLine(label, text, href, button) {
   return line;
 }
 
+/*
+ * The form fields for one link, and the block that holds them. Returns the
+ * inputs, so the form can read them when it is saved.
+ */
+function editorFields(link, hasVideo, markChanged) {
+  const title = textInput(link.title, 'The title');
+  title.required = true;
+  const author = textInput(link.author, hasVideo ? 'The channel' : 'Who wrote or made it');
+  const type = element('select', 'input');
+  for (const entry of LINK_TYPES) {
+    const option = element('option', '', entry.label);
+    option.value = entry.type;
+    option.selected = entry.type === link.type;
+    type.append(option);
+  }
+  const topics = textInput(link.topics.join(', '), 'caching, performance');
+  const summary = element('textarea', 'input');
+  summary.value = link.summary;
+  summary.placeholder = 'Why it is worth someone’s time. A blank line starts a new paragraph.';
+  const isPrivate = element('input');
+  isPrivate.type = 'checkbox';
+  isPrivate.checked = link.isPrivate;
+  const privateLine = element('label', 'check');
+  privateLine.append(isPrivate, element('span', '', 'Private: only I can see it'));
+  for (const input of [title, author, type, topics, summary, isPrivate])
+    input.addEventListener('input', markChanged);
+
+  const details = element('div', 'editor-fields');
+  details.append(
+    field('Title', title),
+    field(hasVideo ? 'Channel' : 'Author', author),
+    field('Type', type),
+    field('Topics', topics, 'Separate them with commas.'),
+    field('What I like about it', summary),
+    privateLine
+  );
+  return { title, author, type, topics, summary, isPrivate, details };
+}
+
+/* The video player (when there is a video), the snapshot (for a saved link that wants one) and the notes. */
+function editorMedia(link, { videoId, facebook, isNew, takeSnapshot }, markChanged) {
+  let player = null;
+  const media = element('div', 'editor-media');
+  if (videoId) {
+    const screen = element('div', 'player');
+    player = createVideoPlayer(screen, videoId, { title: link.title });
+    media.append(screen);
+  } else if (facebook) {
+    const screen = element('div', 'player');
+    createFacebookPlayer(screen, facebook, { title: link.title });
+    media.append(screen);
+  }
+  if (!isNew && wantsSnapshot(link)) media.append(snapshotEditor(link, takeSnapshot));
+  media.append(notesEditor(link, player, markChanged));
+  return media;
+}
+
+/* Saves the form: a new link is added, an existing one is changed. */
+async function saveLink(link, inputs, save, status) {
+  const { title, author, type, topics, summary, isPrivate } = inputs;
+  save.disabled = true;
+  status.textContent = 'Saving…';
+  const fields = {
+    url: link.url,
+    title: title.value,
+    author: author.value,
+    type: type.value,
+    topics: topics.value.split(','),
+    summary: summary.value,
+    notes: link.notes,
+    isPrivate: isPrivate.checked
+  };
+  const reply = link.code
+    ? await callServer('PUT', API + '/' + link.code, fields)
+    : await callServer('POST', API, fields);
+  save.disabled = false;
+  if (!reply.ok) {
+    status.textContent = reply.data.error || 'It could not be saved.';
+    return;
+  }
+  hasUnsavedChanges = false;
+  if (link.code) {
+    // Stay exactly where we are, so a playing video is not interrupted.
+    topics.value = reply.data.link.topics.join(', ');
+    status.textContent = 'Saved.';
+    return;
+  }
+  // A new link now has its code: show it under its own address, with its short link.
+  history.replaceState(null, '', ADMIN_PAGE + '?edit=' + reply.data.link.code);
+  showEditor(reply.data.link, 'Saved.', { takeSnapshot: true });
+}
+
+/* The button that deletes the link, after asking. */
+function deleteButton(link, status) {
+  const remove = element('button', 'chip danger', 'Delete');
+  remove.type = 'button';
+  remove.addEventListener('click', async () => {
+    if (!confirm('Delete "' + link.title + '" and its notes? This cannot be undone.')) return;
+    const reply = await callServer('DELETE', API + '/' + link.code);
+    if (!reply.ok) {
+      status.textContent = reply.data.error || 'It could not be deleted.';
+      return;
+    }
+    hasUnsavedChanges = false;
+    goTo(ADMIN_PAGE);
+  });
+  return remove;
+}
+
 function showEditor(link, message, { takeSnapshot = false } = {}) {
   const root = byId('admin-links');
   const isNew = !link.code;
@@ -356,94 +465,20 @@ function showEditor(link, message, { takeSnapshot = false } = {}) {
       ? element('p', 'muted', 'Cleaned: removed ' + link.removed.join(', ') + '.')
       : null;
 
-  // The fields.
-  const title = textInput(link.title, 'The title');
-  title.required = true;
-  const author = textInput(link.author, hasVideo ? 'The channel' : 'Who wrote or made it');
-  const type = element('select', 'input');
-  for (const entry of LINK_TYPES) {
-    const option = element('option', '', entry.label);
-    option.value = entry.type;
-    option.selected = entry.type === link.type;
-    type.append(option);
-  }
-  const topics = textInput(link.topics.join(', '), 'caching, performance');
-  const summary = element('textarea', 'input');
-  summary.value = link.summary;
-  summary.placeholder = 'Why it is worth someone’s time. A blank line starts a new paragraph.';
-  const isPrivate = element('input');
-  isPrivate.type = 'checkbox';
-  isPrivate.checked = link.isPrivate;
-  const privateLine = element('label', 'check');
-  privateLine.append(isPrivate, element('span', '', 'Private: only I can see it'));
-  for (const input of [title, author, type, topics, summary, isPrivate])
-    input.addEventListener('input', markChanged);
-
-  // The video and its notes.
-  let player = null;
-  const media = element('div', 'editor-media');
-  if (videoId) {
-    const screen = element('div', 'player');
-    player = createVideoPlayer(screen, videoId, { title: link.title });
-    media.append(screen);
-  } else if (facebook) {
-    const screen = element('div', 'player');
-    createFacebookPlayer(screen, facebook, { title: link.title });
-    media.append(screen);
-  }
-  if (!isNew && wantsSnapshot(link)) media.append(snapshotEditor(link, takeSnapshot));
-  media.append(notesEditor(link, player, markChanged));
+  const inputs = editorFields(link, hasVideo, markChanged);
+  const media = editorMedia(link, { videoId, facebook, isNew, takeSnapshot }, markChanged);
 
   const save = element('button', 'btn', isNew ? 'Save link' : 'Save changes');
   save.type = 'submit';
   const actions = element('div', 'row editor-actions');
   actions.append(save, status);
 
-  const details = element('div', 'editor-fields');
-  details.append(
-    field('Title', title),
-    field(hasVideo ? 'Channel' : 'Author', author),
-    field('Type', type),
-    field('Topics', topics, 'Separate them with commas.'),
-    field('What I like about it', summary),
-    privateLine
-  );
-
   const form = element('form', 'editor' + (hasVideo ? ' with-video' : ''));
   // A video's player and notes come first, since that is where the time is spent. Otherwise the fields do.
-  form.append(...(hasVideo ? [media, details] : [details, media]), actions);
-  form.addEventListener('submit', async (event) => {
+  form.append(...(hasVideo ? [media, inputs.details] : [inputs.details, media]), actions);
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
-    save.disabled = true;
-    status.textContent = 'Saving…';
-    const fields = {
-      url: link.url,
-      title: title.value,
-      author: author.value,
-      type: type.value,
-      topics: topics.value.split(','),
-      summary: summary.value,
-      notes: link.notes,
-      isPrivate: isPrivate.checked
-    };
-    const reply = link.code
-      ? await callServer('PUT', API + '/' + link.code, fields)
-      : await callServer('POST', API, fields);
-    save.disabled = false;
-    if (!reply.ok) {
-      status.textContent = reply.data.error || 'It could not be saved.';
-      return;
-    }
-    hasUnsavedChanges = false;
-    if (link.code) {
-      // Stay exactly where we are, so a playing video is not interrupted.
-      topics.value = reply.data.link.topics.join(', ');
-      status.textContent = 'Saved.';
-      return;
-    }
-    // A new link now has its code: show it under its own address, with its short link.
-    history.replaceState(null, '', ADMIN_PAGE + '?edit=' + reply.data.link.code);
-    showEditor(reply.data.link, 'Saved.', { takeSnapshot: true });
+    saveLink(link, inputs, save, status);
   });
 
   const head = element('div', 'view-head');
@@ -465,23 +500,11 @@ function showEditor(link, message, { takeSnapshot = false } = {}) {
         copyButton('Copy', shortAddress)
       )
     );
-    const remove = element('button', 'chip danger', 'Delete');
-    remove.type = 'button';
-    remove.addEventListener('click', async () => {
-      if (!confirm('Delete "' + link.title + '" and its notes? This cannot be undone.')) return;
-      const reply = await callServer('DELETE', API + '/' + link.code);
-      if (!reply.ok) {
-        status.textContent = reply.data.error || 'It could not be deleted.';
-        return;
-      }
-      hasUnsavedChanges = false;
-      goTo(ADMIN_PAGE);
-    });
-    actions.append(remove);
+    actions.append(deleteButton(link, status));
   }
   parts.push(form);
   root.replaceChildren(...parts);
-  if (isNew) setTimeout(() => (title.value ? summary : title).focus(), 0);
+  if (isNew) setTimeout(() => (inputs.title.value ? inputs.summary : inputs.title).focus(), 0);
 }
 
 /* Shows the screen the address asks for. */
