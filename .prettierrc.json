@@ -4,6 +4,6 @@
   "singleQuote": true,
   "semi": true,
   "trailingComma": "none",
-  "endOfLine": "auto",
+  "endOfLine": "lf",
   "overrides": [{ "files": "*.css", "options": { "singleQuote": false } }]
 }

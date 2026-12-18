@@ -26,7 +26,7 @@ There is no framework and no build step. The files in this repository are the fi
 
 ## Run it locally
 
-You need Node.js 22.19 or newer. From the repository folder:
+The project is developed and checked on Windows, macOS and Linux. You need Node.js 22.19 or newer (`.node-version` names the version the checks use). From the repository folder:
 
 ```
 npm install
@@ -147,13 +147,13 @@ npm test
 
 ## Check your changes
 
-Before opening a pull request, run:
+Before opening a pull request, run `npm run check`. It runs the three checks below (lint, format check, tests) and stops at the first that fails. Each can also be run on its own:
 
 - `npm test` for the tests
 - `npm run lint` for ESLint, which finds mistakes in the scripts
 - `npm run format` to format the scripts and styles with Prettier (`npm run format:check` only reports). `Source/index.html` is left as written
 
-The same three run on every pull request.
+The same three run on every pull request, on Windows, macOS and Linux.
 
 ## Design changes
 
