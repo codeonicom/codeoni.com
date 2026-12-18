@@ -11,9 +11,13 @@ const html = readFileSync(new URL('../Source/index.html', import.meta.url), 'utf
 
 const postPaths = Object.keys(PAGES).filter((path) => PAGES[path].posted);
 
-const sectionViews = [...html.matchAll(/<section[^>]*\sdata-view="(post-[^"]+)"/g)].map((m) => m[1]);
+const sectionViews = [...html.matchAll(/<section[^>]*\sdata-view="(post-[^"]+)"/g)].map(
+  (m) => m[1]
+);
 const listBlock = html.match(/<ul class="posts" id="blog-posts">([\s\S]*?)<\/ul>/)[1];
-const listRows = [...listBlock.matchAll(/<li><a class="post[^"]*" href="([^"]+)">(.*?)<\/a><\/li>/g)];
+const listRows = [
+  ...listBlock.matchAll(/<li><a class="post[^"]*" href="([^"]+)">(.*?)<\/a><\/li>/g)
+];
 const homeEntries = [...html.matchAll(/data-home-post="([^"]+)"/g)].map((m) => m[1]);
 
 const viewsOfPosts = postPaths.map((path) => PAGES[path].view);

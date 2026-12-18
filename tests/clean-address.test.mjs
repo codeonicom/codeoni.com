@@ -6,7 +6,9 @@ import { cleanAddress, youtubeVideoId, siteOf } from '../Source/worker/clean-add
 const cleaned = (text) => cleanAddress(text).url;
 
 test('removes tracking parameters and keeps the rest', () => {
-  const result = cleanAddress('https://example.com/post?id=7&utm_source=x&utm_medium=y&fbclid=abc&page=2');
+  const result = cleanAddress(
+    'https://example.com/post?id=7&utm_source=x&utm_medium=y&fbclid=abc&page=2'
+  );
   assert.equal(result.url, 'https://example.com/post?id=7&page=2');
   assert.deepEqual(result.removed, ['utm_source', 'utm_medium', 'fbclid']);
 });
@@ -23,7 +25,10 @@ test('drops the question mark when nothing is left after it', () => {
 });
 
 test('matches tracking names in any letter case', () => {
-  assert.equal(cleaned('https://example.com/?UTM_Source=x&FBCLID=y&keep=1'), 'https://example.com/?keep=1');
+  assert.equal(
+    cleaned('https://example.com/?UTM_Source=x&FBCLID=y&keep=1'),
+    'https://example.com/?keep=1'
+  );
 });
 
 test('removes highlighted-text fragments but keeps real anchors', () => {
@@ -44,21 +49,35 @@ test('writes every shape of YouTube address one way', () => {
     'https://www.youtube.com/shorts/dQw4w9WgXcQ',
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10',
     'https://www.youtube.com/live/dQw4w9WgXcQ'
-  ]) assert.equal(cleaned(address), expected, address);
+  ])
+    assert.equal(cleaned(address), expected, address);
 });
 
 test('reports what was removed from a YouTube address', () => {
-  assert.deepEqual(cleanAddress('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s&si=x').removed, ['t', 'si']);
+  assert.deepEqual(cleanAddress('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s&si=x').removed, [
+    't',
+    'si'
+  ]);
 });
 
 test('keeps YouTube pages that are not one video', () => {
-  assert.equal(cleaned('https://www.youtube.com/playlist?list=PL123&si=x'), 'https://www.youtube.com/playlist?list=PL123');
+  assert.equal(
+    cleaned('https://www.youtube.com/playlist?list=PL123&si=x'),
+    'https://www.youtube.com/playlist?list=PL123'
+  );
   assert.equal(youtubeVideoId('https://www.youtube.com/@somechannel'), null);
   assert.equal(youtubeVideoId('https://example.com/watch?v=dQw4w9WgXcQ'), null);
 });
 
 test('refuses anything that is not a web address', () => {
-  for (const text of ['', 'hello', 'javascript:alert(1)', 'ftp://example.com/file', 'data:text/html,hi', 'file:///etc/passwd']) {
+  for (const text of [
+    '',
+    'hello',
+    'javascript:alert(1)',
+    'ftp://example.com/file',
+    'data:text/html,hi',
+    'file:///etc/passwd'
+  ]) {
     assert.equal(cleanAddress(text), null, text);
   }
 });

@@ -41,15 +41,20 @@ function drawDemo(box) {
       await new Promise((resolve) => setTimeout(resolve, pause));
       if (thisRun !== run) return;
     }
-    result.textContent = 'Wins in your history: ' + rows + (rows === 1 ? '. Right.' : '. You only won once.');
+    result.textContent =
+      'Wins in your history: ' + rows + (rows === 1 ? '. Right.' : '. You only won once.');
   }
 
   const buttons = element('div', 'row');
-  for (const [label, insertIsSafe] of [['A new row every time', false], ['An id, and OR IGNORE', true]]) {
+  for (const [label, insertIsSafe] of [
+    ['A new row every time', false],
+    ['An id, and OR IGNORE', true]
+  ]) {
     const button = element('button', 'chip', label);
     button.type = 'button';
     button.addEventListener('click', () => {
-      for (const other of buttons.children) other.setAttribute('aria-pressed', String(other === button));
+      for (const other of buttons.children)
+        other.setAttribute('aria-pressed', String(other === button));
       play(insertIsSafe);
     });
     buttons.append(button);

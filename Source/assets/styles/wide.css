@@ -1,17 +1,31 @@
 /* Large screens. The page gets wider and everything on it a little bigger, so a wide monitor is not mostly empty margin. Sizes across the site are set relative to the root text size, so raising it here scales the whole design together. The specification on the codeoni.com project page lists these steps under "Layout". */
 
 /* wide: from 2000 pixels */
-@media (min-width:2000px){
-  :root{--wrap:1560px;font-size:112.5%}
-  #game-hub .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (min-width: 2000px) {
+  :root {
+    --wrap: 1560px;
+    font-size: 112.5%;
+  }
+  #game-hub .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   /* the panel beside an article grows with the text */
-  .article-columns{grid-template-columns:minmax(0,1fr) 20rem}
+  .article-columns {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
   /* text fills its column, so it grows a little more than the rest to keep the lines easy to follow */
-  .article-body{font-size:1.25rem}
+  .article-body {
+    font-size: 1.25rem;
+  }
 }
 
 /* ultra-wide: from 3000 pixels */
-@media (min-width:3000px){
-  :root{--wrap:1880px;font-size:125%}
-  .banner-in{max-width:2100px}
+@media (min-width: 3000px) {
+  :root {
+    --wrap: 1880px;
+    font-size: 125%;
+  }
+  .banner-in {
+    max-width: 2100px;
+  }
 }

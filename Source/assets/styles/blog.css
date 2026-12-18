@@ -1,120 +1,562 @@
 /* The blog list and the article layout. */
 /* blog: the list of posts beside a side panel with the search box and the topics (the panel is drawn by blog-search.js) */
-.blog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:56px;align-items:start}
-.posts{list-style:none;margin:0;padding:0;display:grid}
-.post{display:grid;gap:8px;padding:22px 4px;text-decoration:none;border-bottom:1.5px solid var(--line)}
-.post strong{font:700 1.4rem/1.2 var(--font-display)}
-.post .summary{color:var(--muted)}
-.post small{color:var(--muted)}
-a.post:hover strong{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
-.post.latest{padding:28px;gap:12px;margin:0 8px 14px 0}
-.post.latest strong{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800}
-#blog-count{margin-bottom:18px}
-.blog-side{position:sticky;top:96px;display:grid;gap:18px}
-.blog-side .topics{list-style:none;margin:0;padding:0;display:grid}
-.blog-side .topics button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;padding:11px 4px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:500 1rem/1.3 var(--font-body);text-align:left;cursor:pointer}
-.blog-side .topics button:hover{background:var(--surface-2)}
-.blog-side .topics button[aria-pressed="true"]{font-weight:700;padding-left:14px;box-shadow:inset 4px 0 0 var(--accent)}
-.blog-side .topics .tally{font:400 .78rem var(--font-mono);color:var(--muted)}
+.blog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: 56px;
+  align-items: start;
+}
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.post {
+  display: grid;
+  gap: 8px;
+  padding: 22px 4px;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--line);
+}
+.post strong {
+  font: 700 1.4rem/1.2 var(--font-display);
+}
+.post .summary {
+  color: var(--muted);
+}
+.post small {
+  color: var(--muted);
+}
+a.post:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.post.latest {
+  padding: 28px;
+  gap: 12px;
+  margin: 0 8px 14px 0;
+}
+.post.latest strong {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  font-weight: 800;
+}
+#blog-count {
+  margin-bottom: 18px;
+}
+.blog-side {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 18px;
+}
+.blog-side .topics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.blog-side .topics button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 4px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font: 500 1rem/1.3 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.blog-side .topics button:hover {
+  background: var(--surface-2);
+}
+.blog-side .topics button[aria-pressed="true"] {
+  font-weight: 700;
+  padding-left: 14px;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.blog-side .topics .tally {
+  font: 400 0.78rem var(--font-mono);
+  color: var(--muted);
+}
 /* a post's tags, under its date */
-.post-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
 
 /* article: the heading runs the full width of the page, then the text sits beside a list of other posts */
-.article h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-block:14px 18px}
-.article .meta{color:var(--muted);padding-bottom:22px;border-bottom:2px solid var(--edge);margin-bottom:30px}
-.article-body h2{font-size:1.6rem;margin-block:38px 10px}
-.article-body h3{font-size:1.2rem;margin-block:30px 8px}
-.article-body p{margin-bottom:18px}
-.article-body pre{background:var(--surface);border:2px solid var(--text);box-shadow:6px 6px 0 var(--accent);padding:18px;overflow-x:auto;font:400 .86rem/1.65 var(--font-mono);margin-block:24px 30px;border-radius:10px}
-.article-body blockquote{margin:30px 0;padding-left:20px;border-left:6px solid var(--accent);font:700 1.5rem/1.2 var(--font-display)}
-.article-body code{font-family:var(--font-mono);font-size:.9em;background:var(--surface-2);padding:1px 5px}
-.article-body pre code{background:none;padding:0;font-size:inherit}
-.article-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:56px;align-items:start}
-.article-body{font-size:1.125rem;color:var(--prose)}
-.article-body :is(h2,h3,strong,blockquote){color:var(--text)}
-.article-side{align-self:stretch;display:flex;flex-direction:column;gap:14px}
+.article h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  margin-block: 14px 18px;
+}
+.article .meta {
+  color: var(--muted);
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--edge);
+  margin-bottom: 30px;
+}
+.article-body h2 {
+  font-size: 1.6rem;
+  margin-block: 38px 10px;
+}
+.article-body h3 {
+  font-size: 1.2rem;
+  margin-block: 30px 8px;
+}
+.article-body p {
+  margin-bottom: 18px;
+}
+.article-body pre {
+  background: var(--surface);
+  border: 2px solid var(--text);
+  box-shadow: 6px 6px 0 var(--accent);
+  padding: 18px;
+  overflow-x: auto;
+  font: 400 0.86rem/1.65 var(--font-mono);
+  margin-block: 24px 30px;
+  border-radius: 10px;
+}
+.article-body blockquote {
+  margin: 30px 0;
+  padding-left: 20px;
+  border-left: 6px solid var(--accent);
+  font: 700 1.5rem/1.2 var(--font-display);
+}
+.article-body code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-2);
+  padding: 1px 5px;
+}
+.article-body pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+.article-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: 56px;
+  align-items: start;
+}
+.article-body {
+  font-size: 1.125rem;
+  color: var(--prose);
+}
+.article-body :is(h2, h3, strong, blockquote) {
+  color: var(--text);
+}
+.article-side {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 /* the part of the side panel that stays in view while the rest scrolls away: the list of headings and the reactions */
-.side-stay{position:sticky;top:96px;max-height:calc(100vh - 112px);display:flex;flex-direction:column;gap:26px;margin-top:10px}
-.side-stay:empty{display:none}
-.article-side .plist{margin:0}
+.side-stay {
+  position: sticky;
+  top: 96px;
+  max-height: calc(100vh - 112px);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  margin-top: 10px;
+}
+.side-stay:empty {
+  display: none;
+}
+.article-side .plist {
+  margin: 0;
+}
 /* other posts, under the whole post */
-.more-posts{margin-top:56px;padding-top:26px;border-top:2px solid var(--edge);display:grid;gap:14px}
-.more-posts .plist{margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
-.more-posts .more{justify-self:start;color:var(--accent-text);text-decoration:none}
-.more-posts .more:hover{text-decoration:underline}
+.more-posts {
+  margin-top: 56px;
+  padding-top: 26px;
+  border-top: 2px solid var(--edge);
+  display: grid;
+  gap: 14px;
+}
+.more-posts .plist {
+  margin: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.more-posts .more {
+  justify-self: start;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.more-posts .more:hover {
+  text-decoration: underline;
+}
 /* reactions beside a post, drawn by reactions.js with the chip button from base.css */
-[data-reactions]{flex:none;display:grid;gap:10px}
-.reactions:empty{display:none}
+[data-reactions] {
+  flex: none;
+  display: grid;
+  gap: 10px;
+}
+.reactions:empty {
+  display: none;
+}
 /* five buttons fit on one line of the side panel */
-@media (min-width:861px){.reactions .row{gap:6px}.reactions .row .chip{gap:4px;padding:7px 6px;font-size:1.05rem}}
-.reactions .chip{display:inline-flex;align-items:center;gap:8px;position:relative;font-size:1.2rem;padding:9px 13px}
+@media (min-width: 861px) {
+  .reactions .row {
+    gap: 6px;
+  }
+  .reactions .row .chip {
+    gap: 4px;
+    padding: 7px 6px;
+    font-size: 1.05rem;
+  }
+}
+.reactions .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  font-size: 1.2rem;
+  padding: 9px 13px;
+}
 /* the tooltip: the reaction's name on a small tilted note that pops up above the button */
-.reactions .chip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 11px);z-index:2;padding:7px 11px;border-radius:10px;background:var(--accent);color:var(--on-accent);font:700 .8rem/1 var(--font-body);white-space:nowrap;box-shadow:3px 3px 0 var(--text);pointer-events:none;opacity:0;transform:translate(-50%,8px) rotate(0) scale(.6);transform-origin:50% 100%;transition:opacity .12s,transform .22s cubic-bezier(.3,1.7,.5,1)}
-.reactions .chip::before{content:"";position:absolute;left:50%;bottom:calc(100% + 5px);z-index:2;width:10px;height:10px;background:var(--accent);pointer-events:none;opacity:0;transform:translate(-50%,8px) rotate(45deg) scale(.6);transition:opacity .12s,transform .22s cubic-bezier(.3,1.7,.5,1)}
-.reactions .chip:hover::after,.reactions .chip:focus-visible::after{opacity:1;transform:translate(-50%,0) rotate(-3deg) scale(1)}
-.reactions .chip:hover::before,.reactions .chip:focus-visible::before{opacity:1;transform:translate(-50%,0) rotate(45deg) scale(1)}
-@media (prefers-reduced-motion:reduce){.reactions .chip::after,.reactions .chip::before{transition:none}}
-.reactions .tally{font:400 .78rem var(--font-mono);opacity:.75}
-.reactions .tally:empty{display:none}
-.reactions .problem{color:var(--accent-text);font-weight:600}
-.reactions .problem:empty{display:none}
+.reactions .chip::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 11px);
+  z-index: 2;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 0.8rem/1 var(--font-body);
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--text);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px) rotate(0) scale(0.6);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.12s,
+    transform 0.22s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.reactions .chip::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px) rotate(45deg) scale(0.6);
+  transition:
+    opacity 0.12s,
+    transform 0.22s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.reactions .chip:hover::after,
+.reactions .chip:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(-3deg) scale(1);
+}
+.reactions .chip:hover::before,
+.reactions .chip:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(45deg) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reactions .chip::after,
+  .reactions .chip::before {
+    transition: none;
+  }
+}
+.reactions .tally {
+  font: 400 0.78rem var(--font-mono);
+  opacity: 0.75;
+}
+.reactions .tally:empty {
+  display: none;
+}
+.reactions .problem {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.reactions .problem:empty {
+  display: none;
+}
 /* a series: the line above a post's text, the box in the side panel, and the previous and next links (all drawn by blog-series.js) */
-.series-line{color:var(--muted)}
-.series{display:grid;gap:8px;padding:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px}
-.series>strong{font:700 1.15rem/1.2 var(--font-display)}
-.series ol{margin:4px 0 0;padding-left:1.5em;display:grid;gap:7px;font-size:.95rem;line-height:1.35;color:var(--muted)}
-.series a{color:var(--prose);text-decoration:none}
-.series a:hover{text-decoration:underline}
-.series [aria-current]{font-weight:700;color:var(--accent-text)}
-.series-steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
-.series-steps:empty{display:none}
-.series-steps a{display:grid;gap:6px;align-content:start;padding:14px 16px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;text-decoration:none}
-.series-steps a:hover{border-color:var(--text)}
-.series-steps strong{font:700 1.05rem/1.25 var(--font-display)}
-.series-steps .next{grid-column:2;text-align:right}
-.in-series::before{content:" · "}
-.back{display:inline-block;margin-bottom:26px;text-decoration:none;color:var(--muted)}
-.back:hover{color:var(--text)}
+.series-line {
+  color: var(--muted);
+}
+.series {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+.series > strong {
+  font: 700 1.15rem/1.2 var(--font-display);
+}
+.series ol {
+  margin: 4px 0 0;
+  padding-left: 1.5em;
+  display: grid;
+  gap: 7px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.series a {
+  color: var(--prose);
+  text-decoration: none;
+}
+.series a:hover {
+  text-decoration: underline;
+}
+.series [aria-current] {
+  font-weight: 700;
+  color: var(--accent-text);
+}
+.series-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 40px;
+}
+.series-steps:empty {
+  display: none;
+}
+.series-steps a {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+}
+.series-steps a:hover {
+  border-color: var(--text);
+}
+.series-steps strong {
+  font: 700 1.05rem/1.25 var(--font-display);
+}
+.series-steps .next {
+  grid-column: 2;
+  text-align: right;
+}
+.in-series::before {
+  content: " · ";
+}
+.back {
+  display: inline-block;
+  margin-bottom: 26px;
+  text-decoration: none;
+  color: var(--muted);
+}
+.back:hover {
+  color: var(--text);
+}
 /* "On this page", drawn by page-contents.js. In a low window it scrolls by itself. */
-.contents{position:relative;min-height:0;overflow-y:auto;scrollbar-width:thin}
-.contents ul{list-style:none;margin:10px 0 0;padding:0;border-left:2px solid var(--line)}
-.contents a{display:block;padding:5px 0 5px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);font-size:.95rem;line-height:1.3;text-decoration:none}
-.contents a:hover{color:var(--text)}
-.contents [aria-current]{color:var(--text);font-weight:600;border-left-color:var(--accent)}
-:is(.article-body,.sec)>h2{scroll-margin-top:100px}
+.contents {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.contents ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  border-left: 2px solid var(--line);
+}
+.contents a {
+  display: block;
+  padding: 5px 0 5px 14px;
+  margin-left: -2px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.contents a:hover {
+  color: var(--text);
+}
+.contents [aria-current] {
+  color: var(--text);
+  font-weight: 600;
+  border-left-color: var(--accent);
+}
+:is(.article-body, .sec) > h2 {
+  scroll-margin-top: 100px;
+}
 /* the answer first: what a post says, in a few lines */
-.in-short{background:var(--surface-2);border-left:6px solid var(--accent);border-radius:0 10px 10px 0;padding:18px 20px;margin-bottom:28px}
-.in-short ul{margin:8px 0 0;padding-left:1.15em;display:grid;gap:6px}
+.in-short {
+  background: var(--surface-2);
+  border-left: 6px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 18px 20px;
+  margin-bottom: 28px;
+}
+.in-short ul {
+  margin: 8px 0 0;
+  padding-left: 1.15em;
+  display: grid;
+  gap: 6px;
+}
 /* code blocks, finished by blog-code.js */
-.code{margin:24px 0 30px}
-.code figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:8px;color:var(--muted)}
-.code figcaption span{text-transform:none;letter-spacing:.02em;font-weight:400;overflow-wrap:anywhere}
-.code pre{margin:0}
-.code-copy{background:none;border:0;padding:4px 0;color:var(--accent-text);cursor:pointer}
-.code-copy:hover{text-decoration:underline}
-.code-comment{color:var(--muted);font-style:italic}
-.code-quote{color:var(--code-quote)}
-.code-keyword{color:var(--accent-text)}
+.code {
+  margin: 24px 0 30px;
+}
+.code figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.code figcaption span {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.code pre {
+  margin: 0;
+}
+.code-copy {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+.code-copy:hover {
+  text-decoration: underline;
+}
+.code-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+.code-quote {
+  color: var(--code-quote);
+}
+.code-keyword {
+  color: var(--accent-text);
+}
 /* diagrams: drawings in the page itself, so they follow the theme. .hot is the thing the picture is about. */
-.diagram{margin:26px 0 32px}
-.diagram svg{display:block;width:100%;max-width:45rem;height:auto;font:500 15px var(--font-body)}
-.diagram figcaption{margin-top:12px;color:var(--muted);font-size:.95rem}
-.diagram rect{fill:var(--surface);stroke:var(--text);stroke-width:2}
-.diagram text{fill:var(--text);text-anchor:middle}
-.diagram .small{font-size:13px;fill:var(--muted)}
-.diagram .start{text-anchor:start}
-.diagram .name{font-weight:600}
-.diagram path{fill:none;stroke:var(--text);stroke-width:2}
-.diagram .faint{stroke:var(--edge);stroke-dasharray:4 6}
-.diagram rect.group{fill:none;stroke:var(--edge);stroke-dasharray:6 6}
-.diagram rect.hot{fill:var(--accent)}
-.diagram text.on-hot{fill:var(--on-accent);font-weight:600}
-.diagram .tip{fill:var(--text);stroke:none}
+.diagram {
+  margin: 26px 0 32px;
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 45rem;
+  height: auto;
+  font: 500 15px var(--font-body);
+}
+.diagram figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.diagram rect {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.diagram text {
+  fill: var(--text);
+  text-anchor: middle;
+}
+.diagram .small {
+  font-size: 13px;
+  fill: var(--muted);
+}
+.diagram .start {
+  text-anchor: start;
+}
+.diagram .name {
+  font-weight: 600;
+}
+.diagram path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.diagram .faint {
+  stroke: var(--edge);
+  stroke-dasharray: 4 6;
+}
+.diagram rect.group {
+  fill: none;
+  stroke: var(--edge);
+  stroke-dasharray: 6 6;
+}
+.diagram rect.hot {
+  fill: var(--accent);
+}
+.diagram text.on-hot {
+  fill: var(--on-accent);
+  font-weight: 600;
+}
+.diagram .tip {
+  fill: var(--text);
+  stroke: none;
+}
 /* a demo to press, drawn by its own script */
-.demo{background:var(--surface);border:2px solid var(--text);border-radius:14px;padding:20px;margin:26px 0 32px;display:grid;gap:14px}
-.demo-log{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start;min-height:15.5em;font-size:1rem}
-.demo-log li{padding-left:14px;border-left:4px solid var(--edge)}
-.demo-log .database{border-left-color:var(--accent)}
-.demo-log .lost{border-left-color:transparent;color:var(--muted);font-style:italic}
-.demo-log .mono{color:var(--muted)}
-.demo .demo-result{margin:0;min-height:1.5em;font-weight:700;color:var(--text)}
+.demo {
+  background: var(--surface);
+  border: 2px solid var(--text);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 26px 0 32px;
+  display: grid;
+  gap: 14px;
+}
+.demo-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-height: 15.5em;
+  font-size: 1rem;
+}
+.demo-log li {
+  padding-left: 14px;
+  border-left: 4px solid var(--edge);
+}
+.demo-log .database {
+  border-left-color: var(--accent);
+}
+.demo-log .lost {
+  border-left-color: transparent;
+  color: var(--muted);
+  font-style: italic;
+}
+.demo-log .mono {
+  color: var(--muted);
+}
+.demo .demo-result {
+  margin: 0;
+  min-height: 1.5em;
+  font-weight: 700;
+  color: var(--text);
+}

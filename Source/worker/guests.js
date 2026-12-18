@@ -57,17 +57,29 @@ export async function findOrCreateGuest(request, env, ctx) {
   const now = secondsNow();
   const existingId = await accountIdFrom(request);
   if (existingId) {
-    const found = await withTables(env, () => env.DB.prepare('SELECT id FROM accounts WHERE id = ?').bind(existingId).first());
+    const found = await withTables(env, () =>
+      env.DB.prepare('SELECT id FROM accounts WHERE id = ?').bind(existingId).first()
+    );
     if (found) return { accountId: existingId, setCookie: null };
   }
 
   const secret = toHex(crypto.getRandomValues(new Uint8Array(32)));
   const accountId = await accountIdFor(secret);
-  await withTables(env, () => env.DB.prepare("INSERT INTO accounts (id, kind, created, last_seen) VALUES (?, 'guest', ?, ?)").bind(accountId, now, now).run());
+  await withTables(env, () =>
+    env.DB.prepare("INSERT INTO accounts (id, kind, created, last_seen) VALUES (?, 'guest', ?, ?)")
+      .bind(accountId, now, now)
+      .run()
+  );
   // A new guest is a good moment to clear out the ones who have gone quiet.
   ctx.waitUntil(deleteQuietGuests(env));
 
-  const setCookie = COOKIE_NAME + '=' + secret + '; Path=/; Max-Age=' + COOKIE_LIFETIME + '; HttpOnly; Secure; SameSite=Lax';
+  const setCookie =
+    COOKIE_NAME +
+    '=' +
+    secret +
+    '; Path=/; Max-Age=' +
+    COOKIE_LIFETIME +
+    '; HttpOnly; Secure; SameSite=Lax';
   return { accountId, setCookie };
 }
 
@@ -77,8 +89,16 @@ export async function noteSeen(request, env, ctx) {
     const accountId = await accountIdFrom(request);
     if (!accountId) return;
     const now = secondsNow();
-    const update = env.DB.prepare('UPDATE accounts SET last_seen = ? WHERE id = ? AND last_seen < ?').bind(now, accountId, now - ONE_DAY).run();
-    ctx.waitUntil(update.catch(() => { /* the tables may not exist yet */ }));
+    const update = env.DB.prepare(
+      'UPDATE accounts SET last_seen = ? WHERE id = ? AND last_seen < ?'
+    )
+      .bind(now, accountId, now - ONE_DAY)
+      .run();
+    ctx.waitUntil(
+      update.catch(() => {
+        /* the tables may not exist yet */
+      })
+    );
   } catch {
     // No database here. Nothing to record.
   }
@@ -89,7 +109,9 @@ export async function deleteQuietGuests(env) {
   const cutoff = secondsNow() - GUEST_LIFETIME;
   try {
     await env.DB.batch([
-      env.DB.prepare("DELETE FROM reactions WHERE account IN (SELECT id FROM accounts WHERE kind = 'guest' AND last_seen < ?)").bind(cutoff),
+      env.DB.prepare(
+        "DELETE FROM reactions WHERE account IN (SELECT id FROM accounts WHERE kind = 'guest' AND last_seen < ?)"
+      ).bind(cutoff),
       env.DB.prepare("DELETE FROM accounts WHERE kind = 'guest' AND last_seen < ?").bind(cutoff)
     ]);
   } catch {

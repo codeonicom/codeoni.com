@@ -12,10 +12,12 @@ import { SITE_ADDRESS, countNames, addressThatCounts } from '../assets/scripts/s
 import { visitorKind } from './visit-counter.js';
 import { withSecurityHeaders } from './security-headers.js';
 
-const CREATE_TABLE = 'CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, n INTEGER NOT NULL)';
+const CREATE_TABLE =
+  'CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, n INTEGER NOT NULL)';
 const READ_ALL = 'SELECT name, n FROM counters';
 // Starts the row at 1, or adds 1 when the row is already there. Gives back the new total.
-const ADD_ONE = 'INSERT INTO counters (name, n) VALUES (?, 1) ON CONFLICT (name) DO UPDATE SET n = n + 1 RETURNING n';
+const ADD_ONE =
+  'INSERT INTO counters (name, n) VALUES (?, 1) ON CONFLICT (name) DO UPDATE SET n = n + 1 RETURNING n';
 
 /*
  * Every total, such as { "game:reversi": 12, "post:/blog/hello-i-am-pasan": 40 }.
@@ -43,7 +45,10 @@ export async function readCounts(env) {
 
 function jsonResponse(body, status) {
   const response = new Response(JSON.stringify(body), { status });
-  return withSecurityHeaders(response, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+  return withSecurityHeaders(response, {
+    'Content-Type': 'application/json',
+    'Cache-Control': 'no-store'
+  });
 }
 
 /* The name the page asked to count, or null when the request does not name one we count. */
@@ -71,7 +76,8 @@ export async function countsResponse(request, url, env) {
   if (!name) return jsonResponse({ error: 'Nothing by that name is counted.' }, 400);
 
   const isLiveSite = url.origin === SITE_ADDRESS;
-  const cameFromTheRightPlace = request.headers.get('Origin') === addressThatCounts(name, url.origin);
+  const cameFromTheRightPlace =
+    request.headers.get('Origin') === addressThatCounts(name, url.origin);
   const isPerson = visitorKind(request) === 'human';
 
   try {

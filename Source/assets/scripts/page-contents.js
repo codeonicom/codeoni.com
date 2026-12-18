@@ -15,13 +15,19 @@ let watcher = null;
 
 /* "What caught me out" -> "what-caught-me-out". */
 export function headingId(text) {
-  return text.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return text
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 /* Marks the last heading that has passed the top third of the window, or the last one of all at the end of the page. In a low window the list itself scrolls, to keep the marked link in sight. */
 function watchHeadings(headings, links, box) {
   const mark = () => {
-    const passed = headings.filter((heading) => heading.getBoundingClientRect().top < innerHeight / 3);
+    const passed = headings.filter(
+      (heading) => heading.getBoundingClientRect().top < innerHeight / 3
+    );
     const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     const current = atEnd ? headings.length - 1 : passed.length - 1;
     links.forEach((link, index) => {

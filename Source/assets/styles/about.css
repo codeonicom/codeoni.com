@@ -1,13 +1,62 @@
 /* The about page. */
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:start}
-.idcard{padding:14px 14px 20px;display:grid;gap:20px;justify-items:center;text-align:center}
-.idcard img{width:100%;height:auto;display:block}
-.about h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:14px}
-.about .body p{color:var(--muted);font-size:1.15rem}
-.about .oni{color:var(--accent-text);font-weight:600}
-.slash{list-style:none;margin:14px 0 30px;padding:0;display:grid;gap:8px;font-size:1.15rem;font-weight:500}
-.slash li::before{content:"/";color:var(--accent-text);font-family:var(--font-mono);margin-right:12px}
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+.idcard {
+  padding: 14px 14px 20px;
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  text-align: center;
+}
+.idcard img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.about h2 {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.about .body p {
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+.about .oni {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.slash {
+  list-style: none;
+  margin: 14px 0 30px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.slash li::before {
+  content: "/";
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  margin-right: 12px;
+}
 
-.mascot{background:#0D0A0F;border-radius:12px;width:100%;height:auto}
-.namecard{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-top:10px}
+.mascot {
+  background: #0d0a0f;
+  border-radius: 12px;
+  width: 100%;
+  height: auto;
+}
+.namecard {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin-top: 10px;
+}

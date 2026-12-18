@@ -8,8 +8,12 @@ const TIME_ALLOWED = 8000; // milliseconds to wait for the other site
 const MOST_TEXT_KEPT = 300;
 
 const SITE_TYPES = {
-  'github.com': 'repository', 'gitlab.com': 'repository', 'codeberg.org': 'repository',
-  'arxiv.org': 'paper', 'vimeo.com': 'video', 'youtube.com': 'video'
+  'github.com': 'repository',
+  'gitlab.com': 'repository',
+  'codeberg.org': 'repository',
+  'arxiv.org': 'paper',
+  'vimeo.com': 'video',
+  'youtube.com': 'video'
 };
 
 function guessType(address) {
@@ -36,9 +40,17 @@ async function pageDetails(address) {
   if (!response.ok || !isHtml) return {};
 
   const found = { title: '', shareTitle: '', author: '' };
-  const keep = (name) => ({ element(tag) { found[name] = found[name] || (tag.getAttribute('content') || '').trim(); } });
+  const keep = (name) => ({
+    element(tag) {
+      found[name] = found[name] || (tag.getAttribute('content') || '').trim();
+    }
+  });
   await new HTMLRewriter()
-    .on('head > title', { text(chunk) { found.title += chunk.text; } })
+    .on('head > title', {
+      text(chunk) {
+        found.title += chunk.text;
+      }
+    })
     .on('meta[property="og:title"]', keep('shareTitle'))
     .on('meta[name="author"]', keep('author'))
     .on('meta[property="article:author"]', keep('author'))

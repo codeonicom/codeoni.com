@@ -26,7 +26,9 @@ const posts = Object.keys(PAGES)
       title: page.title,
       posted: page.posted,
       tags,
-      text: [page.title, page.description, ...tags, body ? body.textContent : ''].join(' ').toLowerCase()
+      text: [page.title, page.description, ...tags, body ? body.textContent : '']
+        .join(' ')
+        .toLowerCase()
     };
   });
 
@@ -46,7 +48,11 @@ function readView() {
 
 function matches(post, view) {
   if (view.tag && !post.tags.includes(view.tag)) return false;
-  return view.q.toLowerCase().split(/\s+/).filter(Boolean).every((word) => post.text.includes(word));
+  return view.q
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => post.text.includes(word));
 }
 
 /* Changes what is shown, and the address with it. */
@@ -58,8 +64,11 @@ function changeView(changes) {
 /* Every tag in use with how many posts carry it, most used first. */
 function tagCounts() {
   const counts = new Map();
-  for (const post of posts) for (const tag of post.tags) counts.set(tag, (counts.get(tag) || 0) + 1);
-  return [...counts].sort((first, second) => second[1] - first[1] || first[0].localeCompare(second[0]));
+  for (const post of posts)
+    for (const tag of post.tags) counts.set(tag, (counts.get(tag) || 0) + 1);
+  return [...counts].sort(
+    (first, second) => second[1] - first[1] || first[0].localeCompare(second[0])
+  );
 }
 
 /* "building-this-site" as "Building this site". */
@@ -97,12 +106,15 @@ function sidePanel(view) {
 function showMatchingPosts() {
   const view = readView();
   const shown = new Set(posts.filter((post) => matches(post, view)).map((post) => post.path));
-  for (const row of byId('blog-posts').children) row.hidden = !shown.has(row.querySelector('a').getAttribute('href'));
-  for (const button of byId('blog-tools').querySelectorAll('[data-tag]')) button.setAttribute('aria-pressed', String(button.dataset.tag === view.tag));
+  for (const row of byId('blog-posts').children)
+    row.hidden = !shown.has(row.querySelector('a').getAttribute('href'));
+  for (const button of byId('blog-tools').querySelectorAll('[data-tag]'))
+    button.setAttribute('aria-pressed', String(button.dataset.tag === view.tag));
 
   const count = byId('blog-count');
   count.hidden = !(view.q || view.tag);
-  count.textContent = shown.size === 0 ? 'No posts match that.' : shown.size === 1 ? '1 post' : shown.size + ' posts';
+  count.textContent =
+    shown.size === 0 ? 'No posts match that.' : shown.size === 1 ? '1 post' : shown.size + ' posts';
 }
 
 export function showBlogPage() {

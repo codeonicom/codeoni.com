@@ -3,12 +3,15 @@
 import { SITE_ADDRESS } from '../assets/scripts/site-pages.js';
 
 // Words that appear in the User-Agent header of automated visitors.
-const BOT_WORDS = /bot|crawl|spider|slurp|preview|fetch|curl|wget|python|java|http|monitor|headless|scan|lighthouse|facebookexternalhit|whatsapp/i;
+const BOT_WORDS =
+  /bot|crawl|spider|slurp|preview|fetch|curl|wget|python|java|http|monitor|headless|scan|lighthouse|facebookexternalhit|whatsapp/i;
 
-const CREATE_TABLE = 'CREATE TABLE IF NOT EXISTS visits (kind TEXT PRIMARY KEY, n INTEGER NOT NULL)';
+const CREATE_TABLE =
+  'CREATE TABLE IF NOT EXISTS visits (kind TEXT PRIMARY KEY, n INTEGER NOT NULL)';
 const READ_TOTALS = 'SELECT kind, n FROM visits';
 // Starts the row at 1, or adds 1 when the row is already there.
-const ADD_ONE_VISIT = 'INSERT INTO visits (kind, n) VALUES (?, 1) ON CONFLICT (kind) DO UPDATE SET n = n + 1';
+const ADD_ONE_VISIT =
+  'INSERT INTO visits (kind, n) VALUES (?, 1) ON CONFLICT (kind) DO UPDATE SET n = n + 1';
 
 /* 'bot' for automated visitors, 'human' for everyone else. A guess, based on how the visitor names itself. */
 export function visitorKind(request) {

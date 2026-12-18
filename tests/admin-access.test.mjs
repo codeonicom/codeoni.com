@@ -13,14 +13,34 @@ const part = (object) => base64Url(JSON.stringify(object));
 
 async function sign(payload, { privateKey = keys.privateKey, kid = 'key-1', alg = 'RS256' } = {}) {
   const text = part({ alg, kid, typ: 'JWT' }) + '.' + part(payload);
-  const signature = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', privateKey, new TextEncoder().encode(text));
+  const signature = await crypto.subtle.sign(
+    'RSASSA-PKCS1-v1_5',
+    privateKey,
+    new TextEncoder().encode(text)
+  );
   return text + '.' + base64Url(new Uint8Array(signature));
 }
-const goodPayload = () => ({ aud: [AUD], iss: 'https://' + TEAM, exp: Math.floor(Date.now() / 1000) + 600, email: 'owner@example.com' });
-const withHeader = (pass, address = 'https://codeoni.com/admin/links') => new Request(address, { headers: { 'Cf-Access-Jwt-Assertion': pass } });
+const goodPayload = () => ({
+  aud: [AUD],
+  iss: 'https://' + TEAM,
+  exp: Math.floor(Date.now() / 1000) + 600,
+  email: 'owner@example.com'
+});
+const withHeader = (pass, address = 'https://codeoni.com/admin/links') =>
+  new Request(address, { headers: { 'Cf-Access-Jwt-Assertion': pass } });
 
 before(async () => {
-  const make = () => crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+  const make = () =>
+    crypto.subtle.generateKey(
+      {
+        name: 'RSASSA-PKCS1-v1_5',
+        modulusLength: 2048,
+        publicExponent: new Uint8Array([1, 0, 1]),
+        hash: 'SHA-256'
+      },
+      true,
+      ['sign', 'verify']
+    );
   keys = await make();
   otherKeys = await make();
   const publicJwk = { ...(await crypto.subtle.exportKey('jwk', keys.publicKey)), kid: 'key-1' };
@@ -35,7 +55,9 @@ test('accepts a genuine pass in the header', async () => {
 });
 
 test('accepts a genuine pass in the cookie', async () => {
-  const request = new Request('https://codeoni.com/u/abc', { headers: { Cookie: 'theme=dark; CF_Authorization=' + (await sign(goodPayload())) } });
+  const request = new Request('https://codeoni.com/u/abc', {
+    headers: { Cookie: 'theme=dark; CF_Authorization=' + (await sign(goodPayload())) }
+  });
   assert.equal(await isAdmin(request, env), true);
 });
 
@@ -44,22 +66,41 @@ test('refuses a request with no pass', async () => {
 });
 
 test('refuses a pass signed by someone else', async () => {
-  assert.equal(await isAdmin(withHeader(await sign(goodPayload(), { privateKey: otherKeys.privateKey })), env), false);
+  assert.equal(
+    await isAdmin(withHeader(await sign(goodPayload(), { privateKey: otherKeys.privateKey })), env),
+    false
+  );
 });
 
 test('refuses a pass whose contents were changed after signing', async () => {
   const [header, , signature] = (await sign(goodPayload())).split('.');
-  const forged = header + '.' + part({ ...goodPayload(), email: 'attacker@example.com' }) + '.' + signature;
+  const forged =
+    header + '.' + part({ ...goodPayload(), email: 'attacker@example.com' }) + '.' + signature;
   assert.equal(await isAdmin(withHeader(forged), env), false);
 });
 
 test('refuses an expired pass', async () => {
-  assert.equal(await isAdmin(withHeader(await sign({ ...goodPayload(), exp: Math.floor(Date.now() / 1000) - 5 })), env), false);
+  assert.equal(
+    await isAdmin(
+      withHeader(await sign({ ...goodPayload(), exp: Math.floor(Date.now() / 1000) - 5 })),
+      env
+    ),
+    false
+  );
 });
 
 test('refuses a pass issued for another application or account', async () => {
-  assert.equal(await isAdmin(withHeader(await sign({ ...goodPayload(), aud: ['something-else'] })), env), false);
-  assert.equal(await isAdmin(withHeader(await sign({ ...goodPayload(), iss: 'https://other.cloudflareaccess.com' })), env), false);
+  assert.equal(
+    await isAdmin(withHeader(await sign({ ...goodPayload(), aud: ['something-else'] })), env),
+    false
+  );
+  assert.equal(
+    await isAdmin(
+      withHeader(await sign({ ...goodPayload(), iss: 'https://other.cloudflareaccess.com' })),
+      env
+    ),
+    false
+  );
 });
 
 test('refuses an unsigned pass and an unknown key', async () => {
@@ -74,7 +115,13 @@ test('is closed to everyone until Access is set up', async () => {
 });
 
 test('the local switch only works on localhost', async () => {
-  assert.equal(await isAdmin(new Request('http://localhost:4173/admin/links'), { ADMIN_LOCAL: 'yes' }), true);
-  assert.equal(await isAdmin(new Request('https://codeoni.com/admin/links'), { ADMIN_LOCAL: 'yes' }), false);
+  assert.equal(
+    await isAdmin(new Request('http://localhost:4173/admin/links'), { ADMIN_LOCAL: 'yes' }),
+    true
+  );
+  assert.equal(
+    await isAdmin(new Request('https://codeoni.com/admin/links'), { ADMIN_LOCAL: 'yes' }),
+    false
+  );
   assert.equal(await isAdmin(new Request('http://localhost:4173/admin/links'), {}), false);
 });

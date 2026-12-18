@@ -63,15 +63,26 @@ function showCurrentPage() {
   if (page.view === 'links') showLinksPage();
   if (page.view === 'link') showLinkPage();
   // The owner's page is loaded only when it is shown, so visitors never download it.
-  if (page.view === 'admin-links') import('./admin-links.js').then((adminLinks) => adminLinks.showAdminLinks());
+  if (page.view === 'admin-links')
+    import('./admin-links.js').then((adminLinks) => adminLinks.showAdminLinks());
 }
 
 /* A plain left click on a link to one of this site's pages. */
 function isClickOnSitePage(event, link) {
-  const isPlainLeftClick = !event.defaultPrevented && event.button === 0 &&
-    !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-  return isPlainLeftClick && link && !link.target &&
-    link.origin === location.origin && Boolean(PAGES[withoutTrailingSlash(link.pathname)]);
+  const isPlainLeftClick =
+    !event.defaultPrevented &&
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey;
+  return (
+    isPlainLeftClick &&
+    link &&
+    !link.target &&
+    link.origin === location.origin &&
+    Boolean(PAGES[withoutTrailingSlash(link.pathname)])
+  );
 }
 
 function onLinkClick(event) {
@@ -82,7 +93,8 @@ function onLinkClick(event) {
   event.preventDefault();
   // The part after "?" is kept: the Links and Blog pages read what to show from it.
   const address = withoutTrailingSlash(link.pathname) + link.search + link.hash;
-  if (address !== currentPath() + location.search + location.hash) history.pushState(null, '', address);
+  if (address !== currentPath() + location.search + location.hash)
+    history.pushState(null, '', address);
   showCurrentPage();
 }
 

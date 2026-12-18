@@ -28,17 +28,17 @@ const RULES_FILES = {
   dots: '/assets/games/dots-and-boxes.js'
 };
 
-const loadedGames = {};     // rules that have arrived, by game id
-const requestedFiles = {};  // rules files already asked for, by game id
-let wantedGameId;           // the game the visitor opened last
+const loadedGames = {}; // rules that have arrived, by game id
+const requestedFiles = {}; // rules files already asked for, by game id
+let wantedGameId; // the game the visitor opened last
 
-let game = null;            // the rules of the game on the table
-let turn;                   // the player to move
+let game = null; // the rules of the game on the table
+let turn; // the player to move
 let isOver;
-let winner;                 // a player, or 0 for a draw
+let winner; // a player, or 0 for a draw
 let againstOni = true;
 let oniMoveTimer;
-let movesMade;              // in the game on the table; the first move counts it as played
+let movesMade; // in the game on the table; the first move counts it as played
 
 /* ---------- toolkit handed to each rules file ---------- */
 
@@ -72,7 +72,15 @@ function resultByScore(hasWinner) {
   return ' ' + Math.max(one, two) + ' to ' + Math.min(one, two) + '.';
 }
 
-const toolkit = { PLAYER_ONE, PLAYER_TWO, otherPlayer, playerName, createElement, createDisc, resultByScore };
+const toolkit = {
+  PLAYER_ONE,
+  PLAYER_TWO,
+  otherPlayer,
+  playerName,
+  createElement,
+  createDisc,
+  resultByScore
+};
 
 /* ---------- loading a game ---------- */
 
@@ -95,13 +103,18 @@ export function openGame(id) {
 
   if (requestedFiles[id]) return;
   requestedFiles[id] = true;
-  import(RULES_FILES[id]).then((rulesFile) => {
-    loadedGames[id] = rulesFile.default(toolkit);
-    if (wantedGameId === id) putOnTable(id);
-  }, () => {
-    requestedFiles[id] = false;
-    if (wantedGameId === id) byId('status').textContent = 'The game could not be loaded. Check your connection and reload the page.';
-  });
+  import(RULES_FILES[id]).then(
+    (rulesFile) => {
+      loadedGames[id] = rulesFile.default(toolkit);
+      if (wantedGameId === id) putOnTable(id);
+    },
+    () => {
+      requestedFiles[id] = false;
+      if (wantedGameId === id)
+        byId('status').textContent =
+          'The game could not be loaded. Check your connection and reload the page.';
+    }
+  );
 }
 
 function putOnTable(id) {
@@ -149,7 +162,11 @@ function playMove(move) {
   } else if (!movesAgain) {
     const next = otherPlayer(player);
     if (game.canMove(next)) turn = next;
-    else note = playerName(next) + (playerName(next) === 'You' ? ' have' : ' has') + ' no move and passes. ';
+    else
+      note =
+        playerName(next) +
+        (playerName(next) === 'You' ? ' have' : ' has') +
+        ' no move and passes. ';
   }
 
   drawTable(note);
@@ -178,7 +195,9 @@ function drawTable(note) {
 function statusText(note) {
   if (isOver) {
     if (!winner) return game.endText(0);
-    return playerName(winner) + (playerName(winner) === 'You' ? ' win' : ' wins') + game.endText(winner);
+    return (
+      playerName(winner) + (playerName(winner) === 'You' ? ' win' : ' wins') + game.endText(winner)
+    );
   }
   if (isOnisTurn()) return note + 'Oni is thinking.';
   const whoMoves = againstOni ? 'Your move. ' : playerName(turn) + ' to move. ';

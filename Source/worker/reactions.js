@@ -18,15 +18,21 @@ const KINDS = REACTIONS.map((reaction) => reaction.kind);
 
 const READ_MINE = 'SELECT kind FROM reactions WHERE account = ? AND post = ?';
 const READ_ALL_MINE = 'SELECT post, kind FROM reactions WHERE account = ?';
-const SAVE_MINE = 'INSERT INTO reactions (account, post, kind, created) VALUES (?, ?, ?, ?) ON CONFLICT (account, post) DO UPDATE SET kind = excluded.kind, created = excluded.created';
+const SAVE_MINE =
+  'INSERT INTO reactions (account, post, kind, created) VALUES (?, ?, ?, ?) ON CONFLICT (account, post) DO UPDATE SET kind = excluded.kind, created = excluded.created';
 const REMOVE_MINE = 'DELETE FROM reactions WHERE account = ? AND post = ?';
-const ADD_ONE = 'INSERT INTO counters (name, n) VALUES (?, 1) ON CONFLICT (name) DO UPDATE SET n = n + 1';
+const ADD_ONE =
+  'INSERT INTO counters (name, n) VALUES (?, 1) ON CONFLICT (name) DO UPDATE SET n = n + 1';
 const TAKE_ONE = 'UPDATE counters SET n = MAX(n - 1, 0) WHERE name = ?';
 const MARK_SEEN = 'UPDATE accounts SET last_seen = ? WHERE id = ?';
 
 function jsonResponse(body, status, extraHeaders) {
   const response = new Response(JSON.stringify(body), { status });
-  return withSecurityHeaders(response, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...extraHeaders });
+  return withSecurityHeaders(response, {
+    'Content-Type': 'application/json',
+    'Cache-Control': 'no-store',
+    ...extraHeaders
+  });
 }
 
 /*
@@ -62,7 +68,11 @@ async function requestedReaction(request) {
 async function totalsFor(env, post) {
   const names = KINDS.map((kind) => reactionCountName(post, kind));
   const placeholders = names.map(() => '?').join(', ');
-  const { results } = await env.DB.prepare('SELECT name, n FROM counters WHERE name IN (' + placeholders + ')').bind(...names).all();
+  const { results } = await env.DB.prepare(
+    'SELECT name, n FROM counters WHERE name IN (' + placeholders + ')'
+  )
+    .bind(...names)
+    .all();
   const totals = {};
   for (const kind of KINDS) totals[kind] = 0;
   for (const row of results) totals[row.name.slice(row.name.lastIndexOf(':') + 1)] = row.n;
@@ -82,10 +92,12 @@ export async function reactionsResponse(request, url, env, ctx) {
 
   // Only a person using this site's own pages may react.
   const cameFromThisSite = request.headers.get('Origin') === url.origin;
-  if (!cameFromThisSite || visitorKind(request) !== 'human') return jsonResponse({ error: 'Reactions are sent from the site itself.' }, 403);
+  if (!cameFromThisSite || visitorKind(request) !== 'human')
+    return jsonResponse({ error: 'Reactions are sent from the site itself.' }, 403);
 
   const wanted = await requestedReaction(request);
-  if (!wanted) return jsonResponse({ error: 'That is not a post and a reaction this site knows.' }, 400);
+  if (!wanted)
+    return jsonResponse({ error: 'That is not a post and a reaction this site knows.' }, 400);
   const { post, kind } = wanted;
 
   try {
@@ -98,7 +110,8 @@ export async function reactionsResponse(request, url, env, ctx) {
 
       // All of these succeed together or not at all, so the totals cannot drift from the choices.
       const changes = [env.DB.prepare(MARK_SEEN).bind(now, accountId)];
-      if (current) changes.push(env.DB.prepare(TAKE_ONE).bind(reactionCountName(post, current.kind)));
+      if (current)
+        changes.push(env.DB.prepare(TAKE_ONE).bind(reactionCountName(post, current.kind)));
       if (takingItBack) {
         changes.push(env.DB.prepare(REMOVE_MINE).bind(accountId, post));
       } else {

@@ -15,14 +15,21 @@ function squareAt(row, column) {
 
 // Every set of four squares in a straight line: across, down and both diagonals.
 const LINES_OF_FOUR = [];
-for (const [rowStep, columnStep] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+for (const [rowStep, columnStep] of [
+  [0, 1],
+  [1, 0],
+  [1, 1],
+  [1, -1]
+]) {
   for (let row = 0; row < ROWS; row++) {
     for (let column = 0; column < COLUMNS; column++) {
       const endRow = row + 3 * rowStep;
       const endColumn = column + 3 * columnStep;
       const fitsOnBoard = endRow < ROWS && endColumn >= 0 && endColumn < COLUMNS;
       if (fitsOnBoard) {
-        LINES_OF_FOUR.push([0, 1, 2, 3].map((step) => squareAt(row + step * rowStep, column + step * columnStep)));
+        LINES_OF_FOUR.push(
+          [0, 1, 2, 3].map((step) => squareAt(row + step * rowStep, column + step * columnStep))
+        );
       }
     }
   }
@@ -57,9 +64,9 @@ function winningLine(squares, player) {
 export default function createFourInARow(toolkit) {
   const { PLAYER_ONE, PLAYER_TWO, otherPlayer, playerName, createElement, createDisc } = toolkit;
 
-  let squares;         // the 42 squares: EMPTY or the player whose disc is there
-  let newestSquare;    // where the last disc landed, so it can be drawn falling
-  let wonLine;         // the four winning squares, once somebody has won
+  let squares; // the 42 squares: EMPTY or the player whose disc is there
+  let newestSquare; // where the last disc landed, so it can be drawn falling
+  let wonLine; // the four winning squares, once somebody has won
   let roundsWon = { [PLAYER_ONE]: 0, [PLAYER_TWO]: 0 };
 
   /* Forgets the rounds won. Used when the visitor switches opponent or comes back to the game. */
@@ -190,7 +197,11 @@ export default function createFourInARow(toolkit) {
 
   function squareDescription(row, column, isLandingSquare) {
     const owner = squares[squareAt(row, column)];
-    const contents = owner ? playerName(owner) : isLandingSquare ? 'empty, a disc lands here' : 'empty';
+    const contents = owner
+      ? playerName(owner)
+      : isLandingSquare
+        ? 'empty, a disc lands here'
+        : 'empty';
     return 'Column ' + (column + 1) + ', row ' + (row + 1) + ', ' + contents;
   }
 
@@ -204,7 +215,10 @@ export default function createFourInARow(toolkit) {
         const isLandingSquare = visitorCanMove && landingRow(squares, column) === row;
         const isInWonLine = Boolean(wonLine) && wonLine.includes(index);
 
-        const square = createElement('button', 'cell' + (isLandingSquare ? ' ok' : '') + (isInWonLine ? ' win' : ''));
+        const square = createElement(
+          'button',
+          'cell' + (isLandingSquare ? ' ok' : '') + (isInWonLine ? ' win' : '')
+        );
         square.setAttribute('aria-label', squareDescription(row, column, isLandingSquare));
         if (columnIsOpen) {
           square.style.cursor = 'pointer';
@@ -228,14 +242,18 @@ export default function createFourInARow(toolkit) {
     }
     // The distance between two rows, measured from the page, so the fall covers the right height.
     const firstSquareOfSecondRow = board.children[COLUMNS];
-    board.style.setProperty('--pitch', (firstSquareOfSecondRow.offsetTop - board.children[0].offsetTop) + 'px');
+    board.style.setProperty(
+      '--pitch',
+      firstSquareOfSecondRow.offsetTop - board.children[0].offsetTop + 'px'
+    );
   }
 
   return {
     id: 'four',
     eyebrow: 'Board game / Four in a row',
     title: 'Four in a row.',
-    blurb: 'Drop a disc into a column. First to line up four across, down or diagonally wins. Oni looks five moves ahead.',
+    blurb:
+      'Drop a disc into a column. First to line up four across, down or diagonally wins. Oni looks five moves ahead.',
     unit: 'Rounds won',
     hint: 'Pick any column.',
     start,

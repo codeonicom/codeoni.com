@@ -21,7 +21,7 @@ const GROUPINGS = [
 ];
 const FILTERS = ['topic', 'site', 'type', 'author'];
 
-let links = null;      // null until the server has answered
+let links = null; // null until the server has answered
 let isOwner = false;
 let loadProblem = '';
 
@@ -63,8 +63,22 @@ function matches(link, view) {
     if (view[name] && !valuesOf(link, name).includes(view[name])) return false;
   }
   if (!view.q) return true;
-  const everything = [link.title, link.site, link.author, typeLabel(link.type), link.summary, ...link.topics, ...link.notes.map((note) => note.text)].join(' ').toLowerCase();
-  return view.q.toLowerCase().split(/\s+/).filter(Boolean).every((word) => everything.includes(word));
+  const everything = [
+    link.title,
+    link.site,
+    link.author,
+    typeLabel(link.type),
+    link.summary,
+    ...link.topics,
+    ...link.notes.map((note) => note.text)
+  ]
+    .join(' ')
+    .toLowerCase();
+  return view.q
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => everything.includes(word));
 }
 
 function linkCard(link) {
@@ -81,7 +95,14 @@ function linkCard(link) {
   }
   const notesCount = link.notes.length;
   const foot = element('div', 'foot');
-  foot.append(element('span', 'mono muted', notesCount ? notesCount + (notesCount === 1 ? ' note' : ' notes') : ''), element('span', 'mono', 'Open ->'));
+  foot.append(
+    element(
+      'span',
+      'mono muted',
+      notesCount ? notesCount + (notesCount === 1 ? ' note' : ' notes') : ''
+    ),
+    element('span', 'mono', 'Open ->')
+  );
   card.append(foot);
   return card;
 }
@@ -101,7 +122,9 @@ function groupsOf(shown, name) {
     if (values.length) for (const value of values) add(value, link);
     else add('', link);
   }
-  const headings = [...groups.keys()].sort((first, second) => (first === '') - (second === '') || first.localeCompare(second));
+  const headings = [...groups.keys()].sort(
+    (first, second) => (first === '') - (second === '') || first.localeCompare(second)
+  );
 
   const sections = [];
   for (const heading of headings) {
@@ -131,7 +154,9 @@ function toolbar(view) {
   search.placeholder = 'Search titles, notes, topics…';
   search.setAttribute('aria-label', 'Search the links');
   search.value = view.q;
-  search.addEventListener('input', () => changeView({ q: search.value.trim() }, { keepFocus: true }));
+  search.addEventListener('input', () =>
+    changeView({ q: search.value.trim() }, { keepFocus: true })
+  );
 
   const groupings = element('div', 'row');
   groupings.setAttribute('role', 'group');
@@ -185,7 +210,8 @@ function drawLinks(keepFocus) {
   list.append(...results);
 
   // While typing, only the results are redrawn, so the search box keeps its place and focus.
-  if (keepFocus && browser.querySelector('.links-list')) browser.querySelector('.links-list').replaceWith(list);
+  if (keepFocus && browser.querySelector('.links-list'))
+    browser.querySelector('.links-list').replaceWith(list);
   else browser.replaceChildren(toolbar(view), list);
 }
 
@@ -198,6 +224,8 @@ export function showLinksPage() {
       isOwner = Boolean(reply.isOwner);
       loadProblem = '';
     })
-    .catch(() => { loadProblem = 'The links could not be loaded. Please try again later.'; })
+    .catch(() => {
+      loadProblem = 'The links could not be loaded. Please try again later.';
+    })
     .then(() => drawLinks(false));
 }

@@ -1,46 +1,71 @@
 /* Fonts, colours and the dark, light and accent themes. Every other file reads its colours and fonts from the variables set here. */
-@font-face{font-family:"Bricolage Grotesque";font-weight:500 800;font-display:swap;src:url(/assets/fonts/bricolage-grotesque.woff2) format("woff2")}
-@font-face{font-family:"Instrument Sans";font-weight:400 600;font-display:swap;src:url(/assets/fonts/instrument-sans.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:400 600;font-display:swap;src:url(/assets/fonts/jetbrains-mono.woff2) format("woff2")}
-/* Layout idea: manga page. Ink-bordered panels with a hard accent offset, mono captions, and a brush stroke under the things that matter. */
-:root{
-  --bg:#FAF5EF;            /* paper */
-  --surface:#FFFFFF;
-  --surface-2:#F0E8DE;
-  --line:#D8CDC4;
-  --text:#241E2B;          /* ink */
-  --muted:#51495A;
-  --prose:var(--text);     /* long passages of reading text */
-  --edge:var(--text);      /* outlines of small things: tags, text boxes, rules */
-  --accent:#FF8B24;        /* oni orange: fills only */
-  --accent-text:#87420D;   /* ember: orange when it has to be read on paper */
-  --on-accent:#14121E;
-  --code-quote:#2C6A3B;    /* text in quotes, in code */
-  --disc-b:#14121E;
-  --font-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
-  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
-  --wrap:1180px;
-  color-scheme:light;
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 500 800;
+  font-display: swap;
+  src: url(/assets/fonts/bricolage-grotesque.woff2) format("woff2");
 }
-:root[data-theme="dark"]{
-  --bg:#14121E;
-  --surface:#211E2E;
-  --surface-2:#2C2839;
-  --line:#423B52;
-  --text:#F8F3ED;
-  --muted:#C7BFCD;
-  --prose:#DDD6DC;         /* a little dimmer than headings, so long text does not glare */
-  --edge:#6E6585;          /* quieter than the panel outline, so borders do not compete with the words */
-  --accent:#FF8B24;
-  --accent-text:#FF8B24;
-  --on-accent:#14121E;
-  --code-quote:#A9D6A5;
-  --disc-b:#F8F3ED;
-  color-scheme:dark;
+@font-face {
+  font-family: "Instrument Sans";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/assets/fonts/instrument-sans.woff2) format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/assets/fonts/jetbrains-mono.woff2) format("woff2");
+}
+/* Layout idea: manga page. Ink-bordered panels with a hard accent offset, mono captions, and a brush stroke under the things that matter. */
+:root {
+  --bg: #faf5ef; /* paper */
+  --surface: #ffffff;
+  --surface-2: #f0e8de;
+  --line: #d8cdc4;
+  --text: #241e2b; /* ink */
+  --muted: #51495a;
+  --prose: var(--text); /* long passages of reading text */
+  --edge: var(--text); /* outlines of small things: tags, text boxes, rules */
+  --accent: #ff8b24; /* oni orange: fills only */
+  --accent-text: #87420d; /* ember: orange when it has to be read on paper */
+  --on-accent: #14121e;
+  --code-quote: #2c6a3b; /* text in quotes, in code */
+  --disc-b: #14121e;
+  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --wrap: 1180px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #14121e;
+  --surface: #211e2e;
+  --surface-2: #2c2839;
+  --line: #423b52;
+  --text: #f8f3ed;
+  --muted: #c7bfcd;
+  --prose: #ddd6dc; /* a little dimmer than headings, so long text does not glare */
+  --edge: #6e6585; /* quieter than the panel outline, so borders do not compete with the words */
+  --accent: #ff8b24;
+  --accent-text: #ff8b24;
+  --on-accent: #14121e;
+  --code-quote: #a9d6a5;
+  --disc-b: #f8f3ed;
+  color-scheme: dark;
 }
 /* accent schemes: ember is the default; sakura and twilight are the alternates */
-:root[data-scheme="sakura"]{--accent:#FF9CB0;--accent-text:#A1264D}
-:root[data-scheme="sakura"][data-theme="dark"]{--accent-text:#FF9CB0}
-:root[data-scheme="twilight"]{--accent:#AFC7FF;--accent-text:#344FA0}
-:root[data-scheme="twilight"][data-theme="dark"]{--accent-text:#AFC7FF}
+:root[data-scheme="sakura"] {
+  --accent: #ff9cb0;
+  --accent-text: #a1264d;
+}
+:root[data-scheme="sakura"][data-theme="dark"] {
+  --accent-text: #ff9cb0;
+}
+:root[data-scheme="twilight"] {
+  --accent: #afc7ff;
+  --accent-text: #344fa0;
+}
+:root[data-scheme="twilight"][data-theme="dark"] {
+  --accent-text: #afc7ff;
+}

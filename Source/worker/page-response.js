@@ -6,16 +6,33 @@
 // A page whose address is not fixed (see link-pages.js) passes "extras":
 //   pageData        what the page's scripts need to draw it, sent in the "page-data" tag
 //   hideFromSearch  asks search engines not to list the page
-import { SITE_ADDRESS, fullTitle, menuItemFor, postsForHomePage } from '../assets/scripts/site-pages.js';
-import { createScriptPass, contentRulesAllowingScripts, withSecurityHeaders } from './security-headers.js';
+import {
+  SITE_ADDRESS,
+  fullTitle,
+  menuItemFor,
+  postsForHomePage
+} from '../assets/scripts/site-pages.js';
+import {
+  createScriptPass,
+  contentRulesAllowingScripts,
+  withSecurityHeaders
+} from './security-headers.js';
 import { countVisit, visitTotalsText } from './visit-counter.js';
 import { readCounts } from './counters.js';
 import { myReactions } from './reactions.js';
 import { noteSeen } from './guests.js';
 
 /* Small helpers that describe one change to an HTML tag. */
-const setText = (text) => ({ element(tag) { tag.setInnerContent(text); } });
-const setAttribute = (name, value) => ({ element(tag) { tag.setAttribute(name, value); } });
+const setText = (text) => ({
+  element(tag) {
+    tag.setInnerContent(text);
+  }
+});
+const setAttribute = (name, value) => ({
+  element(tag) {
+    tag.setAttribute(name, value);
+  }
+});
 const showOnlyIf = (shouldShow) => ({
   element(tag) {
     if (shouldShow(tag)) tag.removeAttribute('hidden');
@@ -57,20 +74,43 @@ export async function pageResponse(request, url, page, env, ctx, extras = {}) {
     .on('link[rel="canonical"]', setAttribute('href', address))
     // Show this page's section from the start, so the home page never flashes
     // by while the scripts load. page-router.js does the same for later clicks.
-    .on('[data-view]', showOnlyIf((tag) => tag.getAttribute('data-view') === page.view))
-    .on('[data-nav]', markCurrentIf((tag) => tag.getAttribute('data-nav') === menuItemFor(page)))
-    .on('#game-hub', showOnlyIf(() => !page.game))
-    .on('#game-stage', showOnlyIf(() => Boolean(page.game)))
+    .on(
+      '[data-view]',
+      showOnlyIf((tag) => tag.getAttribute('data-view') === page.view)
+    )
+    .on(
+      '[data-nav]',
+      markCurrentIf((tag) => tag.getAttribute('data-nav') === menuItemFor(page))
+    )
+    .on(
+      '#game-hub',
+      showOnlyIf(() => !page.game)
+    )
+    .on(
+      '#game-stage',
+      showOnlyIf(() => Boolean(page.game))
+    )
     // The blog tile on the home page lists every post. Keep this week's, or the newest one.
-    .on('[data-home-post]', showOnlyIf((tag) => homePosts.paths.includes(tag.getAttribute('data-home-post'))))
+    .on(
+      '[data-home-post]',
+      showOnlyIf((tag) => homePosts.paths.includes(tag.getAttribute('data-home-post')))
+    )
     .on('#home-posts-label', setText(homePosts.newOnes ? 'New this week' : 'Latest post'))
     // Play and view counts travel on the <html> tag. counts.js reads them and shows them.
     .on('html', setAttribute('data-counts', JSON.stringify(counts)))
     // So do this visitor's own reactions. reactions.js marks them as chosen.
     .on('html', setAttribute('data-my-reactions', JSON.stringify(reactionsOfThisVisitor)))
-    .on('#page-data', { element(tag) { tag.setInnerContent(jsonForScriptTag(extras.pageData || {}), { html: true }); } })
+    .on('#page-data', {
+      element(tag) {
+        tag.setInnerContent(jsonForScriptTag(extras.pageData || {}), { html: true });
+      }
+    })
     // The footer line. It stays empty, and hidden, when there are no totals.
-    .on('#visits', { element(tag) { if (visitTotals) tag.setInnerContent(visitTotalsText(visitTotals)); } })
+    .on('#visits', {
+      element(tag) {
+        if (visitTotals) tag.setInnerContent(visitTotalsText(visitTotals));
+      }
+    })
     .on('script', setAttribute('nonce', scriptPass))
     .transform(indexHtml);
 
