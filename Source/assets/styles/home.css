@@ -45,7 +45,7 @@
   object-position: 50% 0;
 }
 .portrait::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: auto 0 0 auto;
   width: 46%;
@@ -218,7 +218,7 @@
   text-decoration: none;
 }
 .htile h2 a::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
 }

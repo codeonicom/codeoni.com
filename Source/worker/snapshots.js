@@ -19,7 +19,7 @@ export async function takeSnapshot(env, link) {
       viewport: { width: 1280, height: 800 },
       gotoOptions: { waitUntil: 'load', timeout: TIME_ALLOWED },
       waitForTimeout: SETTLE_TIME,
-      screenshotOptions: { type: 'webp', quality: 75 }
+      screenshotOptions: { type: 'webp', quality: 75 },
     });
     if (!reply.ok || !(reply.headers.get('Content-Type') || '').startsWith('image/')) return null;
     picture = await reply.arrayBuffer();

@@ -7,7 +7,7 @@ export const LINK_TYPES = [
   { type: 'tool', label: 'Tool' },
   { type: 'repository', label: 'Repository' },
   { type: 'paper', label: 'Paper' },
-  { type: 'talk', label: 'Talk' }
+  { type: 'talk', label: 'Talk' },
 ];
 
 export function typeLabel(type) {

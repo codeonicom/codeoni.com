@@ -17,7 +17,7 @@ const GROUPINGS = [
   { by: 'topic', label: 'By topic' },
   { by: 'site', label: 'By site' },
   { by: 'type', label: 'By type' },
-  { by: 'author', label: 'By author' }
+  { by: 'author', label: 'By author' },
 ];
 const FILTERS = ['topic', 'site', 'type', 'author'];
 
@@ -70,7 +70,7 @@ function matches(link, view) {
     typeLabel(link.type),
     link.summary,
     ...link.topics,
-    ...link.notes.map((note) => note.text)
+    ...link.notes.map((note) => note.text),
   ]
     .join(' ')
     .toLowerCase();

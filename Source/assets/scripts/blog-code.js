@@ -15,7 +15,7 @@ export function codePieces(code) {
     if (match.index > done) pieces.push(['', code.slice(done, match.index)]);
     pieces.push([
       Object.keys(match.groups).find((kind) => match.groups[kind] !== undefined),
-      match[0]
+      match[0],
     ]);
     done = match.index + match[0].length;
   }

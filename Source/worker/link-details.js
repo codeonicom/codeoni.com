@@ -13,7 +13,7 @@ const SITE_TYPES = {
   'codeberg.org': 'repository',
   'arxiv.org': 'paper',
   'vimeo.com': 'video',
-  'youtube.com': 'video'
+  'youtube.com': 'video',
 };
 
 function guessType(address) {
@@ -34,7 +34,7 @@ async function youtubeDetails(address) {
 async function pageDetails(address) {
   const response = await fetch(address, {
     headers: { Accept: 'text/html', 'User-Agent': 'Mozilla/5.0 (compatible; link-preview)' },
-    signal: AbortSignal.timeout(TIME_ALLOWED)
+    signal: AbortSignal.timeout(TIME_ALLOWED),
   });
   const isHtml = (response.headers.get('Content-Type') || '').includes('html');
   if (!response.ok || !isHtml) return {};
@@ -43,13 +43,13 @@ async function pageDetails(address) {
   const keep = (name) => ({
     element(tag) {
       found[name] = found[name] || (tag.getAttribute('content') || '').trim();
-    }
+    },
   });
   await new HTMLRewriter()
     .on('head > title', {
       text(chunk) {
         found.title += chunk.text;
-      }
+      },
     })
     .on('meta[property="og:title"]', keep('shareTitle'))
     .on('meta[name="author"]', keep('author'))
@@ -73,6 +73,6 @@ export async function lookUpDetails(address) {
   return {
     title: (details.title || '').replace(/\s+/g, ' ').slice(0, MOST_TEXT_KEPT),
     author: (details.author || '').replace(/\s+/g, ' ').slice(0, MOST_TEXT_KEPT),
-    type: guessType(address)
+    type: guessType(address),
   };
 }

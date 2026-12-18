@@ -11,7 +11,7 @@ import {
   formatTime,
   snapshotAddress,
   typeLabel,
-  youtubeAddressAt
+  youtubeAddressAt,
 } from './link-kinds.js';
 import { createFacebookPlayer, createVideoPlayer } from './video-player.js';
 
@@ -27,7 +27,7 @@ function dateText(seconds) {
   return new Date(seconds * 1000).toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'long',
-    year: 'numeric'
+    year: 'numeric',
   });
 }
 
@@ -153,7 +153,7 @@ export function showLinkPage() {
     element('h1', '', link.title),
     meta,
     actions,
-    topics
+    topics,
   ];
 
   let playFrom = () => {};

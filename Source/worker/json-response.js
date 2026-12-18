@@ -8,6 +8,6 @@ export function jsonResponse(body, status = 200, extraHeaders) {
   return withSecurityHeaders(response, {
     'Content-Type': 'application/json',
     'Cache-Control': 'no-store',
-    ...extraHeaders
+    ...extraHeaders,
   });
 }

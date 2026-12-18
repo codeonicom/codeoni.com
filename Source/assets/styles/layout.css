@@ -50,7 +50,7 @@
 }
 .word::after,
 .view-head h1::after {
-  content: "";
+  content: '';
   position: absolute;
   background: var(--accent);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 8 C24 2 62 0 99 3 C66 4 32 7 3 11Z'/%3E%3C/svg%3E")
@@ -139,11 +139,11 @@
 .nav a:hover {
   color: var(--text);
 }
-.nav a[aria-current="page"] {
+.nav a[aria-current='page'] {
   color: var(--text);
 }
-.nav a[aria-current="page"]::after {
-  content: "";
+.nav a[aria-current='page']::after {
+  content: '';
   position: absolute;
   left: 14px;
   right: 14px;
@@ -249,11 +249,11 @@
 .schemes button:hover {
   box-shadow: 0 0 0 1.5px var(--muted);
 }
-.schemes button[aria-pressed="true"] {
+.schemes button[aria-pressed='true'] {
   box-shadow: 0 0 0 2px var(--text);
 }
-:root[data-theme="dark"] .i-moon,
-:root:not([data-theme="dark"]) .i-sun {
+:root[data-theme='dark'] .i-moon,
+:root:not([data-theme='dark']) .i-sun {
   display: none;
 }
 

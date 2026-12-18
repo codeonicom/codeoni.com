@@ -14,7 +14,7 @@ const COLOURS = [
   { variable: '--edge', name: 'Edge', usedFor: 'Tags, text boxes, rules' },
   { variable: '--muted', name: 'Muted', usedFor: 'Secondary words' },
   { variable: '--accent', name: 'Accent', usedFor: 'Fills, offsets' },
-  { variable: '--accent-text', name: 'Accent as text', usedFor: 'Labels, links' }
+  { variable: '--accent-text', name: 'Accent as text', usedFor: 'Labels, links' },
 ];
 
 const TEXT_ON_BACKGROUND_PAIRS = [
@@ -25,7 +25,7 @@ const TEXT_ON_BACKGROUND_PAIRS = [
   { text: '--accent-text', background: '--bg', name: 'Accent text on background' },
   { text: '--accent-text', background: '--surface', name: 'Accent text on surface' },
   { text: '--on-accent', background: '--accent', name: 'Ink on accent button' },
-  { text: '--accent', background: '#FFFFFF', name: 'Raw accent on white (do not use for text)' }
+  { text: '--accent', background: '#FFFFFF', name: 'Raw accent on white (do not use for text)' },
 ];
 
 // The contrast that accessibility guidelines ask for in normal-size text.

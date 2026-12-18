@@ -29,9 +29,9 @@ function fakeEnv(reply) {
         bind: (...values) => {
           saved.push(values);
           return { run };
-        }
-      })
-    }
+        },
+      }),
+    },
   };
 }
 
@@ -55,10 +55,11 @@ test('keeps nothing when no picture could be taken', async () => {
     async () =>
       new Response('{"errors":[]}', {
         status: 422,
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json' },
       }),
     async () => new Response('<p>no</p>', { headers: { 'Content-Type': 'text/html' } }),
-    async () => new Response(new Uint8Array(1500001), { headers: { 'Content-Type': 'image/webp' } })
+    async () =>
+      new Response(new Uint8Array(1500001), { headers: { 'Content-Type': 'image/webp' } }),
   ];
   for (const reply of replies) {
     const env = fakeEnv(reply);

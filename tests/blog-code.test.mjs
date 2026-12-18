@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 globalThis.document = {
   documentElement: {},
   getElementById: () => null,
-  querySelectorAll: () => []
+  querySelectorAll: () => [],
 };
 const { codePieces } = await import('../Source/assets/scripts/blog-code.js');
 const { headingId } = await import('../Source/assets/scripts/page-contents.js');
@@ -32,7 +32,7 @@ test('finds comments, quotes and keywords', () => {
   assert.deepEqual(kindsIn("const a = 'b'; // the guest's name"), [
     ['keyword', 'const'],
     ['quote', "'b'"],
-    ['comment', "// the guest's name"]
+    ['comment', "// the guest's name"],
   ]);
 });
 

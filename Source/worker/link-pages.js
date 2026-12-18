@@ -42,7 +42,7 @@ async function snapshotResponse(env, link) {
   if (!image) return notFoundResponse();
   return withSecurityHeaders(new Response(image), {
     'Content-Type': 'image/webp',
-    'Cache-Control': link.isPrivate ? 'private, no-store' : 'public, max-age=86400'
+    'Cache-Control': link.isPrivate ? 'private, no-store' : 'public, max-age=86400',
   });
 }
 
@@ -70,9 +70,9 @@ export async function linkPageResponse(request, url, env, ctx) {
       path: url.pathname,
       page: { view: page.view, menu: page.menu, title: page.title },
       link,
-      isOwner
+      isOwner,
     },
-    hideFromSearch: link.isPrivate
+    hideFromSearch: link.isPrivate,
   });
 }
 
@@ -82,14 +82,14 @@ export async function adminLinksPageResponse(request, url, env, ctx) {
     view: 'admin-links',
     menu: 'links',
     title: 'Manage links',
-    description: 'Add and edit saved links.'
+    description: 'Add and edit saved links.',
   };
   return pageResponse(request, url, page, env, ctx, {
     pageData: {
       path: url.pathname,
       page: { view: page.view, menu: page.menu, title: page.title },
-      isOwner: true
+      isOwner: true,
     },
-    hideFromSearch: true
+    hideFromSearch: true,
   });
 }

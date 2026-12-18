@@ -23,7 +23,7 @@ function fakeDatabase({ tablesExist = false } = {}) {
     accounts: new Map(),
     reactions: new Map(), // "account|post" -> kind
     counters: {},
-    created: 0
+    created: 0,
   };
   const requireTables = () => {
     if (!database.tablesExist) throw new Error('no such table');
@@ -73,7 +73,7 @@ function fakeDatabase({ tablesExist = false } = {}) {
     bind: (...bound) => statement(sql, bound),
     first: async () => read(sql, args)[0] || null,
     all: async () => ({ results: read(sql, args) }),
-    run: async () => run(sql, args)
+    run: async () => run(sql, args),
   });
   database.prepare = (sql) => statement(sql);
   database.batch = async (statements) => {
@@ -104,7 +104,7 @@ async function react(
   const request = new Request(url, {
     method,
     headers,
-    body: method === 'POST' ? (raw ?? JSON.stringify(body)) : undefined
+    body: method === 'POST' ? (raw ?? JSON.stringify(body)) : undefined,
   });
   const response = await reactionsResponse(request, url, { DB }, fakeContext());
   return { response, json: await response.json() };
@@ -174,7 +174,7 @@ test('a request from another site, or from a bot, is refused', async () => {
   for (const options of [
     { origin: 'https://example.com' },
     { origin: 'http://localhost:4173' },
-    { userAgent: 'Googlebot/2.1' }
+    { userAgent: 'Googlebot/2.1' },
   ]) {
     const { response, json } = await react(fakeDatabase(), body, options);
     assert.equal(response.status, 403);
@@ -189,7 +189,7 @@ test('anything that is not a blog post and a known reaction is refused', async (
     { post: '/blog/no-such-post', kind: 'love' },
     { post: POST, kind: 'applause' },
     { post: POST },
-    { kind: 'love' }
+    { kind: 'love' },
   ];
   for (const body of bad) {
     const { response, json } = await react(fakeDatabase(), body);
@@ -229,7 +229,7 @@ test('myReactions is empty without a cookie, with a malformed cookie, and when t
   const malformed = new Request(SITE_ADDRESS + '/', { headers: { Cookie: '__Host-guest=short' } });
   assert.deepEqual(await myReactions(malformed, { DB }), {});
   const valid = new Request(SITE_ADDRESS + '/', {
-    headers: { Cookie: '__Host-guest=' + 'b'.repeat(64) }
+    headers: { Cookie: '__Host-guest=' + 'b'.repeat(64) },
   });
   assert.deepEqual(await myReactions(valid, { DB: fakeDatabase() }), {});
 });

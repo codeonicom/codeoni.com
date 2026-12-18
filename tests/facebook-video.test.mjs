@@ -31,7 +31,7 @@ test('leaves every other address alone', () => {
     'https://www.facebook.com/reel/not-a-number',
     'https://facebook.com.example.com/reel/1529659365030989',
     'https://notfacebook.com/reel/1529659365030989',
-    'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
   ])
     assert.equal(facebookVideo(address), null, address);
 });

@@ -108,7 +108,7 @@ export async function deleteQuietGuests(env) {
       env.DB.prepare(
         "DELETE FROM reactions WHERE account IN (SELECT id FROM accounts WHERE kind = 'guest' AND last_seen < ?)"
       ).bind(cutoff),
-      env.DB.prepare("DELETE FROM accounts WHERE kind = 'guest' AND last_seen < ?").bind(cutoff)
+      env.DB.prepare("DELETE FROM accounts WHERE kind = 'guest' AND last_seen < ?").bind(cutoff),
     ]);
   } catch {
     // Cleaning up can wait for the next new guest.

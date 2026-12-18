@@ -42,7 +42,7 @@ const TRACKING_PARAMETERS = new Set([
   'cmpid',
   'rdt',
   '_ga',
-  '_gl'
+  '_gl',
 ]);
 
 // Whole families of tracking parameters, by how their names start.
@@ -54,7 +54,7 @@ const YOUTUBE_SITES = new Set([
   'm.youtube.com',
   'music.youtube.com',
   'youtube-nocookie.com',
-  'www.youtube-nocookie.com'
+  'www.youtube-nocookie.com',
 ]);
 
 function isTracking(name) {

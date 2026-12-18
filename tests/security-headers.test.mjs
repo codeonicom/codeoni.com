@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
   createScriptPass,
   contentRulesAllowingScripts,
-  withSecurityHeaders
+  withSecurityHeaders,
 } from '../Source/worker/security-headers.js';
 
 test('every response gets the five security headers', () => {
@@ -29,7 +29,7 @@ test('without a script rule, no script may run', () => {
 test('the body, status and existing headers of the response are kept', async () => {
   const original = new Response('page text', {
     status: 404,
-    headers: { 'Content-Type': 'text/plain' }
+    headers: { 'Content-Type': 'text/plain' },
   });
   const secured = withSecurityHeaders(original);
   assert.equal(secured.status, 404);
@@ -40,7 +40,7 @@ test('the body, status and existing headers of the response are kept', async () 
 test('extra headers are added, and replace a security header of the same name', () => {
   const secured = withSecurityHeaders(new Response(''), {
     'Cache-Control': 'no-store',
-    'X-Frame-Options': 'SAMEORIGIN'
+    'X-Frame-Options': 'SAMEORIGIN',
   });
   assert.equal(secured.headers.get('Cache-Control'), 'no-store');
   assert.equal(secured.headers.get('X-Frame-Options'), 'SAMEORIGIN');

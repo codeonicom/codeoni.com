@@ -5,7 +5,7 @@ import {
   SITE_ADDRESS,
   OUTSIDE_TOOLS,
   countNames,
-  addressThatCounts
+  addressThatCounts,
 } from '../Source/assets/scripts/site-pages.js';
 import { countsResponse } from '../Source/worker/counters.js';
 
@@ -17,10 +17,10 @@ function fakeDatabase() {
     prepare() {
       return {
         all: async () => ({ results: Object.entries(totals).map(([name, n]) => ({ name, n })) }),
-        bind: (name) => ({ first: async () => ({ n: (totals[name] = (totals[name] || 0) + 1) }) })
+        bind: (name) => ({ first: async () => ({ n: (totals[name] = (totals[name] || 0) + 1) }) }),
       };
     },
-    exec: async () => {}
+    exec: async () => {},
   };
 }
 
@@ -30,7 +30,7 @@ async function count(name, cameFrom) {
   const request = new Request(url, {
     method: 'POST',
     headers: { Origin: cameFrom, 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0) Firefox/140.0' },
-    body: JSON.stringify({ name })
+    body: JSON.stringify({ name }),
   });
   const response = await countsResponse(request, url, { DB });
   return { status: response.status, total: DB.totals[name] || 0 };
@@ -55,7 +55,7 @@ test('an outside tool is counted from its own address, everything else from this
 test('Dink adds to its own totals', async () => {
   assert.deepEqual(await count('tool:dink:games', OUTSIDE_TOOLS.dink.from), {
     status: 200,
-    total: 1
+    total: 1,
   });
 });
 
@@ -63,7 +63,7 @@ test('Dink cannot add to the totals of this site', async () => {
   assert.deepEqual(await count('game:reversi', OUTSIDE_TOOLS.dink.from), { status: 200, total: 0 });
   assert.deepEqual(await count('tool:links:visits', OUTSIDE_TOOLS.dink.from), {
     status: 200,
-    total: 0
+    total: 0,
   });
 });
 
@@ -71,7 +71,7 @@ test('this site and other sites cannot add to the totals of Dink', async () => {
   assert.deepEqual(await count('tool:dink:games', SITE_ADDRESS), { status: 200, total: 0 });
   assert.deepEqual(await count('tool:dink:games', 'https://example.com'), {
     status: 200,
-    total: 0
+    total: 0,
   });
 });
 

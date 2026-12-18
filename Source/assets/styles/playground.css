@@ -42,7 +42,7 @@
   border: 0;
   cursor: pointer;
 }
-.seg button[aria-pressed="true"] {
+.seg button[aria-pressed='true'] {
   background: var(--text);
   color: var(--bg);
 }
@@ -109,7 +109,7 @@
   cursor: pointer;
 }
 .cell.ok::after {
-  content: "";
+  content: '';
   width: 26%;
   height: 26%;
   border-radius: 50%;
@@ -193,7 +193,7 @@
   cursor: pointer;
 }
 .dots .ln::after {
-  content: "";
+  content: '';
   background: var(--line);
   border-radius: 2px;
 }

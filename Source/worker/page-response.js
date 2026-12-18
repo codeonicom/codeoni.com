@@ -10,12 +10,12 @@ import {
   SITE_ADDRESS,
   fullTitle,
   menuItemFor,
-  postsForHomePage
+  postsForHomePage,
 } from '../assets/scripts/site-pages.js';
 import {
   createScriptPass,
   contentRulesAllowingScripts,
-  withSecurityHeaders
+  withSecurityHeaders,
 } from './security-headers.js';
 import { countVisit, visitTotalsText } from './visit-counter.js';
 import { readCounts } from './counters.js';
@@ -26,23 +26,23 @@ import { noteSeen } from './guests.js';
 const setText = (text) => ({
   element(tag) {
     tag.setInnerContent(text);
-  }
+  },
 });
 const setAttribute = (name, value) => ({
   element(tag) {
     tag.setAttribute(name, value);
-  }
+  },
 });
 const showOnlyIf = (shouldShow) => ({
   element(tag) {
     if (shouldShow(tag)) tag.removeAttribute('hidden');
     else tag.setAttribute('hidden', '');
-  }
+  },
 });
 const markCurrentIf = (isCurrent) => ({
   element(tag) {
     if (isCurrent(tag)) tag.setAttribute('aria-current', 'page');
-  }
+  },
 });
 
 /* JSON that is safe to place inside a <script> tag: no "<" that could end the tag early. */
@@ -103,13 +103,13 @@ export async function pageResponse(request, url, page, env, ctx, extras = {}) {
     .on('#page-data', {
       element(tag) {
         tag.setInnerContent(jsonForScriptTag(extras.pageData || {}), { html: true });
-      }
+      },
     })
     // The footer line. It stays empty, and hidden, when there are no totals.
     .on('#visits', {
       element(tag) {
         if (visitTotals) tag.setInnerContent(visitTotalsText(visitTotals));
-      }
+      },
     })
     .on('script', setAttribute('nonce', scriptPass))
     .transform(indexHtml);
@@ -118,7 +118,7 @@ export async function pageResponse(request, url, page, env, ctx, extras = {}) {
     'Content-Security-Policy': contentRulesAllowingScripts(scriptPass),
     // Every page is made for one visitor at one moment, so nobody may keep a copy to reuse.
     'Cache-Control': 'private, no-store',
-    ...(extras.hideFromSearch ? { 'X-Robots-Tag': 'noindex' } : {})
+    ...(extras.hideFromSearch ? { 'X-Robots-Tag': 'noindex' } : {}),
   });
   response.headers.delete('ETag'); // the file's fingerprint says nothing about the filled-in page
   return response;

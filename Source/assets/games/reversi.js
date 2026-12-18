@@ -17,7 +17,7 @@ const DIRECTIONS = [
   [0, 1],
   [1, -1],
   [1, 0],
-  [1, 1]
+  [1, 1],
 ];
 
 // How much Oni wants each square. Corners can never be flipped back, so they
@@ -28,7 +28,7 @@ const SQUARE_VALUE = [
   [6, 1, 2, 2, 1, 6],
   [6, 1, 2, 2, 1, 6],
   [-8, -14, 1, 1, -14, -8],
-  [40, -8, 6, 6, -8, 40]
+  [40, -8, 6, 6, -8, 40],
 ];
 // A flipped disc counts for a quarter of the square it sits on.
 const FLIPPED_SQUARE_SHARE = 0.25;
@@ -177,6 +177,6 @@ export default function createReversi(toolkit) {
     result,
     endText: resultByScore,
     oniMove,
-    draw
+    draw,
   };
 }
