@@ -1,49 +1,180 @@
 /* Small screens: the bottom tab bar and single-column layouts. Loaded last so it can adjust the files above. Also turns motion off for people who ask for less of it. */
 /* phone: bottom tab bar, single column */
-.tabs{display:none}
-@media (max-width:860px){
-  .nav{display:none}
-  .tabs{display:grid;grid-template-columns:repeat(6,auto);position:fixed;inset:auto 0 0 0;z-index:30;background:var(--bg);border-top:2px solid var(--text);padding-bottom:env(safe-area-inset-bottom)}
-  .tabs a{text-align:center;text-decoration:none;padding:13px 2px 12px;font:600 .62rem var(--font-mono);letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
-  .tabs a[aria-current="page"]{color:var(--on-accent);background:var(--accent)}
-  body{padding-bottom:52px}
-  .view{padding-block:36px 64px}
-  .hero,.blog,.about,.article-columns{grid-template-columns:minmax(0,1fr)}
-  .side-stay{position:static;max-height:none}
-  .more-posts{margin-top:40px}
-  .more-posts .plist{grid-template-columns:minmax(0,1fr)}
-  /* the codeoni.com page: its text, then the side panel, then the specification */
-  .article-main{display:contents}
-  .article-main .sec{order:1}
-  .contents{display:none} /* the side panel comes after the text here, too late for a list of what is in it */
-  .series-steps{grid-template-columns:1fr}
-  .series-steps .next{grid-column:auto}
-  .blog{gap:26px}
-  .blog-side{position:static;order:-1}
-  .blog-side .topics{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-  .blog-side .topics button{white-space:nowrap;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px}
-  .blog-side .topics button[aria-pressed="true"]{padding-left:12px;box-shadow:none;background:var(--text);color:var(--bg);border-color:var(--text)}
-  .blog-side .topics button[aria-pressed="true"] .tally{color:inherit}
-  .post.latest{padding:20px;margin-right:8px}
-  /* five reaction buttons fit on one line */
-  .reactions .row{gap:7px}
-  .reactions .chip{padding:8px 10px;gap:6px}
-  .hero{gap:56px;padding-bottom:56px}
-  .game{grid-template-columns:minmax(0,1fr);gap:18px}
-  .game .side{display:contents}
-  .game .side>*{order:3}
-  .game .side>:first-child{order:0}
-  .game .board{order:1}
-  .game .status{order:2}
-  [data-view="playground"]:has(#game-stage:not([hidden])) .view-head{display:none}
-  .board{justify-self:center}
-  .home-tiles{grid-template-columns:minmax(0,1fr)}
-  .tiles{grid-template-columns:minmax(0,1fr)}
-  .types>div{grid-template-columns:minmax(0,1fr);gap:8px}
-  .about{gap:32px}
-  .namecard{grid-template-columns:minmax(0,1fr)}
-  .namecard .mascot{max-width:240px}
-  .idcard{max-width:340px}
+.tabs {
+  display: none;
 }
-@media (max-width:420px){.wrap{padding-inline:16px}.word{font-size:1.25rem}.game{padding:20px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width: 860px) {
+  .nav {
+    display: none;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(6, auto);
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 30;
+    background: var(--bg);
+    border-top: 2px solid var(--text);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tabs a {
+    text-align: center;
+    text-decoration: none;
+    padding: 13px 2px 12px;
+    font: 600 0.62rem var(--font-mono);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .tabs a[aria-current="page"] {
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+  body {
+    padding-bottom: 52px;
+  }
+  .view {
+    padding-block: 36px 64px;
+  }
+  .hero,
+  .blog,
+  .about,
+  .article-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side-stay {
+    position: static;
+    max-height: none;
+  }
+  .more-posts {
+    margin-top: 40px;
+  }
+  .more-posts .plist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* the codeoni.com page: its text, then the side panel, then the specification */
+  .article-main {
+    display: contents;
+  }
+  .article-main .sec {
+    order: 1;
+  }
+  .contents {
+    display: none;
+  } /* the side panel comes after the text here, too late for a list of what is in it */
+  .series-steps {
+    grid-template-columns: 1fr;
+  }
+  .series-steps .next {
+    grid-column: auto;
+  }
+  .blog {
+    gap: 26px;
+  }
+  .blog-side {
+    position: static;
+    order: -1;
+  }
+  .blog-side .topics {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .blog-side .topics button {
+    white-space: nowrap;
+    padding: 9px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+  }
+  .blog-side .topics button[aria-pressed="true"] {
+    padding-left: 12px;
+    box-shadow: none;
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .blog-side .topics button[aria-pressed="true"] .tally {
+    color: inherit;
+  }
+  .post.latest {
+    padding: 20px;
+    margin-right: 8px;
+  }
+  /* five reaction buttons fit on one line */
+  .reactions .row {
+    gap: 7px;
+  }
+  .reactions .chip {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .hero {
+    gap: 56px;
+    padding-bottom: 56px;
+  }
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .game .side {
+    display: contents;
+  }
+  .game .side > * {
+    order: 3;
+  }
+  .game .side > :first-child {
+    order: 0;
+  }
+  .game .board {
+    order: 1;
+  }
+  .game .status {
+    order: 2;
+  }
+  [data-view="playground"]:has(#game-stage:not([hidden])) .view-head {
+    display: none;
+  }
+  .board {
+    justify-self: center;
+  }
+  .home-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .types > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .about {
+    gap: 32px;
+  }
+  .namecard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .namecard .mascot {
+    max-width: 240px;
+  }
+  .idcard {
+    max-width: 340px;
+  }
+}
+@media (max-width: 420px) {
+  .wrap {
+    padding-inline: 16px;
+  }
+  .word {
+    font-size: 1.25rem;
+  }
+  .game {
+    padding: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -48,7 +48,8 @@ export function setCount(name, total) {
 export function showCount(name) {
   for (const tag of all('[data-count="' + name + '"]')) {
     const total = counts[name];
-    tag.textContent = 'plain' in tag.dataset ? (total ? total.toLocaleString('en') : '') : countText(name, total);
+    tag.textContent =
+      'plain' in tag.dataset ? (total ? total.toLocaleString('en') : '') : countText(name, total);
   }
 }
 
@@ -67,7 +68,9 @@ export function addOne(name) {
       counts[name] = reply.n;
       showCount(name);
     })
-    .catch(() => { /* offline, or the server said no */ });
+    .catch(() => {
+      /* offline, or the server said no */
+    });
 }
 
 /* The same, but at most once until the page is reloaded. Used for post views, so going back and forth does not add up. */

@@ -48,7 +48,10 @@ function reactionButton(post, reaction, onProblem) {
   const button = createElement('button', 'chip');
   button.type = 'button';
   button.setAttribute('aria-pressed', String(myReactions[post] === reaction.kind));
-  button.setAttribute('aria-label', reaction.label + (total ? ', ' + total.toLocaleString('en') : ''));
+  button.setAttribute(
+    'aria-label',
+    reaction.label + (total ? ', ' + total.toLocaleString('en') : '')
+  );
   button.dataset.tip = reaction.label;
 
   const symbol = createElement('span', '', reaction.symbol);
@@ -83,15 +86,24 @@ function drawReactions(container, problem) {
  * chose it, such as "👍 2  ❤️ 1". Nothing is shown until there is a reaction.
  */
 function showTally(post) {
-  const chosen = REACTIONS
-    .map((reaction) => ({ ...reaction, total: countFor(reactionCountName(post, reaction.kind)) }))
-    .filter((reaction) => reaction.total);
+  const chosen = REACTIONS.map((reaction) => ({
+    ...reaction,
+    total: countFor(reactionCountName(post, reaction.kind))
+  })).filter((reaction) => reaction.total);
   for (const tag of all('[data-reacted="' + post + '"]')) {
-    tag.textContent = chosen.map((reaction) => reaction.symbol + ' ' + reaction.total.toLocaleString('en')).join('  ');
+    tag.textContent = chosen
+      .map((reaction) => reaction.symbol + ' ' + reaction.total.toLocaleString('en'))
+      .join('  ');
     // Screen readers get the names the symbols stand for.
     if (chosen.length) {
       tag.setAttribute('role', 'img');
-      tag.setAttribute('aria-label', 'Reactions: ' + chosen.map((reaction) => reaction.total.toLocaleString('en') + ' ' + reaction.label).join(', '));
+      tag.setAttribute(
+        'aria-label',
+        'Reactions: ' +
+          chosen
+            .map((reaction) => reaction.total.toLocaleString('en') + ' ' + reaction.label)
+            .join(', ')
+      );
     } else {
       tag.removeAttribute('role');
       tag.removeAttribute('aria-label');
@@ -109,7 +121,8 @@ function sendReaction(post, kind, onProblem) {
   fetch('/api/reactions', { method: 'POST', body: JSON.stringify({ post, kind }) })
     .then((response) => (response.ok ? response.json() : Promise.reject()))
     .then((reply) => {
-      for (const reaction of REACTIONS) setCount(reactionCountName(post, reaction.kind), reply.totals[reaction.kind] || 0);
+      for (const reaction of REACTIONS)
+        setCount(reactionCountName(post, reaction.kind), reply.totals[reaction.kind] || 0);
       if (reply.mine) myReactions[post] = reply.mine;
       else delete myReactions[post];
       drawReactionsFor(post);
@@ -119,5 +132,6 @@ function sendReaction(post, kind, onProblem) {
 
 export function startReactions() {
   for (const container of all('[data-reactions]')) drawReactions(container, '');
-  for (const post of new Set(all('[data-reacted]').map((tag) => tag.dataset.reacted))) showTally(post);
+  for (const post of new Set(all('[data-reacted]').map((tag) => tag.dataset.reacted)))
+    showTally(post);
 }

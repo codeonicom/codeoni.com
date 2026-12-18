@@ -1,54 +1,240 @@
 /* Rules shared by every page: resets, text helpers, buttons, panels, tags, cards and the small game boards. */
-*,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--font-body);min-height:100vh;display:flex;flex-direction:column}
-img,svg{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{font-family:var(--font-display);line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.02em}
-p{margin:0}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
-.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:24px}
-.mono{font:600 .78rem/1.3 var(--font-mono);letter-spacing:.09em;text-transform:uppercase}
-.eyebrow{color:var(--accent-text)}
-.muted{color:var(--muted)}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+p {
+  margin: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+.mono {
+  font: 600 0.78rem/1.3 var(--font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.eyebrow {
+  color: var(--accent-text);
+}
+.muted {
+  color: var(--muted);
+}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 1rem/1 var(--font-body);padding:15px 22px;border:2px solid var(--text);background:var(--accent);color:var(--on-accent);text-decoration:none;cursor:pointer;border-radius:10px;box-shadow:4px 4px 0 var(--text);transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--text)}
-.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--text)}
-.btn.ghost{background:transparent;color:var(--text);box-shadow:none}
-.btn.ghost:hover{background:var(--surface-2);transform:none}
-.btn.small{padding:10px 14px;font-size:.92rem;box-shadow:3px 3px 0 var(--text)}
-.chip{font:600 .92rem/1 var(--font-body);padding:11px 16px;border:2px solid var(--text);background:transparent;color:var(--text);border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
-.chip:hover{background:var(--surface-2)}
-.chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 1rem/1 var(--font-body);
+  padding: 15px 22px;
+  border: 2px solid var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--text);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--text);
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--text);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: none;
+}
+.btn.ghost:hover {
+  background: var(--surface-2);
+  transform: none;
+}
+.btn.small {
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  box-shadow: 3px 3px 0 var(--text);
+}
+.chip {
+  font: 600 0.92rem/1 var(--font-body);
+  padding: 11px 16px;
+  border: 2px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.chip:hover {
+  background: var(--surface-2);
+}
+.chip[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
 /* play and view counts, filled in by counts.js. Nothing shows until there is a number. */
-[data-count]:empty{display:none}
-.views:not(:empty)::before,.reacted:not(:empty)::before{content:" · "}
-.reacted{white-space:nowrap}
-.plays{color:var(--muted)}
-.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+[data-count]:empty {
+  display: none;
+}
+.views:not(:empty)::before,
+.reacted:not(:empty)::before {
+  content: " · ";
+}
+.reacted {
+  white-space: nowrap;
+}
+.plays {
+  color: var(--muted);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
 
 /* panel: the one container shape */
-.panel{background:var(--surface);border:2px solid var(--text);border-radius:14px;overflow:hidden}
-.panel.pop{box-shadow:8px 8px 0 var(--accent)}
-.tag{display:inline-block;font:600 .7rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border:1.5px solid var(--edge);border-radius:99px}
-.tag.fill{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.panel {
+  background: var(--surface);
+  border: 2px solid var(--text);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.panel.pop {
+  box-shadow: 8px 8px 0 var(--accent);
+}
+.tag {
+  display: inline-block;
+  font: 600 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 9px;
+  border: 1.5px solid var(--edge);
+  border-radius: 99px;
+}
+.tag.fill {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
 
 /* cards and card grids */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
-.card{display:flex;flex-direction:column;gap:14px;padding:22px;text-decoration:none;transition:transform .12s,box-shadow .12s}
-a.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
-.card h3{font-size:1.55rem;font-weight:700}
-.card .art{height:112px;background:var(--surface-2);border:1.5px solid var(--line);display:grid;place-items:center;overflow:hidden;font:400 .82rem/1.7 var(--font-mono);color:var(--muted)}
-.card .foot{margin-top:auto;display:flex;justify-content:space-between;gap:10px;padding-top:6px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 24px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  text-decoration: none;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+a.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--accent);
+}
+.card h3 {
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+.card .art {
+  height: 112px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font: 400 0.82rem/1.7 var(--font-mono);
+  color: var(--muted);
+}
+.card .foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
 
 /* small game boards, drawn by mini-boards.js */
-.mini-board{--s:16px;display:grid;grid-template-columns:repeat(var(--cols,6),var(--s));gap:3px}
-.mini-board i{width:var(--s);height:var(--s);background:var(--bg);border-radius:2px}
-.mini-board i.a{background:radial-gradient(circle,var(--accent) 55%,transparent 58%) var(--bg)}
-.mini-board i.b{background:radial-gradient(circle,var(--disc-b) 55%,transparent 58%) var(--bg)}
-.mini-board i.x{background:var(--accent)}
-.mini-board i.y{background:var(--disc-b)}
+.mini-board {
+  --s: 16px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), var(--s));
+  gap: 3px;
+}
+.mini-board i {
+  width: var(--s);
+  height: var(--s);
+  background: var(--bg);
+  border-radius: 2px;
+}
+.mini-board i.a {
+  background: radial-gradient(circle, var(--accent) 55%, transparent 58%) var(--bg);
+}
+.mini-board i.b {
+  background: radial-gradient(circle, var(--disc-b) 55%, transparent 58%) var(--bg);
+}
+.mini-board i.x {
+  background: var(--accent);
+}
+.mini-board i.y {
+  background: var(--disc-b);
+}

@@ -6,7 +6,7 @@
 // row 4 is the bottom edge of the board. A vertical line ('v') is the left
 // side of its box; column 4 is the right edge.
 
-const BOXES = 4;        // boxes along each side of the board
+const BOXES = 4; // boxes along each side of the board
 const DOTS = BOXES + 1; // dots along each side
 const SIDES_OF_A_BOX = 4;
 const NOBODY = 0;
@@ -18,8 +18,8 @@ function pickAtRandom(list) {
 export default function createDotsAndBoxes(toolkit) {
   const { PLAYER_ONE, PLAYER_TWO, createElement, resultByScore } = toolkit;
 
-  let lines;    // lines.h[row][column] and lines.v[row][column]: 1 when drawn, 0 when open
-  let owners;   // owners[row][column] is NOBODY or the player who closed that box
+  let lines; // lines.h[row][column] and lines.v[row][column]: 1 when drawn, 0 when open
+  let owners; // owners[row][column] is NOBODY or the player who closed that box
   let lastMove; // the newest line, so the board can mark it
 
   function start() {
@@ -40,15 +40,29 @@ export default function createDotsAndBoxes(toolkit) {
 
   /* How many of a box's four sides are drawn. */
   function sidesDrawn(row, column) {
-    return lines.h[row][column] + lines.h[row + 1][column] + lines.v[row][column] + lines.v[row][column + 1];
+    return (
+      lines.h[row][column] +
+      lines.h[row + 1][column] +
+      lines.v[row][column] +
+      lines.v[row][column + 1]
+    );
   }
 
   /* The one or two boxes a line is a side of, as [row, column]. Lines on the edge touch only one. */
   function boxesTouching(move) {
-    const boxes = move.direction === 'h'
-      ? [[move.row - 1, move.column], [move.row, move.column]]
-      : [[move.row, move.column - 1], [move.row, move.column]];
-    return boxes.filter(([row, column]) => row >= 0 && row < BOXES && column >= 0 && column < BOXES);
+    const boxes =
+      move.direction === 'h'
+        ? [
+            [move.row - 1, move.column],
+            [move.row, move.column]
+          ]
+        : [
+            [move.row, move.column - 1],
+            [move.row, move.column]
+          ];
+    return boxes.filter(
+      ([row, column]) => row >= 0 && row < BOXES && column >= 0 && column < BOXES
+    );
   }
 
   /* Every line not drawn yet. */
@@ -126,16 +140,31 @@ export default function createDotsAndBoxes(toolkit) {
 
   function drawBox(row, column) {
     const owner = owners[row][column];
-    return createElement('span', 'bx' + (owner === PLAYER_ONE ? ' a' : owner === PLAYER_TWO ? ' b' : ''));
+    return createElement(
+      'span',
+      'bx' + (owner === PLAYER_ONE ? ' a' : owner === PLAYER_TWO ? ' b' : '')
+    );
   }
 
   function drawLine(direction, row, column, visitorCanMove, onMove) {
     const isDrawn = Boolean(lines[direction][row][column]);
-    const isNewest = Boolean(lastMove) && lastMove.direction === direction && lastMove.row === row && lastMove.column === column;
+    const isNewest =
+      Boolean(lastMove) &&
+      lastMove.direction === direction &&
+      lastMove.row === row &&
+      lastMove.column === column;
     const state = isDrawn ? ' on' : visitorCanMove ? ' free' : ' wait';
 
     const line = createElement('button', 'ln ' + direction + state + (isNewest ? ' last' : ''));
-    line.setAttribute('aria-label', (direction === 'h' ? 'Horizontal' : 'Vertical') + ' line, row ' + (row + 1) + ', column ' + (column + 1) + (isDrawn ? ', drawn' : ', open'));
+    line.setAttribute(
+      'aria-label',
+      (direction === 'h' ? 'Horizontal' : 'Vertical') +
+        ' line, row ' +
+        (row + 1) +
+        ', column ' +
+        (column + 1) +
+        (isDrawn ? ', drawn' : ', open')
+    );
     if (isDrawn || !visitorCanMove) line.setAttribute('aria-disabled', 'true');
     else line.addEventListener('click', () => onMove({ direction, row, column }));
     return line;
@@ -170,7 +199,8 @@ export default function createDotsAndBoxes(toolkit) {
     id: 'dots',
     eyebrow: 'Board game / Dots and boxes',
     title: 'Close the box.',
-    blurb: 'Draw one line per turn. Finish the fourth side of a box to claim it and go again. Most boxes wins. Oni never passes up a free box.',
+    blurb:
+      'Draw one line per turn. Finish the fourth side of a box to claim it and go again. Most boxes wins. Oni never passes up a free box.',
     unit: 'Boxes',
     hint: 'Pick a line between two dots.',
     start,

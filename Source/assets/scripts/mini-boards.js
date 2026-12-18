@@ -18,7 +18,7 @@ export function drawMiniBoards() {
       if (character !== '.') {
         square.className = character;
         // Each piece appears a little after the one before it.
-        square.style.animationDelay = (piecesSoFar * SECONDS_BETWEEN_PIECES) + 's';
+        square.style.animationDelay = piecesSoFar * SECONDS_BETWEEN_PIECES + 's';
         piecesSoFar++;
       }
       board.appendChild(square);

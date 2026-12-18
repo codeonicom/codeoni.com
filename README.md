@@ -17,16 +17,20 @@ Live at [codeoni.com](https://codeoni.com).
 | `Source/worker.js` | The server script. It redirects old addresses, answers unknown addresses with a 404, and fills in each page on its way out |
 | `Source/worker/` | The parts of the server script: redirects, security headers, the visit counter, play and view counts, guest accounts, reactions, saved links and their admin check, the 404 page and the page response |
 | `Assets/` | Brand kit files and design mockups. Reference only; not served |
+| `tests/` | The tests, one file per part of the site. Run with `npm test` |
+| `package.json` | The development tools (Wrangler, ESLint, Prettier) and the scripts that run them. Not part of what is served |
+| `.github/workflows/check.yml` | Runs the checks below on every pull request and every push to `main` |
 | `wrangler.jsonc` | Cloudflare Workers configuration. It serves the `Source` folder |
 
 There is no framework and no build step. The files in this repository are the files that get served.
 
 ## Run it locally
 
-You need Node.js. From the repository folder:
+You need Node.js 22.19 or newer. From the repository folder:
 
 ```
-npx wrangler dev --port 4173
+npm install
+npm run dev
 ```
 
 Then open http://localhost:4173.
@@ -111,11 +115,21 @@ Pictures are taken by a browser on your own computer then. If it does not start,
 
 ## Tests
 
-The address cleaner, the Facebook video addresses, the pictures of saved pages, the admin check, the home page posts and the counts have tests. They need nothing installed beyond Node:
+The address cleaner, the Facebook video addresses, the pictures of saved pages, the admin check, the home page posts, the counts and the blog posts have tests. The blog post test checks that every post in `PAGES` has its section, its row in the blog list and its entry on the home page tile, and that none of those is left without a post.
 
 ```
-node --test tests
+npm test
 ```
+
+## Check your changes
+
+Before opening a pull request, run:
+
+- `npm test` for the tests
+- `npm run lint` for ESLint, which finds mistakes in the scripts
+- `npm run format` to format the scripts and styles with Prettier (`npm run format:check` only reports). `Source/index.html` is left as written
+
+The same three run on every pull request.
 
 ## Design changes
 

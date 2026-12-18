@@ -1,7 +1,12 @@
-// What the site counts, and who may add to each total. Run with:  node --test tests
+// What the site counts, and who may add to each total. Run with:  npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SITE_ADDRESS, OUTSIDE_TOOLS, countNames, addressThatCounts } from '../Source/assets/scripts/site-pages.js';
+import {
+  SITE_ADDRESS,
+  OUTSIDE_TOOLS,
+  countNames,
+  addressThatCounts
+} from '../Source/assets/scripts/site-pages.js';
 import { countsResponse } from '../Source/worker/counters.js';
 
 /* A stand-in for the database: remembers the totals and understands the two requests counters.js makes. */
@@ -9,7 +14,7 @@ function fakeDatabase() {
   const totals = {};
   return {
     totals,
-    prepare(sql) {
+    prepare() {
       return {
         all: async () => ({ results: Object.entries(totals).map(([name, n]) => ({ name, n })) }),
         bind: (name) => ({ first: async () => ({ n: (totals[name] = (totals[name] || 0) + 1) }) })
@@ -48,17 +53,26 @@ test('an outside tool is counted from its own address, everything else from this
 });
 
 test('Dink adds to its own totals', async () => {
-  assert.deepEqual(await count('tool:dink:games', OUTSIDE_TOOLS.dink.from), { status: 200, total: 1 });
+  assert.deepEqual(await count('tool:dink:games', OUTSIDE_TOOLS.dink.from), {
+    status: 200,
+    total: 1
+  });
 });
 
 test('Dink cannot add to the totals of this site', async () => {
   assert.deepEqual(await count('game:reversi', OUTSIDE_TOOLS.dink.from), { status: 200, total: 0 });
-  assert.deepEqual(await count('tool:links:visits', OUTSIDE_TOOLS.dink.from), { status: 200, total: 0 });
+  assert.deepEqual(await count('tool:links:visits', OUTSIDE_TOOLS.dink.from), {
+    status: 200,
+    total: 0
+  });
 });
 
 test('this site and other sites cannot add to the totals of Dink', async () => {
   assert.deepEqual(await count('tool:dink:games', SITE_ADDRESS), { status: 200, total: 0 });
-  assert.deepEqual(await count('tool:dink:games', 'https://example.com'), { status: 200, total: 0 });
+  assert.deepEqual(await count('tool:dink:games', 'https://example.com'), {
+    status: 200,
+    total: 0
+  });
 });
 
 test('this site adds to its own totals', async () => {

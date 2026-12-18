@@ -17,7 +17,8 @@ export const PAGES = {
   '/': {
     view: 'home',
     title: '',
-    description: 'CodeOni is the personal site of Pasan Ratnayake, a software engineer: projects, notes on building software, and small games to play in the browser.'
+    description:
+      'CodeOni is the personal site of Pasan Ratnayake, a software engineer: projects, notes on building software, and small games to play in the browser.'
   },
   '/projects': {
     view: 'projects',
@@ -28,19 +29,22 @@ export const PAGES = {
     view: 'project-dink',
     menu: 'projects',
     title: 'Dink · Projects',
-    description: 'Dink is a pickleball scorekeeper for your phone: singles and doubles, who is serving and from which side, and match history saved in the browser.'
+    description:
+      'Dink is a pickleball scorekeeper for your phone: singles and doubles, who is serving and from which side, and match history saved in the browser.'
   },
   '/projects/bingo': {
     view: 'project-bingo',
     menu: 'projects',
     title: 'Bingo · Projects',
-    description: 'Bingo is a two-player bingo played live with a friend: share a link, take turns calling numbers, and cross out the word first. Built on Cloudflare Durable Objects.'
+    description:
+      'Bingo is a two-player bingo played live with a friend: share a link, take turns calling numbers, and cross out the word first. Built on Cloudflare Durable Objects.'
   },
   '/projects/codeoni': {
     view: 'project-codeoni',
     menu: 'projects',
     title: 'codeoni.com · Projects',
-    description: 'What CodeOni is, why it exists and how it is built, with its design specification: the symbol, mascot, colours, type and layout.'
+    description:
+      'What CodeOni is, why it exists and how it is built, with its design specification: the symbol, mascot, colours, type and layout.'
   },
   '/blog': {
     view: 'blog',
@@ -53,7 +57,8 @@ export const PAGES = {
     posted: '2026-12-17',
     tags: ['bingo', 'database', 'privacy'],
     title: 'When two players turn out to be one',
-    description: 'How signing in, deleting an account and forgetting unused guests stay right across two databases: notes written in the same transaction, signposts for old ids, and games that outlive a name.'
+    description:
+      'How signing in, deleting an account and forgetting unused guests stay right across two databases: notes written in the same transaction, signposts for old ids, and games that outlive a name.'
   },
   '/blog/writing-a-game-down-exactly-once': {
     view: 'post-exactly-once',
@@ -61,7 +66,8 @@ export const PAGES = {
     posted: '2026-12-17',
     tags: ['bingo', 'database', 'cloudflare'],
     title: 'Writing a game down exactly once',
-    description: 'How Bingo records every finished game once and only once: an outbox in a Durable Object, retries on its single alarm, inserts that are safe to repeat, and tests that fail the write on purpose.'
+    description:
+      'How Bingo records every finished game once and only once: an outbox in a Durable Object, retries on its single alarm, inserts that are safe to repeat, and tests that fail the write on purpose.'
   },
   '/blog/one-account-for-every-game': {
     view: 'post-one-account',
@@ -69,7 +75,8 @@ export const PAGES = {
     posted: '2026-12-17',
     tags: ['bingo', 'security', 'cloudflare'],
     title: 'One account for every game',
-    description: 'How one CodeOni account works in every game without any game seeing the sign-in: a separate service, a host-only cookie, and short-lived Ed25519 tickets a game can check by itself.'
+    description:
+      'How one CodeOni account works in every game without any game seeing the sign-in: a separate service, a host-only cookie, and short-lived Ed25519 tickets a game can check by itself.'
   },
   '/blog/a-game-room-on-cloudflare': {
     view: 'post-game-room',
@@ -77,7 +84,8 @@ export const PAGES = {
     posted: '2026-12-15',
     tags: ['bingo', 'cloudflare', 'real-time'],
     title: 'A game room on Cloudflare',
-    description: 'How Bingo, a live game for two, runs on the free plan of Cloudflare: a Durable Object per game as the referee, WebSockets for live updates, and an alarm for the turn clock.'
+    description:
+      'How Bingo, a live game for two, runs on the free plan of Cloudflare: a Durable Object per game as the referee, WebSockets for live updates, and an alarm for the turn clock.'
   },
   '/blog/every-tool-gets-its-own-home': {
     view: 'post-tool-homes',
@@ -85,7 +93,8 @@ export const PAGES = {
     posted: '2026-12-15',
     tags: ['building-this-site', 'projects'],
     title: 'Every tool gets its own home',
-    description: 'Why the bigger tools on CodeOni live in their own repositories at their own addresses, what a project page is, and how a tool elsewhere adds to the counts shown here.'
+    description:
+      'Why the bigger tools on CodeOni live in their own repositories at their own addresses, what a project page is, and how a tool elsewhere adds to the counts shown here.'
   },
   '/blog/a-home-for-links-worth-keeping': {
     view: 'post-links',
@@ -93,7 +102,8 @@ export const PAGES = {
     posted: '2026-12-14',
     tags: ['building-this-site', 'links', 'video'],
     title: 'A home for links worth keeping',
-    description: 'How the Links page of CodeOni works: a short page for every saved link, addresses cleaned of trackers, and notes tied to moments in a video.'
+    description:
+      'How the Links page of CodeOni works: a short page for every saved link, addresses cleaned of trackers, and notes tied to moments in a video.'
   },
   '/blog/an-admin-page-with-no-password': {
     view: 'post-admin-access',
@@ -101,7 +111,8 @@ export const PAGES = {
     posted: '2026-12-14',
     tags: ['building-this-site', 'security', 'cloudflare'],
     title: 'An admin page with no password',
-    description: 'How CodeOni keeps its admin page to one person without storing a password: Cloudflare Access at the door, and a signed pass the site checks for itself.'
+    description:
+      'How CodeOni keeps its admin page to one person without storing a password: Cloudflare Access at the door, and a signed pass the site checks for itself.'
   },
   '/blog/guest-accounts-without-signing-up': {
     view: 'post-guests',
@@ -109,7 +120,8 @@ export const PAGES = {
     posted: '2026-12-14',
     tags: ['building-this-site', 'security', 'privacy'],
     title: 'Guest accounts without signing up',
-    description: 'How CodeOni remembers which reaction you chose on a post without asking you to sign up: one cookie, a fingerprint in the database, and forgetting after 30 days.'
+    description:
+      'How CodeOni remembers which reaction you chose on a post without asking you to sign up: one cookie, a fingerprint in the database, and forgetting after 30 days.'
   },
   '/blog/how-the-visit-counter-works': {
     view: 'post-visit-counter',
@@ -117,7 +129,8 @@ export const PAGES = {
     posted: '2026-12-14',
     tags: ['building-this-site', 'cloudflare', 'database'],
     title: 'How the visit counter works',
-    description: 'How the footer of CodeOni counts visits by people and bots: a database with two rows, one function on the server and an empty tag in the page.'
+    description:
+      'How the footer of CodeOni counts visits by people and bots: a database with two rows, one function on the server and an empty tag in the page.'
   },
   '/blog/this-site-costs-nothing-to-host': {
     view: 'post-hosting',
@@ -125,7 +138,8 @@ export const PAGES = {
     posted: '2026-12-14',
     tags: ['building-this-site', 'cloudflare', 'hosting'],
     title: 'This site costs nothing to host',
-    description: 'What the free plan on Cloudflare gives a personal site: generous limits, publishing in one step, no server to look after and no surprise bills.'
+    description:
+      'What the free plan on Cloudflare gives a personal site: generous limits, publishing in one step, no server to look after and no surprise bills.'
   },
   '/blog/hello-i-am-pasan': {
     view: 'post-hello',
@@ -133,12 +147,14 @@ export const PAGES = {
     posted: '2026-12-13',
     tags: ['personal'],
     title: 'Hello, I am Pasan',
-    description: 'Pasan Ratnayake says hello: who he is, what CodeOni is for and where the name comes from.'
+    description:
+      'Pasan Ratnayake says hello: who he is, what CodeOni is for and where the name comes from.'
   },
   '/playground': {
     view: 'playground',
     title: 'Playground',
-    description: 'Four games you can play right now in the browser, against the computer or a friend: Bingo, Reversi, Four in a row, and Dots and boxes.'
+    description:
+      'Four games you can play right now in the browser, against the computer or a friend: Bingo, Reversi, Four in a row, and Dots and boxes.'
   },
   '/playground/reversi': {
     view: 'playground',
@@ -162,12 +178,14 @@ export const PAGES = {
     view: 'links',
     tool: 'links',
     title: 'Links',
-    description: 'Articles, videos and tools Pasan found worth keeping, with notes on why. Search them or group them by topic, site, type or author.'
+    description:
+      'Articles, videos and tools Pasan found worth keeping, with notes on why. Search them or group them by topic, site, type or author.'
   },
   '/about': {
     view: 'about',
     title: 'About',
-    description: 'About Pasan Ratnayake, the software engineer behind CodeOni, and where the name comes from.'
+    description:
+      'About Pasan Ratnayake, the software engineer behind CodeOni, and where the name comes from.'
   }
 };
 
@@ -215,7 +233,9 @@ export function postsForHomePage(now) {
   const daysOld = (path) => (now - Date.parse(PAGES[path].posted)) / MILLISECONDS_IN_A_DAY;
 
   const recent = posts.filter((path) => daysOld(path) < DAYS_A_POST_STAYS_NEW);
-  return recent.length ? { paths: recent.slice(0, MOST_POSTS_ON_HOME_PAGE), newOnes: true } : { paths: posts.slice(0, 1), newOnes: false };
+  return recent.length
+    ? { paths: recent.slice(0, MOST_POSTS_ON_HOME_PAGE), newOnes: true }
+    : { paths: posts.slice(0, 1), newOnes: false };
 }
 
 /*

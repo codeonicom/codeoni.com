@@ -44,7 +44,8 @@ function passFrom(request) {
 
 /* Cloudflare's public keys for this Access account, by key id. */
 async function signingKeysFor(teamDomain) {
-  const isFresh = signingKeys.teamDomain === teamDomain && Date.now() - signingKeys.readAt < KEYS_LIFETIME;
+  const isFresh =
+    signingKeys.teamDomain === teamDomain && Date.now() - signingKeys.readAt < KEYS_LIFETIME;
   if (isFresh) return signingKeys.byId;
 
   const response = await fetch('https://' + teamDomain + '/cdn-cgi/access/certs');
@@ -52,7 +53,13 @@ async function signingKeysFor(teamDomain) {
   const { keys } = await response.json();
   const byId = {};
   for (const key of keys) {
-    byId[key.kid] = await crypto.subtle.importKey('jwk', key, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    byId[key.kid] = await crypto.subtle.importKey(
+      'jwk',
+      key,
+      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+      false,
+      ['verify']
+    );
   }
   signingKeys = { readAt: Date.now(), teamDomain, byId };
   return byId;
@@ -69,15 +76,23 @@ async function isValidPass(pass, teamDomain, audience) {
   if (!key) return false;
 
   const signedText = new TextEncoder().encode(headerPart + '.' + payloadPart);
-  const signatureIsGenuine = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, fromBase64Url(signaturePart), signedText);
+  const signatureIsGenuine = await crypto.subtle.verify(
+    'RSASSA-PKCS1-v1_5',
+    key,
+    fromBase64Url(signaturePart),
+    signedText
+  );
   if (!signatureIsGenuine) return false;
 
   const payload = readJson(payloadPart);
   const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
   const nowInSeconds = Date.now() / 1000;
-  return audiences.includes(audience) &&
+  return (
+    audiences.includes(audience) &&
     payload.iss === 'https://' + teamDomain &&
-    typeof payload.exp === 'number' && payload.exp > nowInSeconds;
+    typeof payload.exp === 'number' &&
+    payload.exp > nowInSeconds
+  );
 }
 
 /* True when the request comes from the signed-in owner. Any doubt means no. */

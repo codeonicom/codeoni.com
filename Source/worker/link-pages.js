@@ -66,16 +66,30 @@ export async function linkPageResponse(request, url, env, ctx) {
 
   const page = { view: 'link', menu: 'links', title: link.title, description: descriptionOf(link) };
   return pageResponse(request, url, page, env, ctx, {
-    pageData: { path: url.pathname, page: { view: page.view, menu: page.menu, title: page.title }, link, isOwner },
+    pageData: {
+      path: url.pathname,
+      page: { view: page.view, menu: page.menu, title: page.title },
+      link,
+      isOwner
+    },
     hideFromSearch: link.isPrivate
   });
 }
 
 export async function adminLinksPageResponse(request, url, env, ctx) {
   if (!(await isAdmin(request, env))) return notFoundResponse();
-  const page = { view: 'admin-links', menu: 'links', title: 'Manage links', description: 'Add and edit saved links.' };
+  const page = {
+    view: 'admin-links',
+    menu: 'links',
+    title: 'Manage links',
+    description: 'Add and edit saved links.'
+  };
   return pageResponse(request, url, page, env, ctx, {
-    pageData: { path: url.pathname, page: { view: page.view, menu: page.menu, title: page.title }, isOwner: true },
+    pageData: {
+      path: url.pathname,
+      page: { view: page.view, menu: page.menu, title: page.title },
+      isOwner: true
+    },
     hideFromSearch: true
   });
 }

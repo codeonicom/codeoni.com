@@ -9,7 +9,16 @@ const SIZE = 6;
 const EMPTY = 0;
 
 // The eight ways a line can run from a square: [rows down, columns right].
-const DIRECTIONS = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+const DIRECTIONS = [
+  [-1, -1],
+  [-1, 0],
+  [-1, 1],
+  [0, -1],
+  [0, 1],
+  [1, -1],
+  [1, 0],
+  [1, 1]
+];
 
 // How much Oni wants each square. Corners can never be flipped back, so they
 // are worth the most. The squares next to a corner hand it to the other player.
@@ -31,7 +40,7 @@ function isOnBoard(row, column) {
 export default function createReversi(toolkit) {
   const { PLAYER_ONE, PLAYER_TWO, playerName, createElement, createDisc, resultByScore } = toolkit;
 
-  let squares;  // squares[row][column] is EMPTY or the player whose disc is there
+  let squares; // squares[row][column] is EMPTY or the player whose disc is there
   let lastMove; // the newest disc, so the board can mark it
 
   function start() {
@@ -84,7 +93,8 @@ export default function createReversi(toolkit) {
 
   /* Places the disc and flips the trapped ones. Returns false: the turn always passes on. */
   function play(move, player) {
-    for (const [row, column] of discsFlippedBy(move.row, move.column, player)) squares[row][column] = player;
+    for (const [row, column] of discsFlippedBy(move.row, move.column, player))
+      squares[row][column] = player;
     squares[move.row][move.column] = player;
     lastMove = move;
     return false;
@@ -112,7 +122,8 @@ export default function createReversi(toolkit) {
     let bestValue = -1e9;
     for (const move of allowedMoves(PLAYER_TWO)) {
       let value = SQUARE_VALUE[move.row][move.column] + move.flips.length;
-      for (const [row, column] of move.flips) value += SQUARE_VALUE[row][column] * FLIPPED_SQUARE_SHARE;
+      for (const [row, column] of move.flips)
+        value += SQUARE_VALUE[row][column] * FLIPPED_SQUARE_SHARE;
       if (value > bestValue) {
         bestValue = value;
         bestMove = move;
@@ -137,7 +148,10 @@ export default function createReversi(toolkit) {
         const isAllowed = allowed.some((move) => move.row === row && move.column === column);
         const isNewest = Boolean(lastMove) && lastMove.row === row && lastMove.column === column;
 
-        const square = createElement('button', 'cell' + (isAllowed ? ' ok' : '') + (isNewest ? ' last' : ''));
+        const square = createElement(
+          'button',
+          'cell' + (isAllowed ? ' ok' : '') + (isNewest ? ' last' : '')
+        );
         square.setAttribute('aria-label', squareDescription(row, column, isAllowed));
         if (!isAllowed) square.setAttribute('aria-disabled', 'true');
         // Only the newest disc pops in; the rest are drawn still.
@@ -152,7 +166,8 @@ export default function createReversi(toolkit) {
     id: 'reversi',
     eyebrow: 'Board game / Reversi 6x6',
     title: 'Can you beat Oni?',
-    blurb: 'Trap a line of the other colour between two of yours and it flips. Most discs at the end wins. The computer plays as Oni. She likes corners.',
+    blurb:
+      'Trap a line of the other colour between two of yours and it flips. Most discs at the end wins. The computer plays as Oni. She likes corners.',
     unit: 'Discs',
     hint: 'Dashed circles show where you can play.',
     start,

@@ -85,9 +85,16 @@ function addBox(status) {
       return;
     }
     const draft = {
-      code: null, url: reply.data.url, removed: reply.data.removed,
-      title: reply.data.details.title, author: reply.data.details.author, type: reply.data.details.type,
-      topics: [], summary: '', notes: [], isPrivate: false
+      code: null,
+      url: reply.data.url,
+      removed: reply.data.removed,
+      title: reply.data.details.title,
+      author: reply.data.details.author,
+      type: reply.data.details.type,
+      topics: [],
+      summary: '',
+      notes: [],
+      isPrivate: false
     };
     showEditor(draft);
   });
@@ -126,15 +133,28 @@ async function showList() {
   head.append(element('p', 'mono eyebrow', 'Owner only'), element('h1', '', 'Manage links.'));
   const browse = element('a', 'back mono', '<- The public Links page');
   browse.href = '/links';
-  root.replaceChildren(browse, head, addBox(status), status, element('h2', 'group-title list-title', 'Saved links'), list);
+  root.replaceChildren(
+    browse,
+    head,
+    addBox(status),
+    status,
+    element('h2', 'group-title list-title', 'Saved links'),
+    list
+  );
 
   const reply = await callServer('GET', '/api/links');
   if (!reply.ok) {
-    list.replaceChildren(element('li', 'muted', reply.data.error || 'The links could not be loaded.'));
+    list.replaceChildren(
+      element('li', 'muted', reply.data.error || 'The links could not be loaded.')
+    );
     return;
   }
   const rows = reply.data.links.map(linkRow);
-  list.replaceChildren(...(rows.length ? rows : [element('li', 'muted', 'Nothing saved yet. Paste an address above to add the first one.')]));
+  list.replaceChildren(
+    ...(rows.length
+      ? rows
+      : [element('li', 'muted', 'Nothing saved yet. Paste an address above to add the first one.')])
+  );
 }
 
 /* ---------- the editor ---------- */
@@ -157,7 +177,9 @@ function noteRow(note, { player, onChange, onEnter }) {
     jump.type = 'button';
     jump.title = 'Play from this time';
     jump.setAttribute('aria-label', 'Play from this time');
-    jump.addEventListener('click', () => { if (note.at !== null) player.seekTo(note.at); });
+    jump.addEventListener('click', () => {
+      if (note.at !== null) player.seekTo(note.at);
+    });
     row.append(time, jump);
   }
 
@@ -192,7 +214,9 @@ function notesEditor(link, player, markChanged) {
   const list = element('ol', 'note-rows');
   const add = element('button', 'btn small');
   add.type = 'button';
-  const setAddLabel = () => { add.textContent = player ? '＋ Add note at ' + formatTime(player.currentTime()) : '＋ Add note'; };
+  const setAddLabel = () => {
+    add.textContent = player ? '＋ Add note at ' + formatTime(player.currentTime()) : '＋ Add note';
+  };
   setAddLabel();
   if (player) player.onTimeChange(setAddLabel);
 
@@ -220,7 +244,8 @@ function notesEditor(link, player, markChanged) {
     const note = { at: player ? Math.floor(player.currentTime()) : null, text: '' };
     link.notes.push(note);
     // Timed notes stay in the order of the video.
-    if (player) link.notes.sort((first, second) => (first.at ?? Infinity) - (second.at ?? Infinity));
+    if (player)
+      link.notes.sort((first, second) => (first.at ?? Infinity) - (second.at ?? Infinity));
     markChanged();
     draw(note);
   }
@@ -232,7 +257,12 @@ function notesEditor(link, player, markChanged) {
     : 'Press Enter in a note to add the next one.';
   const editor = element('div', 'notes-editor');
   // The button sits right under the video, above the list, so it never moves away as notes are added.
-  editor.append(element('h2', 'group-title', player ? 'Notes, by time' : 'Notes'), element('p', 'muted', hint), add, list);
+  editor.append(
+    element('h2', 'group-title', player ? 'Notes, by time' : 'Notes'),
+    element('p', 'muted', hint),
+    add,
+    list
+  );
   return editor;
 }
 
@@ -260,10 +290,20 @@ function snapshotEditor(link, takeNow) {
   function draw(message) {
     status.textContent = message;
     const row = element('div', 'row');
-    row.append(button(link.snapshot ? 'Take again' : 'Take a snapshot', 'POST', 'Taking a picture of the page…'));
+    row.append(
+      button(
+        link.snapshot ? 'Take again' : 'Take a snapshot',
+        'POST',
+        'Taking a picture of the page…'
+      )
+    );
     if (link.snapshot) row.append(button('Remove', 'DELETE', 'Removing…'));
     row.append(status);
-    box.replaceChildren(element('h2', 'group-title', 'Snapshot'), ...(link.snapshot ? [snapshotFigure(link)] : []), row);
+    box.replaceChildren(
+      element('h2', 'group-title', 'Snapshot'),
+      ...(link.snapshot ? [snapshotFigure(link)] : []),
+      row
+    );
   }
 
   draw('');
@@ -311,9 +351,10 @@ function showEditor(link, message, { takeSnapshot = false } = {}) {
   // The address, as it will be saved, and what cleaning took out of it.
   const addresses = element('div', 'panel addresses');
   addresses.append(addressLine('Original', link.url.replace(/^https?:\/\/(www\.)?/, ''), link.url));
-  const removed = link.removed && link.removed.length
-    ? element('p', 'muted', 'Cleaned: removed ' + link.removed.join(', ') + '.')
-    : null;
+  const removed =
+    link.removed && link.removed.length
+      ? element('p', 'muted', 'Cleaned: removed ' + link.removed.join(', ') + '.')
+      : null;
 
   // The fields.
   const title = textInput(link.title, 'The title');
@@ -335,7 +376,8 @@ function showEditor(link, message, { takeSnapshot = false } = {}) {
   isPrivate.checked = link.isPrivate;
   const privateLine = element('label', 'check');
   privateLine.append(isPrivate, element('span', '', 'Private: only I can see it'));
-  for (const input of [title, author, type, topics, summary, isPrivate]) input.addEventListener('input', markChanged);
+  for (const input of [title, author, type, topics, summary, isPrivate])
+    input.addEventListener('input', markChanged);
 
   // The video and its notes.
   let player = null;
@@ -375,10 +417,18 @@ function showEditor(link, message, { takeSnapshot = false } = {}) {
     save.disabled = true;
     status.textContent = 'Saving…';
     const fields = {
-      url: link.url, title: title.value, author: author.value, type: type.value,
-      topics: topics.value.split(','), summary: summary.value, notes: link.notes, isPrivate: isPrivate.checked
+      url: link.url,
+      title: title.value,
+      author: author.value,
+      type: type.value,
+      topics: topics.value.split(','),
+      summary: summary.value,
+      notes: link.notes,
+      isPrivate: isPrivate.checked
     };
-    const reply = link.code ? await callServer('PUT', API + '/' + link.code, fields) : await callServer('POST', API, fields);
+    const reply = link.code
+      ? await callServer('PUT', API + '/' + link.code, fields)
+      : await callServer('POST', API, fields);
     save.disabled = false;
     if (!reply.ok) {
       status.textContent = reply.data.error || 'It could not be saved.';
@@ -397,14 +447,24 @@ function showEditor(link, message, { takeSnapshot = false } = {}) {
   });
 
   const head = element('div', 'view-head');
-  head.append(element('p', 'mono eyebrow', isNew ? 'New link' : 'Edit link'), element('h1', '', isNew ? 'Add a link.' : 'Edit link.'));
+  head.append(
+    element('p', 'mono eyebrow', isNew ? 'New link' : 'Edit link'),
+    element('h1', '', isNew ? 'Add a link.' : 'Edit link.')
+  );
   const parts = [back, head, addresses];
   if (removed) parts.push(removed);
 
   if (!isNew) {
     // Sharing and removing only make sense once the link exists.
     const shortAddress = location.origin + '/u/' + link.code;
-    addresses.append(addressLine('Short link', shortAddress.replace(/^https?:\/\//, ''), '/u/' + link.code, copyButton('Copy', shortAddress)));
+    addresses.append(
+      addressLine(
+        'Short link',
+        shortAddress.replace(/^https?:\/\//, ''),
+        '/u/' + link.code,
+        copyButton('Copy', shortAddress)
+      )
+    );
     const remove = element('button', 'chip danger', 'Delete');
     remove.type = 'button';
     remove.addEventListener('click', async () => {
@@ -438,5 +498,8 @@ export async function showAdminLinks() {
     await showList();
     return;
   }
-  showEditor(link, query.get('was') === 'saved' ? 'This address was already saved. Here it is.' : '');
+  showEditor(
+    link,
+    query.get('was') === 'saved' ? 'This address was already saved. Here it is.' : ''
+  );
 }

@@ -6,17 +6,29 @@
 // with textContent, never as HTML, so nothing saved in a link can run as code.
 import { byId } from './dom.js';
 import { pageData, element } from './page-data.js';
-import { facebookVideo, formatTime, snapshotAddress, typeLabel, youtubeAddressAt } from './link-kinds.js';
+import {
+  facebookVideo,
+  formatTime,
+  snapshotAddress,
+  typeLabel,
+  youtubeAddressAt
+} from './link-kinds.js';
 import { createFacebookPlayer, createVideoPlayer } from './video-player.js';
 
 /* The video id in a cleaned YouTube address, or null. Links are saved as youtube.com/watch?v=<id>. */
 export function videoIdOf(link) {
   const url = new URL(link.url);
-  return url.hostname === 'www.youtube.com' && url.pathname === '/watch' ? url.searchParams.get('v') : null;
+  return url.hostname === 'www.youtube.com' && url.pathname === '/watch'
+    ? url.searchParams.get('v')
+    : null;
 }
 
 function dateText(seconds) {
-  return new Date(seconds * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  return new Date(seconds * 1000).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
 }
 
 /* A button that copies text and says so for a moment. */
@@ -30,7 +42,9 @@ export function copyButton(label, text) {
     } catch {
       button.textContent = text; // copying was refused: show it so it can be selected by hand
     }
-    setTimeout(() => { button.textContent = label; }, 1800);
+    setTimeout(() => {
+      button.textContent = label;
+    }, 1800);
   });
   return button;
 }
@@ -105,11 +119,17 @@ export function showLinkPage() {
   const back = element('a', 'back mono', '<- Links');
   back.href = '/links';
 
-  const facts = [link.author && 'By ' + link.author, 'Added ' + dateText(link.created)].filter(Boolean).join(' · ');
+  const facts = [link.author && 'By ' + link.author, 'Added ' + dateText(link.created)]
+    .filter(Boolean)
+    .join(' · ');
   const meta = element('p', 'meta mono', facts);
   if (link.isPrivate) meta.append(' ', element('span', 'tag', 'Private'));
 
-  const open = element('a', 'btn', (videoId ? 'Watch on YouTube' : facebook ? 'Watch on Facebook' : 'Open on ' + link.site) + ' ->');
+  const open = element(
+    'a',
+    'btn',
+    (videoId ? 'Watch on YouTube' : facebook ? 'Watch on Facebook' : 'Open on ' + link.site) + ' ->'
+  );
   open.href = link.url;
   open.rel = 'noopener';
   const actions = element('div', 'row');
@@ -127,7 +147,14 @@ export function showLinkPage() {
     topics.append(tag);
   }
 
-  const parts = [back, element('p', 'mono eyebrow', typeLabel(link.type) + ' / ' + link.site), element('h1', '', link.title), meta, actions, topics];
+  const parts = [
+    back,
+    element('p', 'mono eyebrow', typeLabel(link.type) + ' / ' + link.site),
+    element('h1', '', link.title),
+    meta,
+    actions,
+    topics
+  ];
 
   let playFrom = () => {};
   if (videoId || facebook) {
@@ -138,12 +165,16 @@ export function showLinkPage() {
   if (link.summary) {
     const summary = element('div', 'summary');
     summary.append(element('h2', '', 'Why it is worth your time'));
-    for (const paragraph of link.summary.split(/\n\s*\n/)) summary.append(element('p', '', paragraph.trim()));
+    for (const paragraph of link.summary.split(/\n\s*\n/))
+      summary.append(element('p', '', paragraph.trim()));
     parts.push(summary);
   }
   if (link.notes.length) {
     const notes = element('div', 'summary');
-    notes.append(element('h2', '', videoId ? 'Notes, by time' : 'Notes'), notesList(link, videoId, playFrom));
+    notes.append(
+      element('h2', '', videoId ? 'Notes, by time' : 'Notes'),
+      notesList(link, videoId, playFrom)
+    );
     parts.push(notes);
   }
 

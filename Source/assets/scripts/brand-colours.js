@@ -40,10 +40,12 @@ function hexOf(colour) {
 /* How bright a colour looks to the eye, from 0 (black) to 1 (white). */
 function brightness(hex) {
   const number = parseInt(hex.slice(1), 16);
-  const [red, green, blue] = [number >> 16 & 255, number >> 8 & 255, number & 255].map((channel) => {
-    const share = channel / 255;
-    return share <= 0.03928 ? share / 12.92 : Math.pow((share + 0.055) / 1.055, 2.4);
-  });
+  const [red, green, blue] = [(number >> 16) & 255, (number >> 8) & 255, number & 255].map(
+    (channel) => {
+      const share = channel / 255;
+      return share <= 0.03928 ? share / 12.92 : Math.pow((share + 0.055) / 1.055, 2.4);
+    }
+  );
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
@@ -55,7 +57,17 @@ function contrast(hexA, hexB) {
 }
 
 function swatchHtml(colour) {
-  return '<div class="sw"><i style="background:var(' + colour.variable + ')"></i><div><strong>' + colour.name + '</strong><code>' + hexOf(colour.variable).toUpperCase() + '</code><small>' + colour.usedFor + '</small></div></div>';
+  return (
+    '<div class="sw"><i style="background:var(' +
+    colour.variable +
+    ')"></i><div><strong>' +
+    colour.name +
+    '</strong><code>' +
+    hexOf(colour.variable).toUpperCase() +
+    '</code><small>' +
+    colour.usedFor +
+    '</small></div></div>'
+  );
 }
 
 function contrastRowHtml(pair) {
@@ -63,7 +75,21 @@ function contrastRowHtml(pair) {
   const background = hexOf(pair.background);
   const measured = contrast(text, background);
   const isReadable = measured >= READABLE_CONTRAST;
-  return '<tr><td>' + pair.name + '</td><td><span class="pair" style="color:' + text + ';background:' + background + '">Aa 123</span></td><td class="num">' + measured.toFixed(1) + ' : 1</td><td class="' + (isReadable ? 'ok-y' : 'ok-n') + '">' + (isReadable ? 'Pass' : 'Fail') + '</td></tr>';
+  return (
+    '<tr><td>' +
+    pair.name +
+    '</td><td><span class="pair" style="color:' +
+    text +
+    ';background:' +
+    background +
+    '">Aa 123</span></td><td class="num">' +
+    measured.toFixed(1) +
+    ' : 1</td><td class="' +
+    (isReadable ? 'ok-y' : 'ok-n') +
+    '">' +
+    (isReadable ? 'Pass' : 'Fail') +
+    '</td></tr>'
+  );
 }
 
 export function drawBrandColours() {
@@ -74,14 +100,25 @@ export function drawBrandColours() {
 /* The current colours written as CSS, ready to paste into a stylesheet. */
 function coloursAsCss() {
   const variables = COLOURS.map((colour) => colour.variable).concat('--on-accent');
-  const lines = variables.map((variable) => '  ' + variable + ': ' + hexOf(variable).toUpperCase() + ';');
+  const lines = variables.map(
+    (variable) => '  ' + variable + ': ' + hexOf(variable).toUpperCase() + ';'
+  );
   return ':root {\n' + lines.join('\n') + '\n}';
 }
 
 export function startCopyColoursButton() {
   byId('copy-tokens').addEventListener('click', () => {
-    const say = (message) => { byId('copy-status').textContent = message; };
-    const copied = () => say('Copied the ' + root.getAttribute('data-theme') + ' theme tokens, ' + (root.getAttribute('data-scheme') || 'ember') + ' scheme.');
+    const say = (message) => {
+      byId('copy-status').textContent = message;
+    };
+    const copied = () =>
+      say(
+        'Copied the ' +
+          root.getAttribute('data-theme') +
+          ' theme tokens, ' +
+          (root.getAttribute('data-scheme') || 'ember') +
+          ' scheme.'
+      );
     const blocked = () => say('Copy was blocked by the browser.');
     try {
       navigator.clipboard.writeText(coloursAsCss()).then(copied, blocked);

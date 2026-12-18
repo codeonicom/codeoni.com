@@ -10,10 +10,18 @@ const OTHER_ACCENTS = ['sakura', 'twilight'];
 
 // Storage can be blocked by the browser. The site works the same without it.
 function recall(key) {
-  try { return localStorage.getItem(key); } catch { return null; }
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
 }
 function remember(key, value) {
-  try { localStorage.setItem(key, value); } catch { /* not saved */ }
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* not saved */
+  }
 }
 
 function switchTheme() {
@@ -36,7 +44,12 @@ function useAccent(name) {
 /* Redraws the browser tab icon in the current accent colour. */
 function drawFavicon() {
   const colour = getComputedStyle(root).getPropertyValue('--accent').trim();
-  const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect x="2" y="2" width="124" height="124" rx="30" fill="#14121E"/><path d="M25 54 Q12 33 33 15 Q27 35 46 43 L35 57Z M103 54 Q116 33 95 15 Q101 35 82 43 L93 57Z" fill="' + colour + '"/><path d="M45 66 L27 80 L45 94 M83 66 L101 80 L83 94 M73 59 L55 101" fill="none" stroke="' + colour + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const icon =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect x="2" y="2" width="124" height="124" rx="30" fill="#14121E"/><path d="M25 54 Q12 33 33 15 Q27 35 46 43 L35 57Z M103 54 Q116 33 95 15 Q101 35 82 43 L93 57Z" fill="' +
+    colour +
+    '"/><path d="M45 66 L27 80 L45 94 M83 66 L101 80 L83 94 M73 59 L55 101" fill="none" stroke="' +
+    colour +
+    '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   byId('favicon').href = 'data:image/svg+xml,' + encodeURIComponent(icon);
 }
 

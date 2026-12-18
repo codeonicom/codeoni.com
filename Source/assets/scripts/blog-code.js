@@ -4,7 +4,8 @@
 import { all } from './dom.js';
 import { element } from './page-data.js';
 
-const PARTS = /(?<comment>(?<![^\s])\/\/[^\n]*)|(?<quote>'[^'\n]*'|"[^"\n]*"|`[^`]*`)|(?<keyword>\b(?:const|let|await|async|return|if|else|new|typeof|throw|try|catch|finally|export|function|SELECT|INSERT|OR|IGNORE|INTO|VALUES|UPDATE|SET|DELETE|FROM|WHERE|AND|CASE|WHEN|THEN|ELSE|END|EXISTS|ON|CONFLICT|DO|NULL)\b)/g;
+const PARTS =
+  /(?<comment>(?<![^\s])\/\/[^\n]*)|(?<quote>'[^'\n]*'|"[^"\n]*"|`[^`]*`)|(?<keyword>\b(?:const|let|await|async|return|if|else|new|typeof|throw|try|catch|finally|export|function|SELECT|INSERT|OR|IGNORE|INTO|VALUES|UPDATE|SET|DELETE|FROM|WHERE|AND|CASE|WHEN|THEN|ELSE|END|EXISTS|ON|CONFLICT|DO|NULL)\b)/g;
 
 /* The code as pieces: [kind, text], where kind is '' for anything ordinary. Joined together they are the code again. */
 export function codePieces(code) {
@@ -12,7 +13,10 @@ export function codePieces(code) {
   let done = 0;
   for (const match of code.matchAll(PARTS)) {
     if (match.index > done) pieces.push(['', code.slice(done, match.index)]);
-    pieces.push([Object.keys(match.groups).find((kind) => match.groups[kind] !== undefined), match[0]]);
+    pieces.push([
+      Object.keys(match.groups).find((kind) => match.groups[kind] !== undefined),
+      match[0]
+    ]);
     done = match.index + match[0].length;
   }
   if (done < code.length) pieces.push(['', code.slice(done)]);
@@ -29,7 +33,9 @@ function copyButton(text) {
     } catch {
       button.textContent = 'Not allowed';
     }
-    setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+    setTimeout(() => {
+      button.textContent = 'Copy';
+    }, 1800);
   });
   return button;
 }
@@ -38,7 +44,11 @@ export function startCodeBlocks() {
   for (const block of all('.article-body pre')) {
     const code = block.querySelector('code');
     const text = code.textContent;
-    code.replaceChildren(...codePieces(text).map(([kind, piece]) => (kind ? element('span', 'code-' + kind, piece) : piece)));
+    code.replaceChildren(
+      ...codePieces(text).map(([kind, piece]) =>
+        kind ? element('span', 'code-' + kind, piece) : piece
+      )
+    );
 
     const frame = element('figure', 'code');
     const bar = element('figcaption');

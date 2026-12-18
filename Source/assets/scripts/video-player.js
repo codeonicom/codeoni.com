@@ -15,7 +15,12 @@ const PLAYER_SITE = 'https://www.youtube-nocookie.com';
  * fill: without it the player leaves a white gap when the video is another shape.
  */
 export function createFacebookPlayer(container, address, { title = 'Video' } = {}) {
-  const options = new URLSearchParams({ href: address, width: '1280', height: '720', show_text: 'false' });
+  const options = new URLSearchParams({
+    href: address,
+    width: '1280',
+    height: '720',
+    show_text: 'false'
+  });
   const frame = document.createElement('iframe');
   frame.src = 'https://www.facebook.com/plugins/video.php?' + options;
   frame.title = title;
@@ -35,7 +40,12 @@ export function createVideoPlayer(container, videoId, { title = 'Video' } = {}) 
   let isConnected = false;
   const listeners = [];
 
-  const options = new URLSearchParams({ enablejsapi: '1', rel: '0', playsinline: '1', origin: location.origin });
+  const options = new URLSearchParams({
+    enablejsapi: '1',
+    rel: '0',
+    playsinline: '1',
+    origin: location.origin
+  });
 
   const frame = document.createElement('iframe');
   frame.src = PLAYER_SITE + '/embed/' + encodeURIComponent(videoId) + '?' + options;

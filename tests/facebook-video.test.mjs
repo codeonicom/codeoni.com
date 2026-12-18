@@ -1,4 +1,4 @@
-// Run with:  node --test tests
+// Run with:  npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { facebookVideo } from '../Source/assets/scripts/link-kinds.js';
@@ -13,8 +13,14 @@ test('finds the video in every shape of Facebook video address', () => {
   assert.equal(facebookVideo('https://facebook.com/watch?v=10153231379946729'), watch);
 
   const onPage = 'https://www.facebook.com/facebook/videos/10153231379946729/';
-  assert.equal(facebookVideo('https://www.facebook.com/facebook/videos/10153231379946729/'), onPage);
-  assert.equal(facebookVideo('https://www.facebook.com/facebook/videos/how-to-share/10153231379946729/'), onPage);
+  assert.equal(
+    facebookVideo('https://www.facebook.com/facebook/videos/10153231379946729/'),
+    onPage
+  );
+  assert.equal(
+    facebookVideo('https://www.facebook.com/facebook/videos/how-to-share/10153231379946729/'),
+    onPage
+  );
 });
 
 test('leaves every other address alone', () => {
@@ -26,5 +32,6 @@ test('leaves every other address alone', () => {
     'https://facebook.com.example.com/reel/1529659365030989',
     'https://notfacebook.com/reel/1529659365030989',
     'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-  ]) assert.equal(facebookVideo(address), null, address);
+  ])
+    assert.equal(facebookVideo(address), null, address);
 });

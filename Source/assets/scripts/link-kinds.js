@@ -34,7 +34,11 @@ export function parseTime(text) {
 
 /* The address that opens a YouTube video at a given second. */
 export function youtubeAddressAt(videoId, seconds) {
-  return 'https://www.youtube.com/watch?v=' + videoId + (seconds ? '&t=' + Math.floor(seconds) + 's' : '');
+  return (
+    'https://www.youtube.com/watch?v=' +
+    videoId +
+    (seconds ? '&t=' + Math.floor(seconds) + 's' : '')
+  );
 }
 
 /* The address Facebook's player needs for the video at an address, or null when it is not one Facebook video. */
@@ -46,8 +50,10 @@ export function facebookVideo(address) {
   const parts = url.pathname.split('/').filter(Boolean);
   const last = parts[parts.length - 1];
 
-  if ((parts[0] === 'reel' || parts[0] === 'reels') && isId(parts[1])) return site + '/reel/' + parts[1] + '/';
-  if ((parts[0] === 'watch' || parts[0] === 'video.php') && isId(url.searchParams.get('v'))) return site + '/watch/?v=' + url.searchParams.get('v');
+  if ((parts[0] === 'reel' || parts[0] === 'reels') && isId(parts[1]))
+    return site + '/reel/' + parts[1] + '/';
+  if ((parts[0] === 'watch' || parts[0] === 'video.php') && isId(url.searchParams.get('v')))
+    return site + '/watch/?v=' + url.searchParams.get('v');
   // facebook.com/<page>/videos/<id>, sometimes with the title before the id.
   if (parts[1] === 'videos' && isId(last)) return site + '/' + parts[0] + '/videos/' + last + '/';
   return null;

@@ -1,0 +1,12 @@
+# HTML is left as written: formatting it can change how whitespace renders.
+Source/index.html
+/Assets/
+/Source/assets/fonts/
+*.webp
+*.jpg
+*.png
+*.woff2
+package-lock.json
+node_modules/
+.wrangler/
+LICENSE

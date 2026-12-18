@@ -7,19 +7,62 @@
 
 // Parameters that track a click. Removed from every address.
 const TRACKING_PARAMETERS = new Set([
-  'fbclid', 'gclid', 'gclsrc', 'dclid', 'gbraid', 'wbraid', 'msclkid', 'twclid', 'ttclid', 'li_fat_id', 'yclid',
-  'igshid', 'igsh', 'mc_cid', 'mc_eid', 'mkt_tok', '_hsenc', '_hsmi', 'oly_anon_id', 'oly_enc_id', 'vero_id', 'vero_conv',
-  's_cid', 'srsltid', 'si', 'ref', 'ref_src', 'ref_url', 'referrer', 'spm', 'share_id', 'share_source', 'cmpid', 'rdt', '_ga', '_gl'
+  'fbclid',
+  'gclid',
+  'gclsrc',
+  'dclid',
+  'gbraid',
+  'wbraid',
+  'msclkid',
+  'twclid',
+  'ttclid',
+  'li_fat_id',
+  'yclid',
+  'igshid',
+  'igsh',
+  'mc_cid',
+  'mc_eid',
+  'mkt_tok',
+  '_hsenc',
+  '_hsmi',
+  'oly_anon_id',
+  'oly_enc_id',
+  'vero_id',
+  'vero_conv',
+  's_cid',
+  'srsltid',
+  'si',
+  'ref',
+  'ref_src',
+  'ref_url',
+  'referrer',
+  'spm',
+  'share_id',
+  'share_source',
+  'cmpid',
+  'rdt',
+  '_ga',
+  '_gl'
 ]);
 
 // Whole families of tracking parameters, by how their names start.
 const TRACKING_PREFIXES = ['utm_', 'pk_', 'mtm_', 'hsa_', 'stm_', 'ga_'];
 
-const YOUTUBE_SITES = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com']);
+const YOUTUBE_SITES = new Set([
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com',
+  'music.youtube.com',
+  'youtube-nocookie.com',
+  'www.youtube-nocookie.com'
+]);
 
 function isTracking(name) {
   const lowerName = name.toLowerCase();
-  return TRACKING_PARAMETERS.has(lowerName) || TRACKING_PREFIXES.some((prefix) => lowerName.startsWith(prefix));
+  return (
+    TRACKING_PARAMETERS.has(lowerName) ||
+    TRACKING_PREFIXES.some((prefix) => lowerName.startsWith(prefix))
+  );
 }
 
 /* The video id in a YouTube address of any shape, or null when it is not one video. */
