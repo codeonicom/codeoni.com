@@ -9,7 +9,7 @@
 
     var accent = localStorage.getItem('codeoni-scheme');
     if (accent === 'sakura' || accent === 'twilight') root.setAttribute('data-scheme', accent);
-  } catch {
+  } catch (error) {
     // Storage is blocked in this browser. The default look stays.
   }
 })();

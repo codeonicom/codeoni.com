@@ -14,7 +14,9 @@ const postPaths = Object.keys(PAGES).filter((path) => PAGES[path].posted);
 const sectionViews = [...html.matchAll(/<section[^>]*\sdata-view="(post-[^"]+)"/g)].map(
   (m) => m[1]
 );
-const listBlock = html.match(/<ul class="posts" id="blog-posts">([\s\S]*?)<\/ul>/)[1];
+const listMatch = html.match(/<ul class="posts" id="blog-posts">([\s\S]*?)<\/ul>/);
+assert.ok(listMatch, 'index.html has no <ul class="posts" id="blog-posts"> list');
+const listBlock = listMatch[1];
 const listRows = [
   ...listBlock.matchAll(/<li><a class="post[^"]*" href="([^"]+)">(.*?)<\/a><\/li>/g)
 ];
@@ -62,8 +64,12 @@ test('every entry on the home page tile belongs to a blog post in PAGES', () => 
 
 test('each row in the blog list shows the title and the day from PAGES', () => {
   for (const [, path, row] of listRows) {
-    const title = row.match(/<strong>(.*?)<\/strong>/)[1].replace(/\.$/, '');
-    const day = row.match(/<time datetime="([^"]+)"/)[1];
+    const titleMatch = row.match(/<strong>(.*?)<\/strong>/);
+    const dayMatch = row.match(/<time datetime="([^"]+)"/);
+    assert.ok(titleMatch, `${path}: the row has no <strong> title`);
+    assert.ok(dayMatch, `${path}: the row has no <time datetime> day`);
+    const title = titleMatch[1].replace(/\.$/, '');
+    const day = dayMatch[1];
     assert.equal(title, PAGES[path].title, `${path}: title`);
     assert.equal(day, PAGES[path].posted, `${path}: day`);
   }

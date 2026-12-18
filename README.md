@@ -26,7 +26,7 @@ There is no framework and no build step. The files in this repository are the fi
 
 ## Run it locally
 
-You need Node.js 22 or newer. From the repository folder:
+You need Node.js 22.19 or newer. From the repository folder:
 
 ```
 npm install

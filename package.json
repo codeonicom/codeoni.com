@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "dev": "wrangler dev --port 4173",
@@ -13,10 +13,10 @@
     "format:check": "prettier --check \"**/*.{js,mjs,css}\""
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.17.0",
-    "globals": "^17.15.0",
-    "prettier": "^3.10.3",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
     "wrangler": "4.176.0"
   }
 }
