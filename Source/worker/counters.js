@@ -9,11 +9,10 @@
 // and the address each may be counted from, are listed in
 // assets/scripts/site-pages.js.
 import { SITE_ADDRESS, countNames, addressThatCounts } from '../assets/scripts/site-pages.js';
+import { CREATE_COUNTERS_TABLE } from './database.js';
 import { visitorKind } from './visit-counter.js';
 import { withSecurityHeaders } from './security-headers.js';
 
-const CREATE_TABLE =
-  'CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, n INTEGER NOT NULL)';
 const READ_ALL = 'SELECT name, n FROM counters';
 // Starts the row at 1, or adds 1 when the row is already there. Gives back the new total.
 const ADD_ONE =
@@ -32,7 +31,7 @@ export async function readCounts(env) {
     try {
       rows = await readRows();
     } catch {
-      await env.DB.exec(CREATE_TABLE);
+      await env.DB.exec(CREATE_COUNTERS_TABLE);
       rows = await readRows();
     }
     const counts = {};
