@@ -73,7 +73,14 @@ export async function countsResponse(request, url, env) {
 
   try {
     if (isLiveSite && cameFromTheRightPlace && isPerson) {
-      const row = await env.DB.prepare(ADD_ONE).bind(name).first();
+      const addOne = () => env.DB.prepare(ADD_ONE).bind(name).first();
+      let row;
+      try {
+        row = await addOne();
+      } catch {
+        await env.DB.exec(CREATE_COUNTERS_TABLE);
+        row = await addOne();
+      }
       return jsonResponse({ n: row.n }, 200);
     }
     const counts = await readCounts(env);
