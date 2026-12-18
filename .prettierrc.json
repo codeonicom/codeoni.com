@@ -3,7 +3,7 @@
   "tabWidth": 2,
   "singleQuote": true,
   "semi": true,
-  "trailingComma": "none",
-  "endOfLine": "lf",
-  "overrides": [{ "files": "*.css", "options": { "singleQuote": false } }]
+  "trailingComma": "es5",
+  "arrowParens": "always",
+  "endOfLine": "lf"
 }
