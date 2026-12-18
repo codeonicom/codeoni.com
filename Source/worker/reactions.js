@@ -12,7 +12,7 @@ import { REACTIONS, reactionCountName } from '../assets/scripts/reaction-kinds.j
 import { secondsNow, withTables } from './database.js';
 import { accountIdFrom, findOrCreateGuest } from './guests.js';
 import { visitorKind } from './visit-counter.js';
-import { withSecurityHeaders } from './security-headers.js';
+import { jsonResponse } from './json-response.js';
 
 const KINDS = REACTIONS.map((reaction) => reaction.kind);
 
@@ -25,15 +25,6 @@ const ADD_ONE =
   'INSERT INTO counters (name, n) VALUES (?, 1) ON CONFLICT (name) DO UPDATE SET n = n + 1';
 const TAKE_ONE = 'UPDATE counters SET n = MAX(n - 1, 0) WHERE name = ?';
 const MARK_SEEN = 'UPDATE accounts SET last_seen = ? WHERE id = ?';
-
-function jsonResponse(body, status, extraHeaders) {
-  const response = new Response(JSON.stringify(body), { status });
-  return withSecurityHeaders(response, {
-    'Content-Type': 'application/json',
-    'Cache-Control': 'no-store',
-    ...extraHeaders
-  });
-}
 
 /*
  * The reactions the visitor behind this request has chosen, by post, such as

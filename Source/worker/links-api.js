@@ -23,18 +23,10 @@ import {
   tidyLinkFields,
   updateLink
 } from './links.js';
-import { withSecurityHeaders } from './security-headers.js';
+import { jsonResponse } from './json-response.js';
 import { removeSnapshot, takeSnapshot } from './snapshots.js';
 
 const ADMIN_PATH = '/api/admin/links';
-
-function jsonResponse(body, status = 200) {
-  const response = new Response(JSON.stringify(body), { status });
-  return withSecurityHeaders(response, {
-    'Content-Type': 'application/json',
-    'Cache-Control': 'no-store'
-  });
-}
 
 async function readJsonBody(request) {
   try {

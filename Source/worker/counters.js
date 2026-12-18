@@ -11,7 +11,7 @@
 import { SITE_ADDRESS, countNames, addressThatCounts } from '../assets/scripts/site-pages.js';
 import { CREATE_COUNTERS_TABLE } from './database.js';
 import { visitorKind } from './visit-counter.js';
-import { withSecurityHeaders } from './security-headers.js';
+import { jsonResponse } from './json-response.js';
 
 const READ_ALL = 'SELECT name, n FROM counters';
 // Starts the row at 1, or adds 1 when the row is already there. Gives back the new total.
@@ -40,14 +40,6 @@ export async function readCounts(env) {
   } catch {
     return {};
   }
-}
-
-function jsonResponse(body, status) {
-  const response = new Response(JSON.stringify(body), { status });
-  return withSecurityHeaders(response, {
-    'Content-Type': 'application/json',
-    'Cache-Control': 'no-store'
-  });
 }
 
 /* The name the page asked to count, or null when the request does not name one we count. */

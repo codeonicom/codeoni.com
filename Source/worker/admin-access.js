@@ -15,6 +15,7 @@
 // When running on your own computer there is no Access. Starting the local
 // server with  npx wrangler dev --var ADMIN_LOCAL:yes  opens the admin pages
 // there, and only for addresses on localhost.
+import { cookieValue } from './cookies.js';
 
 const LOCAL_SITES = new Set(['localhost', '127.0.0.1']);
 const KEYS_LIFETIME = 60 * 60 * 1000; // re-read Cloudflare's signing keys once an hour
@@ -34,12 +35,7 @@ function readJson(base64Url) {
 function passFrom(request) {
   const fromHeader = request.headers.get('Cf-Access-Jwt-Assertion');
   if (fromHeader) return fromHeader;
-  const cookies = request.headers.get('Cookie') || '';
-  for (const cookie of cookies.split(';')) {
-    const [name, value] = cookie.trim().split('=');
-    if (name === 'CF_Authorization' && value) return value;
-  }
-  return null;
+  return cookieValue(request, 'CF_Authorization');
 }
 
 /* Cloudflare's public keys for this Access account, by key id. */
