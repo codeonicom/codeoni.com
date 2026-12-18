@@ -1,4 +1,4 @@
-// A blog post lives in several places at once. Run with:  node --test tests
+// A blog post lives in several places at once. Run with:  npm test
 // Each post in PAGES needs its own section, a row in the blog list and an entry on the
 // home page tile, and nothing in those places may be left without a post in PAGES.
 // The title and the day shown in the list must also agree with PAGES.

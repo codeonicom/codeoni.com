@@ -1,4 +1,4 @@
-// What the site counts, and who may add to each total. Run with:  node --test tests
+// What the site counts, and who may add to each total. Run with:  npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {

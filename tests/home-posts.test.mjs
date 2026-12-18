@@ -1,4 +1,4 @@
-// Which blog posts the home page shows. Run with:  node --test tests
+// Which blog posts the home page shows. Run with:  npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PAGES, postsForHomePage } from '../Source/assets/scripts/site-pages.js';

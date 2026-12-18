@@ -1,4 +1,4 @@
-// Run with:  node --test tests
+// Run with:  npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { facebookVideo } from '../Source/assets/scripts/link-kinds.js';

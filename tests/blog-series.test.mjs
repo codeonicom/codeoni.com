@@ -1,4 +1,4 @@
-// The series of blog posts. Run with:  node --test tests
+// The series of blog posts. Run with:  npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PAGES, SERIES } from '../Source/assets/scripts/site-pages.js';
