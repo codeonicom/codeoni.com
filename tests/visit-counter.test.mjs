@@ -8,8 +8,9 @@ const PERSON = 'Mozilla/5.0 (Windows NT 10.0) Firefox/140.0';
 
 /*
  * A stand-in for the database. The "visits" table is missing until exec creates
- * it, like a site that has never counted before. Saves are held back until the
- * test lets them finish, like the background save in the real thing.
+ * it, like a site that has never counted before. A save finishes at once and is
+ * recorded in "saved"; the test context collects the promises that the real
+ * code would leave running in the background.
  */
 function fakeDatabase({ tableExists = false, totals = {} } = {}) {
   const database = {

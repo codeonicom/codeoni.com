@@ -55,7 +55,7 @@ async function requestedReaction(request) {
   }
 }
 
-/* The totals for one post, such as { useful: 3, love: 1, fun: 0, think: 0 }. */
+/* The totals for one post, such as { useful: 3, love: 1, fun: 0, think: 0, dislike: 0 }. */
 async function totalsFor(env, post) {
   const names = KINDS.map((kind) => reactionCountName(post, kind));
   const placeholders = names.map(() => '?').join(', ');
@@ -74,7 +74,7 @@ async function totalsFor(env, post) {
  * Answers POST /api/reactions. Saves, swaps or takes back the visitor's
  * reaction and replies with the post's new totals and the visitor's choice:
  *
- *   { "totals": { "useful": 3, "love": 1, "fun": 0, "think": 0 }, "mine": "love" }
+ *   { "totals": { "useful": 3, "love": 1, "fun": 0, "think": 0, "dislike": 0 }, "mine": "love" }
  *
  * A visitor without a guest account gets one here, and the reply carries its cookie.
  */
