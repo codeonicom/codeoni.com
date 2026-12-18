@@ -266,7 +266,7 @@
         <p>Each game is a room, and each room is a Durable Object: a small server that Cloudflare starts for that one game and that both players reach by the room's code. It keeps the game, holds a WebSocket to each player, and is the referee and the clock. Between moves it sleeps, which is why this fits in the free plan.</p>
         <p>The rules are plain functions with unit tests, shared by the server and the app. After every move the room sends each player the whole game from their seat, so the app only draws what it is told. The game is not tied to 5×5: the board is as wide as the word is long, and the app offers only BINGO for now.</p>
         <p>Finished games between people are written to a database, and never counted twice. The posts in the series <a href="/blog/a-game-room-on-cloudflare">Building Bingo</a> explain the room, the accounts and the records.</p>
-        <p>Bingo lives in its own repository, with its own look and its own versions. This page only describes it.</p>
+        <p>Bingo lives in its own repository, with its own versions. Its pages wear this site's look; the boards have styles of their own, which each player chooses. This page only describes it.</p>
       </div>
       <aside class="article-side" aria-label="About this project">
         <div class="project-links">
@@ -404,6 +404,11 @@
   <div class="sec">
     <h2>Passport pages</h2>
     <p>CodeOni Passport, at passport.codeoni.com, is where players sign in, choose a username and manage their account. Its pages are part of CodeOni, not a project with a look of its own, so they use this site's colours and parts: the wordmark written as codeoni passport with "passport" muted, one featured panel in the middle of the page, the primary and secondary buttons, and text fields with their label above. They differ in four ways, because they run no script and load nothing from anywhere else. They follow the device's light or dark setting instead of the theme switch, and are dark when the device says nothing. They use the device's own font. The wordmark has no brush stroke. The accent schemes are not offered. They add three parts this site does not have: an error line, marked with a "!" and a bar at its side; a delete button, outlined and set below a rule; and a dashed box labelled "Development only" that shows only on a local copy. The error line, the delete button and its rule share a red kept for them alone, #FF6B6B on dark and #B3261E on light.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Bingo pages</h2>
+    <p>Bingo, at bingo.codeoni.com, keeps its games on boards with styles of their own: paper, a chalkboard and a bingo hall. Each player chooses one in the settings, and it changes the game only: the board, the called numbers, the turn and the two players sit together on a table in that style. Everything around a game is part of CodeOni and uses this site's colours, fonts and parts: the paper, ink and orange, the display face for headings, panels with an ink border, and the hard offset on the one button that matters most, which on the home screen is Play a friend. The home screen runs in the order a player needs it: the two ways to play, then joining a game with a code, then the player's own games in progress. Light or dark comes from Bingo's own settings, which can follow the device. The accent schemes are not offered.</p>
   </div>
 
   <div class="sec">
