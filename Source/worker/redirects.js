@@ -3,7 +3,7 @@ import { SITE_ADDRESS } from '../assets/scripts/site-pages.js';
 
 // Old page addresses that now live somewhere else.
 const MOVED_PAGES = {
-  '/blog/one-page-no-build-step': '/blog/hello-i-am-pasan'
+  '/blog/one-page-no-build-step': '/blog/hello-i-am-pasan',
 };
 
 /* Returns the address to redirect to, or null when this address is fine as it is. */

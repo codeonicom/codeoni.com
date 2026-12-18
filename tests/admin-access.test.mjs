@@ -24,7 +24,7 @@ const goodPayload = () => ({
   aud: [AUD],
   iss: 'https://' + TEAM,
   exp: Math.floor(Date.now() / 1000) + 600,
-  email: 'owner@example.com'
+  email: 'owner@example.com',
 });
 const withHeader = (pass, address = 'https://codeoni.com/admin/links') =>
   new Request(address, { headers: { 'Cf-Access-Jwt-Assertion': pass } });
@@ -36,7 +36,7 @@ before(async () => {
         name: 'RSASSA-PKCS1-v1_5',
         modulusLength: 2048,
         publicExponent: new Uint8Array([1, 0, 1]),
-        hash: 'SHA-256'
+        hash: 'SHA-256',
       },
       true,
       ['sign', 'verify']
@@ -56,7 +56,7 @@ test('accepts a genuine pass in the header', async () => {
 
 test('accepts a genuine pass in the cookie', async () => {
   const request = new Request('https://codeoni.com/u/abc', {
-    headers: { Cookie: 'theme=dark; CF_Authorization=' + (await sign(goodPayload())) }
+    headers: { Cookie: 'theme=dark; CF_Authorization=' + (await sign(goodPayload())) },
   });
   assert.equal(await isAdmin(request, env), true);
 });

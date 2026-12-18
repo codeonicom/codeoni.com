@@ -54,11 +54,11 @@ export default function createDotsAndBoxes(toolkit) {
       move.direction === 'h'
         ? [
             [move.row - 1, move.column],
-            [move.row, move.column]
+            [move.row, move.column],
           ]
         : [
             [move.row, move.column - 1],
-            [move.row, move.column]
+            [move.row, move.column],
           ];
     return boxes.filter(
       ([row, column]) => row >= 0 && row < BOXES && column >= 0 && column < BOXES
@@ -210,6 +210,6 @@ export default function createDotsAndBoxes(toolkit) {
     result,
     endText: resultByScore,
     oniMove,
-    draw
+    draw,
   };
 }

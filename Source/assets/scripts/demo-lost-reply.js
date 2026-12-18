@@ -16,9 +16,9 @@ export function playLostReply(insertIsSafe) {
       ['lost', 'The reply is lost on the way back.'],
       ['room', 'No answer, so it must have failed. Saving ' + game + ' again…'],
       ['database', insertIsSafe ? 'I have that one already. Nothing to do.' : 'Saved. Replying…'],
-      ['room', 'It answered. Done.']
+      ['room', 'It answered. Done.'],
     ],
-    rows: insertIsSafe ? 1 : 2
+    rows: insertIsSafe ? 1 : 2,
   };
 }
 
@@ -48,7 +48,7 @@ function drawDemo(box) {
   const buttons = element('div', 'row');
   for (const [label, insertIsSafe] of [
     ['A new row every time', false],
-    ['An id, and OR IGNORE', true]
+    ['An id, and OR IGNORE', true],
   ]) {
     const button = element('button', 'chip', label);
     button.type = 'button';

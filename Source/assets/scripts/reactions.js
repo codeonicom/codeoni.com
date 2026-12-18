@@ -88,7 +88,7 @@ function drawReactions(container, problem) {
 function showTally(post) {
   const chosen = REACTIONS.map((reaction) => ({
     ...reaction,
-    total: countFor(reactionCountName(post, reaction.kind))
+    total: countFor(reactionCountName(post, reaction.kind)),
   })).filter((reaction) => reaction.total);
   for (const tag of all('[data-reacted="' + post + '"]')) {
     tag.textContent = chosen

@@ -25,7 +25,7 @@ const ONI_THINKING_TIME = 600; // milliseconds
 const RULES_FILES = {
   reversi: '/assets/games/reversi.js',
   four: '/assets/games/four-in-a-row.js',
-  dots: '/assets/games/dots-and-boxes.js'
+  dots: '/assets/games/dots-and-boxes.js',
 };
 
 const loadedGames = {}; // rules that have arrived, by game id
@@ -79,7 +79,7 @@ const toolkit = {
   playerName,
   createElement,
   createDisc,
-  resultByScore
+  resultByScore,
 };
 
 /* ---------- loading a game ---------- */

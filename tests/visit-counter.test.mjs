@@ -28,14 +28,14 @@ function fakeDatabase({ tableExists = false, totals = {} } = {}) {
           run: async () => {
             database.saved.push({ sql, kind });
             database.totals[kind] = (database.totals[kind] || 0) + 1;
-          }
-        })
+          },
+        }),
       };
     },
     exec: async (sql) => {
       database.executed.push(sql);
       database.tableExists = true;
-    }
+    },
   };
   return database;
 }
@@ -64,7 +64,7 @@ test('the first visit ever creates the visits table and counts itself', async ()
   const { request, url } = visit();
   const totals = await countVisit(request, url, { DB }, ctx);
   assert.deepEqual(DB.executed, [
-    'CREATE TABLE IF NOT EXISTS visits (kind TEXT PRIMARY KEY, n INTEGER NOT NULL)'
+    'CREATE TABLE IF NOT EXISTS visits (kind TEXT PRIMARY KEY, n INTEGER NOT NULL)',
   ]);
   assert.deepEqual(totals, { human: 1, bot: 0 });
   await Promise.all(ctx.pending);
@@ -77,7 +77,7 @@ test('later visits are added to the totals already there', async () => {
   const person = visit();
   assert.deepEqual(await countVisit(person.request, person.url, { DB }, ctx), {
     human: 13,
-    bot: 3
+    bot: 3,
   });
   const robot = visit('Googlebot/2.1');
   assert.deepEqual(await countVisit(robot.request, robot.url, { DB }, ctx), { human: 13, bot: 4 });
@@ -94,11 +94,11 @@ test('a preview, a local copy or a request that is not a GET is not counted', as
   const ctx = fakeContext();
   for (const other of [
     visit(PERSON, { address: 'http://localhost:4173/' }),
-    visit(PERSON, { address: SITE_ADDRESS + '/', method: 'POST' })
+    visit(PERSON, { address: SITE_ADDRESS + '/', method: 'POST' }),
   ]) {
     assert.deepEqual(await countVisit(other.request, other.url, { DB }, ctx), {
       human: 5,
-      bot: 0
+      bot: 0,
     });
   }
   assert.equal(ctx.pending.length, 0);
@@ -107,7 +107,7 @@ test('a preview, a local copy or a request that is not a GET is not counted', as
 test('a database that cannot be reached gives null rather than an error', async () => {
   const DB = {
     prepare: () => ({ all: async () => Promise.reject(new Error('down')) }),
-    exec: async () => Promise.reject(new Error('down'))
+    exec: async () => Promise.reject(new Error('down')),
   };
   const { request, url } = visit();
   assert.equal(await countVisit(request, url, { DB }, fakeContext()), null);

@@ -21,7 +21,7 @@ import {
   linkByUrl,
   listLinks,
   tidyLinkFields,
-  updateLink
+  updateLink,
 } from './links.js';
 import { jsonResponse } from './json-response.js';
 import { removeSnapshot, takeSnapshot } from './snapshots.js';
@@ -62,7 +62,7 @@ async function previewLink(env, body) {
     url: cleaned.url,
     removed: cleaned.removed,
     existing: null,
-    details: await lookUpDetails(cleaned.url)
+    details: await lookUpDetails(cleaned.url),
   });
 }
 

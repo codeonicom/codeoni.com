@@ -39,5 +39,5 @@ export default {
     if (!page) return notFoundResponse();
 
     return pageResponse(request, url, page, env, ctx);
-  }
+  },
 };

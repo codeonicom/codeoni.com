@@ -47,7 +47,7 @@ function fromRow(row) {
     isPrivate: Boolean(row.private),
     created: row.created,
     updated: row.updated,
-    snapshot: row.snapshot
+    snapshot: row.snapshot,
   };
 }
 
@@ -84,11 +84,11 @@ export function tidyLinkFields(input) {
       .slice(0, 200)
       .map((note) => ({
         at: Number.isFinite(note.at) && note.at >= 0 ? Math.floor(note.at) : null,
-        text: shortText(note.text, 1000)
+        text: shortText(note.text, 1000),
       }))
       .filter((note) => note.text)
       .sort((first, second) => (first.at ?? Infinity) - (second.at ?? Infinity)),
-    isPrivate: Boolean(input.isPrivate)
+    isPrivate: Boolean(input.isPrivate),
   };
 }
 
@@ -169,7 +169,7 @@ export async function deleteLink(env, code) {
   await withTables(env, () =>
     env.DB.batch([
       env.DB.prepare('DELETE FROM link_snapshots WHERE code = ?').bind(code),
-      env.DB.prepare('DELETE FROM links WHERE code = ?').bind(code)
+      env.DB.prepare('DELETE FROM links WHERE code = ?').bind(code),
     ])
   );
 }

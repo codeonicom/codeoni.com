@@ -1,21 +1,21 @@
 /* Fonts, colours and the dark, light and accent themes. Every other file reads its colours and fonts from the variables set here. */
 @font-face {
-  font-family: "Bricolage Grotesque";
+  font-family: 'Bricolage Grotesque';
   font-weight: 500 800;
   font-display: swap;
-  src: url(/assets/fonts/bricolage-grotesque.woff2) format("woff2");
+  src: url(/assets/fonts/bricolage-grotesque.woff2) format('woff2');
 }
 @font-face {
-  font-family: "Instrument Sans";
+  font-family: 'Instrument Sans';
   font-weight: 400 600;
   font-display: swap;
-  src: url(/assets/fonts/instrument-sans.woff2) format("woff2");
+  src: url(/assets/fonts/instrument-sans.woff2) format('woff2');
 }
 @font-face {
-  font-family: "JetBrains Mono";
+  font-family: 'JetBrains Mono';
   font-weight: 400 600;
   font-display: swap;
-  src: url(/assets/fonts/jetbrains-mono.woff2) format("woff2");
+  src: url(/assets/fonts/jetbrains-mono.woff2) format('woff2');
 }
 /* Layout idea: manga page. Ink-bordered panels with a hard accent offset, mono captions, and a brush stroke under the things that matter. */
 :root {
@@ -32,13 +32,13 @@
   --on-accent: #14121e;
   --code-quote: #2c6a3b; /* text in quotes, in code */
   --disc-b: #14121e;
-  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
   --wrap: 1180px;
   color-scheme: light;
 }
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   --bg: #14121e;
   --surface: #211e2e;
   --surface-2: #2c2839;
@@ -55,17 +55,17 @@
   color-scheme: dark;
 }
 /* accent schemes: ember is the default; sakura and twilight are the alternates */
-:root[data-scheme="sakura"] {
+:root[data-scheme='sakura'] {
   --accent: #ff9cb0;
   --accent-text: #a1264d;
 }
-:root[data-scheme="sakura"][data-theme="dark"] {
+:root[data-scheme='sakura'][data-theme='dark'] {
   --accent-text: #ff9cb0;
 }
-:root[data-scheme="twilight"] {
+:root[data-scheme='twilight'] {
   --accent: #afc7ff;
   --accent-text: #344fa0;
 }
-:root[data-scheme="twilight"][data-theme="dark"] {
+:root[data-scheme='twilight'][data-theme='dark'] {
   --accent-text: #afc7ff;
 }

@@ -19,7 +19,7 @@ export function createFacebookPlayer(container, address, { title = 'Video' } = {
     href: address,
     width: '1280',
     height: '720',
-    show_text: 'false'
+    show_text: 'false',
   });
   const frame = document.createElement('iframe');
   frame.src = 'https://www.facebook.com/plugins/video.php?' + options;
@@ -44,7 +44,7 @@ export function createVideoPlayer(container, videoId, { title = 'Video' } = {}) 
     enablejsapi: '1',
     rel: '0',
     playsinline: '1',
-    origin: location.origin
+    origin: location.origin,
   });
 
   const frame = document.createElement('iframe');
@@ -103,6 +103,6 @@ export function createVideoPlayer(container, videoId, { title = 'Video' } = {}) 
     },
     onTimeChange(tell) {
       listeners.push(tell);
-    }
+    },
   };
 }

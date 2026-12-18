@@ -7,22 +7,22 @@ export default [
   {
     // The server: Cloudflare Worker code.
     files: ['Source/worker.js', 'Source/worker/**/*.js'],
-    languageOptions: { globals: { ...globals.serviceworker, HTMLRewriter: 'readonly' } }
+    languageOptions: { globals: { ...globals.serviceworker, HTMLRewriter: 'readonly' } },
   },
   {
     // The scripts that run in the browser.
     files: ['Source/assets/**/*.js'],
-    languageOptions: { globals: globals.browser }
+    languageOptions: { globals: globals.browser },
   },
   {
     // A classic script, written for old browsers: no module syntax, and an unused catch variable is fine.
     files: ['Source/assets/scripts/apply-saved-look.js'],
     languageOptions: { sourceType: 'script' },
-    rules: { 'no-unused-vars': ['error', { caughtErrors: 'none' }] }
+    rules: { 'no-unused-vars': ['error', { caughtErrors: 'none' }] },
   },
   {
     // The tests and this tooling: Node.
     files: ['tests/**/*.mjs', '*.js'],
-    languageOptions: { globals: globals.node }
-  }
+    languageOptions: { globals: globals.node },
+  },
 ];

@@ -48,7 +48,7 @@ test('writes every shape of YouTube address one way', () => {
     'https://m.youtube.com/watch?v=dQw4w9WgXcQ&list=PL123',
     'https://www.youtube.com/shorts/dQw4w9WgXcQ',
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10',
-    'https://www.youtube.com/live/dQw4w9WgXcQ'
+    'https://www.youtube.com/live/dQw4w9WgXcQ',
   ])
     assert.equal(cleaned(address), expected, address);
 });
@@ -56,7 +56,7 @@ test('writes every shape of YouTube address one way', () => {
 test('reports what was removed from a YouTube address', () => {
   assert.deepEqual(cleanAddress('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s&si=x').removed, [
     't',
-    'si'
+    'si',
   ]);
 });
 
@@ -76,7 +76,7 @@ test('refuses anything that is not a web address', () => {
     'javascript:alert(1)',
     'ftp://example.com/file',
     'data:text/html,hi',
-    'file:///etc/passwd'
+    'file:///etc/passwd',
   ]) {
     assert.equal(cleanAddress(text), null, text);
   }

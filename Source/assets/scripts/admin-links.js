@@ -94,7 +94,7 @@ function addBox(status) {
       topics: [],
       summary: '',
       notes: [],
-      isPrivate: false
+      isPrivate: false,
     };
     showEditor(draft);
   });
@@ -231,7 +231,7 @@ function notesEditor(link, player, markChanged) {
             draw();
           }
         },
-        onEnter: addNote
+        onEnter: addNote,
       });
       if (note === focusNote) setTimeout(row.focusText, 0);
       return row;
@@ -394,7 +394,7 @@ async function saveLink(link, inputs, save, status) {
     topics: topics.value.split(','),
     summary: summary.value,
     notes: link.notes,
-    isPrivate: isPrivate.checked
+    isPrivate: isPrivate.checked,
   };
   const reply = link.code
     ? await callServer('PUT', API + '/' + link.code, fields)

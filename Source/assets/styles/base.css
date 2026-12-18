@@ -116,7 +116,7 @@ p {
 .chip:hover {
   background: var(--surface-2);
 }
-.chip[aria-pressed="true"] {
+.chip[aria-pressed='true'] {
   background: var(--text);
   color: var(--bg);
 }
@@ -126,7 +126,7 @@ p {
 }
 .views:not(:empty)::before,
 .reacted:not(:empty)::before {
-  content: " · ";
+  content: ' · ';
 }
 .reacted {
   white-space: nowrap;

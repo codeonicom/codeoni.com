@@ -28,7 +28,7 @@ const posts = Object.keys(PAGES)
       tags,
       text: [page.title, page.description, ...tags, body ? body.textContent : '']
         .join(' ')
-        .toLowerCase()
+        .toLowerCase(),
     };
   });
 

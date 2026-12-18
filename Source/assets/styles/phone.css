@@ -26,7 +26,7 @@
     text-transform: uppercase;
     color: var(--muted);
   }
-  .tabs a[aria-current="page"] {
+  .tabs a[aria-current='page'] {
     color: var(--on-accent);
     background: var(--accent);
   }
@@ -87,14 +87,14 @@
     border: 1.5px solid var(--line);
     border-radius: 10px;
   }
-  .blog-side .topics button[aria-pressed="true"] {
+  .blog-side .topics button[aria-pressed='true'] {
     padding-left: 12px;
     box-shadow: none;
     background: var(--text);
     color: var(--bg);
     border-color: var(--text);
   }
-  .blog-side .topics button[aria-pressed="true"] .tally {
+  .blog-side .topics button[aria-pressed='true'] .tally {
     color: inherit;
   }
   .post.latest {
@@ -132,7 +132,7 @@
   .game .status {
     order: 2;
   }
-  [data-view="playground"]:has(#game-stage:not([hidden])) .view-head {
+  [data-view='playground']:has(#game-stage:not([hidden])) .view-head {
     display: none;
   }
   .board {

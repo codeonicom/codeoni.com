@@ -19,7 +19,7 @@ for (const [rowStep, columnStep] of [
   [0, 1],
   [1, 0],
   [1, 1],
-  [1, -1]
+  [1, -1],
 ]) {
   for (let row = 0; row < ROWS; row++) {
     for (let column = 0; column < COLUMNS; column++) {
@@ -264,6 +264,6 @@ export default function createFourInARow(toolkit) {
     endText,
     oniMove,
     draw,
-    resetMatch
+    resetMatch,
   };
 }

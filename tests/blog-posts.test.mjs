@@ -18,7 +18,7 @@ const listMatch = html.match(/<ul class="posts" id="blog-posts">([\s\S]*?)<\/ul>
 assert.ok(listMatch, 'index.html has no <ul class="posts" id="blog-posts"> list');
 const listBlock = listMatch[1];
 const listRows = [
-  ...listBlock.matchAll(/<li><a class="post[^"]*" href="([^"]+)">(.*?)<\/a><\/li>/g)
+  ...listBlock.matchAll(/<li><a class="post[^"]*" href="([^"]+)">(.*?)<\/a><\/li>/g),
 ];
 const homeEntries = [...html.matchAll(/data-home-post="([^"]+)"/g)].map((m) => m[1]);
 
