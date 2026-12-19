@@ -41,6 +41,8 @@ WHERE id = ? AND last_seen &lt; ?  -- only when the last note is over a day old<
         <p>After the first version went live, reacting worked, but reloading the page sometimes showed the old counts and the old choice. Nothing was wrong in the database. The browser was asking "has this page changed?", and the server was answering "no", because the file the page is built from had not changed. Only what the server writes into it had.</p>
         <p>The fix was to tell browsers the truth: these pages are different for every visitor, so do not keep a copy.</p>
 <pre><code>Cache-Control: private, no-store</code></pre>
+        <p><strong>Update, 19 December 2026:</strong> the pages are now the same for every visitor, so the server keeps them ready to send. The counts and your own choice no longer travel inside the page. They arrive just after it, in one small reply, and it is that reply which is never kept:</p>
+<pre><code>Cache-Control: no-store</code></pre>
 
         <h2>What it is not</h2>
         <p><strong>It is not a login.</strong> Clear your cookies, or open the site in another browser, and you are a new guest.</p>

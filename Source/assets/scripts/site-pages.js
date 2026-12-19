@@ -7,6 +7,8 @@
 //   menu         which menu item to highlight, when it is not the view itself
 //   game         which game to open, on a game's own page
 //   posted       for a blog post, the day it was published, as year-month-day
+//   updated      for a blog post changed since, the day of the last change; search engines are told
+//   picture      the picture link previews show, when it is not the site's own (/assets/og.jpg)
 //   tags         for a blog post, what it is about, in lower case with dashes (see blog-search.js)
 //   tool         for a tool on this site, its name: opening the page counts as a visit to the tool
 
@@ -119,6 +121,7 @@ export const PAGES = {
     view: 'post-guests',
     menu: 'blog',
     posted: '2026-12-14',
+    updated: '2026-12-19',
     tags: ['building-this-site', 'security', 'privacy'],
     title: 'Guest accounts without signing up',
     description:
@@ -128,6 +131,7 @@ export const PAGES = {
     view: 'post-visit-counter',
     menu: 'blog',
     posted: '2026-12-14',
+    updated: '2026-12-19',
     tags: ['building-this-site', 'cloudflare', 'database'],
     title: 'How the visit counter works',
     description:
@@ -137,6 +141,7 @@ export const PAGES = {
     view: 'post-hosting',
     menu: 'blog',
     posted: '2026-12-14',
+    updated: '2026-12-19',
     tags: ['building-this-site', 'cloudflare', 'hosting'],
     title: 'This site costs nothing to host',
     description:
