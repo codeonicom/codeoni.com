@@ -114,21 +114,40 @@ function topicName(tag) {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-/* One button in a list beside the posts: a name and how many posts it stands for. Pressing the one already chosen lets go of it. */
-function choiceButton(kind, value, name, count) {
-  const button = element('button', '', name);
-  button.type = 'button';
-  button.dataset[kind] = value;
-  button.append(' ', element('span', 'tally', String(count)));
-  button.addEventListener('click', () =>
-    changeView({ [kind]: readView()[kind] === value ? '' : value })
-  );
+/* One topic beside the posts, as a chip: its name and how many posts carry it. Pressing the one already chosen lets go of it. */
+function topicChip(tag, count) {
+  const chip = element('button', '', topicName(tag));
+  chip.type = 'button';
+  chip.dataset.tag = tag;
+  chip.append(' ', element('span', 'tally', String(count)));
+  chip.addEventListener('click', () => changeView({ tag: readView().tag === tag ? '' : tag }));
   const item = element('li');
-  item.append(button);
+  item.append(chip);
   return item;
 }
 
-/* The side panel: the search box, every series, then every topic, each with how many posts it has. */
+/*
+ * One series beside the posts, as a card: its name, then how many parts it
+ * has. A series is something to read through, so it looks like a thing to
+ * open; a topic only narrows the list, so it is a small chip.
+ */
+function seriesCard(name, slug, partCount) {
+  const card = element('button');
+  card.type = 'button';
+  card.dataset.series = slug;
+  card.append(
+    element('strong', '', name),
+    element('small', 'mono', partCount + ' parts · in order')
+  );
+  card.addEventListener('click', () =>
+    changeView({ series: readView().series === slug ? '' : slug })
+  );
+  const item = element('li');
+  item.append(card);
+  return item;
+}
+
+/* The side panel: the search box, every series as a card, then every topic as a chip with how many posts it has. */
 function sidePanel(view) {
   const search = element('input', 'input');
   search.type = 'search';
@@ -138,15 +157,14 @@ function sidePanel(view) {
   search.addEventListener('focus', fetchPostTexts);
   search.addEventListener('input', () => changeView({ q: search.value.trim() }));
 
-  const series = element('ul', 'topics series-list');
+  const series = element('ul', 'series-list');
   series.setAttribute('aria-label', 'Show only the parts of a series, first part first');
   for (const { name, slug, paths } of allSeries())
-    series.append(choiceButton('series', slug, name, paths.length));
+    series.append(seriesCard(name, slug, paths.length));
 
   const topics = element('ul', 'topics');
   topics.setAttribute('aria-label', 'Show only posts on a topic');
-  for (const [tag, count] of tagCounts())
-    topics.append(choiceButton('tag', tag, topicName(tag), count));
+  for (const [tag, count] of tagCounts()) topics.append(topicChip(tag, count));
 
   const parts = [search];
   if (series.children.length) parts.push(element('p', 'mono eyebrow', 'Series'), series);
