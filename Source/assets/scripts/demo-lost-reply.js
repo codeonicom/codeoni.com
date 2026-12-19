@@ -63,5 +63,9 @@ function drawDemo(box) {
 }
 
 export function startLostReplyDemo() {
-  for (const box of all('[data-demo="lost-reply"]')) drawDemo(box);
+  for (const box of all('[data-demo="lost-reply"]')) {
+    if (box.dataset.drawn) continue;
+    box.dataset.drawn = 'yes';
+    drawDemo(box);
+  }
 }

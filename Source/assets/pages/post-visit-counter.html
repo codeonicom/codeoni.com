@@ -1,0 +1,77 @@
+<section class="view wrap" data-view="post-visit-counter">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>How the visit counter works.</h1>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span><span class="reacted" data-reacted="/blog/how-the-visit-counter-works"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>At the bottom of every page there is a small line such as <code>204 visits · 46 bots</code>. This post explains how it gets there. It is the most technical post on the site so far, but the whole feature is four small pieces, and nothing runs in your browser.</p>
+
+        <h2>The four pieces</h2>
+        <p>The counter needs somewhere to keep two numbers, some code to change them, and a spot on the page to show them.</p>
+        <p><strong>1. A database, attached with one line.</strong> The site runs on Cloudflare, whose small database is called D1. One line of configuration asks for a database and gives it the name <code>DB</code>. There is no password and no connection string to look after.</p>
+<pre><code>"d1_databases": [{ "binding": "DB" }]</code></pre>
+        <p><strong>2. A table with two rows.</strong> The table never grows. It holds one row for people and one for bots, each with a running total.</p>
+<pre><code>CREATE TABLE IF NOT EXISTS visits (
+  kind TEXT PRIMARY KEY,
+  n    INTEGER NOT NULL
+)</code></pre>
+        <p><strong>3. A function on the server.</strong> A short script answers every request for a page before the page is sent. It decides whether the visitor is a person or a bot, reads the two totals and adds one.</p>
+        <p><strong>4. An empty tag in the page.</strong> The footer contains a paragraph with nothing in it. The server writes the totals into that tag as the page goes out.</p>
+<pre><code>&lt;p class="copy visits" id="visits"&gt;&lt;/p&gt;</code></pre>
+
+        <h2>Person or bot?</h2>
+        <p>Every request says what software sent it, in a header called <code>User-Agent</code>. Search engines and link previewers usually name themselves there. If the header is missing, or contains one of a list of telltale words, the visit counts as a bot.</p>
+<pre><code>const BOT_WORDS = /bot|crawl|spider|curl|python|headless|.../i;
+
+function visitorKind(request) {
+  const userAgent = request.headers.get('User-Agent') || '';
+  return !userAgent || BOT_WORDS.test(userAgent) ? 'bot' : 'human';
+}</code></pre>
+        <p>This is a guess, and I treat it as one. A bot that pretends to be an ordinary browser is counted as a person.</p>
+
+        <h2>Adding one, safely</h2>
+        <p>The obvious way to count is to read the number, add one and write it back. That breaks when two visitors arrive at the same moment: both read 41, and both write 42. So the adding is left to the database, in a single statement that either creates the row at 1 or adds 1 to the row that is there.</p>
+<pre><code>INSERT INTO visits (kind, n) VALUES (?, 1)
+ON CONFLICT (kind) DO UPDATE SET n = n + 1</code></pre>
+        <p>The visitor should not have to wait for that write. The server sends the page straight away and finishes saving in the background:</p>
+<pre><code>totals[kind]++;
+ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
+
+        <h2>Putting the number on the page</h2>
+        <p>The page never asks for the count. The server already has the totals by the time it sends the page, so it finds the empty tag and fills it in on the way out.</p>
+<pre><code>.on('#visits', {
+  element(tag) {
+    if (visitTotals) tag.setInnerContent(visitTotalsText(visitTotals));
+  }
+})</code></pre>
+        <p>I chose this over a script in the browser for three reasons. Most bots do not run scripts, so a browser-side counter would never see them. The number arrives with the page, with no second request and no blank spot that fills in a moment later. And it works for a visitor who has scripts turned off.</p>
+
+        <h2>It must never break a page</h2>
+        <p>A visit counter is decoration. If the database is slow, down or over its daily allowance, the page still has to load. The whole function sits inside a safety net that returns nothing when anything goes wrong. The tag then stays empty, and one style rule hides an empty tag.</p>
+<pre><code>footer .visits:empty { display: none }</code></pre>
+
+        <blockquote>A feature that is nice to have should fail without anyone noticing.</blockquote>
+
+        <h2>What it does not do</h2>
+        <p><strong>It counts page loads, not people.</strong> Refresh three times and you have added three.</p>
+        <p><strong>It does not count clicks inside the site.</strong> Moving from one page to another here does not reload anything, so only the first page of a visit is counted.</p>
+        <p><strong>It only counts the real site.</strong> Preview copies and my own machine show the totals without adding to them.</p>
+        <p>None of this needs a paid plan. I wrote about that in <a href="/blog/this-site-costs-nothing-to-host">This site costs nothing to host</a>.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/how-the-visit-counter-works"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

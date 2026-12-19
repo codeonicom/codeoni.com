@@ -560,3 +560,21 @@ a.post:hover strong {
   font-weight: 700;
   color: var(--text);
 }
+
+/* the "Copy link" button beside a post's date, added by post-extras.js */
+.copy-link {
+  padding: 5px 9px;
+  background: transparent;
+  color: var(--muted);
+  border: 1.5px solid var(--edge);
+  border-radius: 99px;
+  cursor: pointer;
+  font-size: 0.7rem;
+}
+.copy-link:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+.meta > .copy-link {
+  margin-left: 12px;
+}

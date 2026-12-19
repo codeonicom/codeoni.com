@@ -1,0 +1,72 @@
+<section class="view wrap" data-view="post-admin-access">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>An admin page with no password.</h1>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/an-admin-page-with-no-password"></span><span class="reacted" data-reacted="/blog/an-admin-page-with-no-password"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>The <a href="/links">Links</a> page needs somewhere for me to add links, and that place must be mine alone. The obvious answer is a login form. I did not want one.</p>
+        <p>A login form means storing passwords safely, a way to reset them, and protection against someone guessing all night. That is a lot of careful code for a site with exactly one user.</p>
+
+        <h2>Someone else at the door</h2>
+        <p>This site already runs on Cloudflare, which has a service called Access. It stands in front of chosen addresses and asks for a sign-in before a request ever reaches my code. For one person it is free at the time of writing.</p>
+        <p>The setup is two decisions:</p>
+        <p><strong>Which addresses to guard.</strong> Everything under <code>/admin</code>, and everything under <code>/api/admin</code>, which is where the admin page sends its changes.</p>
+        <p><strong>Who may pass.</strong> One rule: allow, and a single email address.</p>
+        <p>Everyone else is stopped at Cloudflare's sign-in page and never touches the site.</p>
+
+        <h2>The pass</h2>
+        <p>When I sign in, Access attaches a pass to each of my requests, in a header named <code>Cf-Access-Jwt-Assertion</code>. The pass is a JSON Web Token: three pieces of text joined by dots. The first says how it was signed, the second says who it is for and when it expires, and the third is a signature over the other two.</p>
+        <p>The signature is the point. Cloudflare signs with a private key that only it holds, and publishes the matching public keys. Anyone can check a pass. Nobody else can make one.</p>
+
+        <h2>Why the site checks again</h2>
+        <p>If Access stops everyone at the door, why check anything inside? Because the door is a setting in a dashboard. If I ever remove the rule by mistake, or add an admin address the rule does not cover, the site would be open and nothing would tell me.</p>
+        <p>So the site trusts nobody by default and checks the pass itself:</p>
+<pre><code>const signatureIsGenuine = await crypto.subtle.verify(
+  'RSASSA-PKCS1-v1_5', key, fromBase64Url(signaturePart), signedText);
+if (!signatureIsGenuine) return false;
+
+return audiences.includes(audience) &amp;&amp;
+  payload.iss === 'https://' + teamDomain &amp;&amp;
+  typeof payload.exp === 'number' &amp;&amp; payload.exp &gt; nowInSeconds;</code></pre>
+        <p>That is four questions. Did Cloudflare really sign it? Was it issued for this application, and not some other one? Did it come from my Access account? Has it expired?</p>
+
+        <h2>Two settings, neither a secret</h2>
+        <p>The site needs to know which Access account to trust, and which application. Those are two lines of configuration, and both are safe to keep in the code. One is visible in the address of the sign-in page. The other only names the application.</p>
+        <p>While they are empty, nobody is the owner. The links tool went live that way: the public page worked, and the admin page was closed to everyone, including me, until Access was set up.</p>
+
+        <h2>Any doubt means no</h2>
+        <p>The whole check sits inside a safety net. A missing pass, a pass that will not parse, keys that cannot be fetched: every one of them ends in the same answer.</p>
+<pre><code>} catch {
+  return false;
+}</code></pre>
+        <p>The answer to a stranger is also deliberately dull. The admin page does not say "forbidden". It says "not found", exactly like an address that does not exist.</p>
+        <p>There is one more check for changes. A request that saves or deletes must come from the site's own pages, so another website cannot make my browser do it behind my back.</p>
+
+        <h2>What tripped me up</h2>
+        <p>The first time I tried to sign in, Access told me "That account does not have access" before I had typed anything. The only sign-in method on offer was my Cloudflare account, which my browser was already signed in to, and the rule listed a different email address than that account uses. Adding the right address fixed it.</p>
+        <p>If you see that message, compare the email in the rule with the email of the account you are signing in with.</p>
+
+        <h2>Testing a lock</h2>
+        <p>A lock that has only been tried with the right key has not been tested. The check has tests that make their own signing key and then try a missing pass, a forged one, one altered after signing, an expired one, one for another application, one from another account and one with no signature at all. All are refused. The genuine one is accepted.</p>
+
+        <blockquote>The safest password is the one you never had to store.</blockquote>
+
+        <p>Visitors here do not need any of this. They get something lighter, which I wrote about in <a href="/blog/guest-accounts-without-signing-up">Guest accounts without signing up</a>.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/an-admin-page-with-no-password"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

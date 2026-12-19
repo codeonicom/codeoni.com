@@ -8,14 +8,16 @@ Live at [codeoni.com](https://codeoni.com).
 
 | Path | What it is |
 |---|---|
-| `Source/index.html` | The content of every page. Each page is one `<section data-view="...">` |
+| `Source/index.html` | The frame every page shares: the header, the menu, the footer, and the links to the styles and scripts |
+| `Source/assets/pages/` | The pages, one file each, named after the page's view: `blog.html`, `post-hello.html`. Each is one `<section data-view="...">` |
 | `Source/assets/styles/` | The styles, one file per page or part of the site. `theme.css` holds the colours and fonts |
 | `Source/assets/scripts/` | The scripts that run in the browser, one file per feature. `main.js` starts them |
 | `Source/assets/scripts/site-pages.js` | The list of pages: address, title and description. The browser and the server both read it |
 | `Source/assets/games/` | The rules of each game, fetched only when that game is opened |
 | `Source/assets/` | Images, fonts, the symbol and the mascot, as served by the site |
-| `Source/worker.js` | The server script. It redirects old addresses, answers unknown addresses with a 404, and fills in each page on its way out |
-| `Source/worker/` | The parts of the server script: redirects, security headers, the visit counter, play and view counts, guest accounts, reactions, saved links and their admin check, the 404 page and the page response |
+| `Source/worker.js` | The server script. It redirects old addresses, answers unknown addresses with a 404, and puts each page into the frame on its way out |
+| `Source/worker/` | The parts of the server script: redirects, security headers, the visit counter, play and view counts, guest accounts, reactions, saved links and their admin check, the feeds and sitemap, the 404 page and the page response |
+| `Source/_headers` | How long browsers may keep each kind of file |
 | `Assets/` | Brand kit files and design mockups. Reference only; not served |
 | `tests/` | The tests, one file per part of the site. Run with `npm test` |
 | `package.json` | The development tools (Wrangler, ESLint, Prettier) and the scripts that run them. Not part of what is served |
@@ -23,6 +25,16 @@ Live at [codeoni.com](https://codeoni.com).
 | `wrangler.jsonc` | Cloudflare Workers configuration. It serves the `Source` folder |
 
 There is no framework and no build step. The files in this repository are the files that get served.
+
+## How a page reaches the visitor
+
+The first page a visitor opens is put together by the server: `index.html` with the page's own file from `Source/assets/pages/` inside it, and the title, description and search-engine facts for that address filled in (`Source/worker/page-response.js`). The result is the same for every visitor, so the server keeps it for five minutes and sends it to whoever asks next.
+
+What differs between visitors and moments is fetched afterwards with one request, `/api/state`: the play and view counts, the visit totals in the footer and the visitor's own reactions (`Source/worker/page-state.js`).
+
+A click on a link to another page fetches only that page's file and swaps it in (`Source/assets/scripts/page-router.js`), and a link the pointer is over is fetched ahead of the click.
+
+Scripts, styles and page files are kept by the browser for a year. That is safe because every address the page hands out ends in the id of the deploy, such as `dom.js?v=1a2b3c4d5e`, so a deploy changes every address. For that to work, every script must be listed in `Source/worker/site-files.js`; a test fails when one is missing.
 
 ## Run it locally
 
@@ -49,15 +61,16 @@ A copy of this repository needs three things the repository cannot provide. They
 
 ## Adding a page
 
-1. Add a `<section data-view="name">` to `Source/index.html`.
-2. Add its address, view name, title and description to `PAGES` in `Source/assets/scripts/site-pages.js`.
+1. Add a file `Source/assets/pages/name.html` holding one `<section class="view wrap" data-view="name">`. The file name is the view name.
+2. Add its address, view name, title and description to `PAGES` in `Source/assets/scripts/site-pages.js`. It then appears in the sitemap by itself.
 3. If it needs its own styles, add a file to `Source/assets/styles/` and link it in the `<head>` of `Source/index.html`, before `phone.css`.
+4. If it needs a script of its own, add the file to `Source/assets/scripts/`, list it in `Source/worker/site-files.js`, and start it from `startPageOwnScripts` in `page-router.js`.
 
 ## Adding a project page
 
 A project page describes one project. It is laid out like a blog post, with a side panel for the links and facts. The project itself can live anywhere, with its own look; the page only describes it and links to it.
 
-1. Add a `<section data-view="project-name">` to `Source/index.html`, next to the other project pages. Copy an existing one for the layout.
+1. Add a file `Source/assets/pages/project-name.html` holding its `<section data-view="project-name">`. Copy an existing project page for the layout.
 2. Add its address, `/projects/name`, to `PAGES` in `Source/assets/scripts/site-pages.js`, with `menu: 'projects'`.
 3. Add a card for it to the grid on the Projects page, and a line to the projects tile on the home page.
 4. In the side panel, put the "Open" and "Source" buttons, the facts (when it was built, what it is made with) and the blog posts about it. Leave out anything there is nothing to show for.
@@ -66,16 +79,18 @@ The page for this site, `/projects/codeoni`, also holds the design specification
 
 ## Adding a blog post
 
-1. Add a `<section data-view="post-name">` to `Source/index.html`, above the other posts. Copy an existing post for the layout.
-2. Add its address to `PAGES` in `Source/assets/scripts/site-pages.js`, with `menu: 'blog'`, `posted` set to the day it is published, and `tags` listing what it is about. Reuse existing tags where they fit: each tag becomes a topic beside the list on the blog page.
-3. Add it as the first row of the list on the blog page: copy the row marked `latest`, with its title, one sentence saying what it is about, the day and the reading time. Then take `latest panel pop` and the "Latest" label off the row that was first. Add it also to the "More posts" list of the other posts, and to the blog tile on the home page as `<li data-home-post="/blog/its-address">`.
+1. Add a file `Source/assets/pages/post-name.html` holding its `<section data-view="post-name">`. Copy an existing post for the layout.
+2. Add its address to `PAGES` in `Source/assets/scripts/site-pages.js`, above the other posts, with `menu: 'blog'`, `posted` set to the day it is published, and `tags` listing what it is about. This also puts it in the feed at `/feed.xml` and in the sitemap. Add `picture: '/assets/its-picture.jpg'` if link previews should show a picture of its own instead of the site's. Reuse existing tags where they fit: each tag becomes a topic beside the list on the blog page.
+3. Add it as the first row of the list on the blog page (`Source/assets/pages/blog.html`): copy the row marked `latest`, with its title, one sentence saying what it is about, the day and the reading time. Then take `latest panel pop` and the "Latest" label off the row that was first. Add it also to the "More posts" list of the other posts, and to the blog tile on the home page (`Source/assets/pages/home.html`) as `<li data-home-post="/blog/its-address">`.
 4. To show its view count, put `<span class="views" data-count="post:/blog/its-address"></span>` wherever the count should appear, and `<span class="reacted" data-reacted="/blog/its-address"></span>` after it for the short tally of reactions. Both go on the post's date line and on its row in the blog list. Views are counted without any further step.
 5. For reaction buttons, put `<div class="reactions" data-reactions="/blog/its-address"></div>` inside `side-stay` in the side panel. Three other posts go in `more-posts`, after the columns. Copy both from another post.
 6. If it is part of a series, add its address to that series in `SERIES` in `Source/assets/scripts/site-pages.js`, at its place in the reading order. A new series is a new name there with its list of addresses.
 
-The home page shows the posts from the last seven days, three at most, or the newest one when none is that recent. The server works this out from `posted`.
+The home page shows the posts from the last seven days, three at most, or the newest one when none is that recent. This is worked out from `posted`.
 
-The blog page has the list of posts beside a side panel with a search box and the topics. A search or a topic hides the rows that do not match. The search reads the full text of every post, which is already in the page, so a new post is searchable without any further step. What is shown lives in the address, such as `/blog?tag=cloudflare` or `/blog?q=cookie`. The code is in `Source/assets/scripts/blog-search.js`.
+A post gets a "Copy link" button beside its date, and a post outside a series gets links to the post before it and the post after it. Both are added by `Source/assets/scripts/post-extras.js`.
+
+The blog page has the list of posts beside a side panel with a search box and the topics. A search or a topic hides the rows that do not match. The search reads the full text of every post. The post files are fetched the first time the search box is used, so a new post is searchable without any further step. What is shown lives in the address, such as `/blog?tag=cloudflare` or `/blog?q=cookie`. The code is in `Source/assets/scripts/blog-search.js`.
 
 A series is a group of posts meant to be read in order. Each post is still a page of its own. A post in a series says which part it is above its text, lists every part in its side panel, and links to the previous and the next part after its text; its row on the blog page names the series and the part. All of it is drawn from `SERIES` by `Source/assets/scripts/blog-series.js`, so nothing in a post's own markup changes when a part is added.
 
@@ -84,18 +99,33 @@ A series is a group of posts meant to be read in order. Each post is still a pag
 - `<div class="in-short">`, first in the text: what the post says, in about three lines. Newer posts have one.
 - `<pre data-file="bingo / room.ts"><code>`: the label is optional. The copy button and the colours are added by `Source/assets/scripts/blog-code.js`.
 - `<figure class="diagram">` with an `<svg viewBox="0 0 480 …">` and a caption. Draw with `rect`, `path` and `text`; `class="hot"` fills the one thing that matters with the accent. The colours come from `blog.css`, so a drawing follows the theme. Give the `svg` an `aria-label` that says what it shows. At 480 units wide the words stay readable on a phone.
-- A demo is a tag with `data-demo` and a script of its own, such as `demo-lost-reply.js`. Most posts need none.
+- A demo is a tag with `data-demo` and a script of its own, such as `demo-lost-reply.js`, fetched only by a page that has one. Most posts need none.
 
 The list of headings beside a post or a project page is made by `page-contents.js` from its `<h2>` tags. Each heading can be linked to, such as `/blog/a-post#the-honest-part`.
 
 ## Counts
 
-The site keeps a total for each game (plays), each blog post (views) and each tool (visits). Any tag with `data-count="a name"` shows the total for that name; add `data-plain` to show the number alone. A tag stays empty until there is something to count.
+The site keeps a total for each game (plays), each blog post (views) and each tool (visits). Any tag with `data-count="a name"` shows the total for that name; add `data-plain` to show the number alone. A tag stays empty until there is something to count. The totals arrive a moment after the page, with `/api/state`.
 
 - A tool on this site is counted when its page is opened: give its entry in `PAGES` a `tool` name, and its total is `tool:<name>:visits`.
 - A tool that lives at its own address reports its own totals by sending the same request to `/api/counts`. List it in `OUTSIDE_TOOLS` in `Source/assets/scripts/site-pages.js` with the address it runs at; only that address can add to its totals. Dink reports `tool:dink:visits` and `tool:dink:games`.
 
 The code is in `Source/worker/counters.js` and `Source/assets/scripts/counts.js`.
+
+## Feeds, sitemap and robots.txt
+
+Four files are made by the server for programs rather than people (`Source/worker/feeds.js`):
+
+- `/feed.xml`: the blog posts as an RSS feed, from `PAGES`.
+- `/links/feed.xml`: the newest 50 public saved links as an RSS feed, from the database.
+- `/sitemap.xml`: every page in `PAGES`.
+- `/robots.txt`: lets robots read the pages, keeps them out of `/admin/` and `/api/`, and names the sitemap.
+
+The icon in the browser tab is drawn in the page, in the visitor's accent colour. Programs that ask for an icon without reading the page get the files in `Source/assets/icons/`, at `/favicon.ico` and `/apple-touch-icon.png` (`Source/worker/icons.js`).
+
+## Games
+
+Against Oni a visitor can choose how well she plays. A rules file's `oniMove(goesEasy)` returns a weaker move when asked to go easy. The visitor's record against her (won, lost, drawn) is kept in the browser for each game and level by `Source/assets/scripts/game-records.js`; nothing about it is sent to the server. After a game against Oni, "Share the result" opens the phone's share sheet, or copies a sentence and the game's address.
 
 ## Guest accounts
 
@@ -127,17 +157,19 @@ Each file in `tests/` covers one part of the site:
 
 - `admin-access.test.mjs`: the owner check, against passes signed with a key made for the test
 - `blog-code.test.mjs`: the colouring of code in posts, the heading addresses and the lost-reply demo
-- `blog-posts.test.mjs`: that every post in `PAGES` has its section, its row in the blog list and its entry on the home page tile, and that none of those is left without a post
+- `blog-posts.test.mjs`: that every post in `PAGES` has its file, its row in the blog list and its entry on the home page tile, and that none of those is left without a post
 - `blog-series.test.mjs`: that every part of a series is a post, and that a post is in one series at most
 - `clean-address.test.mjs`: the cleaning of saved addresses: tracking parameters, YouTube shapes and what is refused
 - `counts.test.mjs`: what the site counts and which address may add to each total
+- `feeds.test.mjs`: robots.txt, the sitemap, the two feeds and the facts search engines read about a page
 - `facebook-video.test.mjs`: the Facebook video addresses that can be played
 - `home-posts.test.mjs`: which posts the home page shows
 - `reactions.test.mjs`: reading, adding, swapping and taking back reactions, and the requests that are refused
 - `redirects.test.mjs`: the `www` address, trailing slashes and moved pages
-- `security-headers.test.mjs`: the security headers and the script pass made for each page
+- `security-headers.test.mjs`: the security headers and the rule that lets a page's scripts run
+- `site-files.test.mjs`: that every page has its file, and that every script is listed in `site-files.js` so its address carries the version
 - `snapshots.test.mjs`: the pictures of saved pages
-- `visit-counter.test.mjs`: telling people from bots, counting page loads and the footer text
+- `visit-counter.test.mjs`: telling people from bots, counting page loads in the background, reading the totals and the footer text
 
 The tests that touch the database use a small stand-in written in the test file, so none of them needs a Cloudflare account.
 
@@ -151,7 +183,7 @@ Before opening a pull request, run `npm run check`. It runs the three checks bel
 
 - `npm test` for the tests
 - `npm run lint` for ESLint, which finds mistakes in the scripts
-- `npm run format` to format the scripts and styles with Prettier (`npm run format:check` only reports). `Source/index.html` is left as written
+- `npm run format` to format the scripts and styles with Prettier (`npm run format:check` only reports). the HTML files are left as written
 
 The same three run on Linux for every pull request; a run on macOS or Windows can be started by hand from the Actions tab.
 

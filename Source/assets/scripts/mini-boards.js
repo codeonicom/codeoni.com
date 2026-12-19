@@ -10,6 +10,7 @@ const SECONDS_BETWEEN_PIECES = 0.22;
 
 export function drawMiniBoards() {
   for (const board of all('.mini-board[data-pat]')) {
+    if (board.children.length) continue; // already drawn
     board.style.setProperty('--cols', board.dataset.cols);
 
     let piecesSoFar = 0;

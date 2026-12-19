@@ -7,6 +7,9 @@
 const CONTENT_RULES =
   "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 
+// Cloudflare's own visitor statistics script, which Cloudflare adds to pages itself.
+const CLOUDFLARE_STATISTICS = 'https://static.cloudflareinsights.com';
+
 const SECURITY_HEADERS = {
   'Content-Security-Policy': CONTENT_RULES,
   'X-Content-Type-Options': 'nosniff',
@@ -15,15 +18,24 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
 
-/* A random value made fresh for each page. Only script tags carrying it may run. */
-export function createScriptPass() {
-  const randomBytes = crypto.getRandomValues(new Uint8Array(16));
-  return btoa(String.fromCharCode(...randomBytes));
+/*
+ * The fingerprint of a piece of text written inside a <script> tag, in the
+ * form the content rules expect. A tag whose text has this fingerprint may be
+ * used; any other text written into the page may not.
+ */
+export async function fingerprintOf(text) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return 'sha256-' + btoa(String.fromCharCode(...new Uint8Array(bytes)));
 }
 
-/* The content rules for a page, with scripts allowed from this site and from tags carrying the pass. */
-export function contentRulesAllowingScripts(scriptPass) {
-  return CONTENT_RULES + "; script-src 'self' 'nonce-" + scriptPass + "'";
+/*
+ * The content rules for a page. Scripts may come from this site's own files.
+ * The one piece written into the page itself, the import map, is allowed by
+ * its fingerprint. The same page can be sent to every visitor, since nothing
+ * in the rules is made for one of them.
+ */
+export function contentRulesAllowingScripts(fingerprint) {
+  return CONTENT_RULES + "; script-src 'self' '" + fingerprint + "' " + CLOUDFLARE_STATISTICS;
 }
 
 /* Returns a copy of the response with the security headers added, plus any extra headers given. */

@@ -44,6 +44,7 @@ const LINE_VALUE = [0, 1, 6, 40, 0];
 const WIN_VALUE = 100000;
 // How many moves Oni looks ahead after her own.
 const MOVES_AHEAD = 4;
+const MOVES_AHEAD_WHEN_EASY = 1;
 
 /* The row a disc dropped into this column lands on, or -1 when the column is full. */
 function landingRow(squares, column) {
@@ -174,15 +175,20 @@ export default function createFourInARow(toolkit) {
     return best;
   }
 
-  /* Oni tries each open column and keeps the one that leaves the visitor worst off. */
-  function oniMove() {
+  /*
+   * Oni tries each open column and keeps the one that leaves the visitor worst off.
+   * When she goes easy she looks only one move ahead: she still takes a win and
+   * blocks a line of three, but can be led into a trap.
+   */
+  function oniMove(goesEasy) {
+    const movesAhead = goesEasy ? MOVES_AHEAD_WHEN_EASY : MOVES_AHEAD;
     let bestColumn = -1;
     let bestValue = -1e9;
     for (const column of COLUMNS_MIDDLE_FIRST) {
       if (squares[column] !== EMPTY) continue;
       const square = squareAt(landingRow(squares, column), column);
       squares[square] = PLAYER_TWO;
-      const value = -bestOutcome(squares, PLAYER_ONE, MOVES_AHEAD, -1e9, 1e9);
+      const value = -bestOutcome(squares, PLAYER_ONE, movesAhead, -1e9, 1e9);
       squares[square] = EMPTY;
 
       if (value > bestValue) {
@@ -250,6 +256,7 @@ export default function createFourInARow(toolkit) {
 
   return {
     id: 'four',
+    name: 'Four in a row',
     eyebrow: 'Board game / Four in a row',
     title: 'Four in a row.',
     blurb:

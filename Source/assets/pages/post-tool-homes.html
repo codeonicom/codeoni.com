@@ -1,0 +1,62 @@
+<section class="view wrap" data-view="post-tool-homes">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">Building this site</p>
+    <h1>Every tool gets its own home.</h1>
+    <p class="meta mono"><time datetime="2026-12-15">15 December 2026</time> · 3 minute read<span class="views" data-count="post:/blog/every-tool-gets-its-own-home"></span><span class="reacted" data-reacted="/blog/every-tool-gets-its-own-home"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>Until this week, everything on this site lived in one place: the pages, the games in the playground, the links. Then I wanted to add Dink, a pickleball scorekeeper I had already built, and it did not fit.</p>
+
+        <h2>Why it did not fit</h2>
+        <p>This site is plain HTML, CSS and JavaScript. There is no build step; what is in the repository is what gets served. Dink is a React app with a build step, its own tests and its own look, with five court styles that each change the whole app.</p>
+        <p>I could have rebuilt Dink to match the site, or bent the site to make room for Dink. Both meant spending a lot of work to make something worse.</p>
+
+        <h2>Its own home</h2>
+        <p>So the rule is now this: a tool that is big enough gets a home of its own.</p>
+        <p><strong>Its own repository.</strong> Its code, its history and its versions are separate from this site's.</p>
+        <p><strong>Its own address.</strong> Dink is at <a href="https://dink.codeoni.com">dink.codeoni.com</a>.</p>
+        <p><strong>Its own look.</strong> A scorekeeper you use on a court should look like a court, not like a blog.</p>
+        <p>What it gets here is a page that describes it.</p>
+
+        <h2>A page for every project</h2>
+        <p>A project page is laid out like one of these posts. The text says what the project does, why I built it and how. Beside it is a panel with a button to open it, a link to its source, and a short list of facts: when it was built, what it is made with, how much it has been used.</p>
+        <p>This site has one too. The page that used to be called Brand, with the colours, the type and the layout rules, is now <a href="/projects/codeoni">the project page for codeoni.com</a>.</p>
+        <p>One small rule keeps these pages honest: a fact with nothing to show is not shown. A project nobody has opened yet does not say "Visits: 0". The row is simply not there.</p>
+
+        <h2>Counting from somewhere else</h2>
+        <p>The numbers on a project page were the interesting part. <a href="/blog/how-the-visit-counter-works">The counter on this site</a> only trusted requests that came from this site. Dink runs at another address, so it needed permission to report.</p>
+        <p>The site has a short list of the tools that live elsewhere: where each one runs, and what it is allowed to count.</p>
+<pre><code>export const OUTSIDE_TOOLS = {
+  dink:  { from: 'https://dink.codeoni.com',  counts: ['visits', 'games'] },
+  bingo: { from: 'https://bingo.codeoni.com', counts: ['visits', 'games'] }
+};</code></pre>
+        <p>When Dink is opened, or a match is finished, it sends the name of one total to this site. The site checks where the request came from against that list, and adds one.</p>
+        <p>A tool can only add to its own totals. Dink cannot add a play to Reversi, and this site cannot add a game to Dink.</p>
+
+        <h2>What is sent</h2>
+        <p>The request carries the name of a total, such as <code>tool:dink:games</code>, and nothing else. No score, no names, nothing about who is playing. Your matches in Dink never leave your phone.</p>
+        <p>Only the copy at dink.codeoni.com reports. If you run the code yourself, it sends nothing.</p>
+
+        <h2>The honest part</h2>
+        <p>A browser cannot lie about where a request comes from, but a program that is not a browser can. Somebody determined could push these numbers up. They count plays of small games, so I have decided not to mind. If one of them ever mattered, this would not be enough.</p>
+        <p>The other cost is that there are now several things to publish instead of one. Each tool is released on its own.</p>
+
+        <h2>The second one was quicker</h2>
+        <p>The test of a pattern is the second time you use it. Soon after Dink came <a href="/projects/bingo">Bingo</a>: a new repository, a new address, one section on this site and one line in that list. The page and its counts were the easy part. The game itself is another story, in <a href="/blog/a-game-room-on-cloudflare">A game room on Cloudflare</a>.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/every-tool-gets-its-own-home"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

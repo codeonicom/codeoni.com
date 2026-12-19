@@ -1,0 +1,60 @@
+<section class="view wrap" data-view="post-hosting">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">Building this site</p>
+    <h1>This site costs nothing to host.</h1>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 3 minute read<span class="views" data-count="post:/blog/this-site-costs-nothing-to-host"></span><span class="reacted" data-reacted="/blog/this-site-costs-nothing-to-host"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>This site runs on Cloudflare, on the free plan. There is no server to rent and no monthly bill. The only thing I pay for is the domain name.</p>
+        <p>"Free" often means slow, limited or awkward. This is none of those. Here is what I get.</p>
+        <p><strong>Update, 17 December 2026:</strong> I have since moved to the paid plan, at five dollars a month, for one reason: the games now have <a href="/blog/one-account-for-every-game">accounts</a>, and sending the sign-in emails needs it. This site on its own would still fit in the free plan, so the rest of this post stands.</p>
+
+        <h2>Free covers a lot</h2>
+        <p>These are the daily allowances on the free plan at the time of writing:</p>
+        <p><strong>100,000 page requests a day.</strong> A personal site would need a very good day to get near that.</p>
+        <p><strong>Images, fonts, styles and scripts are not counted at all.</strong> They are served free, with no limit.</p>
+        <p><strong>A database with 5 GB of space,</strong> five million rows read and one hundred thousand rows written a day. The visit counter in the footer uses one read and one write per page.</p>
+
+        <h2>Publishing is one step</h2>
+        <p>The code for this site lives on GitHub. When a change is merged, Cloudflare picks it up, builds the site and puts it live about a minute later. There is nothing to upload and no deploy button to remember.</p>
+        <p>Every unfinished change also gets its own private preview address. I can open a new version of the site on my phone, play with it and decide I do not like it, all before a single visitor sees it. I have already thrown away one idea that way.</p>
+
+        <h2>There is no server to look after</h2>
+        <p>A server of your own needs updates, restarts, renewed certificates and somebody awake when it falls over. Here there is nothing to patch and nothing to restart.</p>
+        <p>Secure connections are on from the first minute. The stricter settings, such as refusing old and weak ways of connecting, are switches in a dashboard and took a few minutes to turn on.</p>
+
+        <h2>A database without the chores</h2>
+        <p>When I wanted a visit counter, the site needed a database. I added one line to a configuration file, and Cloudflare created the database on the next publish. No passwords to store and no connection to manage. If you want the details, read <a href="/blog/how-the-visit-counter-works">How the visit counter works</a>.</p>
+
+        <h2>It is close to whoever is visiting</h2>
+        <p>The site is not sitting on one machine in one country. Cloudflare serves it from data centres around the world, so a visitor is answered from somewhere near them. I did nothing to earn that. It is simply how the platform works.</p>
+
+        <h2>No surprise bills</h2>
+        <p>This is my favourite part. The free plan has no card attached to it. If the site ever goes past a daily allowance, the feature that ran out stops until the next day. It does not quietly start charging.</p>
+        <p>I build with that in mind. The visit counter is written so that if the database says no, the page loads anyway and the counter simply is not shown.</p>
+
+        <blockquote>The worst thing that can happen on a busy day is that a counter goes quiet.</blockquote>
+
+        <h2>Room to grow</h2>
+        <p>If one of the games here ever gets popular enough to need more, the paid plan starts at five dollars a month and raises every limit by a wide margin. That is a problem I would be delighted to have.</p>
+
+        <h2>The honest part</h2>
+        <p>The allowances are real limits, and code written for Cloudflare does not move to another host without some rework. For a personal site that wants to be fast, safe and cheap, I think that is a very good trade.</p>
+        <p>If you have been putting off building your own corner of the internet because of the cost or the upkeep, that excuse is gone. Mine cost me a domain name.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/this-site-costs-nothing-to-host"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

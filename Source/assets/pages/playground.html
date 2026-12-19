@@ -1,0 +1,76 @@
+<section class="view wrap" data-view="playground">
+  <div class="view-head">
+    <p class="mono eyebrow">03 / Playground</p>
+    <h1>The playground.</h1>
+    <p class="lede">Small things built for curiosity, fun and learning.</p>
+  </div>
+  <div id="game-hub">
+    <div class="grid tiles">
+      <a class="card panel pop" href="https://bingo.codeoni.com" target="_blank" rel="noopener">
+        <span class="mono eyebrow">Live game / 5 by 5</span>
+        <h3>Bingo</h3>
+        <p class="muted">Take turns calling numbers. First to complete five lines wins.</p>
+        <div class="art"><div class="mini-board" data-cols="5" data-pat="y..x.xxxxx..y.x.x..y..y.."></div></div>
+        <p class="mono plays" data-count="tool:bingo:games"></p>
+        <div class="foot"><span class="tag fill">Live</span><span class="mono">Play -&gt;</span></div>
+      </a>
+      <a class="card panel pop" href="/playground/reversi">
+        <span class="mono eyebrow">Board game / 6 by 6</span>
+        <h3>Reversi</h3>
+        <p class="muted">Trap a line of the other colour and it flips. Most discs wins.</p>
+        <div class="art"><div class="mini-board" data-cols="6" data-pat="........a.....ab...bba.....a........"></div></div>
+        <p class="mono plays" data-count="game:reversi"></p>
+        <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
+      </a>
+      <a class="card panel pop" href="/playground/four-in-a-row">
+        <span class="mono eyebrow">Board game / 7 by 6</span>
+        <h3>Four in a row</h3>
+        <p class="muted">Drop discs into columns. First to line up four wins.</p>
+        <div class="art"><div class="mini-board" data-cols="7" data-pat=".................a......ab....bab...abba.."></div></div>
+        <p class="mono plays" data-count="game:four"></p>
+        <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
+      </a>
+      <a class="card panel pop" href="/playground/dots-and-boxes">
+        <span class="mono eyebrow">Board game / 4 by 4</span>
+        <h3>Dots and boxes</h3>
+        <p class="muted">Draw one line a turn. Close a box to claim it and go again.</p>
+        <div class="art"><div class="mini-board" data-cols="4" data-pat="xx.yx..y...y...."></div></div>
+        <p class="mono plays" data-count="game:dots"></p>
+        <div class="foot"><span class="tag fill">Playable</span><span class="mono">Play -&gt;</span></div>
+      </a>
+    </div>
+  </div>
+  <div id="game-stage" hidden>
+    <a class="back mono" href="/playground">&lt;- All games</a>
+  <div class="game panel pop">
+    <div class="side">
+      <div>
+        <p class="mono eyebrow" id="game-eyebrow"></p>
+        <h2 id="game-title"></h2>
+        <p class="muted" id="game-blurb"></p>
+        <p class="mono plays" id="game-plays" data-count=""></p>
+      </div>
+      <div class="seg" role="group" aria-label="Opponent">
+        <button type="button" id="mode-cpu" aria-pressed="true">Against Oni</button>
+        <button type="button" id="mode-two" aria-pressed="false">Two players</button>
+      </div>
+      <div class="seg" role="group" aria-label="How well Oni plays" id="level">
+        <button type="button" id="level-easy" aria-pressed="false">Oni goes easy</button>
+        <button type="button" id="level-hard" aria-pressed="true">Oni plays hard</button>
+      </div>
+      <p class="mono score-unit" id="score-unit"></p>
+      <div class="score">
+        <div id="score-a"><span class="mono"><i class="dot"></i><span id="name-a">You</span></span><b id="count-a">0</b></div>
+        <div id="score-b"><span class="mono"><i class="dot b"></i><span id="name-b">Oni</span></span><b id="count-b">0</b></div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn small" type="button" id="new-game">New game</button>
+        <button class="btn small ghost" type="button" id="share-result" hidden>Share the result</button>
+      </div>
+      <p class="mono record" id="record" hidden></p>
+    </div>
+    <div class="board" id="board" role="group" aria-label="Game board"></div>
+  </div>
+  </div>
+</section>

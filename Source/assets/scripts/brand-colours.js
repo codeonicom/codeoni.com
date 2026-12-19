@@ -107,7 +107,10 @@ function coloursAsCss() {
 }
 
 export function startCopyColoursButton() {
-  byId('copy-tokens').addEventListener('click', () => {
+  const button = byId('copy-tokens');
+  if (button.dataset.wired) return; // this page's button already works
+  button.dataset.wired = 'yes';
+  button.addEventListener('click', () => {
     const say = (message) => {
       byId('copy-status').textContent = message;
     };

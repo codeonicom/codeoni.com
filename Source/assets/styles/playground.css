@@ -238,3 +238,8 @@
   color: var(--muted);
   margin-bottom: -10px;
 }
+
+/* the visitor's record against Oni, under the buttons */
+.record {
+  color: var(--muted);
+}

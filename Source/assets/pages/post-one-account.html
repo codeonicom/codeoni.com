@@ -1,0 +1,110 @@
+<section class="view wrap" data-view="post-one-account">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>One account for every game.</h1>
+    <p class="meta mono"><time datetime="2026-12-17">17 December 2026</time> · 6 minute read<span class="views" data-count="post:/blog/one-account-for-every-game"></span><span class="reacted" data-reacted="/blog/one-account-for-every-game"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>One account works in every game, but no game ever sees the cookie that proves it.</li>
+            <li>Games get a signed ticket instead, good for one game and ten minutes, and check it without calling anyone.</li>
+            <li>You are a guest until you sign in, and the game goes on if the accounts are down.</li>
+          </ul>
+        </div>
+        <p><a href="https://bingo.codeoni.com">Bingo</a> started without accounts. Then I wanted a history of my games, and to know how often I beat the person I keep playing. That needs the game to know who you are tomorrow, not only today.</p>
+        <p>I also knew Bingo would not be the last game here. So the question was not "how do I add accounts to Bingo". It was "how does one account work in every game, including the ones I have not written yet".</p>
+
+        <h2>The easy way, and why I did not take it</h2>
+        <p>All my games live under one domain: bingo.codeoni.com, and whatever comes next. A cookie can be set for the whole domain, so every game would receive it, and every game would know who you are. Ten minutes of work.</p>
+        <p>The trouble is what that cookie is. It is the secret that proves you are you. With one shared cookie, every game's server is handed that secret with every request. A mistake in the smallest, silliest game would expose the accounts of all of them.</p>
+        <p>I want to be able to write a careless little game without putting anybody's account at risk. So a game must never see the secret at all.</p>
+
+        <h2>A passport office</h2>
+        <p>Accounts therefore have a home of their own, at <a href="https://passport.codeoni.com">passport.codeoni.com</a>. It is a separate program with a separate database. It is the only thing that signs people in, and the only thing that sees the cookie. The cookie's name makes the browser enforce that:</p>
+<pre data-file="a response header"><code>Set-Cookie: __Host-session=…; Path=/; HttpOnly; Secure; SameSite=Lax</code></pre>
+        <p>A cookie whose name starts with <code>__Host-</code> is tied to the exact host that set it. The browser refuses to share it with a neighbour, even if my own code asks it to by mistake.</p>
+        <p>What a game gets instead is a ticket.</p>
+
+        <h2>A ticket says who you are, and not much else</h2>
+        <p>When you start a game, the page asks the passport office for a ticket and hands it to the game's server. The ticket is a JSON Web Token. Its middle part looks like this:</p>
+<pre data-file="inside a ticket"><code>{
+  "iss": "https://passport.codeoni.com",
+  "aud": "bingo",
+  "sub": "the account's id",
+  "kind": "full",
+  "name": "Ann",
+  "handle": "ann",
+  "iat": 1797456000,
+  "exp": 1797456600
+}</code></pre>
+        <p>It is good for ten minutes and for one game. A ticket for Bingo is useless anywhere else, because every game checks <code>aud</code>. If one leaks, whoever finds it can play as you in that one game, and see your games there. They cannot sign in, change your name or delete anything.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 480 330" role="img" aria-label="The browser sends its cookie to the passport office and gets a ticket back. It sends the ticket to Bingo, which checks the signature by itself. The cookie never goes to Bingo.">
+            <path class="faint" d="M70 46V300M240 46V300M410 46V300"/>
+            <rect x="4" y="4" width="132" height="42" rx="8"/><text class="name" x="70" y="31">Passport office</text>
+            <rect x="174" y="4" width="132" height="42" rx="8"/><text class="name" x="240" y="31">Your browser</text>
+            <rect x="344" y="4" width="132" height="42" rx="8"/><text class="name" x="410" y="31">Bingo</text>
+            <text x="155" y="82">cookie</text><path d="M240 94H80"/><path class="tip" d="M72 94l10 -5v10z"/>
+            <text x="155" y="140">ticket</text><path d="M70 152H230"/><path class="tip" d="M238 152l-10 -5v10z"/>
+            <text x="325" y="190">ticket</text><path d="M240 202H400"/><path class="tip" d="M408 202l-10 -5v10z"/>
+            <rect class="hot" x="330" y="222" width="148" height="46" rx="8"/><text class="on-hot" x="404" y="242">checks the</text><text class="on-hot" x="404" y="259">signature itself</text>
+            <text class="small" x="155" y="278">the cookie never</text><text class="small" x="155" y="295">leaves this side</text>
+          </svg>
+          <figcaption>The cookie goes left and the ticket goes right. No game ever sees the cookie, and Bingo never has to call the passport office.</figcaption>
+        </figure>
+        <h2>Checking a ticket without asking anyone</h2>
+        <p>The passport office signs each ticket with a private key that only it holds. Games hold the matching public key, which can check a signature but cannot make one. So a game never has to call the passport office to check a ticket, and it holds no key worth stealing.</p>
+        <p>The signature is Ed25519, which the Workers runtime has built in. The order of the checks matters:</p>
+<pre data-file="passport / ticket-verify.ts, shortened"><code>if (header.alg !== 'EdDSA' || header.typ !== 'JWT') return null;
+if (!(await crypto.subtle.verify({ name: 'Ed25519' }, key, signature, signedBytes))) return null;
+
+// Only after the signature holds do we trust the payload enough to read it.
+const c = JSON.parse(new TextDecoder().decode(base64UrlDecode(payloadText)));
+if (c.iss !== TICKET_ISSUER || c.aud !== audience) return null;
+if (!(c.exp * 1000 &gt; now)) return null; // run out</code></pre>
+        <p>A token says in its own header how it was signed, and some famous holes came from believing it. Here the answer is fixed. Anything that is not EdDSA is refused before the signature is even looked at.</p>
+
+        <h2>Nobody has to sign up</h2>
+        <p>A form in front of a game is a good way to lose a player. So the first time you start a game, the passport office quietly makes you a guest. A guest is a real account with a history and statistics. The only thing that ties it to you is the cookie in that browser.</p>
+        <p>Opening the page makes nothing. The app first asks "do you know this browser?", and only says "make one if you do not" when a game begins. Otherwise every bot that looked at the page would own an account.</p>
+        <p>If you later sign in with an email that is new here, the guest becomes your account, with the same id, so every game you played is already there. If that email already has an account, the two have to be joined, which is harder and gets <a href="/blog/when-two-players-turn-out-to-be-one">a post of its own</a>.</p>
+
+        <h2>Signing in without a password</h2>
+        <p>You type your email and get a link. One detail took some thought: opening the link does not sign you in. It shows a page with a button, and the button does.</p>
+        <p>Mail programs open links by themselves, to check whether they are dangerous. If opening were enough, the mail scanner would use up the link before you ever saw it.</p>
+
+        <h2>When the passport office is closed</h2>
+        <p>A game should not stop because the accounts are down. If no ticket arrives within four seconds, Bingo seats you anyway, the way it did before there were accounts. You can play the whole game. It is just not recorded for you, and a line on the screen says so.</p>
+
+        <h2>What caught me out</h2>
+        <p>Every form on the passport site was refused in a real browser, and every test passed.</p>
+        <p>The forms only accept a post that comes from the site itself, which they learn from the <code>Origin</code> header. I had also told browsers never to send a referrer, since addresses there can carry sign-in links. It turns out that under that setting, <code>no-referrer</code>, a browser sends the origin of a form as the word <code>null</code>. My tests sent a proper <code>Origin</code>, because I wrote them, and I did not know.</p>
+        <p>The check now also accepts a missing or <code>null</code> origin when the browser says <code>Sec-Fetch-Site: same-origin</code>, a header no page can forge. The referrer setting is now <code>same-origin</code>, which still tells other sites nothing.</p>
+        <p>The check is needed because of something else that surprised me: to a browser, two subdomains are the same site. <code>SameSite=Lax</code> protects the passport office from the rest of the internet, but not from my own games. For those the question has to be "same origin", not "same site".</p>
+
+        <blockquote>A game should know who you are without being trusted with who you are.</blockquote>
+
+        <h2>The honest part</h2>
+        <p>A ticket cannot be taken back. If an account is deleted, a ticket it already holds keeps working until its ten minutes are up. Ten minutes is the price of games never having to ask.</p>
+        <p>And it is one more service to look after, for what is today a single game. I would not have built it for Bingo alone. I built it so the second game can check tickets by copying one file and one public key, and adding one line to the list of games the passport office knows. Keeping its records in step with deleted accounts will take a little more.</p>
+        <p>The <a href="https://github.com/codeonicom/codeoni-passport">source is public</a>. Next: what the game does once it knows who you are, which is <a href="/blog/writing-a-game-down-exactly-once">writing a game down exactly once</a>.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/one-account-for-every-game"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

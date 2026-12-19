@@ -1,7 +1,8 @@
 // Play counts for the games, view counts for the blog posts and the totals of the tools.
 //
-// The totals arrive with the page: the server puts them on the <html> tag as
-// data-counts. Any tag with data-count="a name" shows the total for that name:
+// The totals arrive just after the page, with the rest of what changes from
+// moment to moment (see page-state.js). Any tag with data-count="a name" shows
+// the total for that name:
 //
 //   <p data-count="game:reversi"></p>   ->   Played 128 times
 //
@@ -13,18 +14,11 @@
 // When a game is played or a post is opened, the page tells the server with a
 // POST request to /api/counts. The server (worker/counters.js) adds one and
 // replies with the new total, which is then shown.
-import { root, all } from './dom.js';
+import { all } from './dom.js';
+import { pageState } from './page-state.js';
 
-const counts = readCountsSentWithPage();
+const counts = pageState.counts; // empty until the totals arrive
 const countedDuringThisVisit = new Set();
-
-function readCountsSentWithPage() {
-  try {
-    return JSON.parse(root.dataset.counts || '{}');
-  } catch {
-    return {};
-  }
-}
 
 /* The words shown for a total. Nothing is shown until there is something to count. */
 function countText(name, total) {

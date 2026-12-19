@@ -1,0 +1,110 @@
+<section class="view wrap" data-view="post-two-players">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>When two players turn out to be one.</h1>
+    <p class="meta mono"><time datetime="2026-12-17">17 December 2026</time> · 6 minute read<span class="views" data-count="post:/blog/when-two-players-turn-out-to-be-one"></span><span class="reacted" data-reacted="/blog/when-two-players-turn-out-to-be-one"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>Put the change and the message about the change in one transaction.</li>
+            <li>When an id moves, leave a signpost, because something will still arrive under the old one.</li>
+            <li>A game has two owners. When one leaves, take the name away and keep the game.</li>
+          </ul>
+        </div>
+        <p>You play a few games of Bingo on your phone as a guest. Later you sign in on it, with an account you already use on your laptop. There were two players. It turns out there was only ever one of you.</p>
+        <p>The opposite happens too. Somebody deletes their account, and a player who is in other people's games has to stop existing.</p>
+        <p>Both are easy to describe. Both have to happen in two databases that know nothing about each other.</p>
+
+        <h2>Who knows what</h2>
+        <p>The accounts are in <a href="/blog/one-account-for-every-game">the passport office</a>. The games are in Bingo's own database. Bingo stores an account's id next to each seat, and it cannot look anything up in the accounts. That separation is deliberate, and this is where it sends the bill.</p>
+
+        <h2>A note in the same breath</h2>
+        <p>When you sign in, the passport office moves you to your real account and deletes the guest. If it then told Bingo and the message got lost, the guest's games would belong to an id that no longer exists anywhere. They could be stranded there.</p>
+        <p>So the change and the note about the change are one database transaction:</p>
+<pre data-file="passport / sign-in.ts, shortened"><code>await db.batch([
+  session.statement,                         // sign the browser in
+  mergeNotice(db, guest.id, account.id, now), // tell the games
+  // …delete the guest's sessions and the guest
+]);</code></pre>
+        <p>Either all of it happens or none of it does. The notes are then delivered in order, and each is crossed off only when Bingo says it has it. It is the same idea as <a href="/blog/writing-a-game-down-exactly-once">the waiting list in a game room</a>, pointing the other way.</p>
+        <p>You never wait for any of this. The page answers first and the note is sent afterwards. If Bingo is down, the note stays, and a job that runs every day tries again.</p>
+
+        <h2>Two tabs</h2>
+        <p>There is a nasty case. You have two tabs open as the same guest, and sign in on both at almost the same moment, with two different emails. The second request looked you up while you were still a guest. By the time it acts, the first has turned that guest into a full account. If the second went ahead, it would delete a real account.</p>
+        <p>Checking first does not help, because things can change between the check and the delete. So the condition goes inside each statement:</p>
+<pre data-file="passport / sign-in.ts"><code>DELETE FROM accounts WHERE id = ? AND kind = 'guest'</code></pre>
+        <p>The note carries the same condition, so there is never a note about a merge that did not happen. If the statements did nothing, the sign-in looks again and starts over from what is true now.</p>
+
+        <h2>Leaving a signpost</h2>
+        <p>Bingo hears "this guest is now that account". It moves the guest's games over. But a game may still be going on. The room learned who you are when you joined, so when the game ends in ten minutes it may well write down the old id.</p>
+        <p>Moving the rows is therefore not enough. Bingo also keeps a signpost, a small table that says where an id went. Every game being written looks there first:</p>
+<pre data-file="bingo / records-db.ts"><code>CASE WHEN EXISTS (SELECT 1 FROM merged WHERE from_id = ?)
+     THEN (SELECT to_id FROM merged WHERE from_id = ?)
+     ELSE ? END</code></pre>
+        <figure class="diagram">
+          <svg viewBox="0 0 480 300" role="img" aria-label="Bingo moves the guest's old games to Ann. A game that was still being played is written down later under the guest's id. It finds the signpost and is saved as Ann's.">
+            <rect x="4" y="20" width="150" height="52" rx="8"/><text class="name" x="79" y="42">old games</text><text class="small" x="79" y="60">guest 4c1d</text>
+            <rect x="4" y="196" width="150" height="52" rx="8"/><text class="name" x="79" y="218">a late game</text><text class="small" x="79" y="236">guest 4c1d</text>
+            <path d="M154 46H318"/><path class="tip" d="M328 46l-10 -5v10z"/><text x="240" y="36">moved at once</text>
+            <path d="M154 222H176"/><path class="tip" d="M186 222l-10 -5v10z"/>
+            <rect class="hot" x="188" y="192" width="128" height="60" rx="8"/><text class="on-hot" x="252" y="216">signpost</text><text class="on-hot" x="252" y="236">4c1d is Ann</text>
+            <path d="M316 222H400V86"/><path class="tip" d="M400 74l-5 10h10z"/>
+            <rect x="330" y="20" width="146" height="52" rx="8"/><text class="name" x="403" y="42">Ann's history</text><text class="small" x="403" y="60">both are here</text>
+            <text class="small" x="240" y="284">the late game still uses the old id, and it does not matter</text>
+          </svg>
+          <figcaption>Moving the rows deals with the past. The signpost deals with whatever arrives late.</figcaption>
+        </figure>
+        <p>It is done in SQL, in the same statement as the insert, rather than by asking first in code. Otherwise the merge could land in the gap between asking and writing. That is the second time in this post that "check, then act" was the bug.</p>
+        <p>When an account that others point to moves on, their signposts are moved too. Nobody ever has to follow a chain.</p>
+
+        <h2>Deleting someone from other people's memories</h2>
+        <p>When you delete your account, the simplest thing would be to delete your games. But each of them is also somebody else's game. It would change their record, and take away a win they earned.</p>
+        <p>So the games stay, and you leave them. Your id is replaced everywhere by one made up on the spot that belongs to nobody, and your name is removed:</p>
+<pre data-file="bingo / accounts-db.ts, shortened"><code>UPDATE game_players SET account_id = 'gone-…', name = NULL WHERE account_id = ?</code></pre>
+        <p>Your opponent sees "Deleted player", and their numbers are unchanged. In a game you played as a guest they see "Former guest". Your profile is gone. The same replacement is used for all your games, so one person who left is not counted as ten.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 480 176" role="img" aria-label="Before: a game Ann won and Ben lost. After Ann deletes her account: the same game, won by a deleted player and lost by Ben.">
+            <text class="small" x="102" y="18">before</text><text class="small" x="378" y="18">after</text>
+            <rect x="4" y="28" width="196" height="60" rx="8"/><text class="name" x="102" y="54">Ann</text><text class="small" x="102" y="74">won</text>
+            <rect x="4" y="96" width="196" height="60" rx="8"/><text class="name" x="102" y="122">Ben</text><text class="small" x="102" y="142">lost</text>
+            <path d="M212 92H256"/><path class="tip" d="M268 92l-10 -5v10z"/>
+            <rect class="hot" x="280" y="28" width="196" height="60" rx="8"/><text class="on-hot" x="378" y="54">Deleted player</text><text class="on-hot" x="378" y="74" style="font-size:13px;font-weight:500">won</text>
+            <rect x="280" y="96" width="196" height="60" rx="8"/><text class="name" x="378" y="122">Ben</text><text class="small" x="378" y="142">lost</text>
+          </svg>
+          <figcaption>One game, two owners. Ann leaves it, and Ben's record does not change.</figcaption>
+        </figure>
+        <p>The signpost makes this safe as well. A game still being played when you delete your account is written down later, finds the signpost, and is saved with no name.</p>
+
+        <h2>Guests who never come back</h2>
+        <p>A guest is only a cookie in one browser. Clear it, and nobody can reach that account again, including you. Keeping those for ever would mean keeping data about people with no way for them to ask for its removal. So a guest nobody has used for three months is deleted, in the same way, by the same daily job.</p>
+        <p>A job that deletes accounts while I sleep deserves some suspicion. The three statements that write the notes, end the sessions and delete the guests all pick from the same list, in one transaction. A test checks that the ids in the notes are exactly the ids that were deleted. A full account is never touched, however long ago it was last used, and that is tested too.</p>
+
+        <h2>All of it, or a clear no</h2>
+        <p>With a signed-in account you can download your account and your recorded games. The account is in one database and the games are in the other, so the passport office asks Bingo for them.</p>
+        <p>The first version could give you an incomplete file. If a note about your merge was still waiting, the guest's games were missing, and nothing said so. Now it delivers your own notes first. If that fails, or takes more than eight seconds, you get a page that says to try again instead of a file.</p>
+
+        <blockquote>A file with something missing looks exactly like a file with nothing missing.</blockquote>
+
+        <h2>The honest part</h2>
+        <p>The notes go out in order, apart from your own when you ask for that download, and delivery stops at the first one that fails. That is what makes sure "these two are one" arrives before "forget them". It also means that one note Bingo could never accept would hold up everything behind it. I chose order. The daily log says how many notes are waiting and how old the oldest is, so I can see it if it happens.</p>
+        <p>And something does stay behind. The signpost keeps the old id, a long random value with no name attached, because without it a late game could bring somebody back. The <a href="https://passport.codeoni.com/privacy">privacy page</a> mentions this record for deleted accounts.</p>
+        <p>None of this shows. You sign in, and your games are there. You delete your account, and you are gone. That is how I know it is working.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/when-two-players-turn-out-to-be-one"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>
