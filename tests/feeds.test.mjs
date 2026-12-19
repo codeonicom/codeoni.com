@@ -2,7 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { PAGES, SITE_ADDRESS, sharePicturePath } from '../Source/assets/scripts/site-pages.js';
+import {
+  CATEGORIES,
+  PAGES,
+  SITE_ADDRESS,
+  sharePicturePath,
+} from '../Source/assets/scripts/site-pages.js';
 import {
   blogFeedXml,
   feedResponse,
@@ -121,4 +126,11 @@ test('every blog post has its card, so none goes out with a broken picture', () 
     const file = new URL('../Source' + sharePicturePath(path), import.meta.url);
     assert.ok(existsSync(file), path + ' has no card: run "npm run share-pictures"');
   }
+});
+
+test('a post tells the feed and search engines what kind of post it is', () => {
+  const path = postPaths[0];
+  const kind = CATEGORIES[PAGES[path].category];
+  assert.ok(blogFeedXml().includes('<category>' + kind + '</category>'));
+  assert.equal(pageFacts(path, PAGES[path]).articleSection, kind);
 });

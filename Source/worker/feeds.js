@@ -8,7 +8,7 @@
 // The first three are worked out from the list of pages in site-pages.js, so a
 // new page or post appears in them without any further step. The links come
 // from the database.
-import { PAGES, SITE_ADDRESS, SITE_NAME } from '../assets/scripts/site-pages.js';
+import { PAGES, SITE_ADDRESS, SITE_NAME, categoryName } from '../assets/scripts/site-pages.js';
 import { typeLabel } from '../assets/scripts/link-kinds.js';
 import { listLinks } from './links.js';
 import { withSecurityHeaders } from './security-headers.js';
@@ -118,7 +118,7 @@ export function blogFeedXml() {
       address: SITE_ADDRESS + path,
       day: new Date(page.posted + 'T00:00:00Z'),
       summary: page.description,
-      topics: page.tags || [],
+      topics: [categoryName(page), ...(page.tags || [])].filter(Boolean),
     })),
   });
 }

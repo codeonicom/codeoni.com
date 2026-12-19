@@ -82,7 +82,7 @@ The page for this site, `/projects/codeoni`, also holds the design specification
 ## Adding a blog post
 
 1. Add a file `Source/assets/pages/post-name.html` holding its `<section data-view="post-name">`. Copy an existing post for the layout.
-2. Add its address to `PAGES` in `Source/assets/scripts/site-pages.js`, above the other posts, with `menu: 'blog'`, `posted` set to the day it is published, and `tags` listing what it is about. This also puts it in the feed at `/feed.xml` and in the sitemap. Reuse existing tags where they fit: each tag becomes a topic beside the list on the blog page.
+2. Add its address to `PAGES` in `Source/assets/scripts/site-pages.js`, above the other posts, with `menu: 'blog'`, `category` saying what kind of post it is (`tech`, `buddhism` or `thoughts`; the list is `CATEGORIES` in the same file), `posted` set to the day it is published, and `tags` listing what it is about. This also puts it in the feed at `/feed.xml` and in the sitemap. Reuse existing tags where they fit: each tag becomes a topic beside the list on the blog page.
 3. Add it as the first row of the list on the blog page (`Source/assets/pages/blog.html`): copy the row marked `latest`, with its title, one sentence saying what it is about, the day and the reading time. Then take `latest panel pop` and the "Latest" label off the row that was first. Add it also to the "More posts" list of the other posts, and to the blog tile on the home page (`Source/assets/pages/home.html`) as `<li data-home-post="/blog/its-address">`.
 4. To show its view count, put `<span class="views" data-count="post:/blog/its-address"></span>` wherever the count should appear, and `<span class="reacted" data-reacted="/blog/its-address"></span>` after it for the short tally of reactions. Both go on the post's date line and on its row in the blog list. Views are counted without any further step.
 5. Run `npm run share-pictures`. It draws the post's card, the picture a link preview shows when the post is shared, and saves it as `Source/assets/share/its-address.jpg`. Commit that file with the post. A test fails while a post has no card. To use a picture of your own instead, add `picture: '/assets/its-picture.jpg'` to the post in `site-pages.js`.
@@ -92,6 +92,8 @@ The page for this site, `/projects/codeoni`, also holds the design specification
 The home page shows the posts from the last seven days, three at most, or the newest one when none is that recent. This is worked out from `posted`.
 
 A post gets a "Copy link" button beside its date, and a post outside a series gets links to the post before it and the post after it. Both are added by `Source/assets/scripts/post-extras.js`.
+
+Every post has one category, the kind of writing it is. It is shown first on the post's row, under the post's date, on its card for link previews and in the feed. The blog page has a tab under its heading for each category that has a post, at an address such as `/blog?category=tech`; the tabs appear once two categories are in use. A new category is one more line in `CATEGORIES`.
 
 The blog page has the list of posts beside a side panel with a search box and the topics. A search or a topic hides the rows that do not match. The search reads the full text of every post. The post files are fetched the first time the search box is used, so a new post is searchable without any further step. What is shown lives in the address, such as `/blog?tag=cloudflare` or `/blog?q=cookie`. The code is in `Source/assets/scripts/blog-search.js`.
 

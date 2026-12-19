@@ -14,7 +14,12 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createCanvas, GlobalFonts, Path2D } from '@napi-rs/canvas';
-import { PAGES, SERIES, sharePicturePath } from '../Source/assets/scripts/site-pages.js';
+import {
+  PAGES,
+  SERIES,
+  categoryName,
+  sharePicturePath,
+} from '../Source/assets/scripts/site-pages.js';
 
 const ASSETS = new URL('../Source/assets/', import.meta.url);
 const WIDTH = 1200; // the size link previews expect
@@ -70,13 +75,14 @@ function linesThatFit(ctx, text, width) {
   return lines;
 }
 
-/* The small line above the title: "Blog", or the series and part for a post in one. */
-function labelFor(path) {
+/* The small line above the title: the kind of post, then the series and part for a post in one. */
+function labelFor(path, page) {
+  const kind = categoryName(page) || 'Blog';
   for (const [name, paths] of Object.entries(SERIES)) {
     const index = paths.indexOf(path);
-    if (index >= 0) return 'Blog / ' + name + ', part ' + (index + 1);
+    if (index >= 0) return kind + ' / ' + name + ', part ' + (index + 1);
   }
-  return 'Blog';
+  return kind;
 }
 
 /* "2026-12-17" as "17 Dec 2026". */
@@ -177,7 +183,7 @@ function drawCard(path, page) {
   ctx.fillStyle = ACCENT;
   ctx.letterSpacing = '2.2px';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillText(labelFor(path).toUpperCase(), left, top + 20);
+  ctx.fillText(labelFor(path, page).toUpperCase(), left, top + 20);
   ctx.letterSpacing = '0px';
 
   drawTitle(ctx, page.title + '.', left, top + 62, right - left);

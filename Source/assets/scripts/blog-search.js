@@ -3,6 +3,7 @@
 // A post's tags are listed with the post in site-pages.js. What the Blog page
 // is showing lives in the address, so any view can be shared:
 //
+//   /blog?category=tech        only posts of that kind (see CATEGORIES in site-pages.js)
 //   /blog?tag=cloudflare       only posts with that tag
 //   /blog?series=building-bingo  only the parts of that series, first part first
 //   /blog?q=cookie             posts that mention the word, anywhere in their text
@@ -12,12 +13,19 @@
 // page-loader.js); until they arrive a search reads titles, summaries and
 // tags. The list of posts is in assets/pages/blog.html; a search or a topic
 // hides the rows that do not match.
-import { PAGES, TAGS_THAT_BECAME_SERIES, allSeries, seriesSlug } from './site-pages.js';
+import {
+  CATEGORIES,
+  PAGES,
+  TAGS_THAT_BECAME_SERIES,
+  allSeries,
+  categoryName,
+  seriesSlug,
+} from './site-pages.js';
 import { byId } from './dom.js';
 import { element } from './page-data.js';
 import { articleText } from './page-loader.js';
 
-/* Every post, newest first: { path, view, title, posted, tags, text }. "text" is everything the search looks through. */
+/* Every post, newest first: { path, view, category, title, posted, tags, text }. "text" is everything the search looks through. */
 const posts = Object.keys(PAGES)
   .filter((path) => PAGES[path].posted)
   .sort((first, second) => PAGES[second].posted.localeCompare(PAGES[first].posted))
@@ -27,6 +35,7 @@ const posts = Object.keys(PAGES)
     return {
       path,
       view: page.view,
+      category: page.category,
       title: page.title,
       posted: page.posted,
       tags,
@@ -58,6 +67,7 @@ function fetchPostTexts() {
 
 function addressFor(view) {
   const query = new URLSearchParams();
+  if (view.category) query.set('category', view.category);
   if (view.q) query.set('q', view.q);
   if (view.tag) query.set('tag', view.tag);
   if (view.series) query.set('series', view.series);
@@ -65,13 +75,14 @@ function addressFor(view) {
   return '/blog' + (text ? '?' + text : '');
 }
 
-/* What the address asks for: { q, tag, series }. */
+/* What the address asks for: { q, tag, series, category }. */
 function readView() {
   const query = new URLSearchParams(location.search);
   return {
     q: query.get('q') || '',
     tag: query.get('tag') || '',
     series: query.get('series') || '',
+    category: query.get('category') || '',
   };
 }
 
@@ -84,6 +95,7 @@ function partsOf(slug) {
 function matches(post, view) {
   const parts = partsOf(view.series);
   if (parts && !parts.includes(post.path)) return false;
+  if (view.category && post.category !== view.category) return false;
   if (view.tag && !post.tags.includes(view.tag)) return false;
   return view.q
     .toLowerCase()
@@ -112,6 +124,35 @@ function tagCounts() {
 function topicName(tag) {
   const words = tag.replace(/-/g, ' ');
   return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/*
+ * The tabs under the heading: every post, then each kind of post that has
+ * one. With only one kind in use there is nothing to choose, and no tabs.
+ */
+function categoryTabs() {
+  const inUse = Object.keys(CATEGORIES)
+    .map((category) => [category, posts.filter((post) => post.category === category).length])
+    .filter(([, count]) => count > 0);
+  if (inUse.length < 2) return [];
+  return [['', posts.length], ...inUse].map(([category, count]) => {
+    const tab = element('button', '', category ? CATEGORIES[category] : 'All');
+    tab.type = 'button';
+    tab.dataset.category = category;
+    tab.append(' ', element('span', 'tally', String(count)));
+    tab.addEventListener('click', () => changeView({ category }));
+    return tab;
+  });
+}
+
+/* Says what kind of post each row is, before its date. */
+function showCategoryOnRows(list) {
+  for (const post of posts) {
+    const line = list.querySelector('a[href="' + post.path + '"] small');
+    const name = categoryName(post);
+    if (line && name && !line.querySelector('.category'))
+      line.prepend(element('span', 'category', name));
+  }
 }
 
 /* One topic beside the posts, as a chip: its name and how many posts carry it. Pressing the one already chosen lets go of it. */
@@ -202,9 +243,11 @@ function showMatchingPosts() {
     button.setAttribute('aria-pressed', String(button.dataset.tag === view.tag));
   for (const button of byId('blog-tools').querySelectorAll('[data-series]'))
     button.setAttribute('aria-pressed', String(button.dataset.series === view.series));
+  for (const tab of byId('blog-categories').children)
+    tab.setAttribute('aria-pressed', String(tab.dataset.category === view.category));
 
   const count = byId('blog-count');
-  count.hidden = !(view.q || view.tag || view.series);
+  count.hidden = !(view.q || view.tag || view.series || view.category);
   count.textContent =
     shown.size === 0 ? 'No posts match that.' : shown.size === 1 ? '1 post' : shown.size + ' posts';
 }
@@ -226,15 +269,25 @@ export function showBlogPage() {
   const view = readView();
   if (view.q) fetchPostTexts(); // the address already holds a search
   byId('blog-tools').replaceChildren(...sidePanel(view));
+  byId('blog-categories').replaceChildren(...categoryTabs());
+  showCategoryOnRows(byId('blog-posts'));
   showMatchingPosts();
 }
 
-/* Puts a post's tags under its date, each one a link to the posts that share it. Called with the post now showing. */
+/* Puts a post's category and its tags under its date, each one a link to the posts that share it. Called with the post now showing. */
 export function showPostTags(section) {
   const post = posts.find((candidate) => candidate.view === section.dataset.view);
   const meta = section.querySelector('.meta');
-  if (!post || !meta || !post.tags.length || meta.querySelector('.post-tags')) return;
+  const category = post && categoryName(post);
+  if (!post || !meta || meta.querySelector('.post-tags')) return;
+  if (!category && !post.tags.length) return;
   const tags = element('span', 'post-tags');
+  if (category) {
+    const link = element('a', 'tag fill', category);
+    link.href = addressFor({ category: post.category });
+    link.setAttribute('aria-label', 'Every ' + category + ' post');
+    tags.append(link);
+  }
   for (const tag of post.tags) {
     const link = element('a', 'tag', topicName(tag));
     link.href = addressFor({ tag });

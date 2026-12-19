@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { PAGES } from '../Source/assets/scripts/site-pages.js';
+import { CATEGORIES, PAGES, categoryName } from '../Source/assets/scripts/site-pages.js';
 
 const PAGES_FOLDER = new URL('../Source/assets/pages/', import.meta.url);
 const pageFile = (name) => readFileSync(new URL(name, PAGES_FOLDER), 'utf8');
@@ -84,4 +84,18 @@ test('each post file holds the section for its own view', () => {
     const html = pageFile(view + '.html');
     assert.match(html, new RegExp('^<section[^>]*\\sdata-view="' + view + '"'), view);
   }
+});
+
+test('every blog post says what kind of post it is, with a category that exists', () => {
+  for (const path of postPaths) {
+    const category = PAGES[path].category;
+    assert.ok(category, path + ' has no category');
+    assert.ok(CATEGORIES[category], path + ' has the unknown category ' + category);
+    assert.equal(categoryName(PAGES[path]), CATEGORIES[category]);
+  }
+});
+
+test('only blog posts have a category', () => {
+  for (const [path, page] of Object.entries(PAGES))
+    if (!page.posted) assert.equal(page.category, undefined, path);
 });

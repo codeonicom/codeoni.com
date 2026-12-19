@@ -2,7 +2,12 @@
 // JSON-LD (schema.org). A blog post is described as an article with its author
 // and the day it was published; the home page describes the site and its
 // author; every other page is a plain web page.
-import { SITE_ADDRESS, SITE_NAME, sharePicturePath } from '../assets/scripts/site-pages.js';
+import {
+  SITE_ADDRESS,
+  SITE_NAME,
+  categoryName,
+  sharePicturePath,
+} from '../assets/scripts/site-pages.js';
 
 const AUTHOR = {
   '@type': 'Person',
@@ -40,6 +45,7 @@ export function pageFacts(path, page) {
       url: address,
       mainEntityOfPage: address,
       image: sharePicture(path, page),
+      articleSection: categoryName(page) || undefined,
       keywords: (page.tags || []).join(', '),
       author: AUTHOR,
       publisher: AUTHOR,

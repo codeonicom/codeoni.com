@@ -6,6 +6,7 @@
 //   description  the summary search engines and link previews show
 //   menu         which menu item to highlight, when it is not the view itself
 //   game         which game to open, on a game's own page
+//   category     for a blog post, the kind of post it is: one of CATEGORIES below
 //   posted       for a blog post, the day it was published, as year-month-day
 //   updated      for a blog post changed since, the day of the last change; search engines are told
 //   picture      the picture link previews show, when it is not the usual one: the site's own
@@ -58,6 +59,7 @@ export const PAGES = {
   '/blog/when-two-players-turn-out-to-be-one': {
     view: 'post-two-players',
     menu: 'blog',
+    category: 'tech',
     posted: '2026-12-17',
     tags: ['database', 'privacy'],
     title: 'When two players turn out to be one',
@@ -67,6 +69,7 @@ export const PAGES = {
   '/blog/writing-a-game-down-exactly-once': {
     view: 'post-exactly-once',
     menu: 'blog',
+    category: 'tech',
     posted: '2026-12-17',
     tags: ['database', 'cloudflare'],
     title: 'Writing a game down exactly once',
@@ -76,6 +79,7 @@ export const PAGES = {
   '/blog/one-account-for-every-game': {
     view: 'post-one-account',
     menu: 'blog',
+    category: 'tech',
     posted: '2026-12-17',
     tags: ['security', 'cloudflare'],
     title: 'One account for every game',
@@ -85,6 +89,7 @@ export const PAGES = {
   '/blog/a-game-room-on-cloudflare': {
     view: 'post-game-room',
     menu: 'blog',
+    category: 'tech',
     posted: '2026-12-15',
     tags: ['cloudflare', 'real-time'],
     title: 'A game room on Cloudflare',
@@ -94,6 +99,7 @@ export const PAGES = {
   '/blog/every-tool-gets-its-own-home': {
     view: 'post-tool-homes',
     menu: 'blog',
+    category: 'tech',
     posted: '2026-12-15',
     tags: ['projects'],
     title: 'Every tool gets its own home',
@@ -103,6 +109,7 @@ export const PAGES = {
   '/blog/a-home-for-links-worth-keeping': {
     view: 'post-links',
     menu: 'blog',
+    category: 'tech',
     posted: '2026-12-14',
     tags: ['links', 'video'],
     title: 'A home for links worth keeping',
@@ -112,6 +119,7 @@ export const PAGES = {
   '/blog/an-admin-page-with-no-password': {
     view: 'post-admin-access',
     menu: 'blog',
+    category: 'tech',
     posted: '2026-12-14',
     tags: ['security', 'cloudflare'],
     title: 'An admin page with no password',
@@ -121,6 +129,7 @@ export const PAGES = {
   '/blog/guest-accounts-without-signing-up': {
     view: 'post-guests',
     menu: 'blog',
+    category: 'tech',
     posted: '2026-12-14',
     updated: '2026-12-19',
     tags: ['security', 'privacy'],
@@ -131,6 +140,7 @@ export const PAGES = {
   '/blog/how-the-visit-counter-works': {
     view: 'post-visit-counter',
     menu: 'blog',
+    category: 'tech',
     posted: '2026-12-14',
     updated: '2026-12-19',
     tags: ['cloudflare', 'database'],
@@ -141,6 +151,7 @@ export const PAGES = {
   '/blog/this-site-costs-nothing-to-host': {
     view: 'post-hosting',
     menu: 'blog',
+    category: 'tech',
     posted: '2026-12-14',
     updated: '2026-12-19',
     tags: ['cloudflare', 'hosting'],
@@ -151,6 +162,7 @@ export const PAGES = {
   '/blog/hello-i-am-pasan': {
     view: 'post-hello',
     menu: 'blog',
+    category: 'thoughts',
     posted: '2026-12-13',
     tags: ['personal'],
     title: 'Hello, I am Pasan',
@@ -195,6 +207,25 @@ export const PAGES = {
       'About Pasan Ratnayake, the software engineer behind CodeOni, and where the name comes from.',
   },
 };
+
+/*
+ * The kinds of blog post. Every post is one of these, named by "category" in
+ * PAGES. The category is the first thing said about a post: on its row on the
+ * Blog page, on the post, on its card for link previews and in the feed. The
+ * Blog page has a tab for each one that has a post, at an address such as
+ * /blog?category=tech. A tag says what a post is about; a category says what
+ * kind of writing it is.
+ */
+export const CATEGORIES = {
+  tech: 'Tech',
+  buddhism: 'Buddhism',
+  thoughts: 'Thoughts',
+};
+
+/* The name of a post's category, such as "Tech". */
+export function categoryName(page) {
+  return CATEGORIES[page.category] || '';
+}
 
 /*
  * Blog posts that belong together. Each series is the addresses of its posts
