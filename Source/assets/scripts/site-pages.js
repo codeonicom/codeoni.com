@@ -59,7 +59,7 @@ export const PAGES = {
     view: 'post-two-players',
     menu: 'blog',
     posted: '2026-12-17',
-    tags: ['bingo', 'database', 'privacy'],
+    tags: ['database', 'privacy'],
     title: 'When two players turn out to be one',
     description:
       'How signing in, deleting an account and forgetting unused guests stay right across two databases: notes written in the same transaction, signposts for old ids, and games that outlive a name.',
@@ -68,7 +68,7 @@ export const PAGES = {
     view: 'post-exactly-once',
     menu: 'blog',
     posted: '2026-12-17',
-    tags: ['bingo', 'database', 'cloudflare'],
+    tags: ['database', 'cloudflare'],
     title: 'Writing a game down exactly once',
     description:
       'How Bingo records every finished game once and only once: an outbox in a Durable Object, retries on its single alarm, inserts that are safe to repeat, and tests that fail the write on purpose.',
@@ -77,7 +77,7 @@ export const PAGES = {
     view: 'post-one-account',
     menu: 'blog',
     posted: '2026-12-17',
-    tags: ['bingo', 'security', 'cloudflare'],
+    tags: ['security', 'cloudflare'],
     title: 'One account for every game',
     description:
       'How one CodeOni account works in every game without any game seeing the sign-in: a separate service, a host-only cookie, and short-lived Ed25519 tickets a game can check by itself.',
@@ -86,7 +86,7 @@ export const PAGES = {
     view: 'post-game-room',
     menu: 'blog',
     posted: '2026-12-15',
-    tags: ['bingo', 'cloudflare', 'real-time'],
+    tags: ['cloudflare', 'real-time'],
     title: 'A game room on Cloudflare',
     description:
       'How Bingo, a live game for two, runs on the free plan of Cloudflare: a Durable Object per game as the referee, WebSockets for live updates, and an alarm for the turn clock.',
@@ -95,7 +95,7 @@ export const PAGES = {
     view: 'post-tool-homes',
     menu: 'blog',
     posted: '2026-12-15',
-    tags: ['building-this-site', 'projects'],
+    tags: ['projects'],
     title: 'Every tool gets its own home',
     description:
       'Why the bigger tools on CodeOni live in their own repositories at their own addresses, what a project page is, and how a tool elsewhere adds to the counts shown here.',
@@ -104,7 +104,7 @@ export const PAGES = {
     view: 'post-links',
     menu: 'blog',
     posted: '2026-12-14',
-    tags: ['building-this-site', 'links', 'video'],
+    tags: ['links', 'video'],
     title: 'A home for links worth keeping',
     description:
       'How the Links page of CodeOni works: a short page for every saved link, addresses cleaned of trackers, and notes tied to moments in a video.',
@@ -113,7 +113,7 @@ export const PAGES = {
     view: 'post-admin-access',
     menu: 'blog',
     posted: '2026-12-14',
-    tags: ['building-this-site', 'security', 'cloudflare'],
+    tags: ['security', 'cloudflare'],
     title: 'An admin page with no password',
     description:
       'How CodeOni keeps its admin page to one person without storing a password: Cloudflare Access at the door, and a signed pass the site checks for itself.',
@@ -123,7 +123,7 @@ export const PAGES = {
     menu: 'blog',
     posted: '2026-12-14',
     updated: '2026-12-19',
-    tags: ['building-this-site', 'security', 'privacy'],
+    tags: ['security', 'privacy'],
     title: 'Guest accounts without signing up',
     description:
       'How CodeOni remembers which reaction you chose on a post without asking you to sign up: one cookie, a fingerprint in the database, and forgetting after 30 days.',
@@ -133,7 +133,7 @@ export const PAGES = {
     menu: 'blog',
     posted: '2026-12-14',
     updated: '2026-12-19',
-    tags: ['building-this-site', 'cloudflare', 'database'],
+    tags: ['cloudflare', 'database'],
     title: 'How the visit counter works',
     description:
       'How the footer of CodeOni counts visits by people and bots: a database with two rows, one function on the server and an empty tag in the page.',
@@ -143,7 +143,7 @@ export const PAGES = {
     menu: 'blog',
     posted: '2026-12-14',
     updated: '2026-12-19',
-    tags: ['building-this-site', 'cloudflare', 'hosting'],
+    tags: ['cloudflare', 'hosting'],
     title: 'This site costs nothing to host',
     description:
       'What the free plan on Cloudflare gives a personal site: generous limits, publishing in one step, no server to look after and no surprise bills.',
@@ -216,6 +216,16 @@ export const SERIES = {
     '/blog/writing-a-game-down-exactly-once',
     '/blog/when-two-players-turn-out-to-be-one',
   ],
+};
+
+/*
+ * Tags that said only which series a post is in, and were taken off the posts
+ * when the Blog page got its list of series. An old link such as
+ * /blog?tag=bingo still works: it shows the series instead.
+ */
+export const TAGS_THAT_BECAME_SERIES = {
+  'building-this-site': 'Building this site',
+  bingo: 'Building Bingo',
 };
 
 /* "Building Bingo" as "building-bingo", the name a series has in an address. */
