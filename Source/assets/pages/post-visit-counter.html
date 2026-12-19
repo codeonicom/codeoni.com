@@ -6,7 +6,8 @@
     <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/how-the-visit-counter-works"></span><span class="reacted" data-reacted="/blog/how-the-visit-counter-works"></span></p>
     <div class="article-columns">
       <div class="article-body">
-        <p>At the bottom of every page there is a small line such as <code>204 visits · 46 bots</code>. This post explains how it gets there. It is the most technical post on the site so far, but the whole feature is four small pieces, and nothing runs in your browser.</p>
+        <p>At the bottom of every page there is a small line such as <code>204 visits · 46 bots</code>. This post explains how it gets there. It is the most technical post on the site so far, but the whole feature is four small pieces, and the counting never depends on your browser.</p>
+        <p><strong>Update, 19 December 2026:</strong> the first version wrote the totals into the page on the server. The page is now the same for every visitor, so the server can keep it ready and send it at once, and the totals arrive just after it. The counting still happens on the server. This post describes how it works now, and says below what I gave up.</p>
 
         <h2>The four pieces</h2>
         <p>The counter needs somewhere to keep two numbers, some code to change them, and a spot on the page to show them.</p>
@@ -17,8 +18,8 @@
   kind TEXT PRIMARY KEY,
   n    INTEGER NOT NULL
 )</code></pre>
-        <p><strong>3. A function on the server.</strong> A short script answers every request for a page before the page is sent. It decides whether the visitor is a person or a bot, reads the two totals and adds one.</p>
-        <p><strong>4. An empty tag in the page.</strong> The footer contains a paragraph with nothing in it. The server writes the totals into that tag as the page goes out.</p>
+        <p><strong>3. A function on the server.</strong> A short script answers every request for a page before the page is sent. It decides whether the visitor is a person or a bot, and adds one to that total.</p>
+        <p><strong>4. An empty tag in the page.</strong> The footer contains a paragraph with nothing in it. A moment after the page arrives, it asks the server for the totals and writes them into that tag.</p>
 <pre><code>&lt;p class="copy visits" id="visits"&gt;&lt;/p&gt;</code></pre>
 
         <h2>Person or bot?</h2>
@@ -36,20 +37,20 @@ function visitorKind(request) {
 <pre><code>INSERT INTO visits (kind, n) VALUES (?, 1)
 ON CONFLICT (kind) DO UPDATE SET n = n + 1</code></pre>
         <p>The visitor should not have to wait for that write. The server sends the page straight away and finishes saving in the background:</p>
-<pre><code>totals[kind]++;
-ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
+<pre><code>ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());</code></pre>
 
         <h2>Putting the number on the page</h2>
-        <p>The page never asks for the count. The server already has the totals by the time it sends the page, so it finds the empty tag and fills it in on the way out.</p>
-<pre><code>.on('#visits', {
-  element(tag) {
-    if (visitTotals) tag.setInnerContent(visitTotalsText(visitTotals));
-  }
-})</code></pre>
-        <p>I chose this over a script in the browser for three reasons. Most bots do not run scripts, so a browser-side counter would never see them. The number arrives with the page, with no second request and no blank spot that fills in a moment later. And it works for a visitor who has scripts turned off.</p>
+        <p>A page here is the same for every visitor. The server builds it once, keeps it for a few minutes and sends it to whoever asks next. A number that changes with every visit cannot be part of that. So once the page is drawn, it asks for everything that changes in one small request: the visit totals, the play and view counts, and your own reactions.</p>
+<pre><code>fetch('/api/state')
+  .then((response) =&gt; response.json())
+  .then((reply) =&gt; {
+    byId('visits').textContent = reply.visits;
+  });</code></pre>
+        <p>The first version did this differently. The server read the totals before it sent the page, and wrote them into the tag on the way out. There was no second request, and no spot that fills in a moment later. I gave that up because it meant building every page afresh for every visitor, and reading the database before a single byte was sent.</p>
+        <p>The counting did not move. It still happens on the server, as the page is asked for. Most bots do not run scripts, so a counter in the browser would never see them. A visitor with scripts turned off is still counted too, but does not see the line.</p>
 
         <h2>It must never break a page</h2>
-        <p>A visit counter is decoration. If the database is slow, down or over its daily allowance, the page still has to load. The whole function sits inside a safety net that returns nothing when anything goes wrong. The tag then stays empty, and one style rule hides an empty tag.</p>
+        <p>A visit counter is decoration. If the database is slow, down or over its daily allowance, the page still has to load. The count is saved in the background, inside a safety net, after the page has gone. The request for the totals gives back nothing when anything goes wrong. The tag then stays empty, and one style rule hides an empty tag.</p>
 <pre><code>footer .visits:empty { display: none }</code></pre>
 
         <blockquote>A feature that is nice to have should fail without anyone noticing.</blockquote>
