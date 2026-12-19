@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {
   PAGES,
   SERIES,
+  TAGS_THAT_BECAME_SERIES,
   allSeries,
   seriesAddress,
   seriesSlug,
@@ -29,4 +30,17 @@ test('no two series share a name in the address, and none is left without one', 
   const slugs = allSeries().map((series) => series.slug);
   assert.equal(new Set(slugs).size, slugs.length);
   for (const slug of slugs) assert.ok(slug);
+});
+
+test('no post carries a tag that only repeats a series', () => {
+  const repeats = new Set([
+    ...Object.keys(TAGS_THAT_BECAME_SERIES),
+    ...allSeries().map((series) => series.slug),
+  ]);
+  for (const [path, page] of Object.entries(PAGES))
+    for (const tag of page.tags || []) assert.ok(!repeats.has(tag), path + ' has the tag ' + tag);
+});
+
+test('an old tag that became a series leads to a series that exists', () => {
+  for (const name of Object.values(TAGS_THAT_BECAME_SERIES)) assert.ok(SERIES[name], name);
 });

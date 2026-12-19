@@ -12,7 +12,7 @@
 // page-loader.js); until they arrive a search reads titles, summaries and
 // tags. The list of posts is in assets/pages/blog.html; a search or a topic
 // hides the rows that do not match.
-import { PAGES, allSeries } from './site-pages.js';
+import { PAGES, TAGS_THAT_BECAME_SERIES, allSeries, seriesSlug } from './site-pages.js';
 import { byId } from './dom.js';
 import { element } from './page-data.js';
 import { articleText } from './page-loader.js';
@@ -108,7 +108,7 @@ function tagCounts() {
   );
 }
 
-/* "building-this-site" as "Building this site". */
+/* "real-time" as "Real time". */
 function topicName(tag) {
   const words = tag.replace(/-/g, ' ');
   return words.charAt(0).toUpperCase() + words.slice(1);
@@ -209,7 +209,20 @@ function showMatchingPosts() {
     shown.size === 0 ? 'No posts match that.' : shown.size === 1 ? '1 post' : shown.size + ' posts';
 }
 
+/* An old link to a tag that is now a series is changed to show that series. */
+function followOldTag() {
+  const view = readView();
+  const series = TAGS_THAT_BECAME_SERIES[view.tag];
+  if (series)
+    history.replaceState(
+      history.state,
+      '',
+      addressFor({ ...view, tag: '', series: view.series || seriesSlug(series) })
+    );
+}
+
 export function showBlogPage() {
+  followOldTag();
   const view = readView();
   if (view.q) fetchPostTexts(); // the address already holds a search
   byId('blog-tools').replaceChildren(...sidePanel(view));
