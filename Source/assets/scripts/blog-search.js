@@ -4,6 +4,7 @@
 // is showing lives in the address, so any view can be shared:
 //
 //   /blog?tag=cloudflare       only posts with that tag
+//   /blog?series=building-bingo  only the parts of that series, first part first
 //   /blog?q=cookie             posts that mention the word, anywhere in their text
 //
 // A search looks through the full text of every post. Each post is a file of
@@ -11,7 +12,7 @@
 // page-loader.js); until they arrive a search reads titles, summaries and
 // tags. The list of posts is in assets/pages/blog.html; a search or a topic
 // hides the rows that do not match.
-import { PAGES } from './site-pages.js';
+import { PAGES, allSeries } from './site-pages.js';
 import { byId } from './dom.js';
 import { element } from './page-data.js';
 import { articleText } from './page-loader.js';
@@ -59,17 +60,30 @@ function addressFor(view) {
   const query = new URLSearchParams();
   if (view.q) query.set('q', view.q);
   if (view.tag) query.set('tag', view.tag);
+  if (view.series) query.set('series', view.series);
   const text = query.toString();
   return '/blog' + (text ? '?' + text : '');
 }
 
-/* What the address asks for: { q, tag }. */
+/* What the address asks for: { q, tag, series }. */
 function readView() {
   const query = new URLSearchParams(location.search);
-  return { q: query.get('q') || '', tag: query.get('tag') || '' };
+  return {
+    q: query.get('q') || '',
+    tag: query.get('tag') || '',
+    series: query.get('series') || '',
+  };
+}
+
+/* The addresses of the posts in the series chosen, in reading order, or null when none is. */
+function partsOf(slug) {
+  const series = slug && allSeries().find((candidate) => candidate.slug === slug);
+  return series ? series.paths : null;
 }
 
 function matches(post, view) {
+  const parts = partsOf(view.series);
+  if (parts && !parts.includes(post.path)) return false;
   if (view.tag && !post.tags.includes(view.tag)) return false;
   return view.q
     .toLowerCase()
@@ -100,7 +114,21 @@ function topicName(tag) {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-/* The side panel: the search box, then every topic with how many posts it has. */
+/* One button in a list beside the posts: a name and how many posts it stands for. Pressing the one already chosen lets go of it. */
+function choiceButton(kind, value, name, count) {
+  const button = element('button', '', name);
+  button.type = 'button';
+  button.dataset[kind] = value;
+  button.append(' ', element('span', 'tally', String(count)));
+  button.addEventListener('click', () =>
+    changeView({ [kind]: readView()[kind] === value ? '' : value })
+  );
+  const item = element('li');
+  item.append(button);
+  return item;
+}
+
+/* The side panel: the search box, every series, then every topic, each with how many posts it has. */
 function sidePanel(view) {
   const search = element('input', 'input');
   search.type = 'search';
@@ -110,33 +138,55 @@ function sidePanel(view) {
   search.addEventListener('focus', fetchPostTexts);
   search.addEventListener('input', () => changeView({ q: search.value.trim() }));
 
+  const series = element('ul', 'topics series-list');
+  series.setAttribute('aria-label', 'Show only the parts of a series, first part first');
+  for (const { name, slug, paths } of allSeries())
+    series.append(choiceButton('series', slug, name, paths.length));
+
   const topics = element('ul', 'topics');
   topics.setAttribute('aria-label', 'Show only posts on a topic');
-  for (const [tag, count] of tagCounts()) {
-    const button = element('button', '', topicName(tag));
-    button.type = 'button';
-    button.dataset.tag = tag;
-    button.append(' ', element('span', 'tally', String(count)));
-    // Pressing the topic that is already chosen lets go of it.
-    button.addEventListener('click', () => changeView({ tag: readView().tag === tag ? '' : tag }));
-    const item = element('li');
-    item.append(button);
-    topics.append(item);
-  }
-  return [search, element('p', 'mono eyebrow', 'Topics'), topics];
+  for (const [tag, count] of tagCounts())
+    topics.append(choiceButton('tag', tag, topicName(tag), count));
+
+  const parts = [search];
+  if (series.children.length) parts.push(element('p', 'mono eyebrow', 'Series'), series);
+  parts.push(element('p', 'mono eyebrow', 'Topics'), topics);
+  return parts;
 }
 
-/* Hides the rows that do not match the search and the topic, marks the chosen topic, and says how many posts are left. */
+/*
+ * Puts the rows in order: newest first, as they are written in blog.html, or
+ * with a series chosen, its parts first, in reading order.
+ */
+function orderRows(list, parts) {
+  const rows = [...list.children];
+  rows.forEach((row, index) => {
+    if (!row.dataset.place) row.dataset.place = String(index); // where the row was written
+  });
+  const pathOf = (row) => row.querySelector('a').getAttribute('href');
+  const place = (row) => {
+    const part = parts ? parts.indexOf(pathOf(row)) : -1;
+    return part >= 0 ? part - parts.length : Number(row.dataset.place);
+  };
+  const inOrder = [...rows].sort((first, second) => place(first) - place(second));
+  if (inOrder.some((row, index) => row !== rows[index])) list.append(...inOrder);
+}
+
+/* Hides the rows that do not match the search, the series and the topic, marks what is chosen, and says how many posts are left. */
 function showMatchingPosts() {
   const view = readView();
+  const list = byId('blog-posts');
   const shown = new Set(posts.filter((post) => matches(post, view)).map((post) => post.path));
-  for (const row of byId('blog-posts').children)
+  orderRows(list, partsOf(view.series));
+  for (const row of list.children)
     row.hidden = !shown.has(row.querySelector('a').getAttribute('href'));
   for (const button of byId('blog-tools').querySelectorAll('[data-tag]'))
     button.setAttribute('aria-pressed', String(button.dataset.tag === view.tag));
+  for (const button of byId('blog-tools').querySelectorAll('[data-series]'))
+    button.setAttribute('aria-pressed', String(button.dataset.series === view.series));
 
   const count = byId('blog-count');
-  count.hidden = !(view.q || view.tag);
+  count.hidden = !(view.q || view.tag || view.series);
   count.textContent =
     shown.size === 0 ? 'No posts match that.' : shown.size === 1 ? '1 post' : shown.size + ' posts';
 }
