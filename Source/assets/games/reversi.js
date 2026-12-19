@@ -116,11 +116,16 @@ export default function createReversi(toolkit) {
     return one > two ? PLAYER_ONE : PLAYER_TWO;
   }
 
-  /* Oni takes the move worth the most: a good square, and many discs flipped on good squares. */
-  function oniMove() {
+  /*
+   * Oni takes the move worth the most: a good square, and many discs flipped on good squares.
+   * When she goes easy, every other move is any allowed move, picked at random.
+   */
+  function oniMove(goesEasy) {
+    const allowed = allowedMoves(PLAYER_TWO);
+    if (goesEasy && Math.random() < 0.5) return allowed[Math.floor(Math.random() * allowed.length)];
     let bestMove = null;
     let bestValue = -1e9;
-    for (const move of allowedMoves(PLAYER_TWO)) {
+    for (const move of allowed) {
       let value = SQUARE_VALUE[move.row][move.column] + move.flips.length;
       for (const [row, column] of move.flips)
         value += SQUARE_VALUE[row][column] * FLIPPED_SQUARE_SHARE;
@@ -164,6 +169,7 @@ export default function createReversi(toolkit) {
 
   return {
     id: 'reversi',
+    name: 'Reversi',
     eyebrow: 'Board game / Reversi 6x6',
     title: 'Can you beat Oni?',
     blurb:

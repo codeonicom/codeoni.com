@@ -9,27 +9,20 @@
 //
 //   <span class="reacted" data-reacted="/blog/hello-i-am-pasan"></span>   ->   👍 2  ❤️ 1
 //
-// The totals arrive with the page, along with the other counts (see
-// counts.js), and so does this visitor's own choice for each post. A click
+// The totals arrive just after the page, along with the other counts (see
+// page-state.js), and so does this visitor's own choice for each post. A click
 // sends the reaction to the server with a POST request to /api/reactions. The
 // server (worker/reactions.js) saves it and replies with the new totals.
 //
 // The first reaction makes the visitor a guest: the server's reply sets a
 // cookie, which the browser then sends back by itself with every request.
 // This script never sees it.
-import { root, all } from './dom.js';
+import { all } from './dom.js';
+import { pageState } from './page-state.js';
 import { countFor, setCount } from './counts.js';
 import { REACTIONS, reactionCountName } from './reaction-kinds.js';
 
-const myReactions = readMyReactionsSentWithPage(); // by post address: the kind this visitor chose
-
-function readMyReactionsSentWithPage() {
-  try {
-    return JSON.parse(root.dataset.myReactions || '{}');
-  } catch {
-    return {};
-  }
-}
+const myReactions = pageState.reactions; // by post address: the kind this visitor chose
 
 function createElement(tagName, className, text) {
   const element = document.createElement(tagName);
@@ -130,7 +123,8 @@ function sendReaction(post, kind, onProblem) {
     .catch(() => onProblem('Your reaction could not be saved. Please try again later.'));
 }
 
-export function startReactions() {
+/* Draws the buttons and tallies on the page now showing. Called when a page is drawn, and again when the totals arrive. */
+export function drawAllReactions() {
   for (const container of all('[data-reactions]')) drawReactions(container, '');
   for (const post of new Set(all('[data-reacted]').map((tag) => tag.dataset.reacted)))
     showTally(post);

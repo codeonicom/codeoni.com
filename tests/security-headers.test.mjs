@@ -1,8 +1,8 @@
-// Checks the security headers added to responses and the page-by-page script pass.
+// Checks the security headers added to responses and the rule that lets a page's scripts run.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  createScriptPass,
+  fingerprintOf,
   contentRulesAllowingScripts,
   withSecurityHeaders,
 } from '../Source/worker/security-headers.js';
@@ -46,14 +46,21 @@ test('extra headers are added, and replace a security header of the same name', 
   assert.equal(secured.headers.get('X-Frame-Options'), 'SAMEORIGIN');
 });
 
-test('a script pass is different each time and is plain base64 of 16 bytes', () => {
-  const first = createScriptPass();
-  assert.notEqual(first, createScriptPass());
-  assert.equal(Buffer.from(first, 'base64').length, 16);
+test('the fingerprint of a text is its SHA-256 in base64, the same every time', async () => {
+  const fingerprint = await fingerprintOf('{"imports":{}}');
+  assert.match(fingerprint, /^sha256-[A-Za-z0-9+/]{43}=$/);
+  assert.equal(fingerprint, await fingerprintOf('{"imports":{}}'));
+  assert.notEqual(fingerprint, await fingerprintOf('{"imports":{"a":"b"}}'));
+  // The value any other tool gives for the empty text.
+  assert.equal(await fingerprintOf(''), 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=');
 });
 
-test('a page that has a script pass may run scripts from this site and tags carrying the pass', () => {
-  const rules = contentRulesAllowingScripts('abc123');
+test('a page may run scripts from this site, the one tag with the fingerprint, and Cloudflare statistics', () => {
+  const rules = contentRulesAllowingScripts('sha256-abc123');
   assert.ok(rules.startsWith("default-src 'self'; "));
-  assert.ok(rules.endsWith("; script-src 'self' 'nonce-abc123'"));
+  assert.ok(
+    rules.endsWith("; script-src 'self' 'sha256-abc123' https://static.cloudflareinsights.com")
+  );
+  assert.ok(!rules.includes('nonce-'));
+  assert.ok(!rules.includes("'unsafe-inline' https://static"));
 });

@@ -42,6 +42,7 @@ function copyButton(text) {
 
 export function startCodeBlocks() {
   for (const block of all('.article-body pre')) {
+    if (block.closest('figure.code')) continue; // already done
     const code = block.querySelector('code');
     const text = code.textContent;
     code.replaceChildren(

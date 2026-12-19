@@ -119,8 +119,9 @@ export default function createDotsAndBoxes(toolkit) {
    *      which means not adding the third side to any box;
    *   3. otherwise give away as few boxes as possible.
    * When several lines are equally good she picks one at random.
+   * When she goes easy she skips steps 2 and 3: any open line will do.
    */
-  function oniMove() {
+  function oniMove(goesEasy) {
     const open = openLines();
     /* How many boxes beside this line already have this many sides drawn. */
     const boxesWithSides = (move, sides) =>
@@ -128,6 +129,7 @@ export default function createDotsAndBoxes(toolkit) {
 
     const closesABox = open.filter((move) => boxesWithSides(move, 3) > 0);
     if (closesABox.length) return pickAtRandom(closesABox);
+    if (goesEasy) return pickAtRandom(open);
 
     const givesNothingAway = open.filter((move) => boxesWithSides(move, 2) === 0);
     if (givesNothingAway.length) return pickAtRandom(givesNothingAway);
@@ -197,6 +199,7 @@ export default function createDotsAndBoxes(toolkit) {
 
   return {
     id: 'dots',
+    name: 'Dots and boxes',
     eyebrow: 'Board game / Dots and boxes',
     title: 'Close the box.',
     blurb:

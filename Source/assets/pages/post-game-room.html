@@ -1,0 +1,75 @@
+<section class="view wrap" data-view="post-game-room">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>A game room on Cloudflare.</h1>
+    <p class="meta mono"><time datetime="2026-12-15">15 December 2026</time> · 5 minute read<span class="views" data-count="post:/blog/a-game-room-on-cloudflare"></span><span class="reacted" data-reacted="/blog/a-game-room-on-cloudflare"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p><a href="https://bingo.codeoni.com">Bingo</a> is a game for two. You start a game, send a link to a friend, and take turns calling numbers. Whatever one of you does shows up on the other's screen straight away.</p>
+        <p>I wanted to know whether a game like that, with a server, rooms and live updates, could run on the same free plan as this site. It can. This post explains how.</p>
+
+        <h2>Somebody has to be the referee</h2>
+        <p>Two browsers cannot simply trust each other. If each one keeps its own copy of the game, they will disagree sooner or later: about whose turn it is, or about who finished first. And a browser can be made to say anything.</p>
+        <p>So the game needs one place that both players talk to, and that place decides what happened. Normally that means renting a server and keeping it running. On Cloudflare it means a Durable Object.</p>
+
+        <h2>One small server per game</h2>
+        <p>A Durable Object is a small server that Cloudflare starts when it is needed. You ask for one by name, and everyone who asks for the same name reaches the same one, wherever they are. In Bingo the name is the game's code:</p>
+<pre><code>const room = env.ROOMS.get(env.ROOMS.idFromName(code));</code></pre>
+        <p>That one line is the whole idea. Each game is a room, each room is one of these objects, and both players are sent to it.</p>
+        <p>A room also handles its messages one at a time. If both players press something in the same instant, the room deals with one, then the other. There is never an argument about what came first.</p>
+
+        <h2>A connection that stays open</h2>
+        <p>A normal web page asks a question and gets an answer. A game needs the server to speak first: "the other player just called 17". For that, each browser opens a WebSocket to the room, a connection that stays open in both directions.</p>
+        <p>What the browser sends is small:</p>
+<pre><code>{ "type": "call", "number": 17 }</code></pre>
+        <p>The room checks that it is your turn and that 17 has not been called, marks it on both boards, counts both players' lines again, and decides whether the game is over.</p>
+
+        <h2>The whole game, every time</h2>
+        <p>The room could then tell each player what changed. It does something simpler: it sends each player the whole game, as seen from their seat. Their board, both scores, the numbers called so far, whose turn it is and when it runs out.</p>
+        <p>A game is at most a few dozen numbers, so the message is tiny. In return the app never has to work out what happened from a trail of small events, and it can never drift out of step. Whatever it received last is the truth. Coming back after a dropped connection is the same as arriving for the first time.</p>
+        <p>Each player is sent only their own board. The other board arrives when the game is over, so reading the messages gives nobody an advantage.</p>
+
+        <h2>The clock belongs to the room</h2>
+        <p>A turn lasts 30 seconds. If that clock ran in the browser, closing the tab would stop it. So the room keeps it. Every time the room saves the game, it sets an alarm for the moment the turn runs out:</p>
+<pre><code>await this.ctx.storage.setAlarm(game.deadline);</code></pre>
+        <p>If the player calls a number first, the alarm is moved. If not, the alarm goes off and the room calls a number for them. Three of those in a row and they lose the game.</p>
+
+        <h2>Rooms sleep between moves</h2>
+        <p>Most of a game is waiting for somebody to think. Cloudflare can put a room to sleep during that time and still keep both connections open. When a message or the alarm arrives, the room wakes up.</p>
+        <p>It wakes with nothing in memory. That is why the room saves the game after every change, and reads it back when it wakes. It is also why a refresh, a dropped connection or a restart on Cloudflare's side loses nothing.</p>
+        <p>A sleeping room is not billed for time. At the time of writing the free plan allows 100,000 requests a day to these objects, and twenty incoming messages count as one request. A full game is a handful of requests.</p>
+
+        <h2>No accounts</h2>
+        <p>The room has to know which player is which, or a refresh would cost you your seat. Bingo does it the way this site does for reactions: your browser makes a random secret and keeps it, and the room stores only a fingerprint of that secret next to your seat. I wrote about the idea in <a href="/blog/guest-accounts-without-signing-up">Guest accounts without signing up</a>.</p>
+        <p>One side effect: two tabs in the same browser are the same player. To play against yourself you need a second browser, or a private window.</p>
+        <p><strong>Update, 17 December 2026:</strong> Bingo has accounts now, though you still do not have to sign up. The story continues in <a href="/blog/one-account-for-every-game">One account for every game</a>.</p>
+
+        <h2>The rules know nothing about any of this</h2>
+        <p>The rules of the game are plain functions. They take a game and an action and give back the new game. They do not know about Cloudflare, connections or even the time; the room passes the time in.</p>
+        <p>That makes every rule easy to test, and the app can use the same code to draw a finished line. The board is as wide as the word is long, so the same rules would play a 4×4 or an 8×8 game. The app offers only BINGO for now.</p>
+
+        <h2>What caught me out</h2>
+        <p>When a game ends, the room adds one to the "games played" number on <a href="/projects/bingo">Bingo's page</a> here. The first version never counted anything. This site ignores counts from visitors that do not say what they are, because that is how most bots behave, and a request sent by a room says nothing about itself. The room now gives its name.</p>
+
+        <blockquote>The server I did not want to rent turned out to be one I could ask for by name.</blockquote>
+
+        <h2>The honest part</h2>
+        <p>A Durable Object exists only on Cloudflare. The rules would move to another host unchanged; the room would have to be written again. And a room deletes itself a day after its last move. When I wrote this, that meant no history of old games; since 17 December 2026 a finished game is <a href="/blog/writing-a-game-down-exactly-once">written down first</a>.</p>
+        <p>For a small game that should cost nothing and need no looking after, I am happy with that. The <a href="https://github.com/codeonicom/bingo">source is public</a> if you want to read it, and the game is at <a href="https://bingo.codeoni.com">bingo.codeoni.com</a> if you would rather play.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/a-game-room-on-cloudflare"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

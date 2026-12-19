@@ -39,7 +39,7 @@ export function isLinkPagePath(path) {
 /* The picture of a link's page. Its address changes when it is taken again, so a public one can be kept for long. */
 async function snapshotResponse(env, link) {
   const image = await snapshotImage(env, link.code);
-  if (!image) return notFoundResponse();
+  if (!image) return null;
   return withSecurityHeaders(new Response(image), {
     'Content-Type': 'image/webp',
     'Cache-Control': link.isPrivate ? 'private, no-store' : 'public, max-age=86400',
@@ -47,21 +47,22 @@ async function snapshotResponse(env, link) {
 }
 
 export async function linkPageResponse(request, url, env, ctx) {
+  const notFound = () => notFoundResponse(request, url, env, ctx);
   const isSnapshot = url.pathname.endsWith(SNAPSHOT_PART);
   const code = url.pathname.slice(LINK_PATH.length, isSnapshot ? -SNAPSHOT_PART.length : undefined);
-  if (!isCode(code)) return notFoundResponse();
+  if (!isCode(code)) return notFound();
 
   let link;
   try {
     link = await linkByCode(env, code);
   } catch {
-    return notFoundResponse();
+    return notFound();
   }
   const isOwner = await isAdmin(request, env);
   // A private link does not exist as far as anyone but the owner can tell.
-  if (!link || (link.isPrivate && !isOwner)) return notFoundResponse();
+  if (!link || (link.isPrivate && !isOwner)) return notFound();
 
-  if (isSnapshot) return snapshotResponse(env, link);
+  if (isSnapshot) return (await snapshotResponse(env, link)) || notFound();
   if (url.searchParams.has('go')) return Response.redirect(link.url, 302);
 
   const page = { view: 'link', menu: 'links', title: link.title, description: descriptionOf(link) };
@@ -77,7 +78,7 @@ export async function linkPageResponse(request, url, env, ctx) {
 }
 
 export async function adminLinksPageResponse(request, url, env, ctx) {
-  if (!(await isAdmin(request, env))) return notFoundResponse();
+  if (!(await isAdmin(request, env))) return notFoundResponse(request, url, env, ctx);
   const page = {
     view: 'admin-links',
     menu: 'links',

@@ -1,0 +1,41 @@
+<section class="view wrap" data-view="project-bingo">
+  <article class="article">
+    <a class="back mono" href="/projects">&lt;- Projects</a>
+    <p class="mono eyebrow">Personal / game</p>
+    <h1>Bingo.</h1>
+    <p class="meta mono">A bingo for two, played live with a friend</p>
+    <div class="article-columns">
+      <div class="article-body">
+        <h2>What it does</h2>
+        <p>You start a game and send the link to a friend. You each get the numbers 1 to 25 on a 5×5 board, in your own arrangement: shuffled for you, or placed by hand. You take turns calling a number, and a called number is marked on both boards.</p>
+        <p>Every row, column or diagonal you complete crosses out a letter of BINGO. Cross out all five first and you win. A turn lasts 30 seconds; if it runs out, a number is called for you.</p>
+        <p>You can play without signing up: Bingo makes you a guest, and keeps your games and statistics for that browser. Sign in with your email to keep them everywhere, choose a username, and get a public profile with your statistics. Who you are is handled by <a href="https://passport.codeoni.com/privacy">CodeOni Passport</a>, an account for every game here. The only thing Bingo sends to this site is a count: one when it is opened and one when a game is finished.</p>
+        <p>A refresh or a dropped connection puts you back in your seat. You can also play against the computer.</p>
+
+        <h2>Why I built it</h2>
+        <p>I wanted to know whether a real-time game, with a server, rooms and live updates, could run on Cloudflare without renting a machine. It can. Bingo is the smallest game I could think of that still needs all of those parts.</p>
+
+        <h2>How it is built</h2>
+        <p>Each game is a room, and each room is a Durable Object: a small server that Cloudflare starts for that one game and that both players reach by the room's code. It keeps the game, holds a WebSocket to each player, and is the referee and the clock. Between moves it sleeps, which is why this fits in the free plan.</p>
+        <p>The rules are plain functions with unit tests, shared by the server and the app. After every move the room sends each player the whole game from their seat, so the app only draws what it is told. The game is not tied to 5×5: the board is as wide as the word is long, and the app offers only BINGO for now.</p>
+        <p>Finished games between people are written to a database, and never counted twice. The posts in the series <a href="/blog/a-game-room-on-cloudflare">Building Bingo</a> explain the room, the accounts and the records.</p>
+        <p>Bingo lives in its own repository, with its own versions. Its pages wear this site's look; the boards have styles of their own, which each player chooses. This page only describes it.</p>
+      </div>
+      <aside class="article-side" aria-label="About this project">
+        <div class="project-links">
+          <a class="btn" href="https://bingo.codeoni.com" target="_blank" rel="noopener">Play Bingo -&gt;</a>
+          <a class="btn ghost" href="https://github.com/codeonicom/bingo" target="_blank" rel="noopener">Source -&gt;</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Built</dt><dd>December 2026</dd></div>
+          <div><dt>Visits</dt><dd data-count="tool:bingo:visits" data-plain></dd></div>
+          <div><dt>Games played</dt><dd data-count="tool:bingo:games" data-plain></dd></div>
+          <div><dt>Players</dt><dd>2</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Made with</dt><dd>Cloudflare Workers<br>Durable Objects<br>D1<br>WebSockets<br>React 19<br>TypeScript<br>Vite</dd></div>
+        </dl>
+        <div class="side-stay"></div>
+      </aside>
+    </div>
+  </article>
+</section>

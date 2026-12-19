@@ -11,12 +11,13 @@
 //   score(player)            the number shown in the score panel
 //   result()                 null while playing; then the winner, or 0 for a draw
 //   endText(winner)          the end of the "... wins" sentence
-//   oniMove()                the move Oni chooses
+//   oniMove(goesEasy)        the move Oni chooses; a weaker one when she goes easy
 //   draw(board, visitorCanMove, player, onMove)   fill the board with buttons
 //   resetMatch()             optional: forget scores kept across games
 import { byId } from './dom.js';
 import { gameCountName } from './site-pages.js';
 import { addOne, showCount } from './counts.js';
+import { addToRecord, recordFor, recordText, savedLevel, saveLevel } from './game-records.js';
 
 const PLAYER_ONE = 1; // the visitor, or the first of two players
 const PLAYER_TWO = 2; // Oni, or the second of two players
@@ -37,6 +38,7 @@ let turn; // the player to move
 let isOver;
 let winner; // a player, or 0 for a draw
 let againstOni = true;
+let level = savedLevel(); // how well Oni plays: 'easy' or 'hard'
 let oniMoveTimer;
 let movesMade; // in the game on the table; the first move counts it as played
 
@@ -89,9 +91,10 @@ export function openGame(id) {
   wantedGameId = id;
   if (loadedGames[id]) {
     if (game !== loadedGames[id]) putOnTable(id);
+    // The game on the table, after its page was left and drawn afresh: it carries on where it was.
+    else if (!byId('board').children.length) backOnTable(id);
     return;
   }
-
   clearTimeout(oniMoveTimer);
   game = null;
   byId('board').innerHTML = '';
@@ -117,16 +120,36 @@ export function openGame(id) {
   );
 }
 
-function putOnTable(id) {
-  game = loadedGames[id];
-  if (game.resetMatch) game.resetMatch();
+/* The words beside the board: what the game is called and how it is scored. */
+function showGameWords(id) {
   byId('game-eyebrow').textContent = game.eyebrow;
   byId('game-title').textContent = game.title;
   byId('game-blurb').textContent = game.blurb;
   byId('score-unit').textContent = game.unit;
   byId('game-plays').dataset.count = gameCountName(id);
   showCount(gameCountName(id));
+}
+
+function putOnTable(id) {
+  game = loadedGames[id];
+  if (game.resetMatch) game.resetMatch();
+  showGameWords(id);
   startNewGame();
+}
+
+function backOnTable(id) {
+  showGameWords(id);
+  drawTable('');
+  letOniMove();
+}
+
+/* When it is Oni's turn, she moves after a pause. Nothing happens if the visitor has left the game's page by then. */
+function letOniMove() {
+  clearTimeout(oniMoveTimer);
+  if (isOver || !isOnisTurn()) return;
+  oniMoveTimer = setTimeout(() => {
+    if (byId('board')) playMove(game.oniMove(level === 'easy'));
+  }, ONI_THINKING_TIME);
 }
 
 /* ---------- playing ---------- */
@@ -159,6 +182,7 @@ function playMove(move) {
   if (result !== null) {
     isOver = true;
     winner = result;
+    if (againstOni) addToRecord(game.id, level, outcomeForVisitor());
   } else if (!movesAgain) {
     const next = otherPlayer(player);
     if (game.canMove(next)) turn = next;
@@ -170,9 +194,7 @@ function playMove(move) {
   }
 
   drawTable(note);
-  if (!isOver && isOnisTurn()) {
-    oniMoveTimer = setTimeout(() => playMove(game.oniMove()), ONI_THINKING_TIME);
-  }
+  letOniMove();
 }
 
 /* Redraws the board, the scores and the status line. */
@@ -190,6 +212,56 @@ function drawTable(note) {
   byId('score-a').classList.toggle('turn', !isOver && turn === PLAYER_ONE);
   byId('score-b').classList.toggle('turn', !isOver && turn === PLAYER_TWO);
   byId('status').textContent = statusText(note);
+  drawRecord();
+}
+/* How the finished game went for the visitor, when playing Oni. */
+function outcomeForVisitor() {
+  if (!winner) return 'drawn';
+  return winner === PLAYER_ONE ? 'won' : 'lost';
+}
+/* The visitor's record against Oni at this level, and the button to share a finished game. */
+function drawRecord() {
+  const record = byId('record');
+  const text = againstOni ? recordText(recordFor(game.id, level)) : '';
+  record.textContent = text;
+  record.hidden = !text;
+  byId('level').hidden = !againstOni;
+  byId('share-result').hidden = !(isOver && againstOni);
+}
+/* The sentence a visitor shares after a game against Oni. */
+function resultToShare() {
+  const how = { won: 'I beat Oni at ', lost: 'Oni beat me at ', drawn: 'I drew with Oni at ' };
+  return how[outcomeForVisitor()] + game.name + '. Can you beat her?';
+}
+/* Hands the result to the phone's share sheet, or copies it where there is none. */
+async function shareResult() {
+  if (!game || !isOver) return;
+  const button = byId('share-result');
+  const text = resultToShare();
+  const address = location.origin + location.pathname;
+  try {
+    if (navigator.share) await navigator.share({ text, url: address });
+    else {
+      await navigator.clipboard.writeText(text + ' ' + address);
+      button.textContent = 'Copied';
+    }
+  } catch {
+    // The visitor closed the share sheet, or copying is not allowed here.
+    return;
+  }
+  setTimeout(() => {
+    button.textContent = 'Share the result';
+  }, 1800);
+}
+function setLevel(newLevel) {
+  level = newLevel;
+  saveLevel(level);
+  showLevel();
+  startNewGame();
+}
+function showLevel() {
+  byId('level-easy').setAttribute('aria-pressed', String(level === 'easy'));
+  byId('level-hard').setAttribute('aria-pressed', String(level === 'hard'));
 }
 
 function statusText(note) {
@@ -212,8 +284,18 @@ function setOpponent(playAgainstOni) {
   startNewGame();
 }
 
+/* Wires up the buttons beside the board. Called each time the playground is drawn; a table already wired is left alone. */
 export function startGameTable() {
+  const newGame = byId('new-game');
+  if (newGame.dataset.wired) return;
+  newGame.dataset.wired = 'yes';
   byId('mode-cpu').addEventListener('click', () => setOpponent(true));
   byId('mode-two').addEventListener('click', () => setOpponent(false));
-  byId('new-game').addEventListener('click', startNewGame);
+  byId('level-easy').addEventListener('click', () => setLevel('easy'));
+  byId('level-hard').addEventListener('click', () => setLevel('hard'));
+  byId('share-result').addEventListener('click', shareResult);
+  newGame.addEventListener('click', startNewGame);
+  byId('mode-cpu').setAttribute('aria-pressed', String(againstOni));
+  byId('mode-two').setAttribute('aria-pressed', String(!againstOni));
+  showLevel();
 }

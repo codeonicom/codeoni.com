@@ -6,31 +6,54 @@
 //   /blog?tag=cloudflare       only posts with that tag
 //   /blog?q=cookie             posts that mention the word, anywhere in their text
 //
-// Nothing is fetched: every post is already in the page, so the search reads
-// the posts' own text. The list of posts is in index.html; a search or a topic
+// A search looks through the full text of every post. Each post is a file of
+// its own, so the first time the search box is used the posts are fetched (see
+// page-loader.js); until they arrive a search reads titles, summaries and
+// tags. The list of posts is in assets/pages/blog.html; a search or a topic
 // hides the rows that do not match.
 import { PAGES } from './site-pages.js';
 import { byId } from './dom.js';
 import { element } from './page-data.js';
+import { articleText } from './page-loader.js';
 
-/* Every post, newest first: { path, title, posted, tags, text }. "text" is everything the search looks through. */
+/* Every post, newest first: { path, view, title, posted, tags, text }. "text" is everything the search looks through. */
 const posts = Object.keys(PAGES)
   .filter((path) => PAGES[path].posted)
   .sort((first, second) => PAGES[second].posted.localeCompare(PAGES[first].posted))
   .map((path) => {
     const page = PAGES[path];
-    const body = document.querySelector('[data-view="' + page.view + '"] .article-body');
     const tags = page.tags || [];
     return {
       path,
+      view: page.view,
       title: page.title,
       posted: page.posted,
       tags,
-      text: [page.title, page.description, ...tags, body ? body.textContent : '']
-        .join(' ')
-        .toLowerCase(),
+      text: [page.title, page.description, ...tags].join(' ').toLowerCase(),
     };
   });
+
+let askedForTexts = false;
+
+/* Fetches the text of every post, once, and adds it to what the search looks through. */
+function fetchPostTexts() {
+  if (askedForTexts) return;
+  askedForTexts = true;
+  const arriving = posts.map((post) =>
+    articleText(post.view).then(
+      (text) => {
+        post.text += ' ' + text.toLowerCase();
+      },
+      () => {
+        /* this post stays searchable by its title, summary and tags */
+      }
+    )
+  );
+  // The search already on screen may match more posts now.
+  Promise.all(arriving).then(() => {
+    if (byId('blog-posts')) showMatchingPosts();
+  });
+}
 
 function addressFor(view) {
   const query = new URLSearchParams();
@@ -84,6 +107,7 @@ function sidePanel(view) {
   search.placeholder = 'Search the posts…';
   search.setAttribute('aria-label', 'Search the posts');
   search.value = view.q;
+  search.addEventListener('focus', fetchPostTexts);
   search.addEventListener('input', () => changeView({ q: search.value.trim() }));
 
   const topics = element('ul', 'topics');
@@ -118,22 +142,23 @@ function showMatchingPosts() {
 }
 
 export function showBlogPage() {
-  byId('blog-tools').replaceChildren(...sidePanel(readView()));
+  const view = readView();
+  if (view.q) fetchPostTexts(); // the address already holds a search
+  byId('blog-tools').replaceChildren(...sidePanel(view));
   showMatchingPosts();
 }
 
-/* Puts each post's tags under its date, each one a link to the posts that share it. */
-export function startPostTags() {
-  for (const post of posts) {
-    const meta = document.querySelector('[data-view="' + PAGES[post.path].view + '"] .meta');
-    if (!meta || !post.tags.length) continue;
-    const tags = element('span', 'post-tags');
-    for (const tag of post.tags) {
-      const link = element('a', 'tag', topicName(tag));
-      link.href = addressFor({ tag });
-      link.setAttribute('aria-label', 'Posts about ' + topicName(tag));
-      tags.append(link);
-    }
-    meta.append(tags);
+/* Puts a post's tags under its date, each one a link to the posts that share it. Called with the post now showing. */
+export function showPostTags(section) {
+  const post = posts.find((candidate) => candidate.view === section.dataset.view);
+  const meta = section.querySelector('.meta');
+  if (!post || !meta || !post.tags.length || meta.querySelector('.post-tags')) return;
+  const tags = element('span', 'post-tags');
+  for (const tag of post.tags) {
+    const link = element('a', 'tag', topicName(tag));
+    link.href = addressFor({ tag });
+    link.setAttribute('aria-label', 'Posts about ' + topicName(tag));
+    tags.append(link);
   }
+  meta.append(tags);
 }

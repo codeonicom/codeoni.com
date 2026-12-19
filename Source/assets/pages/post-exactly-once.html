@@ -1,0 +1,98 @@
+<section class="view wrap" data-view="post-exactly-once">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>Writing a game down exactly once.</h1>
+    <p class="meta mono"><time datetime="2026-12-17">17 December 2026</time> · 6 minute read<span class="views" data-count="post:/blog/writing-a-game-down-exactly-once"></span><span class="reacted" data-reacted="/blog/writing-a-game-down-exactly-once"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>You cannot write to two systems in one step, so write down <em>what still has to be sent</em> next to the thing that changed.</li>
+            <li>Try until it works, and make trying again change nothing. Together that is "exactly once".</li>
+            <li>Test the case where it worked and looked as if it did not.</li>
+          </ul>
+        </div>
+        <p>A game of Bingo lives in a room, and a room deletes itself a day after its last move. To show you a history, the game has to be written down somewhere that lasts before that happens.</p>
+        <p>It sounds like one line of code. The game ends, insert a row. This post is about everything that can go wrong with that line.</p>
+
+        <h2>Two places that can disagree</h2>
+        <p>The room is a Durable Object with its own small storage. The history is in D1, Cloudflare's SQL database, where games from every room can be searched together. They are two separate systems, and there is no way to write to both in one step.</p>
+        <p>So there is always a moment in between. The room has saved "finished", and the database has not heard. If the room is restarted in that moment, or the database is slow, the game is gone. Nobody gets an error. A game you won is simply not in your list.</p>
+
+        <h2>Write it down next to the game first</h2>
+        <p>The room cannot save to both, but it can save two things to its own storage at once. So when a game ends, the record of it goes into a waiting list that is stored in the same write as the final state:</p>
+<pre data-file="bingo / room.ts"><code>// The record goes into the same write as the final state,
+// so a game is never finished without one.
+if (finishedNow) keepRecord(saved, now, !!this.env.DB);
+await this.save(saved);
+this.tellEveryone(game);</code></pre>
+        <p>From that point there is no state in which the game is over and the record does not exist. Both players see the result. Only then does the room try the database, and it takes the record off the list once the database has it.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 480 356" role="img" aria-label="When a game ends, the final state and the waiting record go into the room's storage in one write. The room then sends the record to the database, trying again if it fails, and takes it off the list once the database has it.">
+            <rect x="170" y="4" width="140" height="40" rx="8"/><text class="name" x="240" y="30">The game ends</text>
+            <path d="M240 44V74"/><path class="tip" d="M240 84l-5 -10h10z"/>
+            <rect class="group" x="40" y="86" width="400" height="112" rx="12"/><text class="small start" x="56" y="108">the room's storage, one write</text>
+            <rect x="60" y="122" width="170" height="54" rx="8"/><text x="145" y="154">the final state</text>
+            <rect class="hot" x="250" y="122" width="170" height="54" rx="8"/><text class="on-hot" x="335" y="154">record, waiting</text>
+            <path d="M310 176V290"/><path class="tip" d="M310 300l-5 -10h10z"/><text x="246" y="240">try, and</text><text x="246" y="258">try again</text>
+            <path d="M360 302V190"/><path class="tip" d="M360 178l-5 10h10z"/><text class="start" x="372" y="240">got it: off</text><text class="start" x="372" y="258">the list</text>
+            <rect x="220" y="302" width="230" height="46" rx="8"/><text class="name" x="335" y="331">The database</text>
+          </svg>
+          <figcaption>The record exists from the moment the game is over. The database can take its time.</figcaption>
+        </figure>
+        <p>This has a name, the outbox pattern. It works anywhere you need to change one system and tell another.</p>
+
+        <h2>Trying again, on an alarm clock</h2>
+        <p>If the write fails, the record stays on the list and the room sets an alarm: ten seconds, then twenty, then forty, up to an hour apart. A database that does not answer within fifteen seconds counts as failed. Because the list is in storage and not in memory, a restart loses nothing.</p>
+        <p>A Durable Object has exactly one alarm, and by now the room wants it for three things:</p>
+<pre data-file="bingo / saved.ts"><code>const times = [saved.game.deadline ?? Infinity];
+if (waiting(saved)) times.push(saved.retryAt ?? saved.lastActive + RETRY_FIRST_MS);
+else times.push(saved.lastActive + DAY);
+return Math.min(...times);</code></pre>
+        <p>The end of a turn, the next retry, or the day the room is cleared, whichever is first. Look at the <code>else</code>. My first rule was the plain one: the earliest of all three. But a room may not delete itself while a record is waiting. So once its day had passed, the clean-up time would be in the past, the alarm would go off at once, find it could not clean up, and set itself for a time in the past again. A room that could not reach the database would have spun in a circle until it could.</p>
+        <p>The fix is to leave the clean-up out while anything waits. It was caught on paper, before it ever ran.</p>
+
+        <h2>The failure that is not one</h2>
+        <p>Retrying brings a new problem. Suppose the database saves the game, and the reply is lost on the way back. The room sees a failure. It tries again. Now you have won twice.</p>
+        <p>There is no way to prevent that moment. What you can do is make the second try harmless. Every game has an id that is decided before the first try, and inserting a game means "unless it is already there":</p>
+<pre data-file="bingo / records-db.ts, shortened"><code>INSERT OR IGNORE INTO games (id, started_at, finished_at, …) VALUES (?, ?, ?, …)</code></pre>
+        <p>People say "exactly once" as if it were a feature you could switch on. It is really two promises put together: try until it works, and make trying again change nothing.</p>
+        <div class="demo" data-demo="lost-reply"></div>
+        <p>The id needed care too. The obvious choice is the code in the link you share, but codes are short and get used again, and a rematch happens in the same room. So each room has a long random id that is never used again, and a game's id is that plus the number of the round.</p>
+
+        <h2>The row that went backwards</h2>
+        <p>The same write also keeps each player's latest name, so a profile can be found by username. "Latest" is where it went wrong.</p>
+        <p>The room learns your name when you join. Say you join as <code>ann</code>, change your username to <code>ann2</code> in another tab, and then finish the game. The record is newer than the rename, so it wins, and it puts <code>ann</code> back. Your new profile address stops working.</p>
+        <p>The record was new, but what it knew was old. A name is now dated by when the ticket that carried it was issued, not by when the game was written down:</p>
+<pre data-file="bingo / records-db.ts, shortened"><code>ON CONFLICT(account_id) DO UPDATE SET name = excluded.name, …
+WHERE excluded.updated &gt;= players.updated</code></pre>
+        <p>Each piece looked right on its own. It took reading all of them together to see it.</p>
+
+        <h2>Testing the bad day</h2>
+        <p>None of this matters unless it is tested while failing. On a local copy, a test can tell the room to fail its next write in one of two ways: before it happens, or after. The second is the interesting one. The row is saved, and the room is told it was not.</p>
+        <p>The first version of that test could not fail. It checked that there was one row, and the database guarantees one row, whatever the room does. The room could have been stuck retrying forever and the test would have been happy. Now the test plays a second round in the same room and checks that it arrives too. A stuck list would hold it back.</p>
+
+        <blockquote>If a test cannot fail, it is not a test. It is a decoration.</blockquote>
+
+        <h2>The honest part</h2>
+        <p>If the database ever refused one particular record for good, its room would try every hour and never delete itself. I know of nothing that would cause it, so there is no rule for giving up, only an error in the log.</p>
+        <p>Games against the computer are weaker. They are played entirely in your browser, so the browser reports the result. The server replays the calls on both boards and refuses a result that does not follow from them, but somebody determined could still make up a game that does. Those games are counted separately from games against people, and that is as far as I trust them.</p>
+        <p>All of this assumes a player is one person with one id. Then somebody signs in on a second device. That is the next post: <a href="/blog/when-two-players-turn-out-to-be-one">when two players turn out to be one</a>.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/writing-a-game-down-exactly-once"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/a-game-room-on-cloudflare"><span><strong>A game room on Cloudflare.</strong><small>15 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

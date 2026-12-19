@@ -1,26 +1,30 @@
 // A blog post lives in several places at once. Run with:  npm test
-// Each post in PAGES needs its own section, a row in the blog list and an entry on the
-// home page tile, and nothing in those places may be left without a post in PAGES.
+// Each post in PAGES needs its own file in assets/pages/, a row in the blog list and an
+// entry on the home page tile, and nothing in those places may be left without a post in PAGES.
 // The title and the day shown in the list must also agree with PAGES.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { PAGES } from '../Source/assets/scripts/site-pages.js';
 
-const html = readFileSync(new URL('../Source/index.html', import.meta.url), 'utf8');
+const PAGES_FOLDER = new URL('../Source/assets/pages/', import.meta.url);
+const pageFile = (name) => readFileSync(new URL(name, PAGES_FOLDER), 'utf8');
+const blogHtml = pageFile('blog.html');
+const homeHtml = pageFile('home.html');
 
 const postPaths = Object.keys(PAGES).filter((path) => PAGES[path].posted);
 
-const sectionViews = [...html.matchAll(/<section[^>]*\sdata-view="(post-[^"]+)"/g)].map(
-  (m) => m[1]
-);
-const listMatch = html.match(/<ul class="posts" id="blog-posts">([\s\S]*?)<\/ul>/);
-assert.ok(listMatch, 'index.html has no <ul class="posts" id="blog-posts"> list');
+// The post files, by the view each one holds: post-hello.html holds data-view="post-hello".
+const sectionViews = readdirSync(PAGES_FOLDER)
+  .filter((name) => name.startsWith('post-') && name.endsWith('.html'))
+  .map((name) => name.slice(0, -'.html'.length));
+const listMatch = blogHtml.match(/<ul class="posts" id="blog-posts">([\s\S]*?)<\/ul>/);
+assert.ok(listMatch, 'blog.html has no <ul class="posts" id="blog-posts"> list');
 const listBlock = listMatch[1];
 const listRows = [
   ...listBlock.matchAll(/<li><a class="post[^"]*" href="([^"]+)">(.*?)<\/a><\/li>/g),
 ];
-const homeEntries = [...html.matchAll(/data-home-post="([^"]+)"/g)].map((m) => m[1]);
+const homeEntries = [...homeHtml.matchAll(/data-home-post="([^"]+)"/g)].map((m) => m[1]);
 
 const viewsOfPosts = postPaths.map((path) => PAGES[path].view);
 const rowPaths = listRows.map((m) => m[1]);
@@ -36,11 +40,11 @@ test('the test finds the posts it is meant to compare', () => {
   assert.equal(homeEntries.length, postPaths.length);
 });
 
-test('every blog post in PAGES has a page section in index.html', () => {
+test('every blog post in PAGES has a file in assets/pages', () => {
   assert.deepEqual(onlyInFirst(viewsOfPosts, sectionViews), []);
 });
 
-test('every post section in index.html belongs to a blog post in PAGES', () => {
+test('every post file in assets/pages belongs to a blog post in PAGES', () => {
   assert.deepEqual(onlyInFirst(sectionViews, viewsOfPosts), []);
 });
 
@@ -72,5 +76,12 @@ test('each row in the blog list shows the title and the day from PAGES', () => {
     const day = dayMatch[1];
     assert.equal(title, PAGES[path].title, `${path}: title`);
     assert.equal(day, PAGES[path].posted, `${path}: day`);
+  }
+});
+
+test('each post file holds the section for its own view', () => {
+  for (const view of sectionViews) {
+    const html = pageFile(view + '.html');
+    assert.match(html, new RegExp('^<section[^>]*\\sdata-view="' + view + '"'), view);
   }
 });

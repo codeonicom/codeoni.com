@@ -2,7 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SITE_ADDRESS } from '../Source/assets/scripts/site-pages.js';
-import { visitorKind, countVisit, visitTotalsText } from '../Source/worker/visit-counter.js';
+import {
+  visitorKind,
+  countVisit,
+  visitTotals,
+  visitTotalsText,
+} from '../Source/worker/visit-counter.js';
 
 const PERSON = 'Mozilla/5.0 (Windows NT 10.0) Firefox/140.0';
 
@@ -26,6 +31,7 @@ function fakeDatabase({ tableExists = false, totals = {} } = {}) {
         },
         bind: (kind) => ({
           run: async () => {
+            if (!database.tableExists) throw new Error('no such table: visits');
             database.saved.push({ sql, kind });
             database.totals[kind] = (database.totals[kind] || 0) + 1;
           },
@@ -62,31 +68,29 @@ test('the first visit ever creates the visits table and counts itself', async ()
   const DB = fakeDatabase();
   const ctx = fakeContext();
   const { request, url } = visit();
-  const totals = await countVisit(request, url, { DB }, ctx);
+  countVisit(request, url, { DB }, ctx);
+  await Promise.all(ctx.pending);
   assert.deepEqual(DB.executed, [
     'CREATE TABLE IF NOT EXISTS visits (kind TEXT PRIMARY KEY, n INTEGER NOT NULL)',
   ]);
-  assert.deepEqual(totals, { human: 1, bot: 0 });
-  await Promise.all(ctx.pending);
   assert.deepEqual(DB.totals, { human: 1 });
 });
 
-test('later visits are added to the totals already there', async () => {
+test('later visits are added to the totals already there, in the background', async () => {
   const DB = fakeDatabase({ tableExists: true, totals: { human: 12, bot: 3 } });
   const ctx = fakeContext();
   const person = visit();
-  assert.deepEqual(await countVisit(person.request, person.url, { DB }, ctx), {
-    human: 13,
-    bot: 3,
-  });
+  countVisit(person.request, person.url, { DB }, ctx);
   const robot = visit('Googlebot/2.1');
-  assert.deepEqual(await countVisit(robot.request, robot.url, { DB }, ctx), { human: 13, bot: 4 });
-  assert.deepEqual(DB.executed, []);
+  countVisit(robot.request, robot.url, { DB }, ctx);
+  assert.equal(ctx.pending.length, 2);
   await Promise.all(ctx.pending);
+  assert.deepEqual(DB.executed, []);
   assert.deepEqual(
     DB.saved.map((save) => save.kind),
     ['human', 'bot']
   );
+  assert.deepEqual(await visitTotals({ DB }), { human: 13, bot: 4 });
 });
 
 test('a preview, a local copy or a request that is not a GET is not counted', async () => {
@@ -96,21 +100,29 @@ test('a preview, a local copy or a request that is not a GET is not counted', as
     visit(PERSON, { address: 'http://localhost:4173/' }),
     visit(PERSON, { address: SITE_ADDRESS + '/', method: 'POST' }),
   ]) {
-    assert.deepEqual(await countVisit(other.request, other.url, { DB }, ctx), {
-      human: 5,
-      bot: 0,
-    });
+    countVisit(other.request, other.url, { DB }, ctx);
   }
   assert.equal(ctx.pending.length, 0);
+  assert.deepEqual(await visitTotals({ DB }), { human: 5, bot: 0 });
 });
 
-test('a database that cannot be reached gives null rather than an error', async () => {
+test('the totals of a site that has never counted are zero, and reading them creates the table', async () => {
+  const DB = fakeDatabase();
+  assert.deepEqual(await visitTotals({ DB }), { human: 0, bot: 0 });
+  assert.equal(DB.tableExists, true);
+});
+
+test('a database that cannot be reached loses the count and gives no totals, rather than an error', async () => {
+  const down = async () => Promise.reject(new Error('down'));
   const DB = {
-    prepare: () => ({ all: async () => Promise.reject(new Error('down')) }),
-    exec: async () => Promise.reject(new Error('down')),
+    prepare: () => ({ all: down, bind: () => ({ run: down }) }),
+    exec: down,
   };
+  const ctx = fakeContext();
   const { request, url } = visit();
-  assert.equal(await countVisit(request, url, { DB }, fakeContext()), null);
+  countVisit(request, url, { DB }, ctx);
+  await Promise.all(ctx.pending); // does not reject
+  assert.equal(await visitTotals({ DB }), null);
 });
 
 test('the footer text counts visits and bots, with the singular for one', () => {

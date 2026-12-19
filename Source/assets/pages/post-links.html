@@ -1,0 +1,69 @@
+<section class="view wrap" data-view="post-links">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">Building this site</p>
+    <h1>A home for links worth keeping.</h1>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/a-home-for-links-worth-keeping"></span><span class="reacted" data-reacted="/blog/a-home-for-links-worth-keeping"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>I keep finding articles, talks and tools that are worth passing on. A bare address in a chat says nothing about why it is worth opening, and for an hour-long video it does not say which five minutes matter. So this site now has a <a href="/links">Links</a> page, and every link on it has a short page of its own.</p>
+
+        <h2>One short page per link</h2>
+        <p>A saved link gets an address such as <code>codeoni.com/u/k3f9xa</code>. That page shows what the link is, who made it, why I think it is worth your time, and my notes. For a video, the notes carry times, the video plays right there, and clicking a time jumps to that moment.</p>
+        <p>If you only want the destination, add <code>?go</code> to the short address and it sends you straight there.</p>
+
+        <h2>Codes you can read aloud</h2>
+        <p>The code is six characters, picked at random. The alphabet leaves out the characters people mix up: there is no <code>i</code>, <code>l</code> or <code>o</code>, and no <code>0</code> or <code>1</code>.</p>
+<pre><code>const CODE_CHARACTERS = 'abcdefghjkmnpqrstuvwxyz23456789';
+const CODE_LENGTH = 6;</code></pre>
+        <p>Thirty-one characters in six places give about 887 million codes, which is plenty for one person's reading list.</p>
+
+        <h2>Cleaning the address first</h2>
+        <p>Addresses copied from a share button carry extras that only exist to track who clicked. Before a link is saved, the server removes them:</p>
+<pre><code>https://youtu.be/jNQXAC9IVRw?si=abc123&amp;t=5
+https://www.youtube.com/watch?v=jNQXAC9IVRw</code></pre>
+        <p>There are two rules. The first: only names on a list are removed, such as <code>utm_source</code>, <code>fbclid</code> and <code>si</code>. Guessing would break links, because some sites need their extra parts to show the right page. The second: every shape of YouTube address becomes the same one, so the same video cannot be saved twice under two addresses.</p>
+        <p>The editor shows what was removed, so nothing disappears without me seeing it. The cleaner is the first part of this site with tests, because it is the kind of code where a small change can break an old case without anyone noticing.</p>
+
+        <h2>The video plays on the page</h2>
+        <p>The player comes from YouTube's no-cookie address. It loads with the page and waits; nothing plays until you press it.</p>
+        <p><strong>Update, 17 December 2026:</strong> at first the player was only fetched after you pressed a button of mine, so opening the page told YouTube nothing. Having to press play twice turned out to be worse than I thought, so now it is simply there.</p>
+        <p>The page needs to know where the video is, and to move it. The usual way is to load YouTube's player script. I did not want a script from another site running in my pages, so the page talks to the player frame directly, with messages:</p>
+<pre><code>send({ event: 'listening', id: 1, channel: 'widget' });
+send({ event: 'command', func: 'seekTo', args: [seconds, true] });</code></pre>
+        <p>Once the frame is told someone is listening, it reports the current time about once a second. The page only accepts those messages from the player's own address and its own frame.</p>
+
+        <h2>Notes without typing times</h2>
+        <p>This is the part I wanted most. In the editor, the video sits above a button that reads "Add note at 12:34", and the time on the button follows the video. Press it, type the note, press Enter for the next one. I never type a time.</p>
+        <p>Each note also has a play button that jumps back to its moment, which makes it easy to check a note against what was actually said.</p>
+
+        <h2>Finding things again</h2>
+        <p>The <a href="/links">Links</a> page has a search box and can group by topic, site, type or author. Whatever you are looking at is written into the address, such as <code>/links?by=topic</code> or <code>/links?topic=caching</code>, so a view can be shared as easily as a link.</p>
+
+        <h2>Private means not found</h2>
+        <p>A link can be marked private. To everyone else its page, its short address and <code>?go</code> all answer "not found", the same as a code that does not exist. Nobody can tell a private link from one that was never there.</p>
+
+        <h2>Only I can add links</h2>
+        <p>Links are added on an admin page that only I can open, and it has no password. That is its own story: <a href="/blog/an-admin-page-with-no-password">An admin page with no password</a>.</p>
+        <p>Even so, the server does not trust what the admin page sends. Every field is cut down to a known shape and size before it is saved, and the address is cleaned again on the way in.</p>
+
+        <blockquote>A link is worth more with the reason attached.</blockquote>
+
+        <h2>What comes next</h2>
+        <p>Different kinds of links deserve different treatment: an article could show its reading time, a repository its language. I also want a button that reads the page and suggests a title, topics and a summary for me to correct, which will be my excuse to learn how to build a tool around an AI model.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/a-home-for-links-worth-keeping"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

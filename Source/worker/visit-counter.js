@@ -1,5 +1,9 @@
 // Counts page loads by people and by bots, and keeps the two totals in the
 // database table "visits": one row for "human", one row for "bot".
+//
+// A page load is counted on the server as the page goes out, so a bot that
+// never runs the page's scripts is counted too. The totals shown in the footer
+// are read separately, once the page has been drawn.
 import { SITE_ADDRESS } from '../assets/scripts/site-pages.js';
 import { CREATE_VISITS_TABLE } from './database.js';
 
@@ -34,22 +38,38 @@ async function readTotals(database) {
 }
 
 /*
- * Counts this page load and returns the totals, such as { human: 12, bot: 3 }.
- * Only loads of the live site are counted, so previews and local testing do not
- * add to the numbers. Returns null when the database cannot be reached: a
- * failure here must never break a page.
+ * Counts this page load. Only loads of the live site are counted, so previews
+ * and local testing do not add to the numbers. The count is saved in the
+ * background: the visitor never waits for the database, and a failure here
+ * never breaks a page.
  */
-export async function countVisit(request, url, env, ctx) {
+export function countVisit(request, url, env, ctx) {
+  const isLiveSite = url.origin === SITE_ADDRESS && request.method === 'GET';
+  if (!isLiveSite) return;
   try {
-    const totals = await readTotals(env.DB);
-    const isLiveSite = url.origin === SITE_ADDRESS && request.method === 'GET';
-    if (isLiveSite) {
-      const kind = visitorKind(request);
-      totals[kind]++;
-      // Save in the background, so the visitor does not wait for the database.
-      ctx.waitUntil(env.DB.prepare(ADD_ONE_VISIT).bind(kind).run());
-    }
-    return totals;
+    const kind = visitorKind(request);
+    const addOne = () => env.DB.prepare(ADD_ONE_VISIT).bind(kind).run();
+    ctx.waitUntil(
+      addOne()
+        // The first visit ever: the table is not there yet.
+        .catch(() => env.DB.exec(CREATE_VISITS_TABLE).then(addOne))
+        .catch(() => {
+          /* the database cannot be reached; this visit goes uncounted */
+        })
+    );
+  } catch {
+    // No database here. Nothing to count.
+  }
+}
+
+/*
+ * The totals so far, such as { human: 12, bot: 3 }. The page asks for them
+ * after it has been drawn (see page-state.js). Returns null when the database
+ * cannot be reached.
+ */
+export async function visitTotals(env) {
+  try {
+    return await readTotals(env.DB);
   } catch {
     return null;
   }

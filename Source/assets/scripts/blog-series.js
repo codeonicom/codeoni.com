@@ -8,7 +8,8 @@
 //   - a box in the side panel listing every part, with this one marked,
 //   - links to the previous and the next part, after the text,
 //
-// and to its row on the Blog page, the series and the part number.
+// and to its row on the Blog page, the series and the part number. A post is
+// a file of its own, so these are added when the post is shown.
 import { PAGES, SERIES } from './site-pages.js';
 import { element } from './page-data.js';
 
@@ -53,19 +54,39 @@ function previousAndNext(name, paths, index) {
   return steps;
 }
 
-export function startBlogSeries() {
+/* The series a post belongs to, as { name, paths, index }, or null. */
+function seriesOf(path) {
+  for (const [name, paths] of Object.entries(SERIES)) {
+    const index = paths.indexOf(path);
+    if (index >= 0) return { name, paths, index };
+  }
+  return null;
+}
+
+/* Adds the series line, the box and the two links to a post. Called with the post now showing and its address. */
+export function showSeriesOnPost(section, path) {
+  const series = seriesOf(path);
+  const text = section.querySelector('.article-body');
+  if (!series || !text || text.querySelector('.series-line')) return;
+  const { name, paths, index } = series;
+  const partOfSeries = 'Part ' + (index + 1) + ' of ' + paths.length;
+  text.prepend(element('p', 'series-line mono', partOfSeries + ' · ' + name));
+  text.append(previousAndNext(name, paths, index));
+  section.querySelector('.article-side').prepend(seriesBox(name, paths, path));
+}
+
+/* On the Blog page, adds the series and the part number to the row of every post that is in one. */
+export function showSeriesOnBlogList(list) {
   for (const [name, paths] of Object.entries(SERIES)) {
     paths.forEach((path, index) => {
-      const partOfSeries = 'Part ' + (index + 1) + ' of ' + paths.length;
-
-      const post = document.querySelector('[data-view="' + PAGES[path].view + '"]');
-      const text = post.querySelector('.article-body');
-      text.prepend(element('p', 'series-line mono', partOfSeries + ' · ' + name));
-      text.append(previousAndNext(name, paths, index));
-      post.querySelector('.article-side').prepend(seriesBox(name, paths, path));
-
-      const row = document.querySelector('#blog-posts a[href="' + path + '"] small');
-      if (row) row.append(element('span', 'in-series', name + ', part ' + (index + 1)));
+      const row = list.querySelector('a[href="' + path + '"] small');
+      if (row && !row.querySelector('.in-series'))
+        row.append(element('span', 'in-series', name + ', part ' + (index + 1)));
     });
   }
+}
+
+/* True for a post that is part of a series. Such a post already links to its neighbours. */
+export function isInSeries(path) {
+  return Boolean(seriesOf(path));
 }

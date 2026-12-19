@@ -1,0 +1,68 @@
+<section class="view wrap" data-view="post-guests">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>Guest accounts without signing up.</h1>
+    <p class="meta mono"><time datetime="2026-12-14">14 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/guest-accounts-without-signing-up"></span><span class="reacted" data-reacted="/blog/guest-accounts-without-signing-up"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <p>Under every post on this site there are five small buttons: useful, love it, fun, made me think, and not for me. Pick one and it stays picked when you come back. For that, the site has to recognise you. It does so without asking for a name, an email or a password.</p>
+
+        <h2>A guest is made when you do something</h2>
+        <p>Reading a page creates nothing. The first time you press a reaction, the server makes a guest account for you. Most visitors never press anything, so most visitors never get a cookie.</p>
+
+        <h2>A secret for you, a fingerprint for me</h2>
+        <p>The server makes a long random secret and hands it to your browser in a cookie. In the database it stores a fingerprint of that secret, a one-way hash, and uses it as the account's id. The secret itself is never stored.</p>
+<pre><code>const secret = toHex(crypto.getRandomValues(new Uint8Array(32)));
+const accountId = await accountIdFor(secret); // its SHA-256 fingerprint</code></pre>
+        <p>When you return, your browser sends the secret back, the server takes the fingerprint again and finds your account. The reason for the extra step: a copy of the database is not enough to pretend to be anyone, because a fingerprint cannot be turned back into the secret.</p>
+
+        <h2>A cookie that keeps to itself</h2>
+<pre><code>__Host-guest=...; Path=/; HttpOnly; Secure; SameSite=Lax</code></pre>
+        <p><strong>HttpOnly</strong> means scripts in the page cannot read it. <strong>Secure</strong> means it only travels over an encrypted connection. <strong>SameSite=Lax</strong> means other websites cannot make your browser send it along with their own requests. The <strong>__Host-</strong> at the front of the name makes browsers accept it only from this exact site.</p>
+        <p>It is the only cookie this site sets for a visitor, and it holds nothing about you. It is a random number.</p>
+
+        <h2>One reaction per post</h2>
+        <p>The table that records reactions is keyed by account and post together, so there is room for exactly one row for you on each post.</p>
+<pre><code>PRIMARY KEY (account, post)</code></pre>
+        <p>Press the same button again and the reaction is taken back. Press a different one and it is swapped. The totals next to the buttons are kept separately, as plain running counts, so showing them never needs to know who reacted.</p>
+
+        <h2>Forgetting on purpose</h2>
+        <p>A guest who has not visited for 30 days is deleted, along with the record of which reactions were theirs. The totals stay: the post keeps its count, and the site no longer knows whose it was.</p>
+        <p>To know when you were last here, the server notes the day. Writing to the database on every page would be wasteful, so it writes at most once a day per guest:</p>
+<pre><code>UPDATE accounts SET last_seen = ?
+WHERE id = ? AND last_seen &lt; ?  -- only when the last note is over a day old</code></pre>
+        <p>The clearing out happens whenever a new guest is created. There is no scheduled job to look after.</p>
+
+        <h2>Who is allowed to react</h2>
+        <p>A reaction is only accepted from the site's own pages, and not from anything that looks like a bot. That keeps the counts from being pushed up by a script on another site.</p>
+
+        <h2>The bug that taught me something</h2>
+        <p>After the first version went live, reacting worked, but reloading the page sometimes showed the old counts and the old choice. Nothing was wrong in the database. The browser was asking "has this page changed?", and the server was answering "no", because the file the page is built from had not changed. Only what the server writes into it had.</p>
+        <p>The fix was to tell browsers the truth: these pages are different for every visitor, so do not keep a copy.</p>
+<pre><code>Cache-Control: private, no-store</code></pre>
+
+        <h2>What it is not</h2>
+        <p><strong>It is not a login.</strong> Clear your cookies, or open the site in another browser, and you are a new guest.</p>
+        <p><strong>It does not follow you.</strong> The cookie is never sent to any other site, and no other site's cookies are used here.</p>
+        <p><strong>It may grow.</strong> Each account is marked as a guest, so that one day a guest can become a full account and keep what they did.</p>
+
+        <blockquote>Ask for nothing until you need something.</blockquote>
+
+        <p>Guests are for visitors. For the one page only I may open, the site uses something stricter: <a href="/blog/an-admin-page-with-no-password">An admin page with no password</a>.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/guest-accounts-without-signing-up"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

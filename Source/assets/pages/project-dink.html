@@ -1,0 +1,38 @@
+<section class="view wrap" data-view="project-dink">
+  <article class="article">
+    <a class="back mono" href="/projects">&lt;- Projects</a>
+    <p class="mono eyebrow">Personal / tool</p>
+    <h1>Dink.</h1>
+    <p class="meta mono">A pickleball scorekeeper for your phone</p>
+    <div class="article-columns">
+      <div class="article-body">
+        <h2>What it does</h2>
+        <p>Dink keeps the score for singles and doubles. It tracks who is serving and from which side, handles side-outs and the 0-0-2 start in doubles, and can require a win by two. Any point can be undone.</p>
+        <p>The scoreboard is drawn as a court and moves as the score changes. There are five court styles: Court, Neon, Glass, Split and Paper. Each one changes the look of the whole app. A "How to play" guide inside the app explains the rules.</p>
+        <p>Match history and the player list are saved in your browser. There is no account, and your matches never leave your phone. The only thing Dink sends is a count: one when it is opened and one when a match is finished. On a phone it fills the screen. On a desktop it is a centred card with a rail at the side.</p>
+
+        <h2>Why I built it</h2>
+        <p>I play pickleball, and in doubles the hard part of keeping score is the serve: who has it, from which side, and what the third number is. I wanted a scorekeeper that gets the serving rules right, so I built one.</p>
+
+        <h2>How it is built</h2>
+        <p>The scoring rules are a pure function with unit tests, kept apart from the screens. It started as a single HTML file and was rebuilt.</p>
+        <p>Dink lives in its own repository, with its own look and its own versions. This page only describes it.</p>
+      </div>
+      <aside class="article-side" aria-label="About this project">
+        <div class="project-links">
+          <a class="btn" href="https://dink.codeoni.com" target="_blank" rel="noopener">Open Dink -&gt;</a>
+          <a class="btn ghost" href="https://github.com/codeonicom/dink" target="_blank" rel="noopener">Source -&gt;</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Built</dt><dd>May to June 2026</dd></div>
+          <div><dt>Visits</dt><dd data-count="tool:dink:visits" data-plain></dd></div>
+          <div><dt>Games played</dt><dd data-count="tool:dink:games" data-plain></dd></div>
+          <div><dt>Court styles</dt><dd>5</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Made with</dt><dd>React 19<br>TypeScript<br>Vite<br>Tailwind v4<br>Zustand</dd></div>
+        </dl>
+        <div class="side-stay"></div>
+      </aside>
+    </div>
+  </article>
+</section>
