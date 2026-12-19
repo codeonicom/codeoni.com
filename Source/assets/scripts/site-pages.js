@@ -8,7 +8,8 @@
 //   game         which game to open, on a game's own page
 //   posted       for a blog post, the day it was published, as year-month-day
 //   updated      for a blog post changed since, the day of the last change; search engines are told
-//   picture      the picture link previews show, when it is not the site's own (/assets/og.jpg)
+//   picture      the picture link previews show, when it is not the usual one: the site's own
+//                (/assets/og.jpg), or for a blog post its card (see sharePicturePath below)
 //   tags         for a blog post, what it is about, in lower case with dashes (see blog-search.js)
 //   tool         for a tool on this site, its name: opening the page counts as a visit to the tool
 
@@ -216,6 +217,15 @@ export const SERIES = {
     '/blog/when-two-players-turn-out-to-be-one',
   ],
 };
+
+/*
+ * Where the picture for a blog post's link preview lives: a card with its
+ * title, drawn by tools/share-pictures.mjs. "/blog/a-post" has
+ * "/assets/share/a-post.jpg".
+ */
+export function sharePicturePath(postPath) {
+  return '/assets/share/' + postPath.split('/').pop() + '.jpg';
+}
 
 /* The full browser tab title for a page, such as "Blog · CodeOni · Pasan Ratnayake". */
 export function fullTitle(page) {

@@ -100,7 +100,7 @@ async function buildPage(url, page, env, version, extras) {
     .on('meta[property="og:description"]', setAttribute('content', page.description))
     .on('meta[property="og:url"]', setAttribute('content', address))
     .on('meta[property="og:type"]', setAttribute('content', isPost ? 'article' : 'website'))
-    .on('meta[property="og:image"]', setAttribute('content', sharePicture(page)))
+    .on('meta[property="og:image"]', setAttribute('content', sharePicture(url.pathname, page)))
     .on('link[rel="canonical"]', setAttribute('href', address))
     .on('#page-facts', setRawText(jsonForScriptTag(pageFacts(url.pathname, page))))
     .on('head', {
