@@ -92,27 +92,19 @@
     position: static;
     order: -1;
   }
+  /* on a phone the series sit side by side and the topics are one row; both scroll sideways */
+  .blog-side .series-list {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(210px, 1fr);
+    overflow-x: auto;
+  }
   .blog-side .topics {
-    display: flex;
-    gap: 8px;
+    flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 4px;
   }
   .blog-side .topics button {
-    white-space: nowrap;
-    padding: 9px 12px;
-    border: 1.5px solid var(--line);
-    border-radius: 10px;
-  }
-  .blog-side .topics button[aria-pressed='true'] {
-    padding-left: 12px;
-    box-shadow: none;
-    background: var(--text);
-    color: var(--bg);
-    border-color: var(--text);
-  }
-  .blog-side .topics button[aria-pressed='true'] .tally {
-    color: inherit;
+    padding: 9px 13px;
   }
   .post.latest {
     padding: 20px;
