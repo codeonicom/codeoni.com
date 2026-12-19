@@ -22,7 +22,7 @@ export default [
   },
   {
     // The tests and this tooling: Node.
-    files: ['tests/**/*.mjs', '*.js'],
+    files: ['tests/**/*.mjs', 'tools/**/*.mjs', '*.js'],
     languageOptions: { globals: globals.node },
   },
 ];

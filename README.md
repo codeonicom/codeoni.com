@@ -19,12 +19,14 @@ Live at [codeoni.com](https://codeoni.com).
 | `Source/worker/` | The parts of the server script: redirects, security headers, the visit counter, play and view counts, guest accounts, reactions, saved links and their admin check, the feeds and sitemap, the 404 page and the page response |
 | `Source/_headers` | How long browsers may keep each kind of file |
 | `Assets/` | Brand kit files and design mockups. Reference only; not served |
+| `Source/assets/share/` | The picture a link preview shows for each blog post: a card with its title, drawn by `tools/share-pictures.mjs` |
+| `tools/` | Scripts run by hand while writing, never by the site. `share-pictures.mjs` draws the cards above |
 | `tests/` | The tests, one file per part of the site. Run with `npm test` |
-| `package.json` | The development tools (Wrangler, ESLint, Prettier) and the scripts that run them. Not part of what is served |
+| `package.json` | The development tools (Wrangler, ESLint, Prettier, and a canvas for drawing the cards) and the scripts that run them. Not part of what is served |
 | `.github/workflows/check.yml` | Runs the checks below on every pull request and every push to `main` |
 | `wrangler.jsonc` | Cloudflare Workers configuration. It serves the `Source` folder |
 
-There is no framework and no build step. The files in this repository are the files that get served.
+There is no framework and no build step. The files in this repository are the files that get served. The one thing made by a tool is each post's card for link previews: it is drawn once, when the post is written, and saved in the repository like any other picture.
 
 ## How a page reaches the visitor
 
@@ -80,11 +82,12 @@ The page for this site, `/projects/codeoni`, also holds the design specification
 ## Adding a blog post
 
 1. Add a file `Source/assets/pages/post-name.html` holding its `<section data-view="post-name">`. Copy an existing post for the layout.
-2. Add its address to `PAGES` in `Source/assets/scripts/site-pages.js`, above the other posts, with `menu: 'blog'`, `posted` set to the day it is published, and `tags` listing what it is about. This also puts it in the feed at `/feed.xml` and in the sitemap. Add `picture: '/assets/its-picture.jpg'` if link previews should show a picture of its own instead of the site's. Reuse existing tags where they fit: each tag becomes a topic beside the list on the blog page.
+2. Add its address to `PAGES` in `Source/assets/scripts/site-pages.js`, above the other posts, with `menu: 'blog'`, `posted` set to the day it is published, and `tags` listing what it is about. This also puts it in the feed at `/feed.xml` and in the sitemap. Reuse existing tags where they fit: each tag becomes a topic beside the list on the blog page.
 3. Add it as the first row of the list on the blog page (`Source/assets/pages/blog.html`): copy the row marked `latest`, with its title, one sentence saying what it is about, the day and the reading time. Then take `latest panel pop` and the "Latest" label off the row that was first. Add it also to the "More posts" list of the other posts, and to the blog tile on the home page (`Source/assets/pages/home.html`) as `<li data-home-post="/blog/its-address">`.
 4. To show its view count, put `<span class="views" data-count="post:/blog/its-address"></span>` wherever the count should appear, and `<span class="reacted" data-reacted="/blog/its-address"></span>` after it for the short tally of reactions. Both go on the post's date line and on its row in the blog list. Views are counted without any further step.
-5. For reaction buttons, put `<div class="reactions" data-reactions="/blog/its-address"></div>` inside `side-stay` in the side panel. Three other posts go in `more-posts`, after the columns. Copy both from another post.
-6. If it is part of a series, add its address to that series in `SERIES` in `Source/assets/scripts/site-pages.js`, at its place in the reading order. A new series is a new name there with its list of addresses.
+5. Run `npm run share-pictures`. It draws the post's card, the picture a link preview shows when the post is shared, and saves it as `Source/assets/share/its-address.jpg`. Commit that file with the post. A test fails while a post has no card. To use a picture of your own instead, add `picture: '/assets/its-picture.jpg'` to the post in `site-pages.js`.
+6. For reaction buttons, put `<div class="reactions" data-reactions="/blog/its-address"></div>` inside `side-stay` in the side panel. Three other posts go in `more-posts`, after the columns. Copy both from another post.
+7. If it is part of a series, add its address to that series in `SERIES` in `Source/assets/scripts/site-pages.js`, at its place in the reading order. A new series is a new name there with its list of addresses.
 
 The home page shows the posts from the last seven days, three at most, or the newest one when none is that recent. This is worked out from `posted`.
 

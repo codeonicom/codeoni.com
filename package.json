@@ -11,10 +11,12 @@
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{js,mjs,css}\"",
     "format:check": "prettier --check \"**/*.{js,mjs,css}\"",
-    "check": "npm run lint && npm run format:check && npm test"
+    "check": "npm run lint && npm run format:check && npm test",
+    "share-pictures": "node tools/share-pictures.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@napi-rs/canvas": "1.2.1",
     "eslint": "10.17.0",
     "globals": "17.15.0",
     "prettier": "3.10.3",

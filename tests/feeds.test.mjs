@@ -1,7 +1,8 @@
 // The files for programs: robots.txt, the sitemap and the two feeds. Run with:  npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PAGES, SITE_ADDRESS } from '../Source/assets/scripts/site-pages.js';
+import { existsSync } from 'node:fs';
+import { PAGES, SITE_ADDRESS, sharePicturePath } from '../Source/assets/scripts/site-pages.js';
 import {
   blogFeedXml,
   feedResponse,
@@ -97,6 +98,27 @@ test('the home page describes the site and its author, and other pages are plain
 });
 
 test('a page shows the site picture in link previews unless it names its own', () => {
-  assert.equal(sharePicture({}), SITE_ADDRESS + '/assets/og.jpg');
-  assert.equal(sharePicture({ picture: '/assets/x.jpg' }), SITE_ADDRESS + '/assets/x.jpg');
+  assert.equal(sharePicture('/about', {}), SITE_ADDRESS + '/assets/og.jpg');
+  assert.equal(
+    sharePicture('/about', { picture: '/assets/x.jpg' }),
+    SITE_ADDRESS + '/assets/x.jpg'
+  );
+});
+
+test('a blog post shows its own card in link previews', () => {
+  const post = { posted: '2026-12-14' };
+  assert.equal(sharePicture('/blog/a-post', post), SITE_ADDRESS + '/assets/share/a-post.jpg');
+  assert.equal(
+    sharePicture('/blog/a-post', { ...post, picture: '/assets/x.jpg' }),
+    SITE_ADDRESS + '/assets/x.jpg'
+  );
+  assert.equal(pageFacts('/blog/a-post', post).image, SITE_ADDRESS + '/assets/share/a-post.jpg');
+});
+
+test('every blog post has its card, so none goes out with a broken picture', () => {
+  for (const [path, page] of Object.entries(PAGES)) {
+    if (!page.posted || page.picture) continue;
+    const file = new URL('../Source' + sharePicturePath(path), import.meta.url);
+    assert.ok(existsSync(file), path + ' has no card: run "npm run share-pictures"');
+  }
 });
