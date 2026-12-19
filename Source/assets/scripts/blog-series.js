@@ -10,7 +10,11 @@
 //
 // and to its row on the Blog page, the series and the part number. A post is
 // a file of its own, so these are added when the post is shown.
-import { PAGES, SERIES } from './site-pages.js';
+//
+// The Blog page also lists every series beside the posts (see blog-search.js).
+// Choosing one shows only its parts, in reading order, at an address such as
+// /blog?series=building-bingo. The name of the series on a post links there.
+import { PAGES, SERIES, seriesAddress } from './site-pages.js';
 import { element } from './page-data.js';
 
 function linkTo(path, className, text) {
@@ -35,7 +39,11 @@ function seriesBox(name, paths, current) {
     }
     parts.append(item);
   }
-  box.append(element('p', 'mono eyebrow', 'Series'), element('strong', '', name), parts);
+  const title = element('strong');
+  const toSeries = linkTo(seriesAddress(name), '', name);
+  toSeries.setAttribute('aria-label', 'Every part of ' + name + ', on the blog page');
+  title.append(toSeries);
+  box.append(element('p', 'mono eyebrow', 'Series'), title, parts);
   return box;
 }
 

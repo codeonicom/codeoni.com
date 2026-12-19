@@ -218,6 +218,24 @@ export const SERIES = {
   ],
 };
 
+/* "Building Bingo" as "building-bingo", the name a series has in an address. */
+export function seriesSlug(name) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/* The address of the Blog page showing only one series. */
+export function seriesAddress(name) {
+  return '/blog?series=' + seriesSlug(name);
+}
+
+/* Every series, in the order they are listed: { name, slug, paths }. */
+export function allSeries() {
+  return Object.entries(SERIES).map(([name, paths]) => ({ name, slug: seriesSlug(name), paths }));
+}
+
 /*
  * Where the picture for a blog post's link preview lives: a card with its
  * title, drawn by tools/share-pictures.mjs. "/blog/a-post" has

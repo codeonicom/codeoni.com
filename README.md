@@ -95,7 +95,7 @@ A post gets a "Copy link" button beside its date, and a post outside a series ge
 
 The blog page has the list of posts beside a side panel with a search box and the topics. A search or a topic hides the rows that do not match. The search reads the full text of every post. The post files are fetched the first time the search box is used, so a new post is searchable without any further step. What is shown lives in the address, such as `/blog?tag=cloudflare` or `/blog?q=cookie`. The code is in `Source/assets/scripts/blog-search.js`.
 
-A series is a group of posts meant to be read in order. Each post is still a page of its own. A post in a series says which part it is above its text, lists every part in its side panel, and links to the previous and the next part after its text; its row on the blog page names the series and the part. All of it is drawn from `SERIES` by `Source/assets/scripts/blog-series.js`, so nothing in a post's own markup changes when a part is added.
+A series is a group of posts meant to be read in order. Each post is still a page of its own. A post in a series says which part it is above its text, lists every part in its side panel, and links to the previous and the next part after its text; its row on the blog page names the series and the part. All of it is drawn from `SERIES` by `Source/assets/scripts/blog-series.js`, so nothing in a post's own markup changes when a part is added. The blog page lists every series in its side panel, above the topics. Choosing one shows only its parts, first part first, at an address such as `/blog?series=building-bingo`; the name of the series on a post links there. A new series appears in that list without any further step.
 
 ### What a post can hold
 
@@ -161,7 +161,7 @@ Each file in `tests/` covers one part of the site:
 - `admin-access.test.mjs`: the owner check, against passes signed with a key made for the test
 - `blog-code.test.mjs`: the colouring of code in posts, the heading addresses and the lost-reply demo
 - `blog-posts.test.mjs`: that every post in `PAGES` has its file, its row in the blog list and its entry on the home page tile, and that none of those is left without a post
-- `blog-series.test.mjs`: that every part of a series is a post, and that a post is in one series at most
+- `blog-series.test.mjs`: that every part of a series is a post, that a post is in one series at most, and that every series has a name of its own for its address
 - `clean-address.test.mjs`: the cleaning of saved addresses: tracking parameters, YouTube shapes and what is refused
 - `counts.test.mjs`: what the site counts and which address may add to each total
 - `feeds.test.mjs`: robots.txt, the sitemap, the two feeds and the facts search engines read about a page
