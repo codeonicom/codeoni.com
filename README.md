@@ -153,7 +153,7 @@ Before opening a pull request, run `npm run check`. It runs the three checks bel
 - `npm run lint` for ESLint, which finds mistakes in the scripts
 - `npm run format` to format the scripts and styles with Prettier (`npm run format:check` only reports). `Source/index.html` is left as written
 
-The same three run on every pull request, on Windows, macOS and Linux.
+The same three run on Linux for every pull request; a run on macOS or Windows can be started by hand from the Actions tab.
 
 ## Design changes
 
