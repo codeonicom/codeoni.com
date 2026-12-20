@@ -1,0 +1,215 @@
+<section class="view wrap" data-view="post-board-numbers">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">How it works</p>
+    <h1>Every Bingo board has a number.</h1>
+    <p class="meta mono"><time datetime="2027-01-01">1 January 2027</time> · 14 minute read<span class="views" data-count="post:/blog/every-bingo-board-has-a-number"></span><span class="reacted" data-reacted="/blog/every-bingo-board-has-a-number"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>There are 25! Bingo boards. Each one gets a number from 0 to 25!&nbsp;-&nbsp;1, and Bingo keeps count of the ones it has dealt. It will never finish.</li>
+            <li>The number is the board's place in dictionary order, worked out in the factorial number system. A few lines of code, both ways.</li>
+            <li>Random boards should never repeat. So when one does, a person made it.</li>
+          </ul>
+        </div>
+        <p><a href="https://bingo.codeoni.com">Bingo</a> deals each player a 5 by 5 board holding the numbers 1 to 25 in some order. The first number can go in any of 25 cells, the second in any of the 24 left, and so on down to the last. That is 25 × 24 × … × 1, written 25!, and it comes to:</p>
+        <blockquote>15,511,210,043,330,985,984,000,000 boards.</blockquote>
+        <!-- CHECK-AT-PUBLISH: recording is live (bingo merge 3), so Bingo really keeps a count of the boards it deals; the In short list above says so too. -->
+        <p>So I gave every one of them a number, and Bingo now keeps count of the boards it has dealt, against a target of all of them. It will never get there. That is the joke. It turned out to be a good maths problem too.</p>
+
+        <h2>A number with 26 digits</h2>
+        <p>Nobody can picture fifteen million billion billion, so here it is in time.</p>
+        <p>Say the server dealt a million boards a second, with no repeats. It would take 15,511,210,043,330,985,984 seconds. A year has 31,557,600 seconds, so that is about 491.5 billion years. The universe is about 13.8 billion years old, so that is about 35.6 times its age.</p>
+        <p>If all 8 billion people alive dealt one board a second, it would take about 61 million years, roughly the time since the dinosaurs died out.</p>
+        <p>Or draw a progress bar 1,000 pixels wide. One pixel is 15,511,210,043,330,985,984,000 boards, so at a million a second the bar moves its first pixel after about 491.5 million years.</p>
+        <p>Those are the kind estimates. Dealing at random, Bingo would keep dealing boards it has already seen. Seeing every board by chance takes about 25! × (ln 25! + 0.58) deals, about 58.6 times as many: the coupon collector's problem. At a million a second, that is about 2,086 ages of the universe.</p>
+
+        <h2>Five bits a cell</h2>
+        <p>To count boards you need a name for each one. The obvious name is the numbers themselves. Each fits in 5 bits, so a board fits in 125:</p>
+<pre data-file="five bits a cell"><code>function packed(board) {
+  let code = 0n;
+  for (const number of board) code = (code &lt;&lt; 5n) | BigInt(number - 1);
+  return code;
+}</code></pre>
+        <p>It works. But 125 bits hold 2<sup>125</sup> codes, about 4.25 × 10<sup>37</sup>, for only 25! boards. Divide one by the other and you get about 2.74 × 10<sup>12</sup>: only one code in every 2.7 million million is a board. The rest repeat a number or leave one out, and the next code along is almost never a board.</p>
+        <p>I wanted a number with no waste, where every number from 0 to 25!&nbsp;-&nbsp;1 is exactly one board.</p>
+
+        <h2>Counting in factorials</h2>
+        <p>Put every board in dictionary order: compare the first cell, and only if that is the same, the second, and so on. A board's number is then how many boards come before it.</p>
+        <p>That sounds like a lot of counting. It is not. Take a 3 by 3 board, read row by row:</p>
+        <p><code>3 1 4 / 2 9 5 / 8 6 7</code></p>
+        <p>It starts with 3, so every board that starts with 1 or 2 comes before it. Once the first cell is fixed, the other 8 numbers can go in 8! = 40,320 orders, so 2 × 40,320 = 80,640 boards start with a smaller number.</p>
+        <p>That 2 is how many smaller numbers come later. Do the same for every cell, multiplying by the factorial of the number of cells after it:</p>
+        <div class="tablewrap" style="margin-bottom:24px">
+          <table>
+            <thead><tr><th>Number</th><th>Smaller, later</th><th>Weight</th><th>Adds</th></tr></thead>
+            <tbody>
+              <tr><td class="num">3</td><td class="num">2 (1 and 2)</td><td class="num">8! = 40,320</td><td class="num">80,640</td></tr>
+              <tr><td class="num">1</td><td class="num">0</td><td class="num">7! = 5,040</td><td class="num">0</td></tr>
+              <tr><td class="num">4</td><td class="num">1 (2)</td><td class="num">6! = 720</td><td class="num">720</td></tr>
+              <tr><td class="num">2</td><td class="num">0</td><td class="num">5! = 120</td><td class="num">0</td></tr>
+              <tr><td class="num">9</td><td class="num">4 (5, 8, 6, 7)</td><td class="num">4! = 24</td><td class="num">96</td></tr>
+              <tr><td class="num">5</td><td class="num">0</td><td class="num">3! = 6</td><td class="num">0</td></tr>
+              <tr><td class="num">8</td><td class="num">2 (6 and 7)</td><td class="num">2! = 2</td><td class="num">4</td></tr>
+              <tr><td class="num">6</td><td class="num">0</td><td class="num">1! = 1</td><td class="num">0</td></tr>
+              <tr><td class="num">7</td><td class="num">0</td><td class="num">0! = 1</td><td class="num">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Add up the last column: 80,640 + 720 + 96 + 4 = 81,460. That board is number 81,460 of 9! = 362,880.</p>
+        <p>The middle column, 2 0 1 0 4 0 2 0 0, has a name: the Lehmer code. It is a number written in the factorial number system. In decimal every place is worth ten times the one to its right, and a digit runs from 0 to 9. In the factorial system the places are worth 1, 1, 2, 6, 24, 120 and so on, and the digit in the place worth k! runs from 0 to k. That limit fits exactly: the first of nine cells can have 0 to 8 smaller numbers after it, the next 0 to 7, the last always 0. Every number has exactly one spelling in this system, so every board has exactly one number, and every number one board.</p>
+        <p>On the real board the weights run from 24! down to 0!. The board 1, 2, 3, … 25 has no smaller number after any cell, so it is number 0. The board 25, 24, … 1 is the last: 15,511,210,043,330,985,983,999,999. That is 26 digits, and it fits in 84 bits where packing needed 125.</p>
+        <p>This is the function Bingo uses, without the checks that refuse what is not a board:</p>
+<pre data-file="bingo / rank.ts, shortened"><code>const factorial = (k) =&gt; (k &lt; 2 ? 1n : BigInt(k) * factorial(k - 1));
+
+function rankOf(board) {
+  let rank = 0n;
+  for (let i = 0; i &lt; board.length; i++) {
+    let smallerAfter = 0;
+    for (let later = i + 1; later &lt; board.length; later++)
+      if (board[later] &lt; board[i]) smallerAfter++;
+    rank += BigInt(smallerAfter) * factorial(board.length - 1 - i);
+  }
+  return rank;
+}</code></pre>
+        <p>The <code>n</code> at the end of <code>0n</code> makes it a <code>BigInt</code>, a whole number of any size. An ordinary JavaScript number is exact only up to 2<sup>53</sup>, about 9 × 10<sup>15</sup>, and this one goes past 10<sup>25</sup>.</p>
+
+        <h2>And back again</h2>
+        <p>From a number back to its board is the same steps in reverse. Divide by the biggest weight: the answer says which of the unused numbers goes next, counting from the smallest. Keep the remainder and carry on.</p>
+        <p>For 81,460: divided by 40,320 it is 2, remainder 820, so the first cell takes the third smallest of 1 to 9, which is 3. Then 820 divided by 5,040 is 0, so the next cell takes the smallest left, 1. Then 820 divided by 720 is 1, remainder 100, so the second smallest left: 4. Keep going and the whole board comes back: <code>3 1 4 / 2 9 5 / 8 6 7</code>.</p>
+<pre data-file="bingo / rank.ts, shortened"><code>function boardAt(rank, n) {
+  const unused = Array.from({ length: n * n }, (_, i) =&gt; i + 1);
+  const board = [];
+  let rest = rank;
+  while (unused.length &gt; 0) {
+    const weight = factorial(unused.length - 1);
+    board.push(unused.splice(Number(rest / weight), 1)[0]);
+    rest %= weight;
+  }
+  return board;
+}
+
+rankOf([3, 1, 4, 2, 9, 5, 8, 6, 7]); // 81460n
+boardAt(81460n, 3);                  // [3, 1, 4, 2, 9, 5, 8, 6, 7]</code></pre>
+        <p>The tests check all 362,880 boards of size 3: each number makes a board, the board gives the same number back, and each comes after the one before in dictionary order. On 5 by 5 they check random boards, the first and the last.</p>
+
+        <h2>Same board, turned</h2>
+        <p>Turn a board a quarter of the way round and it has a different number, but it plays exactly the same game. A move only ever asks which lines are complete, and there are 12: 5 rows, 5 columns and 2 diagonals. Any way of moving the cells that turns lines into lines changes nothing.</p>
+        <p>I expected 8 of those: four turns, each with or without a mirror. There are 32.</p>
+        <p>Number the rows 0 to 4 and pair them from the outside in: rows 0 and 4 are the outer pair, rows 1 and 3 the inner pair. Swap the pairs, row 0 with row 1 and row 4 with row 3, and do the same to the columns. Rows are still rows and columns still columns. And because each pair moved together, a cell on a diagonal lands on a diagonal again.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 480 248" role="img" aria-label="Two 5 by 5 boards. On the left, the numbers 1 to 25 in order, with both diagonals marked. On the right, the same board with rows 0 and 1 swapped, rows 3 and 4 swapped and the same columns swapped. Its diagonals hold the same numbers as before, in a different order.">
+            <text class="small" x="110" y="20">1 to 25 in order</text><text class="small" x="370" y="20">outer and inner pairs swapped</text>
+            <rect class="hot" x="10" y="34" width="40" height="40"/><text class="on-hot" x="30" y="59">1</text><rect x="50" y="34" width="40" height="40"/><text x="70" y="59">2</text><rect x="90" y="34" width="40" height="40"/><text x="110" y="59">3</text><rect x="130" y="34" width="40" height="40"/><text x="150" y="59">4</text><rect class="hot" x="170" y="34" width="40" height="40"/><text class="on-hot" x="190" y="59">5</text>
+            <rect x="10" y="74" width="40" height="40"/><text x="30" y="99">6</text><rect class="hot" x="50" y="74" width="40" height="40"/><text class="on-hot" x="70" y="99">7</text><rect x="90" y="74" width="40" height="40"/><text x="110" y="99">8</text><rect class="hot" x="130" y="74" width="40" height="40"/><text class="on-hot" x="150" y="99">9</text><rect x="170" y="74" width="40" height="40"/><text x="190" y="99">10</text>
+            <rect x="10" y="114" width="40" height="40"/><text x="30" y="139">11</text><rect x="50" y="114" width="40" height="40"/><text x="70" y="139">12</text><rect class="hot" x="90" y="114" width="40" height="40"/><text class="on-hot" x="110" y="139">13</text><rect x="130" y="114" width="40" height="40"/><text x="150" y="139">14</text><rect x="170" y="114" width="40" height="40"/><text x="190" y="139">15</text>
+            <rect x="10" y="154" width="40" height="40"/><text x="30" y="179">16</text><rect class="hot" x="50" y="154" width="40" height="40"/><text class="on-hot" x="70" y="179">17</text><rect x="90" y="154" width="40" height="40"/><text x="110" y="179">18</text><rect class="hot" x="130" y="154" width="40" height="40"/><text class="on-hot" x="150" y="179">19</text><rect x="170" y="154" width="40" height="40"/><text x="190" y="179">20</text>
+            <rect class="hot" x="10" y="194" width="40" height="40"/><text class="on-hot" x="30" y="219">21</text><rect x="50" y="194" width="40" height="40"/><text x="70" y="219">22</text><rect x="90" y="194" width="40" height="40"/><text x="110" y="219">23</text><rect x="130" y="194" width="40" height="40"/><text x="150" y="219">24</text><rect class="hot" x="170" y="194" width="40" height="40"/><text class="on-hot" x="190" y="219">25</text>
+            <path d="M222 134H250"/><path class="tip" d="M260 134l-10 -5v10z"/>
+            <rect class="hot" x="270" y="34" width="40" height="40"/><text class="on-hot" x="290" y="59">7</text><rect x="310" y="34" width="40" height="40"/><text x="330" y="59">6</text><rect x="350" y="34" width="40" height="40"/><text x="370" y="59">8</text><rect x="390" y="34" width="40" height="40"/><text x="410" y="59">10</text><rect class="hot" x="430" y="34" width="40" height="40"/><text class="on-hot" x="450" y="59">9</text>
+            <rect x="270" y="74" width="40" height="40"/><text x="290" y="99">2</text><rect class="hot" x="310" y="74" width="40" height="40"/><text class="on-hot" x="330" y="99">1</text><rect x="350" y="74" width="40" height="40"/><text x="370" y="99">3</text><rect class="hot" x="390" y="74" width="40" height="40"/><text class="on-hot" x="410" y="99">5</text><rect x="430" y="74" width="40" height="40"/><text x="450" y="99">4</text>
+            <rect x="270" y="114" width="40" height="40"/><text x="290" y="139">12</text><rect x="310" y="114" width="40" height="40"/><text x="330" y="139">11</text><rect class="hot" x="350" y="114" width="40" height="40"/><text class="on-hot" x="370" y="139">13</text><rect x="390" y="114" width="40" height="40"/><text x="410" y="139">15</text><rect x="430" y="114" width="40" height="40"/><text x="450" y="139">14</text>
+            <rect x="270" y="154" width="40" height="40"/><text x="290" y="179">22</text><rect class="hot" x="310" y="154" width="40" height="40"/><text class="on-hot" x="330" y="179">21</text><rect x="350" y="154" width="40" height="40"/><text x="370" y="179">23</text><rect class="hot" x="390" y="154" width="40" height="40"/><text class="on-hot" x="410" y="179">25</text><rect x="430" y="154" width="40" height="40"/><text x="450" y="179">24</text>
+            <rect class="hot" x="270" y="194" width="40" height="40"/><text class="on-hot" x="290" y="219">17</text><rect x="310" y="194" width="40" height="40"/><text x="330" y="219">16</text><rect x="350" y="194" width="40" height="40"/><text x="370" y="219">18</text><rect x="390" y="194" width="40" height="40"/><text x="410" y="219">20</text><rect class="hot" x="430" y="194" width="40" height="40"/><text class="on-hot" x="450" y="219">19</text>
+          </svg>
+          <figcaption>It looks scrambled, but every row, column and diagonal holds the same five numbers as before. The two boards play the same game.</figcaption>
+        </figure>
+        <p>Counting them: the two pairs can stay or swap places (2 ways), and each pair can be flipped end to end or not (2 × 2). That is 8 ways to shuffle rows and columns together, and each can be mirrored or not and turned on its diagonal or not: 8 × 2 × 2 = 32. The four turns and four mirrors are in there, with 24 others. For any size, with k = n ÷ 2 pairs, rounded down, there are 2<sup>k+2</sup> × k!: 8 on 3 by 3, 32 on 4 by 4 and 5 by 5, 192 on 6 by 6 and 7 by 7, 1,536 on 8 by 8.</p>
+        <p>A neat argument does not prove there are no others. So the tests search every way of moving the cells of a 3 by 3 and a 4 by 4 board, skipping only moves that cannot keep the lines, and find exactly 8 and 32: the same ones the formula makes. I ran the same search on 5 by 5 for this post. It finds 32.</p>
+        <p>So boards come in families that play alike. Is every family exactly 32 boards? Yes. A board holds 25 different numbers, so a rearrangement that moves even one cell puts a different number there. Only doing nothing leaves a board as it was. So there are exactly 25! ÷ 32 = 484,725,313,854,093,312,000,000 truly different boards. Bingo calls the smallest number in a family the board's <em>shape</em>.</p>
+
+        <h2>Dealing fairly</h2>
+        <p>A board is dealt by shuffling 1 to 25: for each place from the last to the second, pick a place up to it at random and swap the two. The picks can go 25 × 24 × … × 2 = 25! ways, each giving a different board, so if every pick is fair, every board has the same chance. That is the Fisher-Yates shuffle, and the hard part is "if every pick is fair".</p>
+        <p>Until late December 2026, the picks came from <code>Math.random</code>. A generator like that is a small machine with a fixed amount of memory, its state, and from the same state it always produces the same numbers. So a shuffle can never deal more different boards than its generator has states.</p>
+        <p>That rule bites. Before Chrome 49, in 2016, <code>Math.random</code> had 64 bits of state, about 1.8 × 10<sup>19</sup> states. However long it ran, at most one board in every 840,864 could ever have come out. A generator started from a 32-bit seed can deal at most one board in 3.6 million billion.</p>
+        <p>Then Chrome, Firefox and Safari all moved to a generator called xorshift128+, with 128 bits of state. That is more than the 84 bits a board needs, so it could reach every board in principle. Nobody has proved that it does. And it was never meant to be unpredictable: from enough of its output, its state can be worked out, and the next boards with it.</p>
+        <!-- CHECK-AT-PUBLISH: the cryptographic dealing (bingo pull request #27, merged 21 December 2026) is live on bingo.codeoni.com, for rooms and for games against the computer. -->
+        <p>So the server now asks the platform's cryptographic generator, the one used for keys, for 32-bit numbers. That brings a smaller trap. There are 4,294,967,296 of them, which leaves 21 over when divided by 25. Taking the remainder would make 0 to 20 come up 171,798,692 times each and 21 to 24 only 171,798,691 times. Nobody would notice, but it is not fair. So the 21 values at the top are thrown away and drawn again, about 5 times in a billion draws.</p>
+<pre data-file="bingo / random.ts and rules.ts, shortened"><code>function randomBelow(n) {
+  const limit = 2 ** 32 - (2 ** 32 % n);
+  const word = new Uint32Array(1);
+  do crypto.getRandomValues(word);
+  while (word[0] &gt;= limit);
+  return word[0] % n;
+}
+
+function randomBoard(n) {
+  const board = Array.from({ length: n * n }, (_, i) =&gt; i + 1);
+  for (let last = board.length - 1; last &gt; 0; last--) {
+    const other = randomBelow(last + 1);
+    [board[last], board[other]] = [board[other], board[last]];
+  }
+  return board;
+}</code></pre>
+        <p>Now I can say it plainly: every board has the same chance, every board can be dealt, and nobody can tell what comes next.</p>
+
+        <h2>A repeat means a person</h2>
+        <p>Dealing at random, when does the same board come up twice? This is the birthday problem: in a room of 23 people, two probably share a birthday. Repeats become likely around the square root of the number of possibilities.</p>
+        <p>The square root of 25! is about 3.9 million million. For an even chance of a single repeat, Bingo would need to deal about 4.6 million million boards. At a thousand boards a day, that is about 12.7 million years. Even after a million boards, the chance that any two of them match is about 3 in 100 million million.</p>
+        <p>So a repeat by chance is not going to happen here. Any board the server sees twice was made by a person, placing their numbers by hand the way somebody else did. And people do not place numbers at random. They tend to start with 1, 2, 3.</p>
+        <!-- CHECK-AT-PUBLISH: the board builder is live in rooms (and in games against the computer, or reword), with jumble, swap and all nine patterns below, and the pattern names are confirmed by the owner. -->
+        <p>That is what the named patterns are for. When you build a board, you can jumble it, swap cells by tapping them, or start from one of nine patterns. Each is a plain function of the size, and each has its number on 5 by 5:</p>
+        <ul>
+          <li><strong>Typewriter</strong>, number <code>0</code>: 1 to 25, row by row.</li>
+          <li><strong>Countdown</strong>, number <code>15,511,210,043,330,985,983,999,999</code>: 25 down to 1, row by row.</li>
+          <li><strong>Snake</strong>, number <code>506,519,820,400,175,280</code>: rows that turn back on themselves.</li>
+          <li><strong>Rainfall</strong>, number <code>113,052,112,061,209,633,320,240</code>: 1 to 25, column by column.</li>
+          <li><strong>Whirlpool</strong>, number <code>1,284,241,621,545,912,359</code>: a spiral inwards from the top left.</li>
+          <li><strong>Big Bang</strong>, number <code>15,511,208,759,089,364,438,087,640</code>: a spiral outwards from 1 in the centre.</li>
+          <li><strong>Staircase</strong>, number <code>1,291,871,392,644,256,710,840</code>: diagonal stripes from the top left.</li>
+          <li><strong>Abracadabra</strong>, number <code>10,496,256,746,906,371,296,914,104</code>: a magic square, in which every line adds up to 65.</li>
+          <li><strong>Gallop</strong>, number <code>284,019,131,819,744,448,872,793</code>: a knight's tour, each number a knight's move from the last.</li>
+        </ul>
+        <p>Typewriter, Countdown and Rainfall look different, but they are one shape. Countdown is Typewriter turned half way round, and Rainfall is Typewriter mirrored on its diagonal. All three have shape 0.</p>
+        <p>A pattern is also a weakness. If your opponent guesses you started from Typewriter, they know your whole board, and can avoid the numbers that finish your lines. Whether that loses games in practice, the numbers will tell, which is why every board remembers whether it came from a pattern.</p>
+
+        <h2>What gets written down</h2>
+        <!-- CHECK-AT-PUBLISH: recording is live (bingo merge 3, migration 0002_boards.sql applied): every board the server deals or accepts is recorded once, anonymously, with the fields listed here. -->
+        <p>Every board the server deals or accepts goes into the index once, under its number. With it go when it was seen, how it was made (dealt, jumbled, from a pattern, edited or placed by hand), which pattern if any, and whether it became the board of a counted game. Nothing links it to a game, a room or a player. The index is about boards, not people.</p>
+        <!-- CHECK-AT-PUBLISH: boards from games against the computer are indexed and kept apart as browser-dealt (bingo merge 7), with the conditions in this paragraph. -->
+        <p>Boards from games against the computer are dealt in your browser, not on the server. They are counted too, but apart, and only when the finished game is reported. No figure about the server's dealing includes them.</p>
+        <!-- CHECK-AT-PUBLISH: the index stores the number as 26-digit zero-padded text, as in the design's migration 0002_boards.sql as built. -->
+        <p>The number is stored as text, 26 digits padded with zeros at the front. Padded text sorts in the same order as the numbers, reads the same in the database, in JSON and in this post, and JSON has no big integers anyway. It costs 26 bytes where 11 would do, which at this scale is nothing.</p>
+        <!-- CHECK-AT-PUBLISH: abandoned games are live as described (bingo merge 4): no game record, a 30-day abandon count for the player who stopped responding only. -->
+        <p>An abandoned game is not counted. It leaves no record and is in nobody's played, won or lost figures. The player who stopped responding gets one abandon on a count of the last 30 days; the player left waiting gets nothing.</p>
+        <!-- CHECK-AT-PUBLISH: the dashboard is live at https://bingo.codeoni.com/boards with these items (the count, the share with all its zeros, the time at this rate, the number line, look-up and /boards/RANK links, repeats, patterns, the first board), and /boards/0 shows Typewriter. -->
+        <p>All of it is on a page at <a href="https://bingo.codeoni.com/boards">bingo.codeoni.com/boards</a>. It shows how many boards the server has dealt, how many were different, and their share of 25!, with every zero: a thousand boards would be about 0.00000000000000000000645 %. It works out how long the rest would take at the rate so far, against the age of the universe, and draws the boards dealt by chance on a number line from 0 to 25!&nbsp;-&nbsp;1, where they should spread evenly. You can type any number to see its board, or open one by its address: <a href="https://bingo.codeoni.com/boards/0">/boards/0</a> is Typewriter.</p>
+        <!-- CHECK-AT-PUBLISH: the dashboard's repeats and patterns items are live (bingo merge 8), or cut this paragraph. -->
+        <p>It also lists repeats, exact or turned, which as above come from people, not chance. It reads a short list of running totals and never counts a table, so looking costs almost nothing.</p>
+
+        <h2>Where this goes</h2>
+        <p>The index is the joke. The games are the point.</p>
+        <!-- CHECK-AT-PUBLISH: the replay fields are recorded for every counted game (bingo merge 3): who started, each call and who made it, clock calls, turn times, the settings and each player's board path. -->
+        <p>Every counted game is now recorded so that it can be replayed exactly: both boards and the boards each player tried first, every call and who made it, whether the clock made it, how long each turn took, who started and the settings.</p>
+        <p>One day I want to use that to work out how to play Bingo well. Does the player who starts win more often? Does a famous pattern lose? Which number should you call next? The rules are plain functions with no network or clock inside, so a program could play millions of games against itself, and the recorded games are there to check it against real people. Maybe that becomes machine learning; maybe a simple engine is enough.</p>
+        <p>There is one more symmetry waiting there. Renaming the numbers on both boards and in every call, every 7 becoming 12 and so on, changes nothing about the game. So a game is decided by how the two boards sit against each other, not by either board alone. Rename the numbers so that your board reads 1 to 25 in order, and the whole game is the other board: 25! cases instead of 25! × 25!. That is a problem for another post.</p>
+        <p>None of that is built. It is a plan, and the data starts now.</p>
+
+        <blockquote>Fifteen million billion billion boards, and the interesting ones are the ones people make.</blockquote>
+
+        <h2>The honest part</h2>
+        <p>The share of boards seen will never get past all those zeros. That is not a bug I am going to fix.</p>
+        <!-- CHECK-AT-PUBLISH: the reset has been run before launch, so the count starts from empty and the first board on the dashboard is the first after it. -->
+        <p>The count starts from the day the stats were reset for the launch. Boards dealt before that are not in it, so the first board on the page is the first one after the reset, not the first Bingo ever dealt.</p>
+        <!-- CHECK-AT-PUBLISH: browser-dealt boards are indexed (bingo merge 7), and computer-game reports still need a ticket, finished games only, at most 60 an hour per account, sent once. -->
+        <p>The browser's count is a lower bound. A game against the computer is reported only when it finishes, with a ticket from the Passport, and at most 60 an hour per account. A report that is lost on the way is not sent again.</p>
+        <p>And fair dealing makes the boards fair, not the game. Whether moving first is an advantage, nobody knows yet. The games will say.</p>
+        <p>The code is in <a href="https://github.com/codeonicom/bingo">Bingo's repository</a> if you want to check my sums. The pattern numbers and the counts of symmetries are in its tests.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/every-bingo-board-has-a-number"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic">
+        <li><a href="/blog/when-two-players-turn-out-to-be-one"><span><strong>When two players turn out to be one.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/writing-a-game-down-exactly-once"><span><strong>Writing a game down exactly once.</strong><small>17 Dec 2026</small></span></a></li>
+        <li><a href="/blog/one-account-for-every-game"><span><strong>One account for every game.</strong><small>17 Dec 2026</small></span></a></li>
+      </ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>
