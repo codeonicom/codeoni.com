@@ -26,6 +26,14 @@ test('without a script rule, no script may run', () => {
   assert.ok(rules.includes('https://www.youtube-nocookie.com https://www.facebook.com'));
 });
 
+test('scripts may ask Passport and this site only: no wider connect rule', () => {
+  const rules = withSecurityHeaders(new Response('')).headers.get('Content-Security-Policy');
+  assert.ok(rules.includes("connect-src 'self' https://passport.codeoni.com;"));
+  assert.equal(rules.match(/connect-src [^;]*/g).length, 1);
+  assert.ok(rules.startsWith("default-src 'self'; "));
+  assert.ok(rules.includes("frame-ancestors 'none'"));
+});
+
 test('the body, status and existing headers of the response are kept', async () => {
   const original = new Response('page text', {
     status: 404,

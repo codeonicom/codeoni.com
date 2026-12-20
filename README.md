@@ -136,6 +136,8 @@ Against Oni a visitor can choose how well she plays. A rules file's `oniMove(goe
 
 A visitor becomes a guest the first time they react to a post. The server sets one cookie, `__Host-guest`, holding a random secret, and stores only a fingerprint of it. A guest not seen for 30 days is deleted along with the record of which reactions were theirs; the totals stay. The details are in `Source/worker/guests.js`, and the tables are listed in `Source/worker/database.js`.
 
+Passport accounts are separate from these guests. The site only reads who is signed in: once per full page load, `Source/assets/scripts/who-am-i.js` asks `passport.codeoni.com` and fills the empty slot in the header with "Sign in", or the name and "Sign out". It stores nothing, and when Passport cannot be reached the slot stays hidden. The page rules allow scripts to connect to this site and Passport only (`connect-src` in `Source/worker/security-headers.js`).
+
 The reactions on offer are listed in `Source/assets/scripts/reaction-kinds.js`.
 
 ## Links
@@ -175,6 +177,7 @@ Each file in `tests/` covers one part of the site:
 - `site-files.test.mjs`: that every page has its file, and that every script is listed in `site-files.js` so its address carries the version
 - `snapshots.test.mjs`: the pictures of saved pages
 - `visit-counter.test.mjs`: telling people from bots, counting page loads in the background, reading the totals and the footer text
+- `who-am-i.test.mjs`: the account link in the header: Passport's address for each host, the links and the return address, and which replies are accepted or refused
 
 The tests that touch the database use a small stand-in written in the test file, so none of them needs a Cloudflare account.
 

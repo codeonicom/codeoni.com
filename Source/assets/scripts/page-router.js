@@ -27,6 +27,7 @@ import { drawAllReactions } from './reactions.js';
 import { drawMiniBoards } from './mini-boards.js';
 import { showPostExtras, showHomePosts } from './post-extras.js';
 import { showPageContents } from './page-contents.js';
+import { refreshWhoLinks } from './who-am-i.js';
 
 const SCROLL_SAVE_DELAY = 150; // milliseconds after the last scroll
 
@@ -160,6 +161,7 @@ async function showCurrentPage({ isFirst = false, scrollTo = 0 } = {}) {
   drawPage(page, path);
   showPageContents(byId('main').querySelector('.view[data-view]'));
   startPageOwnScripts(page);
+  refreshWhoLinks(); // the sign-in links come back to the page now showing
 
   // An address may name a heading in a post, such as /blog/a-post#the-honest-part.
   const heading = location.hash && byId(decodeURIComponent(location.hash.slice(1)));

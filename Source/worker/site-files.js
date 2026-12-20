@@ -29,6 +29,8 @@ export const SCRIPTS_FOR_EVERY_PAGE = [
   'scripts/blog-series.js',
   'scripts/blog-code.js',
   'scripts/post-extras.js',
+  'scripts/who-links.js',
+  'scripts/who-am-i.js',
 ];
 
 /* Fetched only by the page that uses them. */
