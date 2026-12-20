@@ -39,6 +39,7 @@ main h1:focus {
 .brand {
   display: flex;
   align-items: center;
+  flex-shrink: 0; /* the account link gives way, not the symbol */
   gap: 10px;
   text-decoration: none;
   margin-right: auto;
@@ -147,7 +148,46 @@ main h1:focus {
     display: block;
   }
 }
+/* The account link sits between the symbol and the menu, so it takes room from the empty space and the menu stays where it is. */
+.who {
+  order: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 500;
+}
+.who a {
+  padding: 8px 6px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.who a:hover {
+  color: var(--text);
+}
+.who .who-name {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+/* Only the name shows, as there is no room for more beside the menu until the wide layout; signing out is on the account page. Where the menu leaves no room at all, the link is left out. */
+.who .who-out {
+  display: none;
+}
+@media (min-width: 2000px) {
+  .who .who-out {
+    display: block;
+  }
+}
+@media (min-width: 861px) and (max-width: 939px) {
+  .who {
+    display: none;
+  }
+}
 .nav {
+  order: 2;
   display: flex;
   gap: 4px;
 }
@@ -192,6 +232,7 @@ main h1:focus {
   height: 18px;
 }
 .theme-menu {
+  order: 3;
   position: relative;
 }
 .pop-menu {
