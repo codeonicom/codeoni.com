@@ -78,7 +78,7 @@ test('an odd reply is refused', () => {
 });
 
 test('nobody and a guest are asked to sign in; a guest name is not shown', () => {
-  const expected = [{ page: '/sign-in', text: 'Sign in', className: '' }];
+  const expected = [{ page: '/sign-in', text: 'Sign in', className: 'who-sign' }];
   assert.deepEqual(linksFor(null), expected);
   assert.deepEqual(linksFor({ kind: 'guest', name: 'Ann', handle: null }), expected);
 });
@@ -86,7 +86,7 @@ test('nobody and a guest are asked to sign in; a guest name is not shown', () =>
 test('a full account shows its username, or its name when it has none, and a way to sign out', () => {
   assert.deepEqual(linksFor({ kind: 'full', name: 'Ann Lee', handle: 'ann_1' }), [
     { page: '/account', text: '@ann_1', className: 'who-name' },
-    { page: '/sign-out', text: 'Sign out', className: 'who-out' },
+    { page: '/sign-out', text: 'Sign out', className: 'who-sign who-out' },
   ]);
   assert.equal(linksFor({ kind: 'full', name: 'Ann Lee', handle: null })[0].text, 'Ann Lee');
 });

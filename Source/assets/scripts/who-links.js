@@ -50,14 +50,14 @@ export function readReply(body) {
  */
 export function linksFor(account) {
   if (!account || account.kind !== 'full')
-    return [{ page: '/sign-in', text: 'Sign in', className: '' }];
+    return [{ page: '/sign-in', text: 'Sign in', className: 'who-sign' }];
   return [
     {
       page: '/account',
       text: account.handle ? '@' + account.handle : account.name,
       className: 'who-name',
     },
-    { page: '/sign-out', text: 'Sign out', className: 'who-out' },
+    { page: '/sign-out', text: 'Sign out', className: 'who-sign who-out' },
   ];
 }
 
