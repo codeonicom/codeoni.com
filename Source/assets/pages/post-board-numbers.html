@@ -149,8 +149,7 @@ function randomBoard(n) {
         <p>When does a random board come up twice? It is the birthday problem: in a room of 23 people, two probably share a birthday. Repeats become likely at around the square root of the possibilities.</p>
         <p>For 25! that is about 3.9 million million. For an even chance of a single repeat, Bingo would need to deal about 4.6 million million boards. At a thousand boards a day, that takes about 12.7 million years. Even after a million boards, the chance that any two match is about 3 in 100 million million.</p>
         <p>So if the server ever sees the same board twice, a person made it. People do not place numbers at random. They start with 1, 2, 3.</p>
-        <p>The board builder leans into that. In a game with a friend set to Build, each player makes their board before play starts, against a 60-second clock when the game has a turn limit. You can jumble it, up to 20 times a round, swap two cells by tapping one and then the other, or start from one of nine patterns:</p>
-        <!-- CHECK-AT-PUBLISH: the builder in the game against the computer (bingo merge 7) is live; if it is, add "and in every game against the computer" to the paragraph above, if not, leave it as it is. -->
+        <p>The board builder leans into that. In a game with a friend set to Build, and in every game against the computer, each player makes their board before play starts, against a 60-second clock when a game with a friend has a turn limit. You can jumble it, up to 20 times a round, swap two cells by tapping one and then the other, or start from one of nine patterns:</p>
         <ul>
           <li><strong>Typewriter</strong>, 1 to 25, row by row: <code>0</code></li>
           <li><strong>Countdown</strong>, 25 down to 1, row by row: <code>15,<wbr>511,<wbr>210,<wbr>043,<wbr>330,<wbr>985,<wbr>983,<wbr>999,<wbr>999</code></li>
@@ -168,20 +167,17 @@ function randomBoard(n) {
 
         <h2>The index keeps boards and forgets people</h2>
         <p>Every board the server deals or accepts in a game against another person goes into the index under its number. With it go its shape, the day it was seen, how it was made (dealt, jumbled, a pattern, edited or placed by hand), which pattern if any, and whether it was played in a game that counted. Nothing links it to a game, a room or a player, and it keeps the day but never the time, so a board cannot be matched to a game by when it was seen.</p>
-        <!-- CHECK-AT-PUBLISH: boards from games against the computer are indexed and kept apart as browser-dealt (bingo merge 7). Bingo's README still says they are not yet counted; if that is still true at launch, replace this paragraph with "Boards from games against the computer are dealt in your browser, and are not counted yet." -->
-        <p>Boards from games against the computer are dealt in your browser, not on the server. They are counted too, but apart, and only when the finished game is reported. No figure about the server's dealing includes them.</p>
+        <p>Boards from games against the computer are dealt in your browser, not on the server. They are counted too, but apart, under a random batch number that is not linked to the game, and only when the game is recorded. No figure about the server's dealing includes them.</p>
         <p>The number is stored as text, 26 digits padded with zeros at the front, so it sorts like the number and nothing on the way rounds it. It costs 26 bytes where 11 would do, which at this scale is nothing.</p>
         <p>All of it is public at <a href="https://bingo.codeoni.com/boards">bingo.codeoni.com/boards</a>. It shows how many boards the server has dealt, how many were different, and their share of 25! with every zero: a thousand boards would be about 0.00000000000000000000645 %. Once there is a day of figures, it works out how long the rest would take at that rate, against the age of the universe. It draws the boards made by chance on a number line from 0 to 25!&nbsp;-&nbsp;1, where they should spread evenly, and shows the first board it dealt.</p>
         <p>You can type any number to see its board, or open one by its address: <a href="https://bingo.codeoni.com/boards/0">/boards/0</a> is Typewriter.</p>
-        <!-- CHECK-AT-PUBLISH: the dashboard's repeats and most-used patterns (bingo merge 8) are live on /boards; if not, cut this paragraph. -->
-        <p>It also lists repeats, exact or turned, and the patterns people use most.</p>
+        <p>It also shows repeats, a table of the named patterns (boards that were exactly each pattern, most used first), and a section for games against the computer.</p>
 
         <h2>The honest part</h2>
         <p>The share of boards seen will never get past all those zeros. That is not a bug I am going to fix.</p>
         <!-- CHECK-AT-PUBLISH: the launch reset has been run, so the count starts from empty and the first board on /boards is the first one after it. -->
         <p>The count starts from the day the figures were reset for the launch. Boards dealt before that are not in it, so the first board on the page is the first one after the reset, not the first Bingo ever dealt.</p>
-        <!-- CHECK-AT-PUBLISH: with bingo merge 7 live, a computer game is reported only when finished, with a Passport ticket, at most 60 an hour per account, and a lost report is not sent again. -->
-        <p>The count from games against the computer is a lower bound. A game is reported only when it finishes, with a ticket from the Passport, at most 60 an hour per account, and a report lost on the way is not sent again.</p>
+        <p>The count from games against the computer is a lower bound. A game is reported only when it is finished and recorded, not when it is called off or lost, with a ticket from the Passport, at most 60 an hour per account, and a report lost on the way is not sent again.</p>
         <p>And fair dealing makes the boards fair. It says nothing about the game. Whether moving first is an advantage, nobody knows yet.</p>
 
         <h2>What the numbers are for</h2>
