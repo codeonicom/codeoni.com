@@ -21,7 +21,7 @@ import { addOneOncePerVisit, showAllCounts } from './counts.js';
 import { pageData } from './page-data.js';
 import { pageHtml, fetchAhead } from './page-loader.js';
 import { showBlogPage, showPostTags } from './blog-search.js';
-import { showSeriesOnPost, showSeriesOnBlogList } from './blog-series.js';
+import { showSeriesOnPost, showSeriesOnProject, showSeriesOnBlogList } from './blog-series.js';
 import { startCodeBlocks } from './blog-code.js';
 import { drawAllReactions } from './reactions.js';
 import { drawMiniBoards } from './mini-boards.js';
@@ -66,6 +66,7 @@ function drawPage(page, path) {
     showSeriesOnPost(section, path);
     showPostExtras(section, path);
   }
+  showSeriesOnProject(section, path);
   if (byId('blog-posts')) showSeriesOnBlogList(byId('blog-posts'));
   if (section.querySelector('[data-demo]'))
     import('./demo-lost-reply.js').then((demo) => demo.startLostReplyDemo());

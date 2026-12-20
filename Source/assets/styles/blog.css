@@ -415,6 +415,11 @@ a.post:hover strong {
   font-weight: 700;
   color: var(--accent-text);
 }
+.series .series-project {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
 .series-steps {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -5,16 +5,20 @@
 // this file adds to every post in a series:
 //
 //   - a line above the text saying which part it is,
-//   - a box in the side panel listing every part, with this one marked,
+//   - a box in the side panel listing every part, with this one marked, and a
+//     link to the project the series belongs to (SERIES_PROJECT in site-pages.js),
 //   - links to the previous and the next part, after the text,
 //
 // and to its row on the Blog page, the series and the part number. A post is
 // a file of its own, so these are added when the post is shown.
 //
+// The other way round, the page of a project that has a series gets the same
+// box in its side panel, listing every part with none marked.
+//
 // The Blog page also lists every series beside the posts (see blog-search.js).
 // Choosing one shows only its parts, in reading order, at an address such as
 // /blog?series=building-bingo. The name of the series on a post links there.
-import { PAGES, SERIES, seriesAddress } from './site-pages.js';
+import { PAGES, SERIES, SERIES_PROJECT, seriesAddress } from './site-pages.js';
 import { element } from './page-data.js';
 
 function linkTo(path, className, text) {
@@ -23,8 +27,13 @@ function linkTo(path, className, text) {
   return link;
 }
 
-/* The box for the side panel: the series name, then every part in order. */
-function seriesBox(name, paths, current) {
+/* The name of a project, from its page's title: "Bingo" from "Bingo · Projects". */
+function projectName(path) {
+  return PAGES[path].title.replace(' · Projects', '');
+}
+
+/* The box for the side panel: the series name, every part in order, then, when given, a link to the project. */
+function seriesBox(name, paths, current, project) {
   const box = element('nav', 'series');
   box.setAttribute('aria-label', 'Series: ' + name);
   const parts = element('ol');
@@ -44,6 +53,15 @@ function seriesBox(name, paths, current) {
   toSeries.setAttribute('aria-label', 'Every part of ' + name + ', on the blog page');
   title.append(toSeries);
   box.append(element('p', 'mono eyebrow', 'Series'), title, parts);
+  if (project) {
+    const toProject = linkTo(
+      project,
+      'mono series-project',
+      'Project: ' + projectName(project) + ' ->'
+    );
+    toProject.setAttribute('aria-label', 'Project page: ' + projectName(project));
+    box.append(toProject);
+  }
   return box;
 }
 
@@ -80,7 +98,20 @@ export function showSeriesOnPost(section, path) {
   const partOfSeries = 'Part ' + (index + 1) + ' of ' + paths.length;
   text.prepend(element('p', 'series-line mono', partOfSeries + ' · ' + name));
   text.append(previousAndNext(name, paths, index));
-  section.querySelector('.article-side').prepend(seriesBox(name, paths, path));
+  section
+    .querySelector('.article-side')
+    .prepend(seriesBox(name, paths, path, SERIES_PROJECT[name]));
+}
+
+/* Adds the box to the side panel of a project page that has a series, after its facts and before what stays in view. */
+export function showSeriesOnProject(section, path) {
+  const name = Object.keys(SERIES_PROJECT).find((series) => SERIES_PROJECT[series] === path);
+  const side = section.querySelector('.article-side');
+  if (!name || !side || side.querySelector('.series')) return;
+  const box = seriesBox(name, SERIES[name], '');
+  const stay = side.querySelector('.side-stay');
+  if (stay) stay.before(box);
+  else side.append(box);
 }
 
 /* On the Blog page, adds the series and the part number to the row of every post that is in one. */
