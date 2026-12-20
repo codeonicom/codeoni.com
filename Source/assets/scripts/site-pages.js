@@ -250,6 +250,15 @@ export const SERIES = {
 };
 
 /*
+ * The project page each series belongs to, by the name of the series. A series
+ * with no project is left out. blog-series.js links the two both ways.
+ */
+export const SERIES_PROJECT = {
+  'Building this site': '/projects/codeoni',
+  'Building Bingo': '/projects/bingo',
+};
+
+/*
  * Tags that said only which series a post is in, and were taken off the posts
  * when the Blog page got its list of series. An old link such as
  * /blog?tag=bingo still works: it shows the series instead.

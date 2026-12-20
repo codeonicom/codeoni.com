@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {
   PAGES,
   SERIES,
+  SERIES_PROJECT,
   TAGS_THAT_BECAME_SERIES,
   allSeries,
   seriesAddress,
@@ -39,6 +40,13 @@ test('no post carries a tag that only repeats a series', () => {
   ]);
   for (const [path, page] of Object.entries(PAGES))
     for (const tag of page.tags || []) assert.ok(!repeats.has(tag), path + ' has the tag ' + tag);
+});
+
+test('a series with a project names a series that exists and a project page that exists', () => {
+  for (const [name, path] of Object.entries(SERIES_PROJECT)) {
+    assert.ok(SERIES[name], name);
+    assert.ok(PAGES[path] && PAGES[path].view.startsWith('project-'), path);
+  }
 });
 
 test('an old tag that became a series leads to a series that exists', () => {
