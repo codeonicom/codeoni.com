@@ -43,6 +43,13 @@ export const PAGES = {
     description:
       'Bingo is a two-player bingo played live with a friend: share a link, take turns calling numbers, and cross out the word first. Built on Cloudflare Durable Objects.',
   },
+  '/projects/passport': {
+    view: 'project-passport',
+    menu: 'projects',
+    title: 'Passport · Projects',
+    description:
+      'CodeOni Passport is the account service behind the games on this site: a guest account made for you, sign-in by emailed link, and signed tickets that let a game know who you are without seeing a cookie.',
+  },
   '/projects/codeoni': {
     view: 'project-codeoni',
     menu: 'projects',

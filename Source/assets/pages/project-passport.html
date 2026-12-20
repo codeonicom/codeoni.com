@@ -1,0 +1,38 @@
+<section class="view wrap" data-view="project-passport">
+  <article class="article">
+    <a class="back mono" href="/projects">&lt;- Projects</a>
+    <p class="mono eyebrow">Personal / service</p>
+    <h1>Passport.</h1>
+    <p class="meta mono">One account for every game here</p>
+    <div class="article-columns">
+      <div class="article-body">
+        <h2>What it does</h2>
+        <p>CodeOni Passport is the account service behind the games on this site. Open a game and you are a guest: an account is made for you, with nothing to sign up for. Sign in with an emailed link and the guest becomes your account, so what you have played comes with you.</p>
+        <p>You choose a username, and you can change it once every 30 days. Your account page lets you download everything kept about you, sign out, or delete the account. A guest who is not seen for three months lapses.</p>
+        <p>A game never sees a password or a cookie. It is handed a short-lived signed ticket that says who you are, and checks it with a public key. If Passport is down, the game goes on and you play as a guest that is not recorded.</p>
+        <p>What it keeps is on <a href="https://passport.codeoni.com/privacy">its privacy page</a>: for a full account, the email address, the username and the display name; for a guest, only a display name. There is no outside analytics.</p>
+
+        <h2>Why I built it</h2>
+        <p>Bingo started without accounts, then I wanted a history of my games. I also knew Bingo would not be the last game. So I wanted one account that works in every game, including the ones I have not written yet, without any game being trusted with the secret that proves who you are. <a href="/blog/one-account-for-every-game">One account for every game</a> tells it in full, and <a href="/blog/when-two-players-turn-out-to-be-one">When two players turn out to be one</a> covers what happens when a guest signs in to an account that already exists.</p>
+
+        <h2>How it is built</h2>
+        <p>It is a Cloudflare Worker with a D1 database, in a repository of its own. It is the only thing that signs people in, and the only thing that sees the session cookie, which the browser ties to that one host. The database keeps a fingerprint of the cookie, never the cookie.</p>
+        <p>A ticket is a signed token good for one game and ten minutes. It is signed with Ed25519 by a private key only Passport holds. Each game keeps the matching public key and checks tickets by itself, using one small file copied into the game.</p>
+        <p>The sign-in link works once and lasts 15 minutes. Opening it only shows a page with a button, so a mail scanner cannot use it up. Counters limit how many guests and emails one address can ask for in an hour, and once a day a clean-up lapses old guests and removes finished rows. When a guest joins an account, or an account is deleted, Passport tells Bingo so the game records follow.</p>
+        <p>A ticket cannot be taken back, so a deleted account's ticket works until its ten minutes are up. Passport is its own repository, with its own tests. This page only describes it.</p>
+      </div>
+      <aside class="article-side" aria-label="About this project">
+        <div class="project-links">
+          <a class="btn" href="https://passport.codeoni.com" target="_blank" rel="noopener">Open your account -&gt;</a>
+          <a class="btn ghost" href="https://github.com/codeonicom/codeoni-passport" target="_blank" rel="noopener">Source -&gt;</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Built</dt><dd>December 2026</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Made with</dt><dd>Cloudflare Workers<br>D1<br>Email Service<br>TypeScript</dd></div>
+        </dl>
+        <div class="side-stay"></div>
+      </aside>
+    </div>
+  </article>
+</section>
