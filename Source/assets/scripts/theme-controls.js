@@ -1,4 +1,4 @@
-// The theme button in the header: dark or light, and the accent colour
+// The theme button in the header (for a signed-in visitor, the account menu that holds it): dark or light, and the accent colour
 // (ember, sakura or twilight). Choices are saved in the browser, and
 // apply-saved-look.js puts them back on the next visit.
 import { root, byId, all } from './dom.js';
@@ -56,25 +56,42 @@ function drawFavicon() {
 /* Wires up the buttons. onLookChange runs after the theme or the accent changes. */
 export function startThemeControls(onLookChange) {
   const menu = byId('theme-menu');
+  const accountButton = byId('account-toggle');
   const isTouchScreen = window.matchMedia('(hover:none)');
+
+  // The one place the menu opens and closes. Only the account button reports it,
+  // as the theme button's menu is a hover pop-up with a mouse.
+  function setOpen(open) {
+    menu.classList.toggle('open', open);
+    accountButton.setAttribute('aria-expanded', String(open));
+  }
 
   // With a mouse: a click switches the theme, and hovering shows the accent menu.
   // On a touch screen: a tap opens the menu, which holds both choices.
   byId('theme-toggle').addEventListener('click', () => {
     if (isTouchScreen.matches) {
-      menu.classList.toggle('open');
+      setOpen(!menu.classList.contains('open'));
     } else {
       switchTheme();
       onLookChange();
     }
   });
+  // Signed in, the name button is the only way in: a click opens or closes the menu.
+  accountButton.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
   byId('mode-switch').addEventListener('click', () => {
     switchTheme();
     onLookChange();
   });
   // A click anywhere else closes the menu.
   document.addEventListener('click', (event) => {
-    if (!menu.contains(event.target)) menu.classList.remove('open');
+    if (!menu.contains(event.target)) setOpen(false);
+  });
+  // Escape closes it too, and a keyboard user lands back on the button that opened it.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.classList.contains('open')) return;
+    setOpen(false);
+    if (menu.classList.contains('signed-in')) accountButton.focus();
+    else byId('theme-toggle').focus();
   });
 
   for (const button of all('.schemes [data-scheme]')) {

@@ -1,5 +1,5 @@
 // Who the visitor is, as far as the header is concerned: the parts of the
-// account link that need no page, so they can be tested without a browser.
+// account part of the header that need no page, so they can be tested without a browser.
 // who-am-i.js draws what this decides.
 //
 // Sign-in lives on CodeOni Passport. The site only asks it, once per full page
@@ -44,21 +44,18 @@ export function readReply(body) {
 }
 
 /*
- * The links the header shows. Nobody or a guest is asked to sign in; a full
- * account gets its name, linking to the account page, and a way to sign out.
- * Each is { page, text, className } (the page is one of Passport's).
+ * What the header shows. Nobody or a guest is asked to sign in: { signedIn:
+ * false, links }, each link { page, text, className } (the page is one of
+ * Passport's). A full account gets { signedIn: true, username }, the name the
+ * menu button carries; the menu's own links (Account, Sign out) are fixed in index.html.
  */
-export function linksFor(account) {
+export function whoFor(account) {
   if (!account || account.kind !== 'full')
-    return [{ page: '/sign-in', text: 'Sign in', className: 'who-sign' }];
-  return [
-    {
-      page: '/account',
-      text: account.handle ? '@' + account.handle : account.name,
-      className: 'who-name',
-    },
-    { page: '/sign-out', text: 'Sign out', className: 'who-sign who-out' },
-  ];
+    return {
+      signedIn: false,
+      links: [{ page: '/sign-in', text: 'Sign in', className: 'who-sign' }],
+    };
+  return { signedIn: true, username: account.handle ? '@' + account.handle : account.name };
 }
 
 /*

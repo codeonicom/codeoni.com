@@ -1,4 +1,4 @@
-// The account link in the header: where Passport is, what its answer means and what the link shows. Run with:  npm test
+// The account part of the header: where Passport is, what its answer means and what the link shows. Run with:  npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -6,7 +6,7 @@ import {
   returnAddressFor,
   passportLink,
   readReply,
-  linksFor,
+  whoFor,
   askWho,
 } from '../Source/assets/scripts/who-links.js';
 
@@ -78,22 +78,25 @@ test('an odd reply is refused', () => {
 });
 
 test('nobody and a guest are asked to sign in; a guest name is not shown', () => {
-  const expected = [{ page: '/sign-in', text: 'Sign in', className: 'who-sign' }];
-  assert.deepEqual(linksFor(null), expected);
-  assert.deepEqual(linksFor({ kind: 'guest', name: 'Ann', handle: null }), expected);
+  const expected = {
+    signedIn: false,
+    links: [{ page: '/sign-in', text: 'Sign in', className: 'who-sign' }],
+  };
+  assert.deepEqual(whoFor(null), expected);
+  assert.deepEqual(whoFor({ kind: 'guest', name: 'Ann', handle: null }), expected);
 });
 
-test('a full account shows its username, or its name when it has none, and a way to sign out', () => {
-  assert.deepEqual(linksFor({ kind: 'full', name: 'Ann Lee', handle: 'ann_1' }), [
-    { page: '/account', text: '@ann_1', className: 'who-name' },
-    { page: '/sign-out', text: 'Sign out', className: 'who-sign who-out' },
-  ]);
-  assert.equal(linksFor({ kind: 'full', name: 'Ann Lee', handle: null })[0].text, 'Ann Lee');
+test('a full account shows its username, or its name when it has none, on the menu button', () => {
+  assert.deepEqual(whoFor({ kind: 'full', name: 'Ann Lee', handle: 'ann_1' }), {
+    signedIn: true,
+    username: '@ann_1',
+  });
+  assert.equal(whoFor({ kind: 'full', name: 'Ann Lee', handle: null }).username, 'Ann Lee');
 });
 
 test('a name with markup in it stays plain text for the page to write', () => {
   const name = '<img src=x onerror=alert(1)>';
-  assert.equal(linksFor({ kind: 'full', name, handle: null })[0].text, name);
+  assert.equal(whoFor({ kind: 'full', name, handle: null }).username, name);
 });
 
 test('asking sends only the audience, with credentials, to Passport', async () => {

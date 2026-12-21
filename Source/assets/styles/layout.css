@@ -39,7 +39,7 @@ main h1:focus {
 .brand {
   display: flex;
   align-items: center;
-  flex-shrink: 0; /* the account link gives way, not the symbol */
+  flex-shrink: 0; /* the account label gives way, not the symbol */
   gap: 10px;
   text-decoration: none;
   margin-right: auto;
@@ -148,7 +148,7 @@ main h1:focus {
     display: block;
   }
 }
-/* The account link sits between the symbol and the menu, so it takes room from the empty space and the menu stays where it is. It is a small label, not a menu item. */
+/* "Sign in", for a visitor who is not signed in. It sits after the menu, right beside the theme button, so the menu stays where it is. It is a small label, not a menu item. */
 .who {
   display: flex;
   align-items: center;
@@ -166,17 +166,8 @@ main h1:focus {
 .who a:hover {
   color: var(--text);
 }
-.who .who-name {
-  max-width: 14ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 .who .who-sign {
   text-transform: uppercase;
-}
-/* Only the name shows, as there is no room for more beside the menu until the wide layout; signing out is on the account page. */
-.who .who-out {
-  display: none;
 }
 /* "Sign in" with its rule needs 103px beside the menu and the symbol; below 950 (scrollbar included) the header has less, so the link is left out rather than squeezed. */
 @media (min-width: 861px) and (max-width: 949px) {
@@ -186,13 +177,81 @@ main h1:focus {
 }
 @media (min-width: 861px) {
   .who {
-    padding-right: 14px;
-    border-right: 1.5px solid var(--line);
+    padding-left: 14px;
+    border-left: 1.5px solid var(--line);
   }
 }
-@media (min-width: 2000px) {
-  .who .who-out {
+/* Signed in, the username button takes the place of the theme button and opens one menu: account, accent, theme and sign out. It has the same quiet label style as "Sign in". */
+.account-btn,
+.account-only {
+  display: none;
+}
+.theme-menu.signed-in .account-btn {
+  display: flex;
+}
+.theme-menu.signed-in .account-only {
+  display: block;
+}
+.theme-menu.signed-in #theme-toggle {
+  display: none;
+}
+.account-btn {
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: 600 0.72rem/1.3 var(--font-mono);
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.account-btn:hover,
+.account-btn[aria-expanded='true'] {
+  color: var(--text);
+}
+.account-name {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.account-btn svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+.account-btn .i-person {
+  display: none;
+}
+@media (min-width: 950px) {
+  .account-btn {
+    padding-left: 14px;
+    border-left: 1.5px solid var(--line);
+  }
+}
+/* From 861 to 949 there is no room for a name, so the button is a round one the size of the theme button, with a person in it. */
+@media (min-width: 861px) and (max-width: 949px) {
+  .account-btn {
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    padding: 0;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    color: var(--text);
+  }
+  .account-btn:hover {
+    border-color: var(--text);
+  }
+  .account-btn .i-person {
     display: block;
+    width: 18px;
+    height: 18px;
+  }
+  .account-name,
+  .account-btn .i-chevron {
+    display: none;
   }
 }
 .nav {
@@ -269,8 +328,27 @@ main h1:focus {
 .pop-menu .mono {
   color: var(--muted);
 }
-.theme-menu:hover .pop-menu,
-.theme-menu:focus-within .pop-menu,
+.pop-menu .menu-rule {
+  justify-self: stretch;
+  margin: 0;
+  border: 0;
+  border-top: 1.5px solid var(--line);
+}
+.pop-menu .menu-link {
+  justify-self: stretch;
+  font: 600 0.88rem/1 var(--font-body);
+  padding: 9px 12px;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+.pop-menu .menu-link:hover {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.theme-menu:not(.signed-in):hover .pop-menu,
+.theme-menu:not(.signed-in):focus-within .pop-menu,
 .theme-menu.open .pop-menu {
   visibility: visible;
   opacity: 1;
@@ -285,6 +363,9 @@ main h1:focus {
   background: transparent;
   color: var(--text);
   cursor: pointer;
+}
+.theme-menu.signed-in .pop-menu .mode {
+  display: block;
 }
 @media (hover: none) {
   .pop-menu .mode {
