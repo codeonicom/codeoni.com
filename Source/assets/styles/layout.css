@@ -140,7 +140,8 @@ main h1:focus {
   font-size: 0.92rem;
   white-space: nowrap;
 }
-@media (min-width: 1100px) {
+/* The motto needs room beside the menu, the longest username and the theme button, which the header has from 1200. */
+@media (min-width: 1200px) {
   .brand {
     margin-right: 0;
   }
@@ -211,7 +212,7 @@ main h1:focus {
 }
 .account-name {
   min-width: 0;
-  max-width: 14ch;
+  max-width: 12ch;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -260,7 +261,7 @@ main h1:focus {
 .nav a {
   font-weight: 500;
   text-decoration: none;
-  padding: 8px 14px;
+  padding: 8px 11px;
   color: var(--muted);
   position: relative;
 }
@@ -273,17 +274,20 @@ main h1:focus {
 .nav a[aria-current='page']::after {
   content: '';
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 11px;
+  right: 11px;
   bottom: 0;
   height: 3px;
   background: var(--accent);
 }
-/* From 861 to 949 the header holds the menu and two round buttons (account and theme) only when the menu is set a little closer. */
-@media (min-width: 861px) and (max-width: 949px) {
+/* With the menu in the header, its parts sit a little closer, so the account part and the theme button both have room. */
+@media (min-width: 861px) {
   .top .wrap {
     gap: 16px;
   }
+}
+/* From 861 to 949 the header holds the menu and two round buttons (account and theme) only when the menu is closer still. */
+@media (min-width: 861px) and (max-width: 949px) {
   .nav a {
     padding-inline: 10px;
   }
