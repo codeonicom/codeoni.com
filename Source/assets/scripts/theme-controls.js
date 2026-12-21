@@ -1,6 +1,8 @@
-// The theme button in the header (for a signed-in visitor, the account menu that holds it): dark or light, and the accent colour
-// (ember, sakura or twilight). Choices are saved in the browser, and
-// apply-saved-look.js puts them back on the next visit.
+// The appearance menu under the theme button in the header: light or dark, and
+// the accent colour (ember, sakura or twilight). It is the same menu whether or
+// not the visitor is signed in. Choices are saved in the browser, and
+// apply-saved-look.js puts them back on the next visit. header-menus.js opens
+// and closes the menu.
 import { root, byId, all } from './dom.js';
 
 const THEME_KEY = 'codeoni-theme';
@@ -24,10 +26,19 @@ function remember(key, value) {
   }
 }
 
-function switchTheme() {
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  remember(THEME_KEY, next);
+/* Marks the button for the theme now showing, which apply-saved-look.js chose before the page was drawn. */
+function showTheme() {
+  const theme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  for (const button of all('.modes [data-mode]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === theme));
+  }
+}
+
+function useTheme(name) {
+  const theme = name === 'light' ? 'light' : 'dark';
+  root.setAttribute('data-theme', theme);
+  remember(THEME_KEY, theme);
+  showTheme();
 }
 
 function useAccent(name) {
@@ -55,44 +66,15 @@ function drawFavicon() {
 
 /* Wires up the buttons. onLookChange runs after the theme or the accent changes. */
 export function startThemeControls(onLookChange) {
-  const menu = byId('theme-menu');
-  const accountButton = byId('account-toggle');
-  const isTouchScreen = window.matchMedia('(hover:none)');
-
-  // The one place the menu opens and closes. Only the account button reports it,
-  // as the theme button's menu is a hover pop-up with a mouse.
-  function setOpen(open) {
-    menu.classList.toggle('open', open);
-    accountButton.setAttribute('aria-expanded', String(open));
-  }
-
-  // With a mouse: a click switches the theme, and hovering shows the accent menu.
-  // On a touch screen: a tap opens the menu, which holds both choices.
-  byId('theme-toggle').addEventListener('click', () => {
-    if (isTouchScreen.matches) {
-      setOpen(!menu.classList.contains('open'));
-    } else {
-      switchTheme();
+  for (const button of all('.modes [data-mode]')) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      useTheme(button.dataset.mode);
+      drawFavicon();
       onLookChange();
-    }
-  });
-  // Signed in, the name button is the only way in: a click opens or closes the menu.
-  accountButton.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
-  byId('mode-switch').addEventListener('click', () => {
-    switchTheme();
-    onLookChange();
-  });
-  // A click anywhere else closes the menu.
-  document.addEventListener('click', (event) => {
-    if (!menu.contains(event.target)) setOpen(false);
-  });
-  // Escape closes it too, and a keyboard user lands back on the button that opened it.
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !menu.classList.contains('open')) return;
-    setOpen(false);
-    if (menu.classList.contains('signed-in')) accountButton.focus();
-    else byId('theme-toggle').focus();
-  });
+    });
+  }
+  showTheme();
 
   for (const button of all('.schemes [data-scheme]')) {
     button.addEventListener('click', () => {

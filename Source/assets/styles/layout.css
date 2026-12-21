@@ -140,7 +140,8 @@ main h1:focus {
   font-size: 0.92rem;
   white-space: nowrap;
 }
-@media (min-width: 1100px) {
+/* The motto needs room beside the menu, the longest username and the theme button, which the header has from 1200. */
+@media (min-width: 1200px) {
   .brand {
     margin-right: 0;
   }
@@ -181,21 +182,9 @@ main h1:focus {
     border-left: 1.5px solid var(--line);
   }
 }
-/* Signed in, the username button takes the place of the theme button and opens one menu: account, accent, theme and sign out. It has the same quiet label style as "Sign in". */
-.account-btn,
-.account-only {
-  display: none;
-}
-.theme-menu.signed-in .account-btn {
-  display: flex;
-}
-.theme-menu.signed-in .account-only {
-  display: block;
-}
-.theme-menu.signed-in #theme-toggle {
-  display: none;
-}
+/* Signed in, the username button stands where "Sign in" stood, beside the theme button, and opens the account menu. It has the same quiet label style as "Sign in". */
 .account-btn {
+  display: flex;
   align-items: center;
   gap: 4px;
   padding: 8px 6px;
@@ -211,8 +200,19 @@ main h1:focus {
 .account-btn[aria-expanded='true'] {
   color: var(--text);
 }
+/* A long name gives way before the theme button does. */
+.account-menu {
+  min-width: 0;
+}
+.theme-menu {
+  flex-shrink: 0;
+}
+.account-btn {
+  max-width: 100%;
+}
 .account-name {
-  max-width: 14ch;
+  min-width: 0;
+  max-width: 12ch;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -230,8 +230,8 @@ main h1:focus {
     border-left: 1.5px solid var(--line);
   }
 }
-/* From 861 to 949 there is no room for a name, so the button is a round one the size of the theme button, with a person in it. */
-@media (min-width: 861px) and (max-width: 949px) {
+/* From 861 to 949, and on a phone under 480, there is no room for a name beside the theme button, so the button is a round one the size of the theme button, with a person in it. */
+@media (max-width: 479px), (min-width: 861px) and (max-width: 949px) {
   .account-btn {
     width: 40px;
     height: 40px;
@@ -261,7 +261,7 @@ main h1:focus {
 .nav a {
   font-weight: 500;
   text-decoration: none;
-  padding: 8px 14px;
+  padding: 8px 11px;
   color: var(--muted);
   position: relative;
 }
@@ -274,11 +274,27 @@ main h1:focus {
 .nav a[aria-current='page']::after {
   content: '';
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 11px;
+  right: 11px;
   bottom: 0;
   height: 3px;
   background: var(--accent);
+}
+/* With the menu in the header, its parts sit a little closer, so the account part and the theme button both have room. */
+@media (min-width: 861px) {
+  .top .wrap {
+    gap: 16px;
+  }
+}
+/* From 861 to 949 the header holds the menu and two round buttons (account and theme) only when the menu is closer still. */
+@media (min-width: 861px) and (max-width: 949px) {
+  .nav a {
+    padding-inline: 10px;
+  }
+  .nav a[aria-current='page']::after {
+    left: 10px;
+    right: 10px;
+  }
 }
 .icon-btn {
   width: 40px;
@@ -298,13 +314,15 @@ main h1:focus {
   width: 18px;
   height: 18px;
 }
-.theme-menu {
+/* The two pop-up menus in the header, account and appearance, are one part: each opens under its own button, on a click, and looks the same. */
+.head-menu {
   position: relative;
 }
 .pop-menu {
   position: absolute;
   right: 0;
   top: 100%;
+  z-index: 1;
   padding-top: 10px;
   visibility: hidden;
   opacity: 0;
@@ -314,10 +332,16 @@ main h1:focus {
     transform 0.15s,
     visibility 0.15s;
 }
+.head-menu.open .pop-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
 .pop-menu > div {
   display: grid;
   gap: 10px;
   justify-items: start;
+  min-width: 168px;
   padding: 14px 16px;
   background: var(--surface);
   border: 2px solid var(--text);
@@ -328,6 +352,9 @@ main h1:focus {
 .pop-menu .mono {
   color: var(--muted);
 }
+.pop-menu .mono:not(:first-child) {
+  margin-top: 4px;
+}
 .pop-menu .menu-rule {
   justify-self: stretch;
   margin: 0;
@@ -337,7 +364,7 @@ main h1:focus {
 .pop-menu .menu-link {
   justify-self: stretch;
   font: 600 0.88rem/1 var(--font-body);
-  padding: 9px 12px;
+  padding: 11px 12px;
   border: 1.5px solid transparent;
   border-radius: 8px;
   color: var(--text);
@@ -347,51 +374,46 @@ main h1:focus {
   border-color: var(--line);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
-.theme-menu:not(.signed-in):hover .pop-menu,
-.theme-menu:not(.signed-in):focus-within .pop-menu,
-.theme-menu.open .pop-menu {
-  visibility: visible;
-  opacity: 1;
-  transform: none;
+.icon-btn[aria-expanded='true'] {
+  border-color: var(--text);
 }
-.pop-menu .mode {
-  display: none;
-  font: 600 0.88rem/1 var(--font-body);
-  padding: 9px 12px;
+/* Theme: two choices side by side, the one in use filled, so the menu says which theme is on. */
+.modes {
+  justify-self: stretch;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   border: 1.5px solid var(--line);
   border-radius: 8px;
+  overflow: hidden;
+}
+.modes button {
+  font: 600 0.88rem/1 var(--font-body);
+  padding: 10px 14px;
+  border: 0;
   background: transparent;
-  color: var(--text);
+  color: var(--muted);
   cursor: pointer;
 }
-.theme-menu.signed-in .pop-menu .mode {
-  display: block;
+.modes button:hover {
+  color: var(--text);
 }
-@media (hover: none) {
-  .pop-menu .mode {
-    display: block;
-  }
-  .theme-menu:hover .pop-menu,
-  .theme-menu:focus-within .pop-menu {
-    visibility: hidden;
-    opacity: 0;
-  }
-  .theme-menu.open .pop-menu {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-  }
+.modes button:focus-visible {
+  outline-offset: -3px;
+}
+.modes button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--bg);
 }
 .schemes {
   display: flex;
-  gap: 9px;
+  gap: 10px;
   align-items: center;
 }
 .schemes button {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 2px solid var(--bg);
+  border: 2px solid var(--surface);
   background: var(--c);
   padding: 0;
   cursor: pointer;

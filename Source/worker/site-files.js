@@ -20,6 +20,7 @@ export const SCRIPTS_FOR_EVERY_PAGE = [
   'scripts/page-loader.js',
   'scripts/page-router.js',
   'scripts/page-contents.js',
+  'scripts/header-menus.js',
   'scripts/theme-controls.js',
   'scripts/counts.js',
   'scripts/mini-boards.js',
