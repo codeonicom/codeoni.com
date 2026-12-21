@@ -1,11 +1,13 @@
-// The account part of the header: "Sign in" beside the theme button, or, for a
-// signed-in visitor, a menu under their name.
+// The account part of the header, beside the theme button: "Sign in", or, for a
+// signed-in visitor, their name, which opens a menu with Account and Sign out.
+// The theme button and its menu are the same either way (see theme-controls.js).
 //
-// The slot and the menu's account parts in index.html are hidden. They show only
-// when Passport has answered (see who-links.js); until then, and whenever
-// Passport is away, the header is the header it always was. The name comes from
-// outside, so it is written as text and never as markup.
+// Both account parts in index.html are hidden. One shows only when Passport has
+// answered (see who-links.js); until then, and whenever Passport is away, the
+// header is the header it always was. The name comes from outside, so it is
+// written as text and never as markup.
 import { byId, all } from './dom.js';
+import { closeHeaderMenus } from './header-menus.js';
 import { passportFor, returnAddressFor, passportLink, whoFor, askWho } from './who-links.js';
 
 let passport = null; // Passport's address, once known; the links are only made after that
@@ -27,26 +29,24 @@ function linkTag({ page, text, className }) {
 }
 
 /*
- * Draws the header for this account (null for nobody) and Passport's address.
- * Signed in, the menu container takes "signed-in", which swaps the theme button
- * for the name button; otherwise "Sign in" fills the slot. Safe to call again.
+ * Draws the header for this account (null for nobody) and Passport's address:
+ * the name button and its menu for a signed-in visitor, otherwise "Sign in" in
+ * the slot. Safe to call again.
  */
 export function showWho(account, passportAddress) {
   passport = passportAddress;
   const slot = byId('who');
-  const menu = byId('theme-menu');
+  const menu = byId('account-menu');
   const who = whoFor(account);
-  menu.classList.toggle('signed-in', who.signedIn);
-  menu.classList.remove('open');
-  byId('account-toggle').setAttribute('aria-expanded', 'false');
+  closeHeaderMenus();
+  menu.hidden = !who.signedIn;
+  slot.hidden = who.signedIn;
   if (who.signedIn) {
     byId('account-name').textContent = who.username;
     byId('account-toggle').setAttribute('aria-label', who.username + ', account menu');
     slot.replaceChildren();
-    slot.hidden = true;
   } else {
     slot.replaceChildren(...who.links.map(linkTag));
-    slot.hidden = false;
   }
   refreshWhoLinks();
 }
