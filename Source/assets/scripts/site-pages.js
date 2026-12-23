@@ -63,6 +63,16 @@ export const PAGES = {
     description:
       'Notes on software architecture, engineering lessons and things Pasan is learning.',
   },
+  '/blog/every-bingo-board-has-a-number': {
+    view: 'post-board-numbers',
+    menu: 'blog',
+    category: 'tech',
+    posted: '2027-01-01',
+    tags: ['maths', 'algorithms'],
+    title: 'Every Bingo board has a number',
+    description:
+      'There are 25! Bingo boards, and each one gets a number from 0 to 25! - 1: the factorial number system, the 32 ways to turn a board without changing the game, dealing fairly, and why a repeat means a person.',
+  },
   '/blog/when-two-players-turn-out-to-be-one': {
     view: 'post-two-players',
     menu: 'blog',
@@ -253,6 +263,7 @@ export const SERIES = {
     '/blog/one-account-for-every-game',
     '/blog/writing-a-game-down-exactly-once',
     '/blog/when-two-players-turn-out-to-be-one',
+    '/blog/every-bingo-board-has-a-number',
   ],
 };
 
