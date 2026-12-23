@@ -323,6 +323,8 @@ main h1:focus {
   right: 0;
   top: 100%;
   z-index: 1;
+  /* As wide as its widest row, so a larger browser text size widens the menu and nothing in it is cut off. */
+  width: max-content;
   padding-top: 10px;
   visibility: hidden;
   opacity: 0;
