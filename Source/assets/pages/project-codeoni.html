@@ -23,22 +23,22 @@
   <div class="sec">
     <div class="mono eyebrow" style="margin-bottom:10px">The system</div>
     <h2>Specification</h2>
-    <p>The design specification for this site, kept up to date as the site changes. Every sample on this page is the live component, so it changes with the theme switch in the header.</p>
+    <p>The design specification for this site, kept up to date as the site changes. The samples are the live components, so they change with the theme and accent chosen in the header. Only the grounds of the ink and white logo tiles and of the icon, and the mascot, stay as they are.</p>
   </div>
 
   <div class="sec" style="margin-top:0">
     <h2>Mark and wordmark</h2>
-    <p>The symbol is a brush circle with two horns, around a pair of code brackets: Oni and code in one shape. The ink follows the surface; the brackets take the accent, except on the accent, where they turn white. The coloured letters in the wordmark are Oni, my daughter's nickname, so they always stand apart from the rest of the word. In running text the name is written CodeOni; the wordmark stays lowercase.</p>
+    <p>The symbol is a brush circle with two horns, around a closing code tag, two brackets and a slash: Oni and code in one shape. The ink follows the surface; the brackets take the accent, except on the accent, where they turn white. The coloured letters in the wordmark are Oni, my daughter's nickname, so they always stand apart from the rest of the word. In running text the name is written CodeOni; the wordmark stays lowercase. The one exception is the sentence in the home banner, where it is set as the wordmark.</p>
     <div class="tiles">
       <div class="tile t-ink"><span class="mono">On ink / primary</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
-      <div class="tile t-paper"><span class="mono">On paper</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
+      <div class="tile t-paper"><span class="mono">On white</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
       <div class="tile t-orange"><span class="mono">On accent</span><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">code<b>oni</b><i>.com</i></span></div>
     </div>
   </div>
 
   <div class="sec">
     <h2>Size</h2>
-    <p>The brush circle holds down to 48 px. Below that the stroke thins out, so small sizes switch to the rounded tile: just the horns and the brackets. The favicon in this tab is the tile.</p>
+    <p>The brush circle holds down to 48 px. Below that the stroke thins out, so small sizes switch to the rounded tile: just the horns, the brackets and the slash. The favicon in this tab is the tile. The circle is also used under 48 px: at 42 px in the project list on the home page, 40 px in the header and 30 px in the footer.</p>
     <div class="ladder panel">
       <figure><svg width="132" height="132" aria-hidden="true"><use href="#mark"/></svg><figcaption>132 px</figcaption></figure>
       <figure><svg width="96" height="96" aria-hidden="true"><use href="#mark"/></svg><figcaption>96 px</figcaption></figure>
@@ -51,6 +51,11 @@
   </div>
 
   <div class="sec">
+    <h2>Link previews</h2>
+    <p>A link to a blog post shows a card of its own, 1200 by 630, always dark with the Ember accent, whatever the visitor chose. It is drawn like a featured panel, with an accent offset of 14 px: the category as a label, with the series and part for a post in one, the title at 52 to 88 px in at most three lines over a brush stroke, the symbol and wordmark, my name and the day. Every other page uses one picture for the whole site. The icon in the browser tab is drawn in the visitor's own accent.</p>
+  </div>
+
+  <div class="sec">
     <h2>Mascot</h2>
     <p>The mascot is a small oni peeking over a laptop. She is for friendly moments: the About page, stickers and cards. She is a picture, not the logo, so she always sits on her own dark tile and never shrinks below 120 px.</p>
     <div class="panel" style="max-width:340px;padding:14px"><img class="mascot" src="/assets/mascot.webp" width="425" height="365" alt="The CodeOni mascot: a small oni girl peeking over a laptop that shows the codeoni.com wordmark" loading="lazy"></div>
@@ -58,7 +63,8 @@
 
   <div class="sec">
     <h2>Colour</h2>
-    <p>Ink, paper and one accent, with the working tones around them. The accent comes in three schemes: Ember, the original orange, plus Sakura and Twilight. Switch from the menu under the theme button in the header, which also holds the choice of light or dark and shows which is on. It is the same menu, in the same place, whether or not the visitor is signed in. A first visit gets the dark or the light theme to match the visitor's device; after that the site keeps what the visitor chose. Ratios below are measured from this page in the current theme; 4.5:1 is the pass mark for body text.</p>
+    <p>Ink, paper and one accent, with the working tones around them. The accent comes in three schemes: Ember, the original orange, plus Sakura and Twilight. Switch from the menu under the theme button in the header, which also holds the choice of light or dark and shows which is on. It is the same menu, in the same place, whether or not the visitor is signed in. Until the visitor chooses, each page load follows the light or dark setting of their device. A choice of theme or accent is kept in that browser. Where the browser blocks storage, the site is dark with Ember. Ratios below are measured from this page in the current theme; 4.5:1 is the pass mark for body text.</p>
+    <p>The accent has two values: one for fills, the same in both themes, and one for reading, which is darker in the light theme. A link inside a passage keeps the colour of the words and is underlined. The raw accent is for fills. As lettering it appears in three places: the oni in the wordmark, the home banner, and the small pictures of projects on the home and Projects pages.</p>
     <div class="swatches" id="swatches"></div>
     <div class="tablewrap">
       <table>
@@ -70,6 +76,35 @@
       <button class="btn small" type="button" id="copy-tokens">Copy tokens as CSS</button>
       <span class="muted" id="copy-status" role="status"></span>
     </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Name</th><th>Variable</th><th>Light</th><th>Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Background</td><td class="num">--bg</td><td class="num">#FAF5EF</td><td class="num">#14121E</td></tr>
+          <tr><td>Surface</td><td class="num">--surface</td><td class="num">#FFFFFF</td><td class="num">#211E2E</td></tr>
+          <tr><td>Surface 2</td><td class="num">--surface-2</td><td class="num">#F0E8DE</td><td class="num">#2C2839</td></tr>
+          <tr><td>Line</td><td class="num">--line</td><td class="num">#D8CDC4</td><td class="num">#423B52</td></tr>
+          <tr><td>Text</td><td class="num">--text</td><td class="num">#241E2B</td><td class="num">#F8F3ED</td></tr>
+          <tr><td>Reading text</td><td class="num">--prose</td><td class="num">#241E2B (as Text)</td><td class="num">#DDD6DC</td></tr>
+          <tr><td>Muted</td><td class="num">--muted</td><td class="num">#51495A</td><td class="num">#C7BFCD</td></tr>
+          <tr><td>Edge</td><td class="num">--edge</td><td class="num">#241E2B (as Text)</td><td class="num">#6E6585</td></tr>
+          <tr><td>Text on accent</td><td class="num">--on-accent</td><td class="num">#14121E</td><td class="num">#14121E</td></tr>
+          <tr><td>Text in quotes, in code</td><td class="num">--code-quote</td><td class="num">#2C6A3B</td><td class="num">#A9D6A5</td></tr>
+          <tr><td>Second player's disc</td><td class="num">--disc-b</td><td class="num">#14121E</td><td class="num">#F8F3ED</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Accent</th><th>Fill, both themes</th><th>As text, light</th><th>As text, dark</th></tr></thead>
+        <tbody>
+          <tr><td>Ember</td><td class="num">#FF8B24</td><td class="num">#87420D</td><td class="num">#FF8B24</td></tr>
+          <tr><td>Sakura</td><td class="num">#FF9CB0</td><td class="num">#A1264D</td><td class="num">#FF9CB0</td></tr>
+          <tr><td>Twilight</td><td class="num">#AFC7FF</td><td class="num">#344FA0</td><td class="num">#AFC7FF</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Some colours sit outside the tokens. The home banner is dark in both themes, because its picture is: its ground is #14121E, the box over the picture is #211E2E at 93% with a 1.5 px border of paper at 16%, and its muted text is #D5CEDA. Only its accent and the rule under it change. The mascot sits on a #0D0A0F tile with 12 px corners, a video plays on black, and the colour a browser is asked to use around the page is #14121E in both themes.</p>
   </div>
 
   <div class="sec">
@@ -81,28 +116,109 @@
       <div><span class="mono muted">Label<br>JetBrains Mono 600</span><span class="mono eyebrow">01 / Projects</span></div>
       <div><span class="mono muted">Code<br>JetBrains Mono 400</span><span class="sp-m">const codeoni = 'code' + 'oni'; // my craft + my daughter</span></div>
     </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Use</th><th>Face and weight</th><th>Size</th><th>Line height, spacing</th></tr></thead>
+        <tbody>
+          <tr><td>Name in the home greeting</td><td>Display 800</td><td>clamp(3.2rem, 8.2vw, 6.6rem)<br>phone clamp(2.6rem, 12vw, 3.4rem)<br>banner 4.2% of its width</td><td>0.92, -0.04em<br>banner 1, -0.035em</td></tr>
+          <tr><td>Page title</td><td>Display 800</td><td>clamp(2.6rem, 6vw, 4.4rem)</td><td>1.02, -0.02em</td></tr>
+          <tr><td>Post and project title</td><td>Display 800</td><td>clamp(2.2rem, 5vw, 3.6rem)</td><td>1.02, -0.02em</td></tr>
+          <tr><td>Saved link's title</td><td>Display 800</td><td>clamp(2rem, 4.6vw, 3.2rem)</td><td>1.05</td></tr>
+          <tr><td>Newest post in the list</td><td>Display 800</td><td>clamp(1.7rem, 3.4vw, 2.4rem)</td><td>1.2</td></tr>
+          <tr><td>About heading</td><td>Display 800</td><td>clamp(1.9rem, 4vw, 2.8rem)</td><td></td></tr>
+          <tr><td>Home tile</td><td>Display 800</td><td>clamp(1.7rem, 2.6vw, 2.2rem)</td><td></td></tr>
+          <tr><td>Part of this specification</td><td>Display 800</td><td>1.9rem</td><td></td></tr>
+          <tr><td>Heading in a post</td><td>Display, bold</td><td>1.6rem, second level 1.2rem</td><td></td></tr>
+          <tr><td>Card title</td><td>Display 700</td><td>1.55rem<br>playground 1.9rem<br>link 1.3rem</td><td></td></tr>
+          <tr><td>Post in the list</td><td>Display 700</td><td>1.4rem</td><td>1.2</td></tr>
+          <tr><td>Wordmark</td><td>Display 700, ".com" 500</td><td>1.45rem, 1.25rem up to 420</td><td>1, -0.03em</td></tr>
+          <tr><td>Body</td><td>Body 400</td><td>1.0625rem</td><td>1.6</td></tr>
+          <tr><td>Article text</td><td>Body 400</td><td>1.125rem, 1.25rem from 2000</td><td></td></tr>
+          <tr><td>Line under a page title</td><td>Body 400, muted</td><td>1.2rem</td><td></td></tr>
+          <tr><td>Label</td><td>Mono 600, capitals</td><td>0.78rem</td><td>1.3, 0.09em</td></tr>
+          <tr><td>Tag</td><td>Mono 600, capitals</td><td>0.7rem</td><td>1, 0.08em</td></tr>
+          <tr><td>Account part</td><td>Mono 600</td><td>0.72rem</td><td>0.09em</td></tr>
+          <tr><td>Names in the phone bar</td><td>Mono 600, capitals</td><td>0.72rem</td><td>0.02em</td></tr>
+          <tr><td>Code block</td><td>Mono 400</td><td>0.86rem</td><td>1.65</td></tr>
+          <tr><td>Code in a line, on surface 2</td><td>Mono</td><td>0.9em of the text</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A title is large and tight; a label is small, spaced and in capitals. Large titles grow with the window between two limits.</p>
+    <p>The fonts come from this site, not from a font service. Until they arrive, the device's own fonts stand in: Arial Narrow or the system font for display, the system font for body text, and its mono for labels and code.</p>
+    <p>A label above a title says where the page belongs: a number and a section, "01 / Projects"; the kind of a project, "Personal / tool"; the type and site of a link, "Article / example.com". Arrows are typed, -&gt; for onwards and &lt;- for back. The Blog page shortens the month and the reading time, "17 Dec 2026 · 6 min"; the home page shortens the month only, "17 Dec 2026 · 6 minute read"; the post itself writes both in full, "17 December 2026 · 6 minute read".</p>
   </div>
 
   <div class="sec">
     <h2>Layout</h2>
-    <p>One centred column that widens in steps. On large screens the text grows with the page, so the proportions stay the same.</p>
+    <p>One centred column that widens in steps. On large screens the lettering grows with the page; spacing, borders, icons and the height of the header stay the same.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Screen</th><th>Window width</th><th>Page width</th><th>Body text</th><th>What changes</th></tr></thead>
         <tbody>
-          <tr><td>Phone</td><td class="num">up to 860</td><td>Full width</td><td class="num">17</td><td>One column, menu as a bar at the bottom: five places, each an icon above its name and at least 58 tall. The symbol in the header goes home. The header holds the theme button at the far right and the account part beside it: "Sign in", or the username, which opens a menu. Under 480 there is no room for a name, so it is a round person button the size of the theme button</td></tr>
-          <tr><td>Desktop</td><td class="num">861 to 1999</td><td class="num">1180</td><td class="num">17</td><td>Menu in the header; home banner from 1024. The theme button sits at the far right and never moves. The account part sits beside it, after the menu and set apart from it by a thin rule: "Sign in", or the username, which opens a menu holding Account and Sign out. From 861 to 949 there is no room for a name: signed in it is a round person button the size of the theme button with the same menu, "Sign in" is left out, and the menu is set a little closer</td></tr>
-          <tr><td>Wide</td><td class="num">2000 to 2999</td><td class="num">1560</td><td class="num">19</td><td>Everything scales up by an eighth; article text a little more</td></tr>
-          <tr><td>Ultra-wide</td><td class="num">3000 and up</td><td class="num">1880</td><td class="num">21</td><td>Everything scales up by a quarter</td></tr>
+          <tr><td>Phone</td><td class="num">up to 860</td><td>Full width</td><td class="num">17</td><td>One column, menu as a bar at the bottom: five places, each an icon above its name and at least 58 tall. The current place is filled with the accent. There is no Home in it: the symbol in the header goes home. The header holds the theme button at the far right and the account part beside it: "Sign in", or the username, which opens a menu. Under 480 there is no room for a name, so it is a round person button the size of the theme button</td></tr>
+          <tr><td>Desktop</td><td class="num">861 to 1999</td><td class="num">1180</td><td class="num">17</td><td>Menu in the header; home banner from 1024. From 1200 the motto, "Build in public. Learn in public.", stands beside the wordmark. The theme button sits at the far right and never moves. The account part sits beside it, after the menu and set apart from it by a thin rule: "Sign in", or the username, which opens a menu holding Account and Sign out. From 861 to 949 there is no room for a name: signed in it is a round person button the size of the theme button with the same menu, "Sign in" is left out, and the menu is set a little closer</td></tr>
+          <tr><td>Wide</td><td class="num">2000 to 2999</td><td class="num">1560</td><td class="num">19</td><td>Lettering grows by an eighth, article text by a quarter. The panel beside an article grows to 360. The playground's games stand four in a row</td></tr>
+          <tr><td>Ultra-wide</td><td class="num">3000 and up</td><td class="num">1880</td><td class="num">21</td><td>Lettering grows by a quarter from the desktop size, article text by more than a third. The panel beside an article grows to 400, and the home banner may be 2100 wide</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Sizes are in CSS pixels. Text fills the width it is given, on every page. The account part of the header is a small label, not a menu item: the mono face at a little under the label size, in the muted colour (the text colour on hover), with "Sign in" in capitals and the username as written, cut with an ellipsis when long, followed by a small chevron. The header has two pop-up menus, and they are one part: the heavy border and accent shadow, opening under their own button on a click, never on hover, the same with a mouse, a finger or the keyboard. Only one is open at a time, and Escape, a click elsewhere or moving the focus out closes it. The account menu, under the username, holds what belongs to the account: Account, a rule, then Sign out. The appearance menu, under the theme button, holds what belongs to the browser: Theme, with Light and Dark side by side and the one in use filled, then Accent, with the three swatches and a ring on the one in use. Choosing in it leaves it open, so the choices can be tried. The account part is hidden until CodeOni Passport answers who the visitor is, and stays hidden when Passport cannot be reached, so the header is then as it always was. The site only reads who is signed in and stores nothing about it: no cookie, no saved name. A blog post and a project page put a side panel beside it. In the dark theme, long passages use the reading text colour, a little dimmer than headings, and tags, text boxes and rules use the edge colour, so neither glares on a dark page. In the light theme both are the same as the text colour.</p>
+    <p class="note">Sizes are in CSS pixels. The page width includes 24 of padding at each side, 16 up to 420. Text sizes are for a browser set to the usual 16 and grow with that setting. Text fills the width it is given. The exceptions are the greeting on the home page, at most 44 characters wide or 34em in the banner, and the privacy page of Passport. The account part of the header is a small label, not a menu item: the mono face at 0.72rem, a little under the 0.78rem of a label, in the muted colour (the text colour on hover and while its menu is open), with "Sign in" in capitals and the username as written after an "@", cut with an ellipsis past 12 characters, followed by a 12 px chevron. An account with no username yet shows its display name. The header has two pop-up menus, and they are one part: the heavy border and accent shadow, opening under their own button on a click, never on hover, the same with a mouse, a finger or the keyboard. Each is as wide as its widest row, and at least 168, so a larger text size in the browser widens it and nothing in it is cut off. It lines up with the right edge of its button, 10 below it. Only one is open at a time, and Escape, a click elsewhere or moving the focus out closes it. The account menu, under the username, holds what belongs to the account: Account, a rule, then Sign out. The appearance menu, under the theme button, holds what belongs to the browser: Theme, with Light and Dark side by side and the one in use filled, then Accent, with the three swatches and a ring on the one in use. Choosing in it leaves it open, so the choices can be tried. The account part is hidden until CodeOni Passport answers who the visitor is, and stays hidden when Passport cannot be reached, so the header is then as it always was. A guest sees "Sign in". Passport has 4 seconds to answer, and signing in or out returns to the same page. The site only reads who is signed in and stores nothing about it: no cookie, no saved name. A blog post, a project page and the Blog page put a side panel, 300 wide below 2000 with 56 between, beside the main column. In the dark theme, long passages use the reading text colour, a little dimmer than headings, and tags, text boxes and rules use the edge colour, so neither glares on a dark page. In the light theme both are the same as the text colour.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Window width</th><th>What else changes</th></tr></thead>
+        <tbody>
+          <tr><td>up to 420</td><td>Side padding 16, a smaller wordmark, 20 padding in the game panel</td></tr>
+          <tr><td>up to 1279</td><td>The box on the home banner sits higher,<br>with smaller text and buttons</td></tr>
+          <tr><td>from 1100</td><td>Editing a video link puts the player<br>and notes beside the fields</td></tr>
+          <tr><td>from 1200</td><td>The motto shows in the header</td></tr>
+          <tr><td>from 1700</td><td>The picture in the home banner fades out at both sides</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The header is 68 high and stays at the top, slightly see-through with a blur, over a thin line. The symbol is 40 across, and the parts are 20 apart on a phone and 16 from 861. From the left: the symbol and wordmark, the motto, the menu, the account part and the theme button. The menu's current item has the text colour and a 3 px bar in the accent. The theme button is 40 across and shows a sun in the dark theme and a moon in the light one.</p>
+    <p>A page starts 56 under the header and ends 88 above the footer, 36 and 64 on a phone, where the home page starts 20 under it. A page heading has 14 between its lines and 36 below. Cards are at least 270 wide with 24 between, as many as fit, and each part of this specification has 64 above it.</p>
+    <p>The footer is one row under a heavy rule, with 28 of padding: the symbol at 30 px, the copyright line, links to GitHub and LinkedIn that open a new tab, the two feeds, and at the far right, in mono, how many visits the site has had from people and from bots, such as "1,204 visits · 87 bots". The count shows once it has arrived. The row wraps on a small screen.</p>
+    <p>Whatever the keyboard is on has a 3 px ring in the accent, 3 px away: 2 px on a text field, and inside the button for Light and Dark. The first Tab shows a link that skips to the page. A click inside the site swaps the page without reloading it: the new heading takes the focus so it is read out, with no ring, because it is not a control, and Back returns to the same spot.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Motion</h2>
+    <p>Motion is short and says something: a page arrives, a button gives way, a piece lands. Only the small boards on the home page repeat.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>What</th><th>How</th></tr></thead>
+        <tbody>
+          <tr><td>Brush stroke under the<br>wordmark and page titles</td><td>Draws from left to right in 0.7 s after 0.15 s;<br>the wordmark's again in 0.5 s under the pointer</td></tr>
+          <tr><td>Horns of the header symbol</td><td>Each tilts 14° outwards under the pointer</td></tr>
+          <tr><td>Parts of a page, cards</td><td>Rise 12 px and fade in, 0.38 to 0.45 s, 0.06 to 0.08 s apart</td></tr>
+          <tr><td>Primary button</td><td>Lifts 2 px as its offset grows from 4 to 6; pressed, sinks 2 px; 0.12 s</td></tr>
+          <tr><td>Card</td><td>Lifts 3 px and gets the 8 px accent offset</td></tr>
+          <tr><td>Header menus</td><td>Fade in and slide 4 px in 0.15 s</td></tr>
+          <tr><td>Reaction's name</td><td>Pops up tilted 3°</td></tr>
+          <tr><td>Small boards on the<br>home page</td><td>Pieces appear one by one, 0.22 s apart,<br>over and over, every 5 s</td></tr>
+          <tr><td>Discs</td><td>A new one pops in;<br>in Four in a row it falls and bounces</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A visitor whose device asks for less motion gets none, apart from the brush stroke drawing itself and the smooth scroll to a video when a time in its notes is pressed.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Home page</h2>
+    <p>The home page is a greeting and three tiles. From 1024 the greeting is a banner across the window, up to 1755 wide: an illustration of me at my desk, with the words in a dark box over its right side. Below that it is the words beside a portrait panel, tilted a little, with a caption and a smaller picture pinned to it. Both have two buttons, "Explore projects" and "Read About Me".</p>
+    <p>The tiles are Projects, Blog and Playground, each with its number, one line, what is in it and a link to all of it. The Blog tile is the featured one; it shows the posts of the last seven days, three at most, under "New this week", or the newest one under "Latest post". On a phone the order is the words, the tiles, then the portrait.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Projects page</h2>
+    <p>Projects is a grid of cards, one for each project, with a kind, a name, one line, a small picture made of the site's own parts and a tag for its state. A card leads to the project's page, except the board games and the links, which lead to the thing itself. Under the grid is the motto.</p>
   </div>
 
   <div class="sec">
     <h2>Project page</h2>
-    <p>Every project has a page at /projects/its-name, and Projects stays marked in the menu. It is laid out like a blog post: a link back to Projects, the name, one line saying what the project is, then the text beside a side panel. The text says what the project does, why I built it and how it is built. The side panel holds the ways out, a primary button that opens the project and a secondary one for its source, then a short list of facts, among them how often the project was visited and used, the blog posts about the project, and last a list of the page's headings, which stays in view and marks the one being read. Anything with nothing to show is left out. A project keeps its own look in its own place; its page here is drawn in this site's look.</p>
+    <p>Every project has a page at /projects/its-name, and Projects stays marked in the menu. It is laid out like a blog post: a link back to Projects, a label saying what kind of thing it is, such as "Personal / tool", the name, one line saying what the project is, then the text beside a side panel. The text says what the project does, why I built it and how it is built. The side panel holds the ways out, a primary button that opens the project and a secondary one for its source, then a short list of facts, among them how often the project was visited and used, the series of blog posts about it, and last a list of the page's headings, which stays in view and marks the one being read. Anything with nothing to show is left out. A project keeps its own look in its own place; its page here is drawn in this site's look.</p>
+    <p>On a phone the side panel comes after the text and the list of headings is left out. So on this page it comes before the specification.</p>
     <div class="panel" style="max-width:300px;display:grid;gap:14px">
       <div class="project-links"><span class="btn">Open it -&gt;</span><span class="btn ghost">Source -&gt;</span></div>
       <dl class="facts">
@@ -113,18 +229,63 @@
   </div>
 
   <div class="sec">
+    <h2>Playground</h2>
+    <p>The playground is one featured card for each game: Bingo first, then Reversi, Four in a row, and Dots and boxes. They stand two in a row, one on a phone and four from 2000. Each has a small picture of its board, how often it was played, and its state: "Live" for Bingo, "Playable" for the rest.</p>
+    <p>A game is one featured panel, up to 860 wide with 28 of padding, 20 up to 420, under a link back to all games: the words and the score at one side and the board at the other, 32 apart. The board is up to 330 wide there, and up to 372 on a phone. From the top: the game's name and rules, who to play (Oni, or two players at one screen), how well Oni plays, the score, whose turn it is in words, and "New game". The player to move has an accent offset under their score. Oni waits 0.6 s before she moves. The visitor's record against her is kept in the browser, and after a game against her "Share the result" appears. On a phone the page's heading gives way and the order is the name and rules, the board, the turn, then the rest.</p>
+    <p>The first player's pieces are the accent, the second's ink on light and paper on dark. Reversi, 6 by 6, and Four in a row, 7 by 6, are played on a board in the text colour with squares in surface 2. A dashed circle marks where a piece may go. The newest disc has an accent ring in Reversi, and the four that win have one in Four in a row. Dots and boxes, 4 by 4, is drawn on surface 2: open lines are faint, drawn ones the text colour, the newest the accent, and a closed box is filled with its owner's colour.</p>
+  </div>
+
+  <div class="sec">
     <h2>Passport pages</h2>
-    <p>CodeOni Passport, at passport.codeoni.com, is where players sign in, choose a username and manage their account. Its pages are part of CodeOni, not a project with a look of its own, so they use this site's colours and parts: the wordmark written as codeoni passport with "passport" muted, one featured panel in the middle of the page, the primary and secondary buttons, and text fields with their label above. They differ in four ways, because they run no script and load nothing from anywhere else. They follow the device's light or dark setting instead of the theme switch, and are dark when the device says nothing. They use the device's own font. The wordmark has no brush stroke. The accent schemes are not offered. They add three parts this site does not have: an error line, marked with a "!" and a bar at its side; a delete button, outlined and set below a rule; and a dashed box labelled "Development only" that shows only on a local copy. The error line, the delete button and its rule share a red kept for them alone, #FF6B6B on dark and #B3261E on light. The footer carries three links back to this site: "by CodeOni" to the home page, "Playground", and "About Passport" to the project page, beside its Privacy link. The account page opens with its tabs, set as plain links under the heading: the current one is marked by weight and a bar in the accent colour, never by colour alone. When the visitor comes from a game, that game's tab is first and selected, and a "Back to Bingo" ghost button sits above the heading. When the visitor comes from this site, the page opens on the Overview with a quiet back link above the heading, "Back to codeoni.com", muted and without a button. For any other address there is no back control. The Overview is a summary: name, username, when the account began, how it signs in, and one line for each game that links to its tab. Passport takes the site's width steps: forms stay a phone's width, the privacy page reads at 45rem, and the account page uses the full page width, 1180 and then 1560 and 1880 with the text growing at 2000 and 3000. From 861 the account Overview is two columns, the details and forms at the side and the games and the delete zone beside them. A guest sees the same with a Sign in button. A game's tab shows its numbers, for Bingo the records against people and against the computer side by side, and the games abandoned in the last 30 days, kept apart from the rest. Each record reads without arithmetic: a plain verdict such as "Won more than half", a bar of won, drawn and lost (solid, hatched and empty) with the counts under it, and tiles for the rest, all worked out from whole counts so no figure is rounded into something untrue. When the game cannot be reached the tab says its numbers are "not available just now" and that the games are safe, and the Overview line says the same in a few words.</p>
+    <p>CodeOni Passport, at passport.codeoni.com, is where players sign in, choose a username and manage their account. Its pages are part of CodeOni, not a project with a look of its own, so they use this site's colours and parts: the wordmark written as codeoni passport with "passport" muted, one featured panel in the middle of the page, the primary and secondary buttons, and text fields with their label above. They run no script and load nothing from anywhere else, so they are plainer. They follow the device's light or dark setting instead of the appearance menu, and are dark when the device says nothing. They use the device's own font. The header is the wordmark alone, with no symbol, no menu and no brush stroke, 1.35rem at 800. The accent schemes are not offered. The featured panel's offset is 6 px, and 4 px up to 420. The focus ring is the readable accent, 2 px away, and there is no bar at the bottom of a phone.</p>
+    <p>They add parts this site does not have. For messages: an error line, marked with a "!" and a bar at its side, and a quiet notice on surface 2. For the account: tabs, a small pencil button, a bar for a record, and number tiles. For deleting: an outlined red button set below a rule. And a dashed box labelled "Development only" that shows only on a local copy. The error line, a field filled in wrongly, the delete button and the rule above it share a red this site does not have, #FF6B6B on dark and #B3261E on light. The "Development only" label uses it too, and nothing else does.</p>
+    <p> The footer carries three links back to this site: "by CodeOni" to the home page, "Playground", and "About Passport" to the project page, beside its Privacy link.</p>
+    <p>The account page opens with its heading, "Your account", and a small "Sign out" ghost button at the far right of the same line, for a guest as well. The tabs are under them, set as plain links: the current one is marked by weight and a bar in the accent colour, never by colour alone. When the visitor comes from a game, that game's tab is first and selected, and a "Back to Bingo" ghost button sits above the heading. When the visitor comes from this site, the page opens on the Overview with a quiet back link above the heading, "Back to codeoni.com", muted and without a button. For any other address there is no back control.</p>
+    <p>The Overview is a summary: name, username, email address, when the account began and how it signs in, then a card for each game. A card opens with a line such as "Bingo: 24 games, 13 wins" that links to the game's tab, then the record and three tiles: games, win rate, and games abandoned in the last 30 days. Passport takes the site's width steps: forms stay a phone's width, the privacy page reads at 45rem, and the account page uses the full page width, 1180 and then 1560 and 1880 with the text growing at 2000 and 3000. From 861 the Overview is two columns: the details at the side, 16 to 21rem wide, with "Delete my account" under them, and the games beside both. On a phone it is one column in reading order: details, games, then the delete zone. A guest sees less: a line saying who they are playing as and that a guest not used for 3 months is removed, when the guest began, a primary "Sign in" button, and the same game cards. A guest has nothing to rename, download or delete, but can sign out.</p>
+    <p>Beside the "Your details" heading is a small link, "Download my data". Each detail is a row at least 3.25rem high over a thin line, its name muted at the left and its value at the right. A value that can be changed has a small square pencil button beside it, 2.25rem with a 2 px border in the edge colour and 8 px corners, on surface 2 under the pointer, and named for a screen reader: "Change display name" opens a form under the details, "Change username" its own page. With no username yet, the row says "not chosen yet" with a link, "Choose one". The Email row has the same pencil, "Change email", when the account signs in with an email link and shows one address; otherwise the address is words alone.</p>
+    <p>The account page shows no form until one is asked for, and a form's pencil goes while it is open. Changing the name opens a field with "Save name" and "Cancel"; a notice then says "Name saved." Changing the email opens a field labelled "New email address" under the rows, a hint saying that a link goes to the new address, that nothing changes until it is confirmed, and that the current address is told and can undo it for 7 days, then "Send confirmation link" and "Cancel". "Delete my account" opens "Delete your account permanently?", a field for the word delete, a red "Delete" and "Cancel", below a 2 px red rule.</p>
+    <p>Confirming and undoing an email change each have a short page at the width of a form, with one button. One asks "Change your email to" the new address, with a hint and "Change email". The other asks "Undo the email change?", says which address comes back, and has "Undo the change". Once the change is confirmed the account page says "Email changed. Other browsers were signed out."</p>
+    <p>A game's tab shows its numbers, for Bingo the records against people and against the computer side by side, and the games abandoned in the last 30 days, kept apart from the rest. Each record reads without arithmetic: a plain verdict that always says what was won, never what was missed, such as "Won more than half", a bar of won, drawn and lost (solid, hatched and empty) with the counts under it, and tiles for the rest, all worked out from whole counts so no figure is rounded into something untrue. When the game cannot be reached the tab says its numbers are "not available just now" and that the games are safe, and the Overview line says the same in a few words.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Record</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>No win, no loss</td><td>Unbeaten so far</td></tr>
+          <tr><td>No win, a loss</td><td>Playing for a first win</td></tr>
+          <tr><td>All won</td><td>Won every game</td></tr>
+          <tr><td>Over three in four</td><td>Won more than three in four</td></tr>
+          <tr><td>Exactly three in four</td><td>Won three in four</td></tr>
+          <tr><td>Over half</td><td>Won more than half</td></tr>
+          <tr><td>Exactly half</td><td>Won half</td></tr>
+          <tr><td>Two in five up to half</td><td>Won nearly half</td></tr>
+          <tr><td>Over one in three</td><td>Won more than one in three</td></tr>
+          <tr><td>Exactly one in three</td><td>Won one in three</td></tr>
+          <tr><td>Over one in four</td><td>Won more than one in four</td></tr>
+          <tr><td>Exactly one in four</td><td>Won one in four</td></tr>
+          <tr><td>Under one in four</td><td>"1 win so far", or "3 wins so far"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A record with nothing played has no verdict or bar. The win rate is a whole per cent, never 0 when something was won and never 100 when something was not.</p>
+    <p>A game card sits on the page's background with a 2 px border in the line colour, 12 px corners and 20 of padding, 24 from 861 and 20 by 16 up to 420. The verdict is 1.45rem at 800, 1.7rem from 861. The bar is 18 px high with a 2 px border and round ends, and its key has 16 px squares. Tiles are on surface 2 with numbers at 1.6rem and stand two in a row, the last one across both when it is alone; three in a row from a card 26rem wide. A number with nothing behind it, such as an average with no win, is left out rather than shown as a dash.</p>
+    <p>On Bingo's tab the two records are "Against people" and "Against the computer", each with games, win rate, wins in a row now, most wins in a row, numbers called in an average win and games lost on the clock, or "No games yet." Under them are the abandoned card and a link, "See every game in Bingo". A notice says so while a guest's games are still moving to the account.</p>
+    <p>Buttons are at least 48 px high, except "Sign out" at the top of the account page, which is at least 2.5rem. Up to 420 they take the full width, except Sign out. Fields have 12 by 14 padding and a 2 px border in the edge colour. A panel's heading is 1.6rem, 1.4rem up to 420, its padding 28, 36 on the account page from 861 and 20 by 16 up to 420, and body lines are set at 1.55.</p>
+    <p>Every other page is one panel, short for all but privacy: sign in, with "Continue with Google" above a rule when it is on, check your email, choose a username, sign out, account deleted, privacy, and a plain page for anything that goes wrong. The page an emailed link opens names the address and asks before it signs in. The email itself is plain: words and a link, with no picture and no colour.</p>
   </div>
 
   <div class="sec">
     <h2>Bingo pages</h2>
-    <p>Bingo, at bingo.codeoni.com, keeps its games on boards with styles of their own: paper, a chalkboard and a bingo hall. Each player chooses one in the settings, and it changes the game only: the board, the called numbers, the turn and the two players sit together on a table in that style. Everything around a game is part of CodeOni and uses this site's colours, fonts and parts: the paper, ink and orange, the display face for headings, panels with an ink border, and the hard offset on the one button that matters most, which on the home screen is Play a friend. The home screen runs in the order a player needs it: the two ways to play, then joining a game with a code, then the player's own games in progress. Light or dark comes from Bingo's own settings, which can follow the device. The accent schemes are not offered. The footer carries three links back to this site: "by CodeOni" to the home page, "Playground", and "About Bingo" to the project page. The header starts with a trail, "Playground / Bingo", where "Playground" leads back to this site's playground in the same tab. For the same reason the Bingo tiles on the playground and the home page open in the same tab, so a game that lives on its own address still feels like part of the playground; the buttons on a project page stay the exception and open a new tab, because they lead out to the tool. The board index at /boards is a public page in Bingo's own look, linked from the footer of every page as "Board index". It is a dashboard as wide as the home screen: one column on a phone, two from 700 pixels, and widening with the site's steps (1,180 pixels, then 1,560 from 2,000). It leads with the different boards dealt, out of 15.5 septillion, on a bar to scale that can be zoomed in a thousand times at a go. Big numbers are said in words, and the 26 digits of 25! appear once, one tap away. It explains the size with a ladder from a thousand to a septillion and ten plain comparisons, each with its sum and estimates marked. Motion happens only when pressed or on screen and never under reduced motion, the words stay dry and never explain the joke, and the front page carries one fact from it in a "Did you know?" card. Each named pattern is a button that, on hover, keyboard focus or tap, floats a larger real board of that pattern over the page (numbers readable, its board number and a link to look it up) without moving the other cards, kept inside the window, one at a time, closed by Escape or a tap elsewhere. A number typed into the lookup draws that board. The result screen of an abandoned game says it does not count as a game and who, if anyone, it counts for.</p>
+    <p>Bingo, at bingo.codeoni.com, keeps its games on boards with styles of their own: paper, a chalkboard and a bingo hall. Each player chooses one in the settings, and it changes the game only: the board, the called numbers, the turn and the two players sit together on a table in that style. Everything around a game is part of CodeOni and uses this site's colours, fonts and parts: the paper, ink and orange, the display face for headings, panels with an ink border, and the hard offset on the one button that matters most, which on the home screen is Play a friend. Quieter cards have a thin border in the line colour. One colour is Bingo's own: a teal, #2A9D8F, for the other player's marks. The home screen runs in the order a player needs it: the two ways to play, joining a game with a code, the player's own games in progress, then how their last games went, or the rules in three steps for somebody new. An example game plays at the end on a phone and beside it all from 900 pixels. A "Did you know?" card with one fact from the board index follows joining on a phone and sits under the example from 900. Light or dark comes from Bingo's own settings, which can follow the device. The accent schemes are not offered. The footer carries three links back to this site: "by CodeOni" to the home page, "Playground", and "About Bingo" to the project page. The header starts with a trail, "Playground / Bingo", where "Playground" leads back to this site's playground in the same tab. For the same reason the Bingo tiles on the playground and the home page open in the same tab, so a game that lives on its own address still feels like part of the playground; the buttons on a project page stay the exception and open a new tab, because they lead out to the tool. The board index at /boards is a public page in this site's look, like the rest of Bingo outside a game, linked from the footer of every page as "Board index". It is a dashboard: one column on a phone, two from 700 pixels. It is 1,180 pixels wide like the home screen, and alone goes on to 1,560 from 2,000. Bingo's text does not grow on large screens, and nothing changes at 3,000. It leads with the different boards dealt, out of 15.5 septillion, on a bar to scale that can be zoomed in a thousand times at a go. Big numbers are said in words, and the 26 digits of 25! appear once, one tap away. It explains the size with a ladder from a thousand to a septillion and ten plain comparisons, each with its sum and estimates marked. Motion happens only when pressed or on screen and never under reduced motion, and the words stay dry and never explain the joke. Each named pattern is a button that, on hover, keyboard focus or tap, floats a larger real board of that pattern over the page (numbers readable, its board number and a link to look it up) without moving the other cards, kept inside the window, one at a time, closed by Escape, a tap elsewhere, or moving away. A number typed into the lookup draws that board. The result screen of an abandoned game says it does not count as a game and whether it counts against the player reading it. It never blames the other player by name.</p>
+    <p>Up to 400 pixels the trail is only an arrow back. Settings are one button in the header that opens a dialog, up to 960 wide: the board style, each drawn as a small board, then "Match my device", "Light" or "Dark". It follows the device until changed. A chalkboard is always dark, a bingo hall always light, and paper is either. A player's profile is 560 wide, and the home screen and the player's own games 1,180. A game's table is up to 572 wide with a mouse, and as wide as fits on a touch screen or below 900 pixels.</p>
   </div>
 
   <div class="sec">
     <h2>Blog page</h2>
-    <p>The posts are one list, newest first, beside a side panel, the same two columns as a post and a project page. Each row is a title, one sentence saying what the post is about, then the day and the reading time in short form, followed by its views and the reactions it has had, when there are any. A post in a series also names the series and its part there. On the post itself, a line above the text says which part it is, a box at the top of the side panel lists every part with the current one in the accent colour, with a small link under the list to the project the series belongs to, and two boxes after the text lead to the previous and the next part. Only the newest post is a featured panel. Every post is one kind of writing, its category: Tech, Buddhism or Thoughts. Under the heading there is a tab for every post and one for each category that has a post, the chosen one filled; a row names its category first, in the accent colour, and a post carries it as a filled tag before its topics. The side panel holds the search box, the series and the topics. A series is something to read through, so each is a card with its name and how many parts it has; the chosen one has the accent shadow of a featured panel. A topic only narrows the list, so each is a small chip with how many posts it has; the chosen one is filled. Searching or choosing a topic hides the rows that do not match and says how many are left. Choosing a series shows only its parts, first part first, and the name of the series on a post leads to the same view. The page of a project that has a series, such as this one, shows the same box in its side panel, after the facts, with every part a link and none marked. On a phone the side panel sits above the list, with the series side by side and the topics in one row; both scroll sideways. Each post opens with a box headed "In short", the answer in three lines, for anyone who is only passing. Beside the text, after the series, two things stay in view: a list of the headings, which marks the one being read, and the reaction buttons. A phone leaves the list out and has the buttons after the text. Three other posts follow the whole post, side by side. A code block has the file it comes from above it and a Copy button, with comments, quoted text and keywords lightly coloured. An idea with places or an order gets a diagram: outlined boxes in the page's own ink, with the accent filled into the one thing the picture is about, and a caption that says what to notice. A demo is for the rare thing that is best understood by pressing it.</p>
+    <p>The posts are one list, newest first, beside a side panel, the same two columns as a post and a project page, though its panel stays 300 wide on large screens. Each row is a title, one sentence saying what the post is about, then the day and the reading time in short form, followed by its views and the reactions it has had, when there are any. A post in a series also names the series and its part there. On the post itself, a line above the text says which part it is, a box at the top of the side panel lists every part with the current one in the accent colour, with a small link under the list to the project the series belongs to, and two boxes after the text lead to the previous and the next part. Only the newest post is a featured panel. Every post is one kind of writing, its category: Tech, Buddhism or Thoughts. Under the heading are tabs: "All", then one for each category that has a post, each with its count and the chosen one filled. They appear once two categories are in use. A row names its category first, in the accent colour, and a post carries it as a filled tag before its topics. The side panel holds the search box, the series and the topics. A series is something to read through, so each is a card with its name and how many parts it has; the chosen one has an accent offset, half the size of a featured panel's. A topic only narrows the list, so each is a small chip with how many posts it has; the chosen one is filled. Searching or choosing a topic hides the rows that do not match and says how many are left. Choosing a series shows only its parts, first part first, and the name of the series on a post leads to the same view. The page of a project that has a series, such as this one, shows the same box in its side panel, after the facts, with every part a link and none marked. On a phone the side panel sits above the list, with the series side by side and the topics in one row; both scroll sideways. A newer post opens with a box headed "In short", the answer in about three lines, for anyone who is only passing. Beside the text, after the series, two things stay in view: a list of the headings, which marks the one being read, and the reaction buttons. A phone leaves the list out and has the buttons after the text. Three other posts follow the whole post, side by side. A code block has the file it comes from above it and a Copy button, with comments, quoted text and keywords lightly coloured. An idea with places or an order gets a diagram: outlined boxes in the page's own ink, with the accent filled into the one thing the picture is about, and a caption that says what to notice. A demo is for the rare thing that is best understood by pressing it.</p>
+    <p>A post also has a small pill-shaped "Copy link" button beside its tags. A post outside a series leads to the older and the newer post in the same two boxes. "All posts -&gt;" follows the three other posts, which stand in one column on a phone. A search reads the whole text of every post. What is shown is in the address, such as /blog?tag=cloudflare, so it can be shared.</p>
+    <p>There are five reactions under "What did you think?": 👍 Useful, ❤️ Love it, 😄 Fun, 🤔 Made me think and 👎 Not for me, each a symbol with how many chose it, on one line. Its name pops up on a small tilted note in the accent. A visitor has one per post, shown filled, and can change it or take it back.</p>
+    <p>"In short" sits on surface 2 with a 6 px accent bar. A quotation is set in the display face, 1.5rem at 700, beside an accent bar of the same width. A code block has a 2 px ink border, 10 px corners and an accent offset of 6 px. A 2 px rule in the edge colour closes the title area. A diagram is at most 45rem wide, with 2 px lines and dashed ones for a group and for what is faint. A demo is a box like a panel, with chips to start it and lines that arrive 0.9 s apart.</p>
+    <p>The part of the side panel that stays in view sits 96 below the top of the window and is never taller than it; in a low window the list scrolls by itself. A page with fewer than three headings has no list. The heading being read has the text colour, weight and a thin accent bar.</p>
     <div class="blog" style="max-width:860px">
       <ul class="posts">
         <li><span class="post latest panel pop"><span class="mono eyebrow">Latest</span><strong>The newest post.</strong><span class="summary">One sentence saying what it is about.</span><small class="mono">14 Dec 2026 · 4 min</small></span></li>
@@ -142,12 +303,25 @@
 
   <div class="sec">
     <h2>Link pages</h2>
-    <p>Every saved link has a short page: what it is, why it is worth opening, and the notes. A YouTube or Facebook video plays on the page in a wide frame, with black at the sides of an upright one. It is loaded with the page, waiting for play to be pressed, and never starts by itself. An article, or the front page of a website, has a picture of the page in the same place, in the same frame as a video, with the day it was taken under it in muted text. Pressing it opens the page. Notes with times line up in a column of their own. Notes without times sit close to their mark. The list of links I manage is one panel with a thin line between its rows, no wider than the box for adding a link. On the page where I edit a link, one panel holds its addresses, a line each with a quiet label in front: the original, cut short when it is too long, and the short link with its Copy button. An address is always shown in the letters it is typed in, never in capitals. Delete stands apart from the rest, at the far end of the bar that holds Save.</p>
+    <p>Links is every saved link as a card: type and site, title, author, topics and how many notes it has. Above them are a search box, at most 520 wide, and chips to show the newest first or group them by topic, site, type or author. A group's heading says how many it holds and leads to that group alone. A filter in use is a filled chip with a ✕ that drops it. What is shown is in the address, so any view can be shared.</p>
+    <p>Every saved link has a short page: what it is, why it is worth opening, and the notes. A YouTube or Facebook video plays on the page in a wide frame, with black at the sides of an upright one. It is loaded with the page, waiting for play to be pressed, and never starts by itself. An article, or the front page of a website, has a picture of the page in the same place when one was taken, with the same border and corners as a video, and with the day it was taken under it in muted text. Pressing it opens the page. Notes with times line up in a column of their own. Notes without times sit close to their mark. The list of links I manage is one panel with a thin line between its rows, no wider than the box for adding a link. On the page where I edit a link, one panel holds its addresses, a line each with a quiet label in front: the original, cut short when it is too long, and the short link with its Copy button. A full address is always shown in the letters it is typed in, never in capitals; only the name of the site, in the label above a title, is. Delete stands apart from the rest, at the far end of the bar that holds Save.</p>
+    <p>A saved link reads from the top: a link back, type and site, title, who it is by and when it was added, then the way out, a primary button that opens the page with "Copy short link" beside it, then topics, the video or picture, "Why it is worth your time" and the notes. A video is as wide as the page, but never taller than 78% of the window; a picture stops at the same width. A time in the notes plays the video from that moment.</p>
+    <p>The bar that holds Save stays at the bottom of the window, above the bar on a phone, and says whether the changes are saved. With a video, from 1100, the player and the notes sit beside the fields; otherwise the editor is at most 760 wide. A private link has a tag, "Private".</p>
+  </div>
+
+  <div class="sec">
+    <h2>About page</h2>
+    <p>About is a photo in a featured panel, up to 380 wide, beside the text. The name has the mascot next to it at 150, or above it at up to 240 on a phone. Interests are a list marked with slashes, like a path. It ends with a primary button to the projects and two secondary ones.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Not found page</h2>
+    <p>An unknown address gets a page of the site, "Nothing lives here.", with three cards to somewhere real and a button to the home page.</p>
   </div>
 
   <div class="sec">
     <h2>Parts</h2>
-    <p>One container shape: an ink border, soft corners, and a hard accent offset for the single thing on a page that matters most.</p>
+    <p>One container shape: an ink border, soft corners, and a hard accent offset for what matters most. A full offset, 8 px, is a featured panel. Smaller ones mark a code block (6 px), an open menu and the chosen series (4 px), and whose turn it is (3 px). A card also gets the full offset under the pointer, and the featured tile on the home page grows to 11 px.</p>
     <div class="row" style="margin-bottom:24px">
       <a class="btn" href="/projects/codeoni">Primary action</a>
       <a class="btn ghost" href="/projects/codeoni">Secondary</a>
@@ -156,17 +330,25 @@
       <span class="reactions"><button class="chip" type="button" aria-pressed="false" aria-label="Icon reaction with a tooltip" data-tip="Tooltip"><span aria-hidden="true">👍</span><span class="tally">3</span></button></span>
       <input class="input" type="text" placeholder="Text field" aria-label="Sample text field" style="max-width:220px">
       <a class="tag" href="/blog">Tag link</a>
-      <span class="tag fill">Live</span><span class="tag">Concept</span>
+      <span class="tag fill">Live</span><span class="tag fill">Playable</span>
     </div>
     <div class="grid">
       <div class="card panel"><span class="mono eyebrow">Panel</span><h3>Standard</h3><p class="muted">Cards, lists and anything that repeats.</p></div>
-      <div class="card panel pop"><span class="mono eyebrow">Panel / pop</span><h3>Featured</h3><p class="muted">One per page. The offset is the emphasis.</p></div>
+      <div class="card panel pop"><span class="mono eyebrow">Panel / pop</span><h3>Featured</h3><p class="muted">One on most pages. The playground's four games all have it. The offset is the emphasis.</p></div>
     </div>
+    <p style="margin-top:28px">A brush stroke in the accent goes under the wordmark, from a third of the way along to its end, and under the start of a title with a label above it on a main page, the not-found page and the editor, 3.4em wide and 0.16em high. A post, a project and a saved link have none.</p>
+    <p>A primary button is filled with the accent, with a 2 px border, 10 px corners, 15 by 22 padding and lettering at 1rem and 600, and stands on an ink offset of 4 px. A secondary one has the border only and fills with surface 2 under the pointer. The small size, for a button inside a panel or a tool, is 10 by 14 with 0.92rem lettering and an offset of 3 px, secondary ones included.</p>
+    <p>A chip has a 2 px ink border, 10 px corners and 0.92rem lettering at 600; one that makes a choice is filled with the text colour while chosen. A tag says something, and is a link when it leads somewhere: round, with a 1.5 px border in the edge colour and mono capitals, filled with the accent for a state such as "Live" and for a post's category.</p>
+    <p>A panel is surface with a 2 px ink border and 14 px corners. A card reads from the top: label, name, one line, a small picture 112 high (168 on the playground), how often it was used when there is a count, then its state at the left and the way in at the right, with 22 of padding and 14 between. The whole card is the link.</p>
+    <p>Inside or beside a panel, smaller things have a quieter box: a thin border in the line colour and 10 px corners, with no offset, as for the rows of links on the home page, the series box and the previous and next links. A link in such a box turns its border to ink under the pointer. A series card on the Blog page is a heavier one, 2 px with 12 px corners.</p>
+    <p>A field has a 2 px border in the edge colour, 10 px corners and 11 by 13 padding, on surface, with its label above at 0.92rem and 600 and any hint below at 0.85rem. A table has rules between rows and none between columns, heads in mono capitals and numbers in mono with equal widths. On a phone it scrolls sideways inside its own space, never the page.</p>
+    <p>A count beside a game, a post or a tool arrives a moment after the page, such as "Played 128 times" or "128 views". It is never shown as zero: it is left out until there is one.</p>
+    <p>This site has no red: Delete in the link editor is outlined in the readable accent.</p>
   </div>
 
   <div class="sec">
     <h2>Names</h2>
-    <p>Each section has one plain name, used in the navigation and as its label.</p>
+    <p>Each section has one plain name and number, used in the navigation and as its label. The bar on a phone shortens Playground to Play.</p>
     <div class="names">
       <div class="panel"><span class="mono eyebrow">01</span><strong>Projects</strong></div>
       <div class="panel"><span class="mono eyebrow">02</span><strong>Blog</strong></div>

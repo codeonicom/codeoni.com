@@ -14,7 +14,10 @@ const COLOURS = [
   { variable: '--edge', name: 'Edge', usedFor: 'Tags, text boxes, rules' },
   { variable: '--muted', name: 'Muted', usedFor: 'Secondary words' },
   { variable: '--accent', name: 'Accent', usedFor: 'Fills, offsets' },
-  { variable: '--accent-text', name: 'Accent as text', usedFor: 'Labels, links' },
+  { variable: '--accent-text', name: 'Accent as text', usedFor: 'Labels, small links' },
+  { variable: '--on-accent', name: 'Text on accent', usedFor: 'Words on accent fills' },
+  { variable: '--code-quote', name: 'Code quote', usedFor: 'Text in quotes, in code' },
+  { variable: '--disc-b', name: 'Second disc', usedFor: "The second player's pieces" },
 ];
 
 const TEXT_ON_BACKGROUND_PAIRS = [
@@ -99,7 +102,7 @@ export function drawBrandColours() {
 
 /* The current colours written as CSS, ready to paste into a stylesheet. */
 function coloursAsCss() {
-  const variables = COLOURS.map((colour) => colour.variable).concat('--on-accent');
+  const variables = COLOURS.map((colour) => colour.variable);
   const lines = variables.map(
     (variable) => '  ' + variable + ': ' + hexOf(variable).toUpperCase() + ';'
   );
