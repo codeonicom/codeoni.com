@@ -44,6 +44,7 @@ export const SCRIPTS_FOR_SOME_PAGES = [
   'scripts/game-saves.js',
   'scripts/game-share.js',
   'scripts/game-table.js',
+  'scripts/lab-page.js',
   'scripts/link-kinds.js',
   'scripts/link-page.js',
   'scripts/links-page.js',
@@ -52,6 +53,12 @@ export const SCRIPTS_FOR_SOME_PAGES = [
   'games/dots-and-boxes.js',
   'games/four-in-a-row.js',
   'games/reversi.js',
+  'lab/lab-items.js',
+  'lab/cat-and-crumbs/board.js',
+  'lab/cat-and-crumbs/drawing.js',
+  'lab/cat-and-crumbs/item.js',
+  'lab/cat-and-crumbs/puzzle.js',
+  'lab/cat-and-crumbs/solver.js',
 ];
 
 /* Not a module: it runs in the <head> before the page is drawn, and the page names it directly. */

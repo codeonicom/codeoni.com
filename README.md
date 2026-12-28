@@ -15,7 +15,7 @@ Live at [codeoni.com](https://codeoni.com).
 | `Source/assets/scripts/site-pages.js` | The list of pages: address, title and description. The browser and the server both read it |
 | `Source/assets/scripts/post-lists.js` | Which posts are out on a given day, and which of them each list shows. The browser and the server both read it |
 | `Source/assets/games/` | The rules of each game, fetched only when that game is opened |
-| `Source/assets/lab/` | The Lab: one folder for each thing built there, and `lab-items.js`, the list of them in the order they were added |
+| `Source/assets/lab/` | The Lab: one folder for each problem worked out there, and `lab-items.js`, the list of them in the order they were added |
 | `Source/assets/` | Images, fonts, the symbol and the mascot, as served by the site |
 | `Source/worker.js` | The server script. It redirects old addresses, answers unknown addresses with a 404, and puts each page into the frame on its way out |
 | `Source/worker/` | The parts of the server script: redirects, security headers, the visit counter, play and view counts, guest accounts, reactions, saved links and their admin check, the feeds and sitemap, the 404 page and the page response |
@@ -136,13 +136,24 @@ Against Oni a visitor can choose how well she plays. A rules file's `oniMove(goe
 
 ## The Lab
 
-The Lab holds small problems worked out in code, each one runnable in the browser. Every item has a folder of its own under `Source/assets/lab/`, with its tests in a folder of the same name under `tests/lab/`. `Source/assets/lab/lab-items.js` lists the items in the order they were added, with each one's name, summary, blog posts and repositories.
+The Lab holds problems worked out in code, each one runnable in the browser with its solution shown beside it. It is at `/lab`, and each item has an address of its own, such as `/lab/cat-and-crumbs`. The Lab is reached from its project page, `/projects/lab`.
 
-Status: the Lab has no page on the site yet. An item runs from its own `index.html`, such as `/assets/lab/cat-and-crumbs/index.html`.
+The page (`Source/assets/pages/lab.html`, drawn by `Source/assets/scripts/lab-page.js`) lists the items down the left in the order they were added, and shows the open one beside the list: its name, links to the posts about it and to its code, the item itself, and "The solution", which is the item's own solution file fetched and shown as it is. An item's code is fetched only when the item is opened.
 
-To add an item, add its folder and its tests, then add it to the end of `LAB_ITEMS`. A test fails while a folder and the list disagree.
+Each item is a folder under `Source/assets/lab/`:
 
-Cat and Crumbs is the first item. A mouse has to reach the cheese: a cat takes three lives each time the mouse enters its square, a crumb gives one life the first time, and the mouse must never fall below one life. `puzzle.js` holds those rules and scores any path. `board.js` is the `Board` class, everything a solver may know about the puzzle. `solvers.js` holds `FewestLivesSolver` and `FewestMovesSolver`, which are given a `Board` and return the starting lives and the path. Status: both `solve` methods are still empty, and the page says so when a Solve button is pressed.
+- `item.js` exports `mount(holder)`, which puts the item on the page and returns a function that takes it away again.
+- The rest is up to the item. Cat and Crumbs keeps its rules in `puzzle.js`, what a solver may know in `board.js`, the solution in `solver.js` and the drawing in `drawing.js`.
+
+To add an item:
+
+1. Add its folder under `Source/assets/lab/`, and its tests in a folder of the same name under `tests/lab/`.
+2. Add it to the end of `LAB_ITEMS` in `Source/assets/lab/lab-items.js`, with its name, kind, summary, the day it was added, its solution file, and the posts and repositories to link to.
+3. Add its address, `/lab/name`, to `PAGES` in `Source/assets/scripts/site-pages.js`, with `view: 'lab'`, `menu: 'projects'` and `labItem` set to the folder's name.
+4. List its scripts in `Source/worker/site-files.js`.
+5. If it needs styles, add `Source/assets/styles/lab-name.css` and link it in the `<head>` of `Source/index.html`, after `lab.css`.
+
+Cat and Crumbs is the first item. A mouse has to reach the cheese: a cat takes three lives, a crumb gives one, she must never fall below one life, and she may not step onto a square twice. The solver is a breadth-first search that starts at the cheese and writes on each square the lives needed from there. It is quick and not exact: against a search that tries every path on 500 small boards, it finds the true fewest lives on 478. The test in `tests/lab/cat-and-crumbs/solver.test.mjs` holds that number, and the post at `/blog/start-at-the-cheese` quotes it.
 
 ## Guest accounts
 
@@ -186,6 +197,8 @@ Each file in `tests/` covers one part of the site:
 - `game-board.test.mjs`: moving about a board with the keyboard: the one stop for Tab, the arrow keys, Home and End
 - `game-saves.test.mjs`: taking up a saved game and refusing one that could not have been played, Undo, and a change of level with the record it counts in
 - `home-posts.test.mjs`: which posts the home page shows
+- `lab/lab-items.test.mjs`: that every item in the Lab has its folder, its page and posts that exist, in the order added
+- `lab/cat-and-crumbs/`: the rules of Cat and Crumbs, what its solver is told, and the solver against every path on small boards
 - `reactions.test.mjs`: reading, adding, swapping and taking back reactions, and the requests that are refused
 - `redirects.test.mjs`: the `www` address, trailing slashes and moved pages
 - `security-headers.test.mjs`: the security headers and the rule that lets a page's scripts run

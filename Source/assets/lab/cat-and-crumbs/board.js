@@ -29,12 +29,12 @@ export class Board {
     return { ...this.#puzzle.cheese };
   }
 
-  // Lives a cat takes each time the mouse enters its square.
+  // Lives a cat takes when the mouse enters its square.
   get catCost() {
     return CAT_COST;
   }
 
-  // Lives a crumb gives, the first time the mouse enters its square.
+  // Lives a crumb gives when the mouse enters its square.
   get crumbGain() {
     return CRUMB_GAIN;
   }

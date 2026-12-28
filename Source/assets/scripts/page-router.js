@@ -93,6 +93,11 @@ function startPageOwnScripts(page) {
       if (page.game) table.openGame(page.game);
     });
   }
+  if (page.view === 'lab') {
+    import('./lab-page.js').then((lab) => {
+      if (viewOnScreen() === 'lab') lab.showLabPage(page.labItem);
+    });
+  }
   if (page.view === 'blog') showBlogPage();
   if (page.view === 'links') import('./links-page.js').then((links) => links.showLinksPage());
   if (page.view === 'link') import('./link-page.js').then((link) => link.showLinkPage());

@@ -5,7 +5,7 @@ export const EMPTY = 'empty';
 export const CAT = 'cat';
 export const CRUMB = 'crumb';
 
-// Lives a cat takes each time the mouse enters its square, and lives a crumb gives.
+// Lives a cat takes when the mouse enters its square, and lives a crumb gives.
 export const CAT_COST = 3;
 export const CRUMB_GAIN = 1;
 
@@ -100,15 +100,20 @@ export function resize(puzzle, cols, rows) {
 }
 
 // Says what is wrong with a path, or returns null when it is a legal walk from the
-// mouse to the cheese. A path is a list of { x, y } squares, both ends included.
+// mouse to the cheese: one square at a time, never onto a square it has been on.
+// A path is a list of { x, y } squares, both ends included.
 export function checkPath(puzzle, path) {
   if (!Array.isArray(path) || path.length === 0) return 'The path is empty.';
   if (!samePoint(path[0], puzzle.mouse)) return 'The path does not start at the mouse.';
   if (!samePoint(path[path.length - 1], puzzle.cheese))
     return 'The path does not end at the cheese.';
+  const visited = new Set();
   for (let i = 0; i < path.length; i++) {
     const step = path[i];
     if (!inBounds(puzzle, step.x, step.y)) return `Step ${i} is off the grid.`;
+    const index = indexOf(puzzle, step.x, step.y);
+    if (visited.has(index)) return `Step ${i} goes back to a square already visited.`;
+    visited.add(index);
     if (i === 0) continue;
     const distance = Math.abs(step.x - path[i - 1].x) + Math.abs(step.y - path[i - 1].y);
     if (distance !== 1)
@@ -118,23 +123,18 @@ export function checkPath(puzzle, path) {
 }
 
 // Scores a path under the rules of the game:
-//   - entering a cat's square costs CAT_COST lives, every time
-//   - a crumb gives CRUMB_GAIN lives, the first time only
+//   - entering a cat's square costs CAT_COST lives
+//   - entering a crumb's square gives CRUMB_GAIN lives
 //   - the mouse must always have at least one life
+//   - no square is visited twice (checkPath is what refuses a path that does)
 // `lives` is the smallest number of starting lives that survives the path, and
 // `livesAfter[i]` is how many lives are left after step i when starting with that many.
 export function evaluatePath(puzzle, path) {
-  const eaten = new Set();
   const balance = [0];
   let lowest = 0;
   for (let i = 1; i < path.length; i++) {
-    const index = indexOf(puzzle, path[i].x, path[i].y);
-    let change = 0;
-    if (puzzle.cells[index] === CAT) change = -CAT_COST;
-    if (puzzle.cells[index] === CRUMB && !eaten.has(index)) {
-      eaten.add(index);
-      change = CRUMB_GAIN;
-    }
+    const kind = cellAt(puzzle, path[i].x, path[i].y);
+    const change = kind === CAT ? -CAT_COST : kind === CRUMB ? CRUMB_GAIN : 0;
     balance.push(balance[i - 1] + change);
     lowest = Math.min(lowest, balance[i]);
   }

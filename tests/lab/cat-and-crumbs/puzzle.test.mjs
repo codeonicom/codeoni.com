@@ -47,13 +47,6 @@ test('a crumb before a cat helps pay for it, a crumb after does not', () => {
   assert.equal(evaluatePath(corridor(CAT, CRUMB), walk(0, 1, 2, 3)).lives, 4);
 });
 
-test('a crumb counts once, a cat counts on every visit', () => {
-  const crumbTwice = evaluatePath(corridor(CRUMB, CAT), walk(0, 1, 0, 1, 2, 3));
-  assert.equal(crumbTwice.lives, 3);
-  const catTwice = evaluatePath(corridor(CAT, EMPTY), walk(0, 1, 0, 1, 2, 3));
-  assert.equal(catTwice.lives, 7);
-});
-
 test('livesAfter tracks the lives left at each step', () => {
   const result = evaluatePath(corridor(CAT, CRUMB), walk(0, 1, 2, 3));
   assert.deepEqual(result.livesAfter, [4, 1, 2, 2]);
@@ -66,6 +59,7 @@ test('checkPath accepts a legal walk and names what is wrong otherwise', () => {
   assert.match(checkPath(puzzle, walk(1, 2, 3)), /start/);
   assert.match(checkPath(puzzle, walk(0, 1, 2)), /end/);
   assert.match(checkPath(puzzle, walk(0, 2, 3)), /one square/);
+  assert.match(checkPath(corridor(EMPTY, EMPTY), walk(0, 1, 0, 1, 2, 3)), /already visited/);
   assert.match(
     checkPath(puzzle, [
       { x: 0, y: 0 },
