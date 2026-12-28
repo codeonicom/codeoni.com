@@ -79,6 +79,9 @@
   .contents {
     display: none;
   } /* the side panel comes after the text here, too late for a list of what is in it */
+  .contents.fold {
+    display: block;
+  }
   .series-steps {
     grid-template-columns: 1fr;
   }
@@ -110,7 +113,7 @@
     padding: 20px;
     margin-right: 8px;
   }
-  /* five reaction buttons fit on one line */
+  /* the reaction buttons sit closer together; on a touch screen they show their names and wrap onto more lines */
   .reactions .row {
     gap: 7px;
   }
@@ -164,11 +167,9 @@
   .game .board {
     order: 1;
   }
-  .game .status {
+  .game .status,
+  .game .share-text {
     order: 2;
-  }
-  [data-view='playground']:has(#game-stage:not([hidden])) .view-head {
-    display: none;
   }
   .board {
     justify-self: center;

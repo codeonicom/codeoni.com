@@ -79,6 +79,14 @@ test('each row in the blog list shows the title and the day from PAGES', () => {
   }
 });
 
+test('the blog list features the post written first in PAGES, and only that one', () => {
+  const featured = listRows.filter((m) => m[0].includes('class="post latest panel pop"'));
+  assert.deepEqual(
+    featured.map((m) => m[1]),
+    [postPaths[0]]
+  );
+});
+
 test('each post file holds the section for its own view', () => {
   for (const view of sectionViews) {
     const html = pageFile(view + '.html');

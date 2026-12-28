@@ -16,7 +16,7 @@ function pickAtRandom(list) {
 }
 
 export default function createDotsAndBoxes(toolkit) {
-  const { PLAYER_ONE, PLAYER_TWO, createElement, resultByScore } = toolkit;
+  const { PLAYER_ONE, PLAYER_TWO, createElement, resultByScore, setPlace, isGrid } = toolkit;
 
   let lines; // lines.h[row][column] and lines.v[row][column]: 1 when drawn, 0 when open
   let owners; // owners[row][column] is NOBODY or the player who closed that box
@@ -138,6 +138,50 @@ export default function createDotsAndBoxes(toolkit) {
     return pickAtRandom(open.filter((move) => boxesWithSides(move, 2) === fewestGivenAway));
   }
 
+  /* ---------- words and saved games ---------- */
+
+  /* "horizontal line at row 1, column 2" */
+  function lineName({ direction, row, column }) {
+    const way = direction === 'h' ? 'horizontal' : 'vertical';
+    return way + ' line at row ' + (row + 1) + ', column ' + (column + 1);
+  }
+
+  function describeMove(move) {
+    return 'drew the ' + lineName(move);
+  }
+
+  function save() {
+    return { lines, owners, lastMove };
+  }
+
+  /* A box has an owner exactly when its four sides are drawn, and until one does the turns alternate. */
+  function isPlayable(turn) {
+    const isSettled = owners.every((boxes, row) =>
+      boxes.every(
+        (owner, column) => (owner !== NOBODY) === (sidesDrawn(row, column) === SIDES_OF_A_BOX)
+      )
+    );
+    if (!isSettled) return false;
+    if (score(PLAYER_ONE) + score(PLAYER_TWO) > 0) return true;
+    const drawn = [...lines.h, ...lines.v].reduce(
+      (total, row) => total + row.filter(Boolean).length,
+      0
+    );
+    return turn === (drawn % 2 ? PLAYER_TWO : PLAYER_ONE);
+  }
+
+  function load(saved, turn) {
+    const isReadable =
+      Boolean(saved && saved.lines) &&
+      isGrid(saved.lines.h, DOTS, BOXES, [0, 1]) &&
+      isGrid(saved.lines.v, BOXES, DOTS, [0, 1]) &&
+      isGrid(saved.owners, BOXES, BOXES, [NOBODY, PLAYER_ONE, PLAYER_TWO]) &&
+      (saved.lastMove === null || typeof saved.lastMove === 'object');
+    if (!isReadable) return false;
+    ({ lines, owners, lastMove } = saved);
+    return isPlayable(turn);
+  }
+
   /* ---------- drawing ---------- */
 
   function drawBox(row, column) {
@@ -158,14 +202,10 @@ export default function createDotsAndBoxes(toolkit) {
     const state = isDrawn ? ' on' : visitorCanMove ? ' free' : ' wait';
 
     const line = createElement('button', 'ln ' + direction + state + (isNewest ? ' last' : ''));
+    const name = lineName({ direction, row, column });
     line.setAttribute(
       'aria-label',
-      (direction === 'h' ? 'Horizontal' : 'Vertical') +
-        ' line, row ' +
-        (row + 1) +
-        ', column ' +
-        (column + 1) +
-        (isDrawn ? ', drawn' : ', open')
+      name[0].toUpperCase() + name.slice(1) + (isDrawn ? ', drawn' : ', open')
     );
     if (isDrawn || !visitorCanMove) line.setAttribute('aria-disabled', 'true');
     else line.addEventListener('click', () => onMove({ direction, row, column }));
@@ -191,7 +231,10 @@ export default function createDotsAndBoxes(toolkit) {
         let cell;
         if (onDotRow && onDotColumn) cell = createElement('span', 'pt');
         else if (!onDotRow && !onDotColumn) cell = drawBox(row, column);
-        else cell = drawLine(onDotRow ? 'h' : 'v', row, column, visitorCanMove, onMove);
+        else {
+          cell = drawLine(onDotRow ? 'h' : 'v', row, column, visitorCanMove, onMove);
+          setPlace(cell, gridRow, gridColumn);
+        }
         board.appendChild(cell);
       }
     }
@@ -203,7 +246,7 @@ export default function createDotsAndBoxes(toolkit) {
     eyebrow: 'Board game / Dots and boxes',
     title: 'Close the box.',
     blurb:
-      'Draw one line per turn. Finish the fourth side of a box to claim it and go again. Most boxes wins. Oni never passes up a free box.',
+      'Draw one line per turn. Finish the fourth side of a box to claim it and go again. Most boxes wins. The computer plays as Oni. She never passes up a free box.',
     unit: 'Boxes',
     hint: 'Pick a line between two dots.',
     start,
@@ -214,5 +257,8 @@ export default function createDotsAndBoxes(toolkit) {
     endText: resultByScore,
     oniMove,
     draw,
+    describeMove,
+    save,
+    load,
   };
 }

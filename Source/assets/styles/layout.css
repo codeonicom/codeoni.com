@@ -47,6 +47,8 @@ main h1:focus {
 .brand svg {
   width: 40px;
   height: 40px;
+  /* the symbol's ink starts 15.1 of its 128 units in; pull it back to the page's left edge */
+  margin-left: calc(40px * -15.1 / 128);
 }
 .brand .horn {
   transform-box: fill-box;

@@ -8,7 +8,7 @@
     <div class="grid tiles">
       <a class="card panel pop" href="https://bingo.codeoni.com">
         <span class="mono eyebrow">Live game / 5 by 5</span>
-        <h3>Bingo</h3>
+        <h2>Bingo</h2>
         <p class="muted">Take turns calling numbers. First to complete five lines wins.</p>
         <div class="art"><div class="mini-board" data-cols="5" data-pat="y..x.xxxxx..y.x.x..y..y.."></div></div>
         <p class="mono plays" data-count="tool:bingo:games"></p>
@@ -16,7 +16,7 @@
       </a>
       <a class="card panel pop" href="/playground/reversi">
         <span class="mono eyebrow">Board game / 6 by 6</span>
-        <h3>Reversi</h3>
+        <h2>Reversi</h2>
         <p class="muted">Trap a line of the other colour and it flips. Most discs wins.</p>
         <div class="art"><div class="mini-board" data-cols="6" data-pat="........a.....ab...bba.....a........"></div></div>
         <p class="mono plays" data-count="game:reversi"></p>
@@ -24,7 +24,7 @@
       </a>
       <a class="card panel pop" href="/playground/four-in-a-row">
         <span class="mono eyebrow">Board game / 7 by 6</span>
-        <h3>Four in a row</h3>
+        <h2>Four in a row</h2>
         <p class="muted">Drop discs into columns. First to line up four wins.</p>
         <div class="art"><div class="mini-board" data-cols="7" data-pat=".................a......ab....bab...abba.."></div></div>
         <p class="mono plays" data-count="game:four"></p>
@@ -32,7 +32,7 @@
       </a>
       <a class="card panel pop" href="/playground/dots-and-boxes">
         <span class="mono eyebrow">Board game / 4 by 4</span>
-        <h3>Dots and boxes</h3>
+        <h2>Dots and boxes</h2>
         <p class="muted">Draw one line a turn. Close a box to claim it and go again.</p>
         <div class="art"><div class="mini-board" data-cols="4" data-pat="xx.yx..y...y...."></div></div>
         <p class="mono plays" data-count="game:dots"></p>
@@ -46,7 +46,7 @@
     <div class="side">
       <div>
         <p class="mono eyebrow" id="game-eyebrow"></p>
-        <h2 id="game-title"></h2>
+        <h1 id="game-title"></h1>
         <p class="muted" id="game-blurb"></p>
         <p class="mono plays" id="game-plays" data-count=""></p>
       </div>
@@ -64,8 +64,10 @@
         <div id="score-b"><span class="mono"><i class="dot b"></i><span id="name-b">Oni</span></span><b id="count-b">0</b></div>
       </div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="share-text" id="share-text" hidden></p>
       <div class="row">
         <button class="btn small" type="button" id="new-game">New game</button>
+        <button class="btn small ghost" type="button" id="undo-game" hidden>Undo</button>
         <button class="btn small ghost" type="button" id="share-result" hidden>Share the result</button>
       </div>
       <p class="mono record" id="record" hidden></p>

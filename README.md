@@ -13,6 +13,7 @@ Live at [codeoni.com](https://codeoni.com).
 | `Source/assets/styles/` | The styles, one file per page or part of the site. `theme.css` holds the colours and fonts |
 | `Source/assets/scripts/` | The scripts that run in the browser, one file per feature. `main.js` starts them |
 | `Source/assets/scripts/site-pages.js` | The list of pages: address, title and description. The browser and the server both read it |
+| `Source/assets/scripts/post-lists.js` | Which posts are out on a given day, and which of them each list shows. The browser and the server both read it |
 | `Source/assets/games/` | The rules of each game, fetched only when that game is opened |
 | `Source/assets/` | Images, fonts, the symbol and the mascot, as served by the site |
 | `Source/worker.js` | The server script. It redirects old addresses, answers unknown addresses with a 404, and puts each page into the frame on its way out |
@@ -82,14 +83,14 @@ The page for this site, `/projects/codeoni`, also holds the design specification
 ## Adding a blog post
 
 1. Add a file `Source/assets/pages/post-name.html` holding its `<section data-view="post-name">`. Copy an existing post for the layout.
-2. Add its address to `PAGES` in `Source/assets/scripts/site-pages.js`, above the other posts, with `menu: 'blog'`, `category` saying what kind of post it is (`tech`, `buddhism` or `thoughts`; the list is `CATEGORIES` in the same file), `posted` set to the day it is published, and `tags` listing what it is about. This also puts it in the feed at `/feed.xml` and in the sitemap. Reuse existing tags where they fit: each tag becomes a topic beside the list on the blog page.
-3. Add it as the first row of the list on the blog page (`Source/assets/pages/blog.html`): copy the row marked `latest`, with its title, one sentence saying what it is about, the day and the reading time. Then take `latest panel pop` and the "Latest" label off the row that was first. Add it also to the "More posts" list of the other posts, and to the blog tile on the home page (`Source/assets/pages/home.html`) as `<li data-home-post="/blog/its-address">`.
+2. Add its address to `PAGES` in `Source/assets/scripts/site-pages.js`, above the other posts, with `menu: 'blog'`, `category` saying what kind of post it is (`tech`, `buddhism` or `thoughts`; the list is `CATEGORIES` in the same file), `posted` set to the day it is published, and `tags` listing what it is about. From that day this also puts it in the feed at `/feed.xml` and in the sitemap. Reuse existing tags where they fit: each tag becomes a topic beside the list on the blog page.
+3. Add it as the first row of the list on the blog page (`Source/assets/pages/blog.html`): copy the row marked `latest`, with its title, one sentence saying what it is about, the day and the reading time. Then take `latest panel pop` and the "Latest" label off the row that was first. Add it also to the blog tile on the home page (`Source/assets/pages/home.html`) as `<li data-home-post="/blog/its-address">`.
 4. To show its view count, put `<span class="views" data-count="post:/blog/its-address"></span>` wherever the count should appear, and `<span class="reacted" data-reacted="/blog/its-address"></span>` after it for the short tally of reactions. Both go on the post's date line and on its row in the blog list. Views are counted without any further step.
 5. Run `npm run share-pictures`. It draws the post's card, the picture a link preview shows when the post is shared, and saves it as `Source/assets/share/its-address.jpg`. Commit that file with the post. A test fails while a post has no card. To use a picture of your own instead, add `picture: '/assets/its-picture.jpg'` to the post in `site-pages.js`.
-6. For reaction buttons, put `<div class="reactions" data-reactions="/blog/its-address"></div>` inside `side-stay` in the side panel. Three other posts go in `more-posts`, after the columns. Copy both from another post.
+6. For reaction buttons, put `<div class="reactions" data-reactions="/blog/its-address"></div>` inside `side-stay` in the side panel. After the columns goes the `more-posts` list, which is left empty and filled automatically. Copy both from another post.
 7. If it is part of a series, add its address to that series in `SERIES` in `Source/assets/scripts/site-pages.js`, at its place in the reading order. A new series is a new name there with its list of addresses; if it belongs to a project, add its name and the project's page address to `SERIES_PROJECT` in the same file.
 
-The home page shows the posts from the last seven days, three at most, or the newest one when none is that recent. This is worked out from `posted`.
+The home page shows the three newest posts and marks those less than seven days old as new. A post dated in the future is listed nowhere (the blog list, series, previous and next links, "More posts", the home page, the feed or the sitemap) until 00:00 UTC on its date, though its own address opens. The featured panel on the blog page goes to the newest published post. All of this is worked out from `posted`, by `Source/assets/scripts/post-lists.js`.
 
 A post gets a "Copy link" button beside its date, and a post outside a series gets links to the post before it and the post after it. Both are added by `Source/assets/scripts/post-extras.js`.
 
@@ -103,7 +104,7 @@ A series is a group of posts meant to be read in order. Each post is still a pag
 
 - `<div class="in-short">`, first in the text: what the post says, in about three lines. Newer posts have one.
 - `<pre data-file="bingo / room.ts"><code>`: the label is optional. The copy button and the colours are added by `Source/assets/scripts/blog-code.js`.
-- `<figure class="diagram">` with an `<svg viewBox="0 0 480 …">` and a caption. Draw with `rect`, `path` and `text`; `class="hot"` fills the one thing that matters with the accent. The colours come from `blog.css`, so a drawing follows the theme. Give the `svg` an `aria-label` that says what it shows. At 480 units wide the words stay readable on a phone.
+- `<figure class="diagram">` with an `<svg viewBox="0 0 480 …">` and a caption. Draw with `rect`, `path` and `text`; `class="hot"` fills the one thing that matters with the accent. The colours come from `post-text.css`, so a drawing follows the theme. Give the `svg` an `aria-label` that says what it shows. At 480 units wide the words stay readable on a phone.
 - A demo is a tag with `data-demo` and a script of its own, such as `demo-lost-reply.js`, fetched only by a page that has one. Most posts need none.
 
 The list of headings beside a post or a project page is made by `page-contents.js` from its `<h2>` tags. Each heading can be linked to, such as `/blog/a-post#the-honest-part`.
@@ -123,7 +124,7 @@ Four files are made by the server for programs rather than people (`Source/worke
 
 - `/feed.xml`: the blog posts as an RSS feed, from `PAGES`.
 - `/links/feed.xml`: the newest 50 public saved links as an RSS feed, from the database.
-- `/sitemap.xml`: every page in `PAGES`.
+- `/sitemap.xml`: every page in `PAGES`, leaving out a post until its date.
 - `/robots.txt`: lets robots read the pages, keeps them out of `/admin/` and `/api/`, and names the sitemap.
 
 The icon in the browser tab is drawn in the page, in the visitor's accent colour. Programs that ask for an icon without reading the page get the files in `Source/assets/icons/`, at `/favicon.ico` and `/apple-touch-icon.png` (`Source/worker/icons.js`).
@@ -163,6 +164,7 @@ Pictures are taken by a browser on your own computer then. If it does not start,
 Each file in `tests/` covers one part of the site:
 
 - `admin-access.test.mjs`: the owner check, against passes signed with a key made for the test
+- `blog-dates.test.mjs`: what the blog shows before and after a post's date, in the browser and on the server, with `fake-dom.mjs` standing in for the page
 - `blog-code.test.mjs`: the colouring of code in posts, the heading addresses and the lost-reply demo
 - `blog-posts.test.mjs`: that every post in `PAGES` has its file, its row in the blog list and its entry on the home page tile, and that none of those is left without a post
 - `blog-series.test.mjs`: that every part of a series is a post, that a post is in one series at most, that every series has a name of its own for its address, and that every series in `SERIES_PROJECT` is a series with a project page that exists
@@ -170,6 +172,8 @@ Each file in `tests/` covers one part of the site:
 - `counts.test.mjs`: what the site counts and which address may add to each total
 - `feeds.test.mjs`: robots.txt, the sitemap, the two feeds and the facts search engines read about a page
 - `facebook-video.test.mjs`: the Facebook video addresses that can be played
+- `game-board.test.mjs`: moving about a board with the keyboard: the one stop for Tab, the arrow keys, Home and End
+- `game-saves.test.mjs`: taking up a saved game and refusing one that could not have been played, Undo, and a change of level with the record it counts in
 - `home-posts.test.mjs`: which posts the home page shows
 - `reactions.test.mjs`: reading, adding, swapping and taking back reactions, and the requests that are refused
 - `redirects.test.mjs`: the `www` address, trailing slashes and moved pages

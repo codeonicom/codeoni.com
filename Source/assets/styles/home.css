@@ -106,6 +106,7 @@
   --muted: #d5ceda;
   --bg: #14121e;
   --surface-2: #2c2839;
+  --accent-text: var(--accent);
   color: var(--text);
   position: absolute;
   left: 55.5%;
@@ -309,15 +310,16 @@
   text-align: center;
 }
 .glist .mono {
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   letter-spacing: 0.04em;
 }
 .glist .mini-board {
   --s: 9px;
   gap: 2px;
 }
+/* Each piece shows three times and then rests: the third run stops half way, while the piece is fully drawn. */
 .mini-board.live i[class] {
-  animation: blip 5s infinite both;
+  animation: blip 5s 2.5 both;
 }
 @keyframes blip {
   0% {

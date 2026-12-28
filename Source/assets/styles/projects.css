@@ -15,7 +15,7 @@
   letter-spacing: 0.04em;
 }
 .mini-word s {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration-thickness: 3px;
 }
 .mini-word b {
@@ -48,7 +48,7 @@
   font-size: 1.1rem;
   color: var(--muted);
 }
-/* a project page uses the article layout in blog.css; these are the buttons and facts in its side panel */
+/* a project page uses the article layout in post.css; these are the buttons and facts in its side panel */
 .project-links {
   display: grid;
   gap: 12px;

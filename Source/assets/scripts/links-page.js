@@ -41,10 +41,20 @@ function addressFor(view) {
   return '/links' + (text ? '?' + text : '');
 }
 
-/* Changes what is shown, and the address with it. */
-function changeView(changes, { keepFocus = false } = {}) {
-  history.replaceState(null, '', addressFor({ ...readView(), ...changes }));
-  drawLinks(keepFocus);
+/*
+ * Changes what is shown, and the address with it. A choice gets its own place
+ * in the history, so Back returns to the view before it; typing in the search
+ * box only rewrites the address.
+ */
+function changeView(changes, { typing = false } = {}) {
+  const address = addressFor({ ...readView(), ...changes });
+  if (typing) history.replaceState(history.state, '', address);
+  else if (address !== location.pathname + location.search) {
+    const state = { ...history.state, scroll: window.scrollY };
+    history.replaceState(state, '');
+    history.pushState(state, '', address);
+  }
+  drawLinks();
 }
 
 /* The values a link has for a grouping: its topics, or its one site, type or author. */
@@ -81,13 +91,14 @@ function matches(link, view) {
     .every((word) => everything.includes(word));
 }
 
-function linkCard(link) {
+function linkCard(link, headingTag) {
   const card = element('a', 'card panel link-card');
   card.href = '/u/' + link.code;
   const kind = element('span', 'mono eyebrow', typeLabel(link.type) + ' / ' + link.site);
   if (link.isPrivate) kind.append(' ', element('span', 'tag', 'Private'));
-  card.append(kind, element('h3', '', link.title));
+  card.append(kind, element(headingTag, '', link.title));
   if (link.author) card.append(element('p', 'muted', 'By ' + link.author));
+  if (link.summary) card.append(element('p', 'muted link-summary', link.summary));
   if (link.topics.length) {
     const topics = element('div', 'row topics');
     for (const topic of link.topics) topics.append(element('span', 'tag', topic));
@@ -107,9 +118,10 @@ function linkCard(link) {
   return card;
 }
 
-function gridOf(shown) {
+/* "headingTag" is the level of each card's title: h2 under the page's heading, h3 under a group's. */
+function gridOf(shown, headingTag) {
   const grid = element('div', 'grid');
-  for (const link of shown) grid.append(linkCard(link));
+  for (const link of shown) grid.append(linkCard(link, headingTag));
   return grid;
 }
 
@@ -136,27 +148,29 @@ function groupsOf(shown, name) {
       only.addEventListener('click', (event) => {
         event.preventDefault();
         changeView({ by: '', [name]: heading });
+        // The heading pressed is gone: the keyboard moves to the filter it made.
+        byId('links-browser')
+          .querySelector('[data-drop="' + name + '"]')
+          .focus();
       });
       title.append(only);
     } else {
       title.textContent = 'No ' + name;
     }
     title.append(' ', element('span', 'mono muted', String(groups.get(heading).length)));
-    sections.push(title, gridOf(groups.get(heading)));
+    sections.push(title, gridOf(groups.get(heading), 'h3'));
   }
   return sections;
 }
 
-function toolbar(view) {
+/* The search box and the groupings. It is built once and then kept, so pressing a button does not lose the keyboard's place. */
+function toolbar() {
   const search = element('input', 'input');
   search.type = 'search';
   search.id = 'links-search';
   search.placeholder = 'Search titles, notes, topics…';
   search.setAttribute('aria-label', 'Search the links');
-  search.value = view.q;
-  search.addEventListener('input', () =>
-    changeView({ q: search.value.trim() }, { keepFocus: true })
-  );
+  search.addEventListener('input', () => changeView({ q: search.value.trim() }, { typing: true }));
 
   const groupings = element('div', 'row');
   groupings.setAttribute('role', 'group');
@@ -164,35 +178,73 @@ function toolbar(view) {
   for (const grouping of GROUPINGS) {
     const button = element('button', 'chip', grouping.label);
     button.type = 'button';
-    button.setAttribute('aria-pressed', String(view.by === grouping.by));
+    button.dataset.by = grouping.by;
     button.addEventListener('click', () => changeView({ by: grouping.by }));
     groupings.append(button);
   }
 
-  const tools = element('div', 'links-tools');
-  tools.append(search, groupings);
+  const manage = element('a', 'btn small', 'Manage links');
+  manage.href = '/admin/links';
 
-  // Filters in force, each with a way to drop it.
-  const active = element('div', 'row');
-  for (const name of FILTERS) {
-    if (!view[name]) continue;
-    const drop = element('button', 'chip', name + ': ' + labelOf(name, view[name]) + '  ✕');
-    drop.type = 'button';
-    drop.setAttribute('aria-pressed', 'true');
-    drop.setAttribute('aria-label', 'Stop showing only ' + name + ' ' + labelOf(name, view[name]));
-    drop.addEventListener('click', () => changeView({ [name]: '' }));
-    active.append(drop);
-  }
-  if (active.children.length) tools.append(active);
-  if (isOwner) {
-    const manage = element('a', 'btn small', 'Manage links');
-    manage.href = '/admin/links';
-    tools.append(manage);
-  }
+  const tools = element('div', 'links-tools');
+  tools.append(search, groupings, element('div', 'row links-filters'), manage);
   return tools;
 }
 
-function drawLinks(keepFocus) {
+/* One filter in force, as a button that drops it. */
+function filterChip(name, value) {
+  const drop = element('button', 'chip', name + ': ' + labelOf(name, value) + '  ✕');
+  drop.type = 'button';
+  drop.dataset.drop = name;
+  drop.setAttribute('aria-pressed', 'true');
+  drop.setAttribute('aria-label', 'Stop showing only ' + name + ' ' + labelOf(name, value));
+  drop.addEventListener('click', () => {
+    changeView({ [name]: '' });
+    byId('links-browser').querySelector('[data-by][aria-pressed="true"]').focus();
+  });
+  return drop;
+}
+
+/* Brings the toolbar up to date with what the address asks for. */
+function updateToolbar(tools, view) {
+  const search = tools.querySelector('input');
+  // Left alone while it already says the same, so a space being typed stays.
+  if (search.value.trim() !== view.q) search.value = view.q;
+  for (const button of tools.querySelectorAll('[data-by]'))
+    button.setAttribute('aria-pressed', String(button.dataset.by === view.by));
+  const active = tools.querySelector('.links-filters');
+  active.replaceChildren(
+    ...FILTERS.filter((name) => view[name]).map((name) => filterChip(name, view[name]))
+  );
+  active.hidden = !active.children.length;
+  tools.querySelector('a[href="/admin/links"]').hidden = !isOwner;
+}
+
+/* The filters in force, in words, such as "search “cache”, topic caching". */
+function filtersInUse(view) {
+  return [
+    view.q && 'search “' + view.q + '”',
+    ...FILTERS.map((name) => view[name] && name + ' ' + labelOf(name, view[name])),
+  ]
+    .filter(Boolean)
+    .join(', ');
+}
+
+/* Drops the search, the filters and the grouping, and puts the keyboard on the first link. */
+function showAllLinks() {
+  changeView(Object.fromEntries(['q', 'by', ...FILTERS].map((name) => [name, ''])));
+  const first = byId('links-browser').querySelector('.link-card');
+  if (first) first.focus();
+}
+
+function nothingMatches(view) {
+  const reset = element('button', 'chip', 'Show all links');
+  reset.type = 'button';
+  reset.addEventListener('click', showAllLinks);
+  return [element('p', 'muted', 'No links match: ' + filtersInUse(view) + '.'), reset];
+}
+
+function drawLinks() {
   const view = readView();
   const browser = byId('links-browser');
 
@@ -202,21 +254,22 @@ function drawLinks(keepFocus) {
   else {
     const shown = links.filter((link) => matches(link, view));
     if (!links.length) results = [element('p', 'muted', 'Nothing has been saved yet.')];
-    else if (!shown.length) results = [element('p', 'muted', 'No links match that.')];
-    else results = view.by ? groupsOf(shown, view.by) : [gridOf(shown)];
+    else if (!shown.length) results = nothingMatches(view);
+    else results = view.by ? groupsOf(shown, view.by) : [gridOf(shown, 'h2')];
   }
 
   const list = element('div', 'links-list');
   list.append(...results);
 
-  // While typing, only the results are redrawn, so the search box keeps its place and focus.
-  if (keepFocus && browser.querySelector('.links-list'))
-    browser.querySelector('.links-list').replaceWith(list);
-  else browser.replaceChildren(toolbar(view), list);
+  // Only the results are replaced; the toolbar keeps its place and the keyboard's.
+  if (!browser.querySelector('.links-tools'))
+    browser.replaceChildren(toolbar(), element('div', 'links-list'));
+  updateToolbar(browser.querySelector('.links-tools'), view);
+  browser.querySelector('.links-list').replaceWith(list);
 }
 
 export function showLinksPage() {
-  drawLinks(false);
+  drawLinks();
   fetch('/api/links')
     .then((response) => (response.ok ? response.json() : Promise.reject()))
     .then((reply) => {
@@ -227,5 +280,5 @@ export function showLinksPage() {
     .catch(() => {
       loadProblem = 'The links could not be loaded. Please try again later.';
     })
-    .then(() => drawLinks(false));
+    .then(() => drawLinks());
 }

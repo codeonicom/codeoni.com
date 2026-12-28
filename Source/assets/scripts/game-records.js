@@ -1,5 +1,5 @@
-// The visitor's own record against Oni: games won, lost and drawn, kept in the
-// browser for each game and each of Oni's levels. Nothing is sent anywhere.
+// The visitor's own record against Oni, kept in the browser for
+// each game and each of Oni's levels. Nothing is sent anywhere.
 const RECORDS_KEY = 'codeoni-records';
 const LEVEL_KEY = 'codeoni-oni-level';
 
@@ -53,6 +53,22 @@ export function recordText(record) {
   if (!record.won && !record.lost && !record.drawn) return '';
   const drawn = record.drawn ? ' · Drawn ' + record.drawn : '';
   return 'Your record: Won ' + record.won + ' · Lost ' + record.lost + drawn;
+}
+
+/* Whether Oni has gone easy for any move of the game so far, counting this one. */
+export function wentEasy(soFar, byOni, level) {
+  return soFar || (byOni && level === 'easy');
+}
+
+/* The level a game counts under in the record: easy if Oni went easy for any of it. */
+export function recordLevel(playedEasy) {
+  return playedEasy ? 'easy' : 'hard';
+}
+
+/* What the status line says about a change of level, which matters only in the middle of a game. */
+export function levelChangeNote(level, movesMade, isOver) {
+  if (movesMade === 0 || isOver) return '';
+  return 'Oni ' + (level === 'easy' ? 'goes easy' : 'plays hard') + ' from her next move. ';
 }
 
 /* How well Oni plays: 'easy' or 'hard'. Hard until the visitor chooses otherwise. */

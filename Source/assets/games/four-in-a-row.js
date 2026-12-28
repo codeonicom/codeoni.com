@@ -64,6 +64,7 @@ function winningLine(squares, player) {
 
 export default function createFourInARow(toolkit) {
   const { PLAYER_ONE, PLAYER_TWO, otherPlayer, playerName, createElement, createDisc } = toolkit;
+  const { setPlace, isGrid } = toolkit;
 
   let squares; // the 42 squares: EMPTY or the player whose disc is there
   let newestSquare; // where the last disc landed, so it can be drawn falling
@@ -199,59 +200,104 @@ export default function createFourInARow(toolkit) {
     return bestColumn;
   }
 
-  /* ---------- drawing ---------- */
+  /* ---------- words and saved games ---------- */
 
-  function squareDescription(row, column, isLandingSquare) {
-    const owner = squares[squareAt(row, column)];
-    const contents = owner
-      ? playerName(owner)
-      : isLandingSquare
-        ? 'empty, a disc lands here'
-        : 'empty';
-    return 'Column ' + (column + 1) + ', row ' + (row + 1) + ', ' + contents;
+  function describeMove(column) {
+    return 'played column ' + (column + 1);
   }
 
-  /* Draws one button per square. Clicking anywhere in an open column drops a disc into it. */
-  function draw(board, visitorCanMove, player, onMove) {
-    for (let row = 0; row < ROWS; row++) {
-      for (let column = 0; column < COLUMNS; column++) {
-        const index = squareAt(row, column);
-        const owner = squares[index];
-        const columnIsOpen = visitorCanMove && landingRow(squares, column) >= 0;
-        const isLandingSquare = visitorCanMove && landingRow(squares, column) === row;
-        const isInWonLine = Boolean(wonLine) && wonLine.includes(index);
+  function save() {
+    return { squares, newestSquare, roundsWon: [roundsWon[PLAYER_ONE], roundsWon[PLAYER_TWO]] };
+  }
 
-        const square = createElement(
-          'button',
-          'cell' + (isLandingSquare ? ' ok' : '') + (isInWonLine ? ' win' : '')
-        );
-        square.setAttribute('aria-label', squareDescription(row, column, isLandingSquare));
-        if (columnIsOpen) {
-          square.style.cursor = 'pointer';
-          square.addEventListener('click', () => onMove(column));
-        } else {
-          square.setAttribute('aria-disabled', 'true');
-        }
+  /*
+   * No disc floats above a gap. Player one starts and the two take turns, so the
+   * counts say who moved last; only that player can have a line, and the newest
+   * disc is theirs and on top. A finished round leaves the turn with them.
+   */
+  function isPlayable(turn) {
+    const floats = squares.some((owner, square) => owner && squares[square + COLUMNS] === EMPTY);
+    const count = (player) => squares.filter((owner) => owner === player).length;
+    const ahead = count(PLAYER_ONE) - count(PLAYER_TWO);
+    if (floats || (ahead !== 0 && ahead !== 1)) return false;
 
-        if (owner) {
-          const isNewest = index === newestSquare;
-          const disc = createDisc(owner, !isNewest);
-          if (isNewest) {
-            // The newest disc falls from above the board. It needs to know how many rows down it lands.
-            disc.classList.add('fall');
-            disc.style.setProperty('--rows', row + 1);
-          }
-          square.appendChild(disc);
-        }
-        board.appendChild(square);
+    const movedLast = ahead ? PLAYER_ONE : PLAYER_TWO; // on an empty board, as if player two had
+    if (winningLine(squares, otherPlayer(movedLast))) return false;
+    const isNewestSound = squares.some(Boolean)
+      ? squares[newestSquare] === movedLast && !squares[newestSquare - COLUMNS]
+      : newestSquare === -1;
+    return isNewestSound && turn === (result() === null ? otherPlayer(movedLast) : movedLast);
+  }
+
+  function load(saved, turn) {
+    const values = [EMPTY, PLAYER_ONE, PLAYER_TWO];
+    const isReadable =
+      Boolean(saved) &&
+      isGrid([saved.squares], 1, ROWS * COLUMNS, values) &&
+      Number.isInteger(saved.newestSquare) &&
+      Array.isArray(saved.roundsWon) &&
+      saved.roundsWon.length === 2 &&
+      saved.roundsWon.every((rounds) => Number.isInteger(rounds) && rounds >= 0);
+    if (!isReadable) return false;
+    ({ squares, newestSquare } = saved);
+    roundsWon = { [PLAYER_ONE]: saved.roundsWon[0], [PLAYER_TWO]: saved.roundsWon[1] };
+    wonLine = winningLine(squares, PLAYER_ONE) || winningLine(squares, PLAYER_TWO);
+    return isPlayable(turn);
+  }
+
+  /* ---------- drawing ---------- */
+
+  /* "Column 4, from the bottom: You, Oni. 4 empty" */
+  function columnDescription(column) {
+    const discs = [];
+    for (let row = ROWS - 1; row >= 0; row--) {
+      const owner = squares[squareAt(row, column)];
+      if (owner) discs.push(playerName(owner));
+    }
+    const name = 'Column ' + (column + 1);
+    if (!discs.length) return name + ', empty';
+    const space = discs.length < ROWS ? ROWS - discs.length + ' empty' : 'full';
+    return name + ', from the bottom: ' + discs.join(', ') + '. ' + space;
+  }
+
+  function drawSquare(row, column, visitorCanMove) {
+    const index = squareAt(row, column);
+    const owner = squares[index];
+    const isLandingSquare = visitorCanMove && landingRow(squares, column) === row;
+    const isInWonLine = Boolean(wonLine) && wonLine.includes(index);
+    const square = createElement(
+      'span',
+      'cell' + (isLandingSquare ? ' ok' : '') + (isInWonLine ? ' win' : '')
+    );
+    if (owner) {
+      const isNewest = index === newestSquare;
+      const disc = createDisc(owner, !isNewest);
+      if (isNewest) {
+        // The newest disc falls from above the board. It needs to know how many rows down it lands.
+        disc.classList.add('fall');
+        disc.style.setProperty('--rows', row + 1);
       }
+      square.appendChild(disc);
+    }
+    return square;
+  }
+
+  /* Draws one button per column, holding its squares. Clicking anywhere in an open column drops a disc into it. */
+  function draw(board, visitorCanMove, player, onMove) {
+    for (let column = 0; column < COLUMNS; column++) {
+      const isOpen = visitorCanMove && landingRow(squares, column) >= 0;
+      const button = createElement('button', 'column' + (isOpen ? ' open' : ''));
+      setPlace(button, 0, column);
+      button.setAttribute('aria-label', columnDescription(column));
+      if (isOpen) button.addEventListener('click', () => onMove(column));
+      else button.setAttribute('aria-disabled', 'true');
+      for (let row = 0; row < ROWS; row++)
+        button.appendChild(drawSquare(row, column, visitorCanMove));
+      board.appendChild(button);
     }
     // The distance between two rows, measured from the page, so the fall covers the right height.
-    const firstSquareOfSecondRow = board.children[COLUMNS];
-    board.style.setProperty(
-      '--pitch',
-      firstSquareOfSecondRow.offsetTop - board.children[0].offsetTop + 'px'
-    );
+    const [first, second] = board.children[0].children;
+    board.style.setProperty('--pitch', second.offsetTop - first.offsetTop + 'px');
   }
 
   return {
@@ -260,7 +306,7 @@ export default function createFourInARow(toolkit) {
     eyebrow: 'Board game / Four in a row',
     title: 'Four in a row.',
     blurb:
-      'Drop a disc into a column. First to line up four across, down or diagonally wins. Oni looks five moves ahead.',
+      'Drop a disc into a column. First to line up four across, down or diagonally wins. The computer plays as Oni. She looks five moves ahead.',
     unit: 'Rounds won',
     hint: 'Pick any column.',
     start,
@@ -271,6 +317,9 @@ export default function createFourInARow(toolkit) {
     endText,
     oniMove,
     draw,
+    describeMove,
+    save,
+    load,
     resetMatch,
   };
 }

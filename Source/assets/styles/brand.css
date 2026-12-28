@@ -176,3 +176,28 @@ td.num {
 .names strong {
   font: 700 1.3rem var(--font-display);
 }
+/* the specification is long, so its lines are kept to about 75 characters */
+[data-view='project-codeoni'] .article-main p {
+  max-width: 31em;
+}
+.sec {
+  font-variant-ligatures: none; /* arrows in the samples stay as typed */
+}
+.sec > .note + .note {
+  margin-top: -10px;
+}
+/* "On this page" in parts, and its closed copy for phones (phone.css shows it) */
+.contents .contents-group {
+  margin-top: 18px;
+}
+.contents-group + ul {
+  margin-top: 6px;
+}
+.contents.fold {
+  display: none;
+  margin-bottom: 24px;
+}
+.contents.fold summary {
+  padding-block: 14px;
+  cursor: pointer;
+}

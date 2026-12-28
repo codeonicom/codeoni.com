@@ -1,6 +1,7 @@
 // The series of blog posts. Run with:  npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   PAGES,
   SERIES,
@@ -51,4 +52,14 @@ test('a series with a project names a series that exists and a project page that
 
 test('an old tag that became a series leads to a series that exists', () => {
   for (const name of Object.values(TAGS_THAT_BECAME_SERIES)) assert.ok(SERIES[name], name);
+});
+
+test('every part of a series carries the series name above its title', () => {
+  for (const [name, paths] of Object.entries(SERIES)) {
+    for (const path of paths) {
+      const file = new URL('../Source/assets/pages/' + PAGES[path].view + '.html', import.meta.url);
+      const label = readFileSync(file, 'utf8').match(/<p class="mono eyebrow">([^<]*)<\/p>\s*<h1>/);
+      assert.equal(label && label[1], name, path);
+    }
+  }
 });
