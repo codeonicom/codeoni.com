@@ -46,7 +46,7 @@
   --text: #f8f3ed;
   --muted: #c7bfcd;
   --prose: #ddd6dc; /* a little dimmer than headings, so long text does not glare */
-  --edge: #6e6585; /* quieter than the panel outline, so borders do not compete with the words */
+  --edge: #706787; /* quieter than the panel outline, so borders do not compete with the words */
   --accent: #ff8b24;
   --accent-text: #ff8b24;
   --on-accent: #14121e;
