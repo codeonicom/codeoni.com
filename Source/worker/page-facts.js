@@ -15,6 +15,7 @@ const AUTHOR = {
   name: 'Pasan Ratnayake',
   url: SITE_ADDRESS + '/about',
   jobTitle: 'Software Engineer',
+  email: 'pasan@dev.codeoni.com',
   sameAs: ['https://www.linkedin.com/in/pasanr/', 'https://github.com/codeonicom'],
 };
 
