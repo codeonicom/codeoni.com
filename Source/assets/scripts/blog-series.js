@@ -19,6 +19,7 @@
 // Choosing one shows only its parts, in reading order, at an address such as
 // /blog?series=building-bingo. The name of the series on a post links there.
 import { PAGES, SERIES, SERIES_PROJECT, seriesAddress } from './site-pages.js';
+import { isPublished, neighbourPosts } from './post-lists.js';
 import { element } from './page-data.js';
 
 function linkTo(path, className, text) {
@@ -72,11 +73,11 @@ function stepLink(path, className, label) {
   return link;
 }
 
-function previousAndNext(name, paths, index) {
+function previousAndNext(name, { previous, next }) {
   const steps = element('nav', 'series-steps');
   steps.setAttribute('aria-label', 'Previous and next in ' + name);
-  if (index > 0) steps.append(stepLink(paths[index - 1], 'previous', '<- Previous'));
-  if (index < paths.length - 1) steps.append(stepLink(paths[index + 1], 'next', 'Next ->'));
+  if (previous) steps.append(stepLink(previous, 'previous', '<- Previous'));
+  if (next) steps.append(stepLink(next, 'next', 'Next ->'));
   return steps;
 }
 
@@ -89,15 +90,23 @@ function seriesOf(path) {
   return null;
 }
 
+/* The parts to list: those published, and the one being read even before its date. */
+function listedParts(paths, current) {
+  const now = Date.now();
+  return paths.filter((path) => path === current || isPublished(path, now));
+}
+
 /* Adds the series line, the box and the two links to a post. Called with the post now showing and its address. */
 export function showSeriesOnPost(section, path) {
   const series = seriesOf(path);
   const text = section.querySelector('.article-body');
   if (!series || !text || text.querySelector('.series-line')) return;
-  const { name, paths, index } = series;
+  const { name } = series;
+  const paths = listedParts(series.paths, path);
+  const index = paths.indexOf(path);
   const partOfSeries = 'Part ' + (index + 1) + ' of ' + paths.length;
   text.prepend(element('p', 'series-line mono', partOfSeries + ' · ' + name));
-  text.append(previousAndNext(name, paths, index));
+  text.append(previousAndNext(name, neighbourPosts(path, Date.now())));
   section
     .querySelector('.article-side')
     .prepend(seriesBox(name, paths, path, SERIES_PROJECT[name]));
@@ -108,7 +117,9 @@ export function showSeriesOnProject(section, path) {
   const name = Object.keys(SERIES_PROJECT).find((series) => SERIES_PROJECT[series] === path);
   const side = section.querySelector('.article-side');
   if (!name || !side || side.querySelector('.series')) return;
-  const box = seriesBox(name, SERIES[name], '');
+  const parts = listedParts(SERIES[name], '');
+  if (!parts.length) return;
+  const box = seriesBox(name, parts, '');
   const stay = side.querySelector('.side-stay');
   if (stay) stay.before(box);
   else side.append(box);

@@ -9,6 +9,7 @@
 // new page or post appears in them without any further step. The links come
 // from the database.
 import { PAGES, SITE_ADDRESS, SITE_NAME, categoryName } from '../assets/scripts/site-pages.js';
+import { isPublished, publishedPosts } from '../assets/scripts/post-lists.js';
 import { typeLabel } from '../assets/scripts/link-kinds.js';
 import { listLinks } from './links.js';
 import { withSecurityHeaders } from './security-headers.js';
@@ -42,19 +43,16 @@ function fileResponse(body, contentType) {
   });
 }
 
-/* The blog posts, newest first: [path, page]. */
-function postsNewestFirst() {
-  return Object.entries(PAGES)
-    .filter(([, page]) => page.posted)
-    .sort(([, first], [, second]) => second.posted.localeCompare(first.posted));
-}
-
 export function robotsText() {
   return ROBOTS;
 }
 
-export function sitemapXml() {
-  const entries = Object.entries(PAGES).map(([path, page]) => {
+/* A post dated later than "now" is left out of the sitemap and the blog feed. */
+export function sitemapXml(now = Date.now()) {
+  const listed = Object.entries(PAGES).filter(
+    ([path, page]) => !page.posted || isPublished(path, now)
+  );
+  const entries = listed.map(([path, page]) => {
     const changed = page.updated || page.posted;
     return (
       '<url><loc>' +
@@ -107,19 +105,22 @@ function rssXml({ title, description, pageAddress, feedAddress, items }) {
   );
 }
 
-export function blogFeedXml() {
+export function blogFeedXml(now = Date.now()) {
   return rssXml({
     title: 'Blog · ' + SITE_NAME,
     description: PAGES['/blog'].description,
     pageAddress: SITE_ADDRESS + '/blog',
     feedAddress: SITE_ADDRESS + '/feed.xml',
-    items: postsNewestFirst().map(([path, page]) => ({
-      title: page.title,
-      address: SITE_ADDRESS + path,
-      day: new Date(page.posted + 'T00:00:00Z'),
-      summary: page.description,
-      topics: [categoryName(page), ...(page.tags || [])].filter(Boolean),
-    })),
+    items: publishedPosts(now).map((path) => {
+      const page = PAGES[path];
+      return {
+        title: page.title,
+        address: SITE_ADDRESS + path,
+        day: new Date(page.posted + 'T00:00:00Z'),
+        summary: page.description,
+        topics: [categoryName(page), ...(page.tags || [])].filter(Boolean),
+      };
+    }),
   });
 }
 

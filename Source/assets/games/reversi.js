@@ -39,6 +39,7 @@ function isOnBoard(row, column) {
 
 export default function createReversi(toolkit) {
   const { PLAYER_ONE, PLAYER_TWO, playerName, createElement, createDisc, resultByScore } = toolkit;
+  const { setPlace, isGrid } = toolkit;
 
   let squares; // squares[row][column] is EMPTY or the player whose disc is there
   let lastMove; // the newest disc, so the board can mark it
@@ -137,6 +138,44 @@ export default function createReversi(toolkit) {
     return bestMove;
   }
 
+  function describeMove(move) {
+    return 'played row ' + (move.row + 1) + ', column ' + (move.column + 1);
+  }
+
+  function save() {
+    return { squares, lastMove: lastMove && { row: lastMove.row, column: lastMove.column } };
+  }
+
+  /*
+   * Discs are never taken off and each is put beside another, so the four in the
+   * middle are filled and every disc is joined to them. Player one starts.
+   */
+  function isPlayable(turn) {
+    const reached = new Set();
+    const waiting = [[2, 2]];
+    while (waiting.length) {
+      const [row, column] = waiting.pop();
+      const key = row * SIZE + column;
+      if (!isOnBoard(row, column) || squares[row][column] === EMPTY || reached.has(key)) continue;
+      reached.add(key);
+      for (const [rowStep, columnStep] of DIRECTIONS)
+        waiting.push([row + rowStep, column + columnStep]);
+    }
+    const discs = score(PLAYER_ONE) + score(PLAYER_TWO);
+    const middle = [squares[2][2], squares[2][3], squares[3][2], squares[3][3]];
+    const isStart = discs === middle.length;
+    return middle.every(Boolean) && reached.size === discs && (!isStart || turn === PLAYER_ONE);
+  }
+
+  function load(saved, turn) {
+    if (!saved || !isGrid(saved.squares, SIZE, SIZE, [EMPTY, PLAYER_ONE, PLAYER_TWO])) return false;
+    const last = saved.lastMove;
+    if (last !== null && !(last && isOnBoard(last.row, last.column))) return false;
+    squares = saved.squares;
+    lastMove = last;
+    return isPlayable(turn);
+  }
+
   function squareDescription(row, column, isAllowed) {
     const owner = squares[row][column];
     const contents = owner ? playerName(owner) : isAllowed ? 'empty, playable' : 'empty';
@@ -157,6 +196,7 @@ export default function createReversi(toolkit) {
           'button',
           'cell' + (isAllowed ? ' ok' : '') + (isNewest ? ' last' : '')
         );
+        setPlace(square, row, column);
         square.setAttribute('aria-label', squareDescription(row, column, isAllowed));
         if (!isAllowed) square.setAttribute('aria-disabled', 'true');
         // Only the newest disc pops in; the rest are drawn still.
@@ -184,5 +224,8 @@ export default function createReversi(toolkit) {
     endText: resultByScore,
     oniMove,
     draw,
+    describeMove,
+    save,
+    load,
   };
 }

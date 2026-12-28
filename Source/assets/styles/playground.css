@@ -8,8 +8,13 @@
 .tiles .card .art {
   height: 168px;
 }
-.tiles .card h3 {
+.tiles .card h2 {
   font-size: 1.9rem;
+  font-weight: 700;
+}
+/* on a game's page the game's title heads the page, so the playground's own header is left out */
+[data-view='playground']:has(#game-stage:not([hidden])) .view-head {
+  display: none;
 }
 .game {
   max-width: 860px;
@@ -19,7 +24,7 @@
   gap: 32px;
   align-items: start;
 }
-.game h2 {
+.game h1 {
   font-size: 2.1rem;
   font-weight: 800;
   margin-block: 10px 8px;
@@ -30,6 +35,7 @@
 }
 .seg {
   display: inline-flex;
+  justify-self: start;
   border: 2px solid var(--text);
   border-radius: 10px;
   overflow: hidden;
@@ -41,6 +47,10 @@
   color: var(--text);
   border: 0;
   cursor: pointer;
+}
+/* the frame clips what is outside it, so the focus ring goes inside */
+.seg button:focus-visible {
+  outline-offset: -5px;
 }
 .seg button[aria-pressed='true'] {
   background: var(--text);
@@ -105,8 +115,26 @@
   border-radius: 2px;
   cursor: default;
 }
-.cell.ok {
+.cell.ok,
+.column.open {
   cursor: pointer;
+}
+/* a column of Four in a row: one button holding its six squares */
+.column {
+  display: grid;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+/* the focus ring on a square or column has to show against the board in both themes */
+.board button:focus-visible {
+  outline: 3px solid var(--bg);
+  outline-offset: 0;
+}
+.board.dots button:focus-visible {
+  outline-color: var(--text);
 }
 .cell.ok::after {
   content: '';
@@ -194,16 +222,27 @@
 }
 .dots .ln::after {
   content: '';
-  background: var(--line);
   border-radius: 2px;
 }
+/* the button is 24px thick, reaching into the boxes' margins, and stops short of the dots so no two overlap */
+.dots .ln.h {
+  margin: -3px 3px;
+}
+.dots .ln.v {
+  margin: 3px -3px;
+}
+/* open lines are dashed, drawn ones solid */
 .dots .ln.h::after {
   height: 4px;
   align-self: center;
+  margin-inline: -3px;
+  background: repeating-linear-gradient(90deg, var(--muted) 0 6px, transparent 6px 10px);
 }
 .dots .ln.v::after {
   width: 4px;
   justify-self: center;
+  margin-block: -3px;
+  background: repeating-linear-gradient(180deg, var(--muted) 0 6px, transparent 6px 10px);
 }
 .dots .ln.free:hover::after {
   background: var(--accent-text);
@@ -239,6 +278,11 @@
   margin-bottom: -10px;
 }
 
+/* a shared result written out, when the browser will not copy it */
+.share-text {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 /* the visitor's record against Oni, under the buttons */
 .record {
   color: var(--muted);

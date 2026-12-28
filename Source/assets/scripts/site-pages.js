@@ -318,28 +318,6 @@ export function fullTitle(page) {
   return page.title ? page.title + ' · ' + SITE_NAME : SITE_NAME;
 }
 
-const DAYS_A_POST_STAYS_NEW = 7;
-const MOST_POSTS_ON_HOME_PAGE = 3;
-const MILLISECONDS_IN_A_DAY = 24 * 60 * 60 * 1000;
-
-/*
- * The addresses of the blog posts the home page should show: the posts from
- * the last seven days, three at most, or just the newest one when none is
- * that recent.
- * "newOnes" tells the two cases apart.
- */
-export function postsForHomePage(now) {
-  const posts = Object.keys(PAGES)
-    .filter((path) => PAGES[path].posted)
-    .sort((a, b) => PAGES[b].posted.localeCompare(PAGES[a].posted)); // newest first
-  const daysOld = (path) => (now - Date.parse(PAGES[path].posted)) / MILLISECONDS_IN_A_DAY;
-
-  const recent = posts.filter((path) => daysOld(path) < DAYS_A_POST_STAYS_NEW);
-  return recent.length
-    ? { paths: recent.slice(0, MOST_POSTS_ON_HOME_PAGE), newOnes: true }
-    : { paths: posts.slice(0, 1), newOnes: false };
-}
-
 /*
  * Tools that live at their own address and keep their totals here. Each one
  * reports to /api/counts itself. "from" is the only address allowed to add to

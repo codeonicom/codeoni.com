@@ -32,31 +32,30 @@ function createElement(tagName, className, text) {
 }
 
 /*
- * One button: the symbol and how many people chose it. The label is not
- * written on the button. It pops up as a tooltip (drawn by blog.css from
- * data-tip) and is the name screen readers announce.
+ * One button: the symbol, the reaction's name and how many people chose it.
+ * On a touch screen the name is written on the button; with a pointer it pops
+ * up as a tooltip instead (both drawn by post.css). Screen readers announce it.
  */
 function reactionButton(post, reaction, onProblem) {
-  const total = countFor(reactionCountName(post, reaction.kind));
   const button = createElement('button', 'chip');
   button.type = 'button';
-  button.setAttribute('aria-pressed', String(myReactions[post] === reaction.kind));
-  button.setAttribute(
-    'aria-label',
-    reaction.label + (total ? ', ' + total.toLocaleString('en') : '')
-  );
+  button.dataset.kind = reaction.kind;
   button.dataset.tip = reaction.label;
 
   const symbol = createElement('span', '', reaction.symbol);
   symbol.setAttribute('aria-hidden', 'true');
-  button.append(symbol, createElement('span', 'tally', total ? total.toLocaleString('en') : ''));
+  button.append(
+    symbol,
+    createElement('span', 'reaction-name', reaction.label),
+    createElement('span', 'tally')
+  );
 
   button.addEventListener('click', () => sendReaction(post, reaction.kind, onProblem));
   return button;
 }
 
-/* Draws the buttons for one post, from the totals and choice held right now. */
-function drawReactions(container, problem) {
+/* The buttons for one post, not yet filled in. */
+function buildReactions(container) {
   const post = container.dataset.reactions;
   const buttons = createElement('div', 'row');
   buttons.setAttribute('role', 'group');
@@ -64,7 +63,7 @@ function drawReactions(container, problem) {
   const onProblem = (message) => drawReactions(container, message);
   for (const reaction of REACTIONS) buttons.append(reactionButton(post, reaction, onProblem));
 
-  const status = createElement('p', 'problem', problem);
+  const status = createElement('p', 'problem');
   status.setAttribute('role', 'status');
 
   container.replaceChildren(
@@ -72,6 +71,23 @@ function drawReactions(container, problem) {
     buttons,
     status
   );
+}
+
+/*
+ * Shows the totals and choice held right now. The buttons are built once and
+ * then updated, so the one just pressed keeps the keyboard.
+ */
+function drawReactions(container, problem) {
+  const post = container.dataset.reactions;
+  if (!container.querySelector('button')) buildReactions(container);
+  for (const button of container.querySelectorAll('button')) {
+    const { kind, tip } = button.dataset;
+    const total = countFor(reactionCountName(post, kind));
+    button.setAttribute('aria-pressed', String(myReactions[post] === kind));
+    button.setAttribute('aria-label', tip + (total ? ', ' + total.toLocaleString('en') : ''));
+    button.querySelector('.tally').textContent = total ? total.toLocaleString('en') : '';
+  }
+  container.querySelector('.problem').textContent = problem;
 }
 
 /*

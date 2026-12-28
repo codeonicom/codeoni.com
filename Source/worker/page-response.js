@@ -15,12 +15,13 @@
 //   hideFromSearch  asks search engines not to list the page
 //   status          the status to answer with, when it is not 200
 // A page with pageData can differ by visitor, so it is never kept.
+import { SITE_ADDRESS, fullTitle, menuItemFor, PAGES } from '../assets/scripts/site-pages.js';
 import {
-  SITE_ADDRESS,
-  fullTitle,
-  menuItemFor,
+  isPublished,
+  morePosts,
   postsForHomePage,
-} from '../assets/scripts/site-pages.js';
+  publishedPosts,
+} from '../assets/scripts/post-lists.js';
 import {
   contentRulesAllowingScripts,
   fingerprintOf,
@@ -29,6 +30,7 @@ import {
 import { countVisit } from './visit-counter.js';
 import { deployVersion, importMapText, preloadTags, withVersion } from './site-files.js';
 import { pageFacts, sharePicture } from './page-facts.js';
+import { xmlText } from './feeds.js';
 
 const SECONDS_A_PAGE_IS_KEPT = 300;
 const PAGE_SLOT = '<!--page-->';
@@ -70,6 +72,61 @@ const stampVersion = (attribute, version) => ({
   },
 });
 
+/*
+ * Keeps a post dated later than today out of the lists, before any script
+ * runs. blog.html features the newest post written, so when that one is not out
+ * yet, the newest published post takes its place. post-extras.js and
+ * blog-search.js do the same in the browser.
+ */
+export function hideUnpublished(rewriter, now) {
+  const written = Object.keys(PAGES).filter((path) => PAGES[path].posted);
+  for (const path of written.filter((other) => !isPublished(other, now))) {
+    rewriter.on('#blog-posts a[href="' + path + '"]', setAttribute('hidden', ''));
+  }
+  const featured = publishedPosts(now)[0];
+  if (featured && !isPublished(written[0], now))
+    rewriter.on('#blog-posts a[href="' + featured + '"]', {
+      element(tag) {
+        tag.setAttribute('class', 'post latest panel pop');
+        tag.prepend('<span class="mono eyebrow">Latest</span>', { html: true });
+      },
+    });
+  return rewriter;
+}
+
+/* The blog tile on the home page lists every post. Keeps the newest published, and marks the recent ones. */
+export function showHomePosts(rewriter, now) {
+  const { paths, newPaths } = postsForHomePage(now);
+  rewriter.on(
+    '[data-home-post]',
+    showOnlyIf((tag) => paths.includes(tag.getAttribute('data-home-post')))
+  );
+  for (const path of newPaths)
+    rewriter.on('[data-home-post="' + path + '"] small', {
+      element(tag) {
+        tag.prepend('<span class="post-new"><span class="mono eyebrow">New</span> · </span>', {
+          html: true,
+        });
+      },
+    });
+  return rewriter;
+}
+
+/* Writes the rows of "More posts" under a post. post-extras.js writes the same markup. */
+export function showMorePosts(rewriter, path, now) {
+  const rows = morePosts(path, now).map(
+    (post) =>
+      '<li><a href="' +
+      post.path +
+      '"><span><strong>' +
+      xmlText(post.title) +
+      '</strong><small>' +
+      post.day +
+      '</small></span></a></li>'
+  );
+  return rewriter.on('.more-posts ul', setRawText(rows.join('')));
+}
+
 /* JSON that is safe to place inside a <script> tag: no "<" that could end the tag early. */
 function jsonForScriptTag(value) {
   return JSON.stringify(value).replace(/</g, '\\u003c');
@@ -89,10 +146,10 @@ async function buildPage(url, page, env, version, extras) {
     fileText(env, url, '/index.html'),
     fileText(env, url, '/assets/pages/' + page.view + '.html'),
   ]);
-  const homePosts = postsForHomePage(Date.now());
+  const now = Date.now();
   const isPost = Boolean(page.posted);
 
-  const filledIn = new HTMLRewriter()
+  const rewriter = new HTMLRewriter()
     // What search engines and link previews read.
     .on('title', setText(title))
     .on('meta[name="description"]', setAttribute('content', page.description))
@@ -129,14 +186,11 @@ async function buildPage(url, page, env, version, extras) {
       '#game-stage',
       showOnlyIf(() => Boolean(page.game))
     )
-    // The blog tile on the home page lists every post. Keep this week's, or the newest one.
-    .on(
-      '[data-home-post]',
-      showOnlyIf((tag) => homePosts.paths.includes(tag.getAttribute('data-home-post')))
-    )
-    .on('#home-posts-label', setText(homePosts.newOnes ? 'New this week' : 'Latest post'))
-    .on('#page-data', setRawText(jsonForScriptTag(extras.pageData || {})))
-    .transform(new Response(frame.replace(PAGE_SLOT, () => pageHtml)));
+    .on('#page-data', setRawText(jsonForScriptTag(extras.pageData || {})));
+  if (isPost) showMorePosts(rewriter, url.pathname, now);
+  const filledIn = hideUnpublished(showHomePosts(rewriter, now), now).transform(
+    new Response(frame.replace(PAGE_SLOT, () => pageHtml))
+  );
 
   return filledIn.text();
 }
@@ -170,12 +224,14 @@ export async function pageResponse(request, url, page, env, ctx, extras = {}) {
     }
   }
 
+  // A post can be opened at its own address before its date, but is not for search engines yet.
+  const early = Boolean(page.posted) && !isPublished(url.pathname, Date.now());
   const fingerprint = await fingerprintOf(importMapText(version));
   return withSecurityHeaders(new Response(html, { status: extras.status || 200 }), {
     'Content-Type': 'text/html; charset=utf-8',
     'Content-Security-Policy': contentRulesAllowingScripts(fingerprint),
     // The browser asks again each time. The answer is quick, because the page is kept ready on the server.
     'Cache-Control': sameForEveryone ? 'no-cache' : 'private, no-store',
-    ...(extras.hideFromSearch ? { 'X-Robots-Tag': 'noindex' } : {}),
+    ...(extras.hideFromSearch || early ? { 'X-Robots-Tag': 'noindex' } : {}),
   });
 }

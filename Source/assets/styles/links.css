@@ -16,7 +16,7 @@
   opacity: 0.8;
 }
 .input:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--accent-text);
   outline-offset: 2px;
 }
 textarea.input {
@@ -75,9 +75,18 @@ textarea.input {
 .group-title a:hover {
   text-decoration: underline;
 }
-.link-card h3 {
+.link-card :is(h2, h3) {
   font-size: 1.3rem;
+  font-weight: 700;
   line-height: 1.15;
+}
+.link-card .link-summary {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.links-list > .chip {
+  justify-self: start;
 }
 .topics {
   gap: 8px;

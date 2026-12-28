@@ -20,6 +20,8 @@ import { pageFacts, sharePicture } from '../Source/worker/page-facts.js';
 
 const postPaths = Object.keys(PAGES).filter((path) => PAGES[path].posted);
 const countOf = (text, piece) => text.split(piece).length - 1;
+/* A day by which every post written so far is out. */
+const ALL_OUT = Math.max(...postPaths.map((path) => Date.parse(PAGES[path].posted)));
 
 test('robots.txt lets robots read the pages, keeps them out of the admin and API, and names the sitemap', () => {
   const robots = robotsText();
@@ -30,7 +32,7 @@ test('robots.txt lets robots read the pages, keeps them out of the admin and API
 });
 
 test('the sitemap lists every page once, with the day for each post', () => {
-  const sitemap = sitemapXml();
+  const sitemap = sitemapXml(ALL_OUT);
   assert.equal(countOf(sitemap, '<url>'), Object.keys(PAGES).length);
   for (const path of Object.keys(PAGES))
     assert.ok(sitemap.includes('<loc>' + SITE_ADDRESS + path + '</loc>'), path);
@@ -38,7 +40,7 @@ test('the sitemap lists every page once, with the day for each post', () => {
 });
 
 test('the blog feed has every post, newest first, with its address and summary', () => {
-  const feed = blogFeedXml();
+  const feed = blogFeedXml(ALL_OUT);
   assert.equal(countOf(feed, '<item>'), postPaths.length);
   const newest = [...postPaths].sort((a, b) => PAGES[b].posted.localeCompare(PAGES[a].posted))[0];
   assert.ok(
@@ -49,6 +51,16 @@ test('the blog feed has every post, newest first, with its address and summary',
     assert.ok(feed.includes(xmlText(PAGES[path].description)), path);
   }
   assert.ok(feed.includes('<atom:link href="' + SITE_ADDRESS + '/feed.xml" rel="self"'));
+});
+
+test('a post dated later is in neither the blog feed nor the sitemap until its day', () => {
+  const launch = SITE_ADDRESS + '/blog/every-bingo-board-has-a-number<';
+  const before = Date.parse('2026-12-31T23:59:59Z');
+  const onTheDay = Date.parse('2027-01-01T00:00:00Z');
+  for (const file of [blogFeedXml, sitemapXml]) {
+    assert.ok(!file(before).includes(launch));
+    assert.ok(file(onTheDay).includes(launch));
+  }
 });
 
 test('the links feed points at each link page, and text from the database cannot break the XML', () => {
@@ -131,6 +143,6 @@ test('every blog post has its card, so none goes out with a broken picture', () 
 test('a post tells the feed and search engines what kind of post it is', () => {
   const path = postPaths[0];
   const kind = CATEGORIES[PAGES[path].category];
-  assert.ok(blogFeedXml().includes('<category>' + kind + '</category>'));
+  assert.ok(blogFeedXml(ALL_OUT).includes('<category>' + kind + '</category>'));
   assert.equal(pageFacts(path, PAGES[path]).articleSection, kind);
 });

@@ -21,44 +21,44 @@ import {
   categoryName,
   seriesSlug,
 } from './site-pages.js';
+import { publishedPosts } from './post-lists.js';
 import { byId } from './dom.js';
 import { element } from './page-data.js';
 import { articleText } from './page-loader.js';
 
-/* Every post, newest first: { path, view, category, title, posted, tags, text }. "text" is everything the search looks through. */
-const posts = Object.keys(PAGES)
-  .filter((path) => PAGES[path].posted)
-  .sort((first, second) => PAGES[second].posted.localeCompare(PAGES[first].posted))
-  .map((path) => {
+/* Every post published by then, newest first: { path, view, category, tags, text }. */
+export function searchablePosts(now) {
+  return publishedPosts(now).map((path) => {
     const page = PAGES[path];
     const tags = page.tags || [];
     return {
       path,
       view: page.view,
       category: page.category,
-      title: page.title,
-      posted: page.posted,
       tags,
       text: [page.title, page.description, ...tags].join(' ').toLowerCase(),
     };
   });
+}
 
-let askedForTexts = false;
+/* The posts the Blog page lists. Worked out each time it is shown, so a post appears on its day. */
+let posts = [];
+const fetchedTexts = new Map(); // by post address: the post's whole text, once it has arrived
+const askedFor = new Set(); // addresses of the posts whose text has been asked for
 
-/* Fetches the text of every post, once, and adds it to what the search looks through. */
+/* Fetches the text of each post not asked for yet, for the search to look through. */
 function fetchPostTexts() {
-  if (askedForTexts) return;
-  askedForTexts = true;
-  const arriving = posts.map((post) =>
-    articleText(post.view).then(
-      (text) => {
-        post.text += ' ' + text.toLowerCase();
-      },
+  const missing = posts.filter((post) => !askedFor.has(post.path));
+  if (!missing.length) return;
+  const arriving = missing.map((post) => {
+    askedFor.add(post.path);
+    return articleText(post.view).then(
+      (text) => fetchedTexts.set(post.path, text.toLowerCase()),
       () => {
         /* this post stays searchable by its title, summary and tags */
       }
-    )
-  );
+    );
+  });
   // The search already on screen may match more posts now.
   Promise.all(arriving).then(() => {
     if (byId('blog-posts')) showMatchingPosts();
@@ -101,12 +101,22 @@ function matches(post, view) {
     .toLowerCase()
     .split(/\s+/)
     .filter(Boolean)
-    .every((word) => post.text.includes(word));
+    .every((word) => (post.text + ' ' + (fetchedTexts.get(post.path) || '')).includes(word));
 }
 
-/* Changes what is shown, and the address with it. */
-function changeView(changes) {
-  history.replaceState(null, '', addressFor({ ...readView(), ...changes }));
+/*
+ * Changes what is shown, and the address with it. A choice gets its own place
+ * in the history, so Back returns to the view before it; typing in the search
+ * box only rewrites the address.
+ */
+function changeView(changes, { typing = false } = {}) {
+  const address = addressFor({ ...readView(), ...changes });
+  if (typing) history.replaceState(history.state, '', address);
+  else if (address !== location.pathname + location.search) {
+    const state = { ...history.state, scroll: window.scrollY };
+    history.replaceState(state, '');
+    history.pushState(state, '', address);
+  }
   showMatchingPosts();
 }
 
@@ -178,7 +188,7 @@ function seriesCard(name, slug, partCount) {
   card.dataset.series = slug;
   card.append(
     element('strong', '', name),
-    element('small', 'mono', partCount + ' parts · in order')
+    element('small', 'mono', partCount + (partCount === 1 ? ' part' : ' parts') + ' · in order')
   );
   card.addEventListener('click', () =>
     changeView({ series: readView().series === slug ? '' : slug })
@@ -196,12 +206,14 @@ function sidePanel(view) {
   search.setAttribute('aria-label', 'Search the posts');
   search.value = view.q;
   search.addEventListener('focus', fetchPostTexts);
-  search.addEventListener('input', () => changeView({ q: search.value.trim() }));
+  search.addEventListener('input', () => changeView({ q: search.value.trim() }, { typing: true }));
 
   const series = element('ul', 'series-list');
   series.setAttribute('aria-label', 'Show only the parts of a series, first part first');
-  for (const { name, slug, paths } of allSeries())
-    series.append(seriesCard(name, slug, paths.length));
+  for (const { name, slug, paths } of allSeries()) {
+    const out = posts.filter((post) => paths.includes(post.path)).length;
+    if (out) series.append(seriesCard(name, slug, out));
+  }
 
   const topics = element('ul', 'topics');
   topics.setAttribute('aria-label', 'Show only posts on a topic');
@@ -211,6 +223,21 @@ function sidePanel(view) {
   if (series.children.length) parts.push(element('p', 'mono eyebrow', 'Series'), series);
   parts.push(element('p', 'mono eyebrow', 'Topics'), topics);
   return parts;
+}
+
+/*
+ * The newest post published is the featured one. blog.html features the row
+ * written first, which may not be out yet.
+ */
+export function featureNewest(list, newestPath) {
+  for (const link of list.querySelectorAll('a.post')) {
+    const newest = link.getAttribute('href') === newestPath;
+    link.hidden = false; // the row around it is what gets hidden
+    for (const name of ['latest', 'panel', 'pop']) link.classList.toggle(name, newest);
+    const mark = link.querySelector(':scope > .eyebrow');
+    if (newest && !mark) link.prepend(element('span', 'mono eyebrow', 'Latest'));
+    else if (!newest && mark) mark.remove();
+  }
 }
 
 /*
@@ -231,6 +258,27 @@ function orderRows(list, parts) {
   if (inOrder.some((row, index) => row !== rows[index])) list.append(...inOrder);
 }
 
+/* The filters in force, in words, such as "search “cache”, topic Cloudflare". */
+function filtersInUse(view) {
+  const series = allSeries().find((candidate) => candidate.slug === view.series);
+  return [
+    view.q && 'search “' + view.q + '”',
+    view.category && (CATEGORIES[view.category] || view.category) + ' posts',
+    view.tag && 'topic ' + topicName(view.tag),
+    view.series && 'series ' + (series ? series.name : view.series),
+  ]
+    .filter(Boolean)
+    .join(', ');
+}
+
+/* Drops the search and every filter, and puts the keyboard on the first post. */
+function showAllPosts() {
+  byId('blog-tools').querySelector('input').value = '';
+  changeView({ q: '', tag: '', series: '', category: '' });
+  const first = byId('blog-posts').querySelector('li:not([hidden]) a');
+  if (first) first.focus();
+}
+
 /* Hides the rows that do not match the search, the series and the topic, marks what is chosen, and says how many posts are left. */
 function showMatchingPosts() {
   const view = readView();
@@ -247,9 +295,11 @@ function showMatchingPosts() {
     tab.setAttribute('aria-pressed', String(tab.dataset.category === view.category));
 
   const count = byId('blog-count');
-  count.hidden = !(view.q || view.tag || view.series || view.category);
-  count.textContent =
-    shown.size === 0 ? 'No posts match that.' : shown.size === 1 ? '1 post' : shown.size + ' posts';
+  const filters = filtersInUse(view);
+  count.hidden = !filters;
+  if (shown.size === 0) count.textContent = 'No posts match: ' + filters + '.';
+  else count.textContent = shown.size === 1 ? '1 post' : shown.size + ' posts';
+  byId('blog-reset').hidden = !filters || shown.size > 0;
 }
 
 /* An old link to a tag that is now a series is changed to show that series. */
@@ -265,22 +315,30 @@ function followOldTag() {
 }
 
 export function showBlogPage() {
+  posts = searchablePosts(Date.now());
   followOldTag();
   const view = readView();
-  if (view.q) fetchPostTexts(); // the address already holds a search
+  // The address already holds a search, or one was started before and a post has come out since.
+  if (view.q || askedFor.size) fetchPostTexts();
   byId('blog-tools').replaceChildren(...sidePanel(view));
   byId('blog-categories').replaceChildren(...categoryTabs());
   showCategoryOnRows(byId('blog-posts'));
+  featureNewest(byId('blog-posts'), posts[0]?.path);
+  byId('blog-reset').onclick = showAllPosts;
   showMatchingPosts();
 }
 
 /* Puts a post's category and its tags under its date, each one a link to the posts that share it. Called with the post now showing. */
 export function showPostTags(section) {
-  const post = posts.find((candidate) => candidate.view === section.dataset.view);
+  // A post opened before its date still shows its tags, so this looks at every page.
+  const post = Object.values(PAGES).find(
+    (page) => page.posted && page.view === section.dataset.view
+  );
   const meta = section.querySelector('.meta');
   const category = post && categoryName(post);
   if (!post || !meta || meta.querySelector('.post-tags')) return;
-  if (!category && !post.tags.length) return;
+  const postTags = post.tags || [];
+  if (!category && !postTags.length) return;
   const tags = element('span', 'post-tags');
   if (category) {
     const link = element('a', 'tag fill', category);
@@ -288,7 +346,7 @@ export function showPostTags(section) {
     link.setAttribute('aria-label', 'Every ' + category + ' post');
     tags.append(link);
   }
-  for (const tag of post.tags) {
+  for (const tag of postTags) {
     const link = element('a', 'tag', topicName(tag));
     link.href = addressFor({ tag });
     link.setAttribute('aria-label', 'Posts about ' + topicName(tag));

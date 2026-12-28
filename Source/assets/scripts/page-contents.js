@@ -1,6 +1,7 @@
 // The "On this page" list beside a post or a project page: its headings, each a
 // link that can also be shared. The heading being read is marked. A page with
-// only one or two headings gets no list.
+// only one or two headings gets no list. A heading with data-group starts a part
+// of the list under that name.
 //
 // Every page is in the same document, and many have a heading such as "The
 // honest part", so only the page being shown has ids on its headings.
@@ -41,6 +42,40 @@ function watchHeadings(headings, links, box) {
   return () => removeEventListener('scroll', mark);
 }
 
+function linkTo(heading) {
+  const link = element('a', '', heading.textContent);
+  link.href = '#' + heading.id;
+  return link;
+}
+
+/* The links as one list, or as a named list for each part of a long page. */
+function contentsLists(headings, links) {
+  const parts = [];
+  let list = null;
+  headings.forEach((heading, index) => {
+    const group = heading.dataset.group;
+    if (group) parts.push(element('p', 'mono muted contents-group', group));
+    if (group || !list) {
+      list = element('ul');
+      parts.push(list);
+    }
+    const item = element('li');
+    item.append(links[index]);
+    list.append(item);
+  });
+  return parts;
+}
+
+/* On a phone the side panel comes after the text, so a page with its list in parts also gets the list above the text, closed until asked for. */
+function addFoldedContents(section, headings) {
+  const fold = element('details', 'contents fold');
+  const box = element('nav');
+  box.setAttribute('aria-label', 'On this page');
+  box.append(...contentsLists(headings, headings.map(linkTo)));
+  fold.append(element('summary', 'mono eyebrow', 'On this page'), box);
+  section.querySelector('.article-columns').before(fold);
+}
+
 /* Called by the router with the section now showing, which may not have a side panel. */
 export function showPageContents(section) {
   if (watcher) watcher();
@@ -54,20 +89,11 @@ export function showPageContents(section) {
   for (const heading of headings) heading.id = headingId(heading.textContent);
   if (headings.length < FEWEST_HEADINGS) return;
 
-  const links = headings.map((heading) => {
-    const link = element('a', '', heading.textContent);
-    link.href = '#' + heading.id;
-    return link;
-  });
-  const list = element('ul');
-  for (const link of links) {
-    const item = element('li');
-    item.append(link);
-    list.append(item);
-  }
+  const links = headings.map(linkTo);
   const box = element('nav', 'contents');
   box.setAttribute('aria-label', 'On this page');
-  box.append(element('p', 'mono eyebrow', 'On this page'), list);
+  box.append(element('p', 'mono eyebrow', 'On this page'), ...contentsLists(headings, links));
+  if (headings.some((heading) => heading.dataset.group)) addFoldedContents(section, headings);
   side.prepend(box);
   watcher = watchHeadings(headings, links, box);
 }
