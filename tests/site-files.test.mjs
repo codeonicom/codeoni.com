@@ -18,8 +18,10 @@ import {
 
 const ASSETS = new URL('../Source/assets/', import.meta.url);
 const listed = [...SCRIPTS_FOR_EVERY_PAGE, ...SCRIPTS_FOR_SOME_PAGES, ...SCRIPTS_OUTSIDE_THE_MAP];
-const onDisk = ['scripts', 'games'].flatMap((folder) =>
-  readdirSync(new URL(folder + '/', ASSETS))
+// The Lab keeps each item's scripts in a folder of its own, so it is read with its subfolders.
+const onDisk = ['scripts', 'games', 'lab'].flatMap((folder) =>
+  readdirSync(new URL(folder + '/', ASSETS), { recursive: true })
+    .map((name) => name.replaceAll('\\', '/'))
     .filter((name) => name.endsWith('.js'))
     .map((name) => folder + '/' + name)
 );

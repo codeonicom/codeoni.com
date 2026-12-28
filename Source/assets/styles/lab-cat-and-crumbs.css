@@ -1,0 +1,225 @@
+/* Cat and Crumbs, in the Lab: its controls, the board and the two paths. The solver's path wears the accent colour; yours wears the colour of text in quotes, which reads on both themes. */
+.cc {
+  --cc-solver: var(--accent);
+  --cc-yours: var(--code-quote);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.cc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.cc-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 0;
+  min-width: 0; /* a fieldset is otherwise as wide as its widest row, and pushes a phone's page sideways */
+  padding: 10px 14px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+.cc-group legend {
+  padding-inline: 6px;
+  color: var(--muted);
+}
+.cc-group label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.cc-group output {
+  font-weight: 700;
+  margin-left: 4px;
+}
+.cc-group .cc-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.cc-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cc-stepper button,
+.cc-stepper input,
+.cc-stepper output {
+  min-width: 38px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: 600 1rem/1 var(--font-body);
+  text-align: center;
+}
+.cc-stepper button {
+  cursor: pointer;
+}
+.cc-stepper button:hover {
+  background: var(--surface-2);
+}
+/* the frame clips what is outside it, so the focus ring goes inside */
+.cc-stepper :focus-visible {
+  outline-offset: -4px;
+}
+.cc-stepper input {
+  width: 48px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.cc-stepper input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.cc-stepper output {
+  display: grid;
+  place-items: center;
+  min-width: 56px;
+  font-size: 0.92rem;
+}
+.cc-group input[type='range'] {
+  width: 150px;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.cc-group input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+/* a large board scrolls inside its frame, so the page itself never scrolls sideways */
+.cc-board-frame {
+  display: flex;
+  padding: 20px;
+  overflow: auto;
+}
+.cc-board {
+  flex: none;
+  margin: auto;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+.cc-board.over-token {
+  cursor: grab;
+}
+.cc-board .grid-lines {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cc-board text {
+  font-size: 62px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.cc-board .lit {
+  fill: var(--text);
+  opacity: 0.08;
+  pointer-events: none;
+}
+.cc-board .lit.drop {
+  fill: var(--accent);
+  opacity: 0.3;
+}
+.cc-board .solver {
+  stroke: var(--cc-solver);
+  fill: var(--cc-solver);
+}
+.cc-board .yours {
+  stroke: var(--cc-yours);
+  fill: var(--cc-yours);
+}
+.cc-board .path {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.cc-board .path-start {
+  stroke: none;
+  pointer-events: none;
+}
+/* the arrowhead is outlined in the board's own colour, so it stands clear of the line it sits on */
+.cc-board .path-arrow {
+  stroke: var(--surface);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.cc-board .faded {
+  opacity: 0.3;
+}
+.cc-board .dragged {
+  opacity: 0.85;
+}
+.cc-hint {
+  font-size: 0.92rem;
+}
+.cc-hint strong {
+  color: var(--text);
+}
+.cc-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.cc-result {
+  padding: 14px 16px;
+}
+.cc-result h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+}
+.cc-result p {
+  margin-top: 6px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.cc-result p.muted {
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+.cc-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text);
+}
+.cc-dot.solver {
+  background: var(--cc-solver);
+}
+.cc-dot.yours {
+  background: var(--cc-yours);
+}
+.cc-verdict {
+  min-height: 1.6em;
+  font-weight: 600;
+}
+.cc-verdict.problem {
+  color: var(--accent-text);
+}
+@media (max-width: 860px) {
+  .cc-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cc-board-frame {
+    padding: 12px;
+  }
+}

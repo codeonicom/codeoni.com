@@ -1,0 +1,120 @@
+<section class="view wrap" data-view="post-start-at-the-cheese">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">The Lab</p>
+    <h1>Start at the cheese.</h1>
+    <p class="meta mono"><time datetime="2026-12-29">29 December 2026</time> · 8 minute read<span class="views" data-count="post:/blog/start-at-the-cheese"></span><span class="reacted" data-reacted="/blog/start-at-the-cheese"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>A mouse crosses a grid of cats and crumbs to reach the cheese. The question is the fewest lives she can start with.</li>
+            <li>The answer is a breadth-first search that starts at the cheese and spreads outwards, writing on each square the lives needed from there.</li>
+            <li>It is quick and nearly always right. On 500 small boards checked against every possible path, it found the true answer on 478.</li>
+          </ul>
+        </div>
+        <p>I saw <a href="https://www.facebook.com/reel/1193861533367261" target="_blank" rel="noopener">a short video</a> of a puzzle and could not leave it alone. A mouse sits on one square of a grid and a piece of cheese on another. In between are cats and cookie crumbs. How many lives does the mouse need to start with to get to the cheese?</p>
+        <p>It is the kind of question you might be asked in an interview, so I answered it the way I would want to there: the simplest idea that works, in code a person can read. You can <a href="/lab/cat-and-crumbs">play with it in the Lab</a>, where the code that runs is shown under the board.</p>
+
+        <h2>The rules</h2>
+        <ul>
+          <li>The mouse moves one square at a time: up, down, left or right.</li>
+          <li>Stepping onto a cat takes three lives. Stepping onto a crumb gives one.</li>
+          <li>If her lives fall below one, she dies. So she must reach the cheese with at least one.</li>
+          <li>She never steps onto a square she has already been on.</li>
+        </ul>
+        <p>The last rule is there for a reason I will come to. It is also what you would expect of a good answer: a path that goes back over itself looks like wasted steps.</p>
+
+        <h2>Starting at the mouse is the hard way round</h2>
+        <p>The obvious plan is to start at the mouse and try paths. The trouble is that from the mouse's end you do not know what you are looking for. Take a path with a cat early on and crumbs later. Whether it is a good path depends on everything after the cat, so you cannot judge a half-finished path. You have to finish it.</p>
+        <p>Turn it round and the question gets easier. Stand the mouse on the cheese. How many lives does she need there? One. That is the only square where the answer is known without any work.</p>
+        <p>Now take a square next to the cheese. If she stood there, she would step onto the cheese, which costs nothing. So she needs one life there too. Take a square next to a cat, with the cheese just past it. Stepping onto the cat takes three lives, and she needs one left afterwards. So on that square she needs four.</p>
+        <p>Every square can be worked out from the square she would step onto next. That gives one small rule:</p>
+<pre data-file="the rule for one step"><code>lives needed here = lives needed on the next square + what the next square costs
+
+    a cat costs 3
+    a crumb costs -1, because it gives a life back
+    an empty square costs 0
+
+and never fewer than 1, because she has to be alive to take the step</code></pre>
+
+        <h2>Spreading out from the cheese</h2>
+        <p>With that rule, the search is a breadth-first search. It keeps a queue of squares whose number has just been written or improved. It takes the oldest one, works out what its neighbours would need if they stepped onto it, and writes that on any neighbour it improves. An improved neighbour joins the queue, because its own neighbours may now do better too.</p>
+<pre data-file="the search, in plain words"><code>write 1 on the cheese
+put the cheese in the queue
+
+while the queue is not empty:
+    take the oldest square out of the queue
+    before = its number + what stepping onto it costs
+    if before is less than 1, make it 1
+
+    for each neighbour of that square:
+        if before is not smaller than the neighbour's number, skip the neighbour
+        if this square's route to the cheese already uses the neighbour, skip it
+        write before on the neighbour
+        remember that from the neighbour, the next step is this square
+        put the neighbour in the queue
+
+the answer is the number written on the mouse's square
+the path is the remembered next steps, from the mouse to the cheese</code></pre>
+        <p>The wave leaves the cheese and washes over the board. A square can be written more than once. The first number it gets is from whichever neighbour reached it first, and a better one may arrive later by a longer way round. When nothing improves any more, the queue runs dry and the number on the mouse's square is the answer.</p>
+
+        <h2>The crumb that was eaten twice</h2>
+        <p>The line about the route is the one I did not have at first, and without it the search cheats.</p>
+        <p>Picture four squares in a row: the mouse, a crumb, a cat, the cheese. Working back from the cheese, the cat's square needs 1. The crumb's square needs 4, because the cat is next. The mouse's square needs 3, because the crumb gives one back. So the answer is 3, and it is right: she starts with 3, eats the crumb for 4, meets the cat and arrives with 1.</p>
+        <p>But the search keeps going. From the crumb, she could also step back onto the square she started on. That square needs 3 and costs nothing to enter. So the crumb's square now needs only 3, not 4. Which means the first square needs 2. Which means the crumb needs 2. Round and round, until the search announces that one life is enough.</p>
+        <p>It has found a mouse that walks off the crumb and back onto it, and eats it again each time. Nothing in the rule for one step says a crumb can only be eaten once.</p>
+        <p>The fix is the rule that she never steps onto a square twice, and one check to hold the search to it. Before a square offers its number to a neighbour, the search follows that square's route to the cheese. If the neighbour is already on the route, the offer is skipped. In the row of four, the first square's route runs through the crumb, so it can never offer the crumb a better number.</p>
+
+        <h2>The code</h2>
+        <p>This is the heart of it, as it runs in the Lab. Each square's number lives in <code>livesNeededAt</code> and its next step in <code>nextStepFrom</code>.</p>
+<pre data-file="lab / cat-and-crumbs / solver.js, shortened"><code>solve() {
+  this.livesNeededAt.set(nameOf(cheese), 1);
+  const squaresToSpreadFrom = [cheese];
+
+  while (squaresToSpreadFrom.length &gt; 0) {
+    const square = squaresToSpreadFrom.shift();
+    if (sameSquare(square, mouse)) continue;
+
+    const livesNeededBeforeStep = Math.max(
+      1,
+      this.livesNeededAt.get(nameOf(square)) + this.livesLostEntering(square)
+    );
+
+    for (const neighbour of board.neighbours(square.x, square.y)) {
+      if (sameSquare(neighbour, cheese)) continue;
+      if (livesNeededBeforeStep &gt;= this.livesNeededFrom(neighbour)) continue;
+      if (this.routePassesThrough(square, neighbour)) continue;
+
+      this.livesNeededAt.set(nameOf(neighbour), livesNeededBeforeStep);
+      this.nextStepFrom.set(nameOf(neighbour), square);
+      squaresToSpreadFrom.push(neighbour);
+    }
+  }
+
+  return { lives: this.livesNeededFrom(mouse), path: this.routeFrom(mouse) };
+}</code></pre>
+        <p>The search stops spreading at the mouse's own square. She starts there and never returns, so no route to the cheese runs through it.</p>
+        <p>The solver is handed a small <code>Board</code> that answers questions about the puzzle, such as what is on a square and which squares are next to it. It cannot change the board, and it knows nothing about how the board is drawn. The page then scores the returned path by itself, with separate code, so a solver that reported the wrong number of lives would be caught.</p>
+
+        <h2>The honest part</h2>
+        <p>This search is quick. A board of 30 by 30 squares with 300 cats takes a few thousandths of a second. It is not always right.</p>
+        <p>To find out how often, I wrote the slow answer too: a search that tries every path that never crosses itself. On a 5 by 5 board that is quick enough to run many times. I made 500 boards with 9 cats and 5 crumbs each and ran both. The quick search found the true fewest lives on 478 of them. On the other 22 it asked for one or two lives too many. It never asked for too few, because its answer is always a real path, scored honestly.</p>
+        <p>The reason is that each square keeps only its one best route to the cheese. Now and then the mouse's best path needs a square's second-best route, because the best one runs through squares she has already used. The search threw the second-best away.</p>
+        <p>Keeping every route would fix it, and would also make the search as slow as trying every path. I do not know a quick way to find the best path that never crosses itself and be certain of it, and problems of that shape are known to be hard. So I kept the search that is easy to read and nearly always right, and wrote down how nearly. A test holds the number: if the solver changes and 478 becomes something else, the test fails until this post is changed too.</p>
+
+        <h2>Beat it</h2>
+        <p>Those 22 boards are an invitation. In <a href="/lab/cat-and-crumbs">the Lab</a> you can walk the mouse yourself with the arrow keys, and the page scores your path the same way it scores the solver's. Most of the time you will match it or lose. Now and then you will find a path that needs fewer lives, and the page will say so.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/start-at-the-cheese"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic"></ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

@@ -6,6 +6,7 @@
 //   description  the summary search engines and link previews show
 //   menu         which menu item to highlight, when it is not the view itself
 //   game         which game to open, on a game's own page
+//   labItem      which item of the Lab to open, on an item's own page (see /assets/lab/lab-items.js)
 //   category     for a blog post, the kind of post it is: one of CATEGORIES below
 //   posted       for a blog post, the day it was published, as year-month-day
 //   updated      for a blog post changed since, the day of the last change; search engines are told
@@ -50,6 +51,13 @@ export const PAGES = {
     description:
       'CodeOni Passport is the account service behind the games on this site: a guest account made for you, sign-in by emailed link, and signed tickets that let a game know who you are without seeing a cookie.',
   },
+  '/projects/lab': {
+    view: 'project-lab',
+    menu: 'projects',
+    title: 'The Lab · Projects',
+    description:
+      'The Lab is where Pasan works problems out in code: each one runs in the browser, shows its answer as the code that runs, and has a post on how the answer was found.',
+  },
   '/projects/codeoni': {
     view: 'project-codeoni',
     menu: 'projects',
@@ -72,6 +80,16 @@ export const PAGES = {
     title: 'Every Bingo board has a number',
     description:
       'There are 25! Bingo boards, and each one gets a number from 0 to 25! - 1: the factorial number system, the 32 ways to turn a board without changing the game, dealing fairly, and why a repeat means a person.',
+  },
+  '/blog/start-at-the-cheese': {
+    view: 'post-start-at-the-cheese',
+    menu: 'blog',
+    category: 'tech',
+    posted: '2026-12-29',
+    tags: ['algorithms', 'puzzles'],
+    title: 'Start at the cheese',
+    description:
+      'A mouse, some cats and a breadth-first search that starts at the cheese: how to find the fewest lives she needs, the crumb that got eaten twice, and how often the quick answer is the right one.',
   },
   '/blog/when-two-players-turn-out-to-be-one': {
     view: 'post-two-players',
@@ -209,6 +227,21 @@ export const PAGES = {
     game: 'dots',
     title: 'Dots and boxes · Playground',
     description: 'Draw lines, close boxes and claim the board, against Oni or a friend.',
+  },
+  '/lab': {
+    view: 'lab',
+    menu: 'projects',
+    title: 'The Lab',
+    description:
+      'Problems worked out in code, each one runnable in the browser with its solution beside it.',
+  },
+  '/lab/cat-and-crumbs': {
+    view: 'lab',
+    menu: 'projects',
+    labItem: 'cat-and-crumbs',
+    title: 'Cat and Crumbs · The Lab',
+    description:
+      'A mouse, some cats, some crumbs and a piece of cheese: change the board, walk your own path, and see the path a search from the cheese finds.',
   },
   '/links': {
     view: 'links',

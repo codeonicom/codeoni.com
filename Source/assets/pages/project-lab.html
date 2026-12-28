@@ -1,0 +1,41 @@
+<section class="view wrap" data-view="project-lab">
+  <article class="article">
+    <a class="back mono" href="/projects">&lt;- Projects</a>
+    <p class="mono eyebrow">Personal / problems</p>
+    <h1>The Lab.</h1>
+    <p class="meta mono">Problems worked out in code, with the answer on show</p>
+    <div class="article-columns">
+      <div class="article-body">
+        <h2>What it is</h2>
+        <p>The Lab is where I take a problem I like, the kind you might be asked in an interview, and work it out properly. Each one becomes a small thing you can use in the browser: change the problem, watch the answer, and try to beat it.</p>
+        <p>Every item in the Lab comes with three things. The first is the problem itself, set up so you can play with it. The second is the solution, shown as the very code that runs, not a copy of it. The third is a blog post on how the answer was found, wrong turns included.</p>
+
+        <h2>Why I built it</h2>
+        <p>Reading a solution teaches me less than finding one. And an answer I cannot poke at is easy to nod along to without understanding it. So the Lab keeps the problem and the answer side by side, and lets anyone change the problem to see whether the answer holds up.</p>
+        <p>It is also where I am honest about what an answer can do. Some of these are quick and exactly right. Some are quick and nearly right, and the page says how nearly.</p>
+
+        <h2>What is in it</h2>
+        <p>The Lab lists everything in the order it was added. These are the ones I would start with.</p>
+        <h3><a href="/lab/cat-and-crumbs">Cat and Crumbs</a></h3>
+        <p>A mouse has to reach the cheese on a grid of cats and crumbs. A cat takes three lives, a crumb gives one, and she may not walk a square twice. What is the fewest lives she can start with? The answer is a search that starts at the cheese and spreads outwards. You can set the size of the grid, place every piece, walk a path of your own with the arrow keys, and then see whether the search does better. <a href="/lab/cat-and-crumbs#solution">The solution</a> is under the board, and <a href="/blog/start-at-the-cheese">the post</a> explains it.</p>
+
+        <h2>How it is built</h2>
+        <p>The Lab is part of this site. Each item is a folder of plain JavaScript with no build step: the rules, the solution and the drawing, each in a file of its own. The Lab's page loads an item only when you open it.</p>
+        <p>The rules and the solution have tests. Where a solution is not exact, a test measures how close it gets against a slow search that tries everything, and the post quotes that number.</p>
+        <p>The code is in this site's repository, in one folder per item, so anyone can read exactly how an answer works.</p>
+      </div>
+      <aside class="article-side" aria-label="About this project">
+        <div class="project-links">
+          <a class="btn" href="/lab">Open the Lab -&gt;</a>
+          <a class="btn ghost" href="https://github.com/codeonicom/codeoni.com/tree/main/Source/assets/lab" target="_blank" rel="noopener">Source -&gt;</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Built</dt><dd>December 2026</dd></div>
+          <div><dt>In the Lab</dt><dd>1 problem</dd></div>
+          <div><dt>Made with</dt><dd>JavaScript<br>SVG<br>Cloudflare Workers</dd></div>
+        </dl>
+        <div class="side-stay"></div>
+      </aside>
+    </div>
+  </article>
+</section>
