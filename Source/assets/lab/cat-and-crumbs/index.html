@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cat and Crumbs · The Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>Cat and Crumbs</h1>
+      <p>Get the mouse to the cheese. A cat takes three lives, a crumb gives one.</p>
+    </header>
+
+    <section class="controls" aria-label="Puzzle controls">
+      <div class="group">
+        <span class="group-title">Grid</span>
+        <label class="field">
+          <span>Width</span>
+          <span class="stepper">
+            <button type="button" data-step="-1" data-for="cols" aria-label="Narrower">−</button>
+            <input id="cols" type="number" inputmode="numeric" />
+            <button type="button" data-step="1" data-for="cols" aria-label="Wider">+</button>
+          </span>
+        </label>
+        <label class="field">
+          <span>Height</span>
+          <span class="stepper">
+            <button type="button" data-step="-1" data-for="rows" aria-label="Shorter">−</button>
+            <input id="rows" type="number" inputmode="numeric" />
+            <button type="button" data-step="1" data-for="rows" aria-label="Taller">+</button>
+          </span>
+        </label>
+      </div>
+
+      <div class="group">
+        <span class="group-title">Pieces</span>
+        <label class="field">
+          <span>🐱 Cats <output id="cats-out"></output></span>
+          <input id="cats" type="range" min="0" />
+        </label>
+        <label class="field">
+          <span>🍪 Crumbs <output id="crumbs-out"></output></span>
+          <input id="crumbs" type="range" min="0" />
+        </label>
+        <div class="field">
+          <button type="button" id="randomize" class="primary">🎲 Randomize</button>
+          <label class="check">
+            <input id="move-tokens" type="checkbox" />
+            <span>Move the mouse and cheese too</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="group-title">Solve</span>
+        <div class="buttons">
+          <button type="button" id="solve-lives" class="solve lives">Fewest lives</button>
+          <button type="button" id="solve-moves" class="solve moves">Fewest moves</button>
+          <button type="button" id="clear-paths">Clear paths</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="group-title">Zoom</span>
+        <div class="buttons">
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <output id="zoom-out-label" class="zoom-label"></output>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-fit">Fit</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="board-wrap" class="board-wrap">
+      <svg id="board" tabindex="0" role="img" aria-label="Puzzle grid"></svg>
+    </main>
+
+    <p class="hint">
+      <strong>Drag</strong> the mouse or the cheese to move them. <strong>Click</strong> a square to
+      switch it between empty, cat and crumb. <strong>Arrow keys</strong> walk your own path,
+      <strong>Backspace</strong> steps back.
+    </p>
+
+    <section class="results" aria-label="Results">
+      <div class="card lives">
+        <h2>Fewest lives</h2>
+        <p id="result-lives" class="value"></p>
+      </div>
+      <div class="card moves">
+        <h2>Fewest moves</h2>
+        <p id="result-moves" class="value"></p>
+      </div>
+      <div class="card yours">
+        <h2>Your path</h2>
+        <p id="result-yours" class="value"></p>
+      </div>
+      <div class="messages">
+        <p id="compare" class="compare"></p>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </section>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

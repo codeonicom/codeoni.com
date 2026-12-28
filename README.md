@@ -15,6 +15,7 @@ Live at [codeoni.com](https://codeoni.com).
 | `Source/assets/scripts/site-pages.js` | The list of pages: address, title and description. The browser and the server both read it |
 | `Source/assets/scripts/post-lists.js` | Which posts are out on a given day, and which of them each list shows. The browser and the server both read it |
 | `Source/assets/games/` | The rules of each game, fetched only when that game is opened |
+| `Source/assets/lab/` | The Lab: one folder for each thing built there, and `lab-items.js`, the list of them in the order they were added |
 | `Source/assets/` | Images, fonts, the symbol and the mascot, as served by the site |
 | `Source/worker.js` | The server script. It redirects old addresses, answers unknown addresses with a 404, and puts each page into the frame on its way out |
 | `Source/worker/` | The parts of the server script: redirects, security headers, the visit counter, play and view counts, guest accounts, reactions, saved links and their admin check, the feeds and sitemap, the 404 page and the page response |
@@ -132,6 +133,16 @@ The icon in the browser tab is drawn in the page, in the visitor's accent colour
 ## Games
 
 Against Oni a visitor can choose how well she plays. A rules file's `oniMove(goesEasy)` returns a weaker move when asked to go easy. The visitor's record against her (won, lost, drawn) is kept in the browser for each game and level by `Source/assets/scripts/game-records.js`; nothing about it is sent to the server. After a game against Oni, "Share the result" opens the phone's share sheet, or copies a sentence and the game's address.
+
+## The Lab
+
+The Lab holds small problems worked out in code, each one runnable in the browser. Every item has a folder of its own under `Source/assets/lab/`, with its tests in a folder of the same name under `tests/lab/`. `Source/assets/lab/lab-items.js` lists the items in the order they were added, with each one's name, summary, blog posts and repositories.
+
+Status: the Lab has no page on the site yet. An item runs from its own `index.html`, such as `/assets/lab/cat-and-crumbs/index.html`.
+
+To add an item, add its folder and its tests, then add it to the end of `LAB_ITEMS`. A test fails while a folder and the list disagree.
+
+Cat and Crumbs is the first item. A mouse has to reach the cheese: a cat takes three lives each time the mouse enters its square, a crumb gives one life the first time, and the mouse must never fall below one life. `puzzle.js` holds those rules and scores any path. `board.js` is the `Board` class, everything a solver may know about the puzzle. `solvers.js` holds `FewestLivesSolver` and `FewestMovesSolver`, which are given a `Board` and return the starting lives and the path. Status: both `solve` methods are still empty, and the page says so when a Solve button is pressed.
 
 ## Guest accounts
 

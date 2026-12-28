@@ -1,0 +1,138 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  CAT,
+  CRUMB,
+  EMPTY,
+  checkPath,
+  countOf,
+  createPuzzle,
+  evaluatePath,
+  indexOf,
+  randomize,
+  resize,
+  samePoint,
+  setCount,
+} from '../../../Source/assets/lab/cat-and-crumbs/puzzle.js';
+
+// A 4 x 1 corridor: mouse, then the given cells, then the cheese.
+function corridor(...middle) {
+  const puzzle = createPuzzle(middle.length + 2, 1);
+  middle.forEach((kind, i) => (puzzle.cells[i + 1] = kind));
+  return puzzle;
+}
+
+const walk = (...xs) => xs.map((x) => ({ x, y: 0 }));
+
+test('a new puzzle puts the mouse top left and the cheese bottom right', () => {
+  const puzzle = createPuzzle(8, 5);
+  assert.deepEqual(puzzle.mouse, { x: 0, y: 0 });
+  assert.deepEqual(puzzle.cheese, { x: 7, y: 4 });
+  assert.equal(countOf(puzzle, EMPTY), 40);
+});
+
+test('a path with no cats needs one life', () => {
+  const result = evaluatePath(corridor(EMPTY, EMPTY), walk(0, 1, 2, 3));
+  assert.equal(result.moves, 3);
+  assert.equal(result.lives, 1);
+});
+
+test('each cat costs three lives and the mouse must keep one', () => {
+  assert.equal(evaluatePath(corridor(CAT), walk(0, 1, 2)).lives, 4);
+  assert.equal(evaluatePath(corridor(CAT, CAT), walk(0, 1, 2, 3)).lives, 7);
+});
+
+test('a crumb before a cat helps pay for it, a crumb after does not', () => {
+  assert.equal(evaluatePath(corridor(CRUMB, CAT), walk(0, 1, 2, 3)).lives, 3);
+  assert.equal(evaluatePath(corridor(CAT, CRUMB), walk(0, 1, 2, 3)).lives, 4);
+});
+
+test('a crumb counts once, a cat counts on every visit', () => {
+  const crumbTwice = evaluatePath(corridor(CRUMB, CAT), walk(0, 1, 0, 1, 2, 3));
+  assert.equal(crumbTwice.lives, 3);
+  const catTwice = evaluatePath(corridor(CAT, EMPTY), walk(0, 1, 0, 1, 2, 3));
+  assert.equal(catTwice.lives, 7);
+});
+
+test('livesAfter tracks the lives left at each step', () => {
+  const result = evaluatePath(corridor(CAT, CRUMB), walk(0, 1, 2, 3));
+  assert.deepEqual(result.livesAfter, [4, 1, 2, 2]);
+});
+
+test('checkPath accepts a legal walk and names what is wrong otherwise', () => {
+  const puzzle = corridor(EMPTY, EMPTY);
+  assert.equal(checkPath(puzzle, walk(0, 1, 2, 3)), null);
+  assert.match(checkPath(puzzle, []), /empty/);
+  assert.match(checkPath(puzzle, walk(1, 2, 3)), /start/);
+  assert.match(checkPath(puzzle, walk(0, 1, 2)), /end/);
+  assert.match(checkPath(puzzle, walk(0, 2, 3)), /one square/);
+  assert.match(
+    checkPath(puzzle, [
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: 3, y: 0 },
+    ]),
+    /off the grid/
+  );
+});
+
+test('randomize places the asked counts and leaves the mouse and cheese clear', () => {
+  const puzzle = createPuzzle(8, 5);
+  randomize(puzzle, { cats: 14, crumbs: 7 });
+  assert.equal(countOf(puzzle, CAT), 14);
+  assert.equal(countOf(puzzle, CRUMB), 7);
+  assert.equal(puzzle.cells[indexOf(puzzle, 0, 0)], EMPTY);
+  assert.equal(puzzle.cells[indexOf(puzzle, 7, 4)], EMPTY);
+});
+
+test('randomize with moveTokens keeps the mouse and cheese apart and clear', () => {
+  for (let i = 0; i < 50; i++) {
+    const puzzle = createPuzzle(2, 2);
+    randomize(puzzle, { cats: 1, crumbs: 1, moveTokens: true });
+    assert.ok(!samePoint(puzzle.mouse, puzzle.cheese));
+    assert.equal(puzzle.cells[indexOf(puzzle, puzzle.mouse.x, puzzle.mouse.y)], EMPTY);
+    assert.equal(puzzle.cells[indexOf(puzzle, puzzle.cheese.x, puzzle.cheese.y)], EMPTY);
+    assert.equal(countOf(puzzle, CAT), 1);
+    assert.equal(countOf(puzzle, CRUMB), 1);
+  }
+});
+
+test('setCount adds and removes without touching the rest', () => {
+  const puzzle = createPuzzle(4, 4);
+  setCount(puzzle, CAT, 5);
+  const before = [...puzzle.cells];
+  setCount(puzzle, CRUMB, 3);
+  before.forEach((kind, i) => kind === CAT && assert.equal(puzzle.cells[i], CAT));
+  setCount(puzzle, CAT, 2);
+  assert.equal(countOf(puzzle, CAT), 2);
+  assert.equal(countOf(puzzle, CRUMB), 3);
+  setCount(puzzle, CAT, 99);
+  assert.equal(countOf(puzzle, CAT), 11);
+});
+
+test('resize keeps what fits and keeps a cornered cheese in the corner', () => {
+  const puzzle = createPuzzle(4, 4);
+  puzzle.cells[indexOf(puzzle, 1, 1)] = CAT;
+  puzzle.cells[indexOf(puzzle, 3, 3)] = EMPTY;
+  puzzle.cells[indexOf(puzzle, 3, 0)] = CRUMB;
+
+  const bigger = resize(puzzle, 6, 5);
+  assert.deepEqual(bigger.cheese, { x: 5, y: 4 });
+  assert.equal(bigger.cells[indexOf(bigger, 1, 1)], CAT);
+  assert.equal(bigger.cells[indexOf(bigger, 3, 0)], CRUMB);
+
+  const smaller = resize(puzzle, 3, 3);
+  assert.deepEqual(smaller.cheese, { x: 2, y: 2 });
+  assert.equal(countOf(smaller, CRUMB), 0);
+  assert.equal(smaller.cells[indexOf(smaller, 1, 1)], CAT);
+});
+
+test('resize pulls a placed mouse and cheese back onto the grid without overlap', () => {
+  const puzzle = createPuzzle(6, 6);
+  puzzle.mouse = { x: 5, y: 2 };
+  puzzle.cheese = { x: 4, y: 5 };
+  const smaller = resize(puzzle, 3, 3);
+  assert.ok(!samePoint(smaller.mouse, smaller.cheese));
+  assert.deepEqual(smaller.mouse, { x: 0, y: 0 });
+  assert.deepEqual(smaller.cheese, { x: 2, y: 2 });
+});
