@@ -12,7 +12,7 @@
             <li>CodeOni Snake Bot plays the Snake game on Google's search page. It looks at pictures of the game and presses the arrow keys, and that is all it can do.</li>
             <li>Seeing the board was the easy part. The hard part was that the picture runs one square behind the game.</li>
             <li>What keeps it alive is one rule: do not eat an apple unless you could still reach your own tail afterwards.</li>
-            <li>There are two of it now. On the real game the one in Python has reached 155 apples, and the one in JavaScript 195.</li>
+            <li>There are two of it now. On the real game the one in Python has reached 155 apples, and the one in JavaScript 251, which fills the board.</li>
           </ul>
         </div>
         <p>I wanted to see a program play a game it can only look at. No reading the game's code, no asking it where the apple is. It gets what I get: a picture and a keyboard.</p>
@@ -76,7 +76,7 @@
         <h2>The honest part</h2>
         <p>I try the brain in practice games first. They have the same rules and the same size of board, but they are played in memory, with no picture and no hurry. The snake starts four squares long, so 251 apples fill the board. Over 20 of those games it averaged about 228, and it filled the board in 2 of them.</p>
         <p>On the real game its best so far is 155 apples, in a window I could watch. The brain is nearly the same: on the real game it waits one extra move for the tail, because it cannot be sure to the square how long the snake is. So most of the difference is in the eyes and the timing.</p>
-        <p>The JavaScript bot, which runs inside the game's page and sees every picture as it is drawn, has reached 195, also in a visible window. Both numbers are the best of their games, not what to expect from the next one.</p>
+        <p>The JavaScript bot, which runs inside the game's page and sees every picture as it is drawn, has reached 251, started from a bookmark in an ordinary browser. That is every apple the board can hold. Both numbers are the best of their games, not what to expect from the next one.</p>
         <p>The brain is not perfect either. Moving it to the Lab brought out two ways it goes wrong:</p>
         <ul>
           <li>While it follows its tail it does not look at the apple. If the apple lies on the square it steps to, the snake grows when it had not planned to, and can end up boxed in.</li>

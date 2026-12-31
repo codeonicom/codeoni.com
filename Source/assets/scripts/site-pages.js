@@ -109,7 +109,7 @@ export const PAGES = {
     tags: ['algorithms', 'puzzles'],
     title: 'The Snake bot inside the page',
     description:
-      "A Snake bot in JavaScript that runs in the game's own page: reading the canvas, keys made by a script, the two apples it ate unseen, and the game of 195 that followed.",
+      "A Snake bot in JavaScript that runs in the game's own page: reading the canvas, keys made by a script, the two apples it ate unseen, the game of 195 that followed, and the one of 251 that filled the board.",
   },
   '/blog/the-snake-bots-clock': {
     view: 'post-snake-bot-clock',

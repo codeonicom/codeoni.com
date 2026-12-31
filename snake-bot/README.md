@@ -11,7 +11,7 @@ There are two of it, with the same idea inside:
 | Sees | the canvas the game is drawn on | the screen |
 | Presses | arrow keys made by a script, which the browser marks as synthetic | real keys |
 | To set up | nothing | Python, and two macOS permissions |
-| Best game so far | 195 apples | 155 apples |
+| Best game so far | 251 apples (a full board) | 155 apples |
 
 It is a programming exercise. How it was built is told in five posts on codeoni.com, starting with [A bot that plays Snake by watching](https://codeoni.com/blog/a-bot-that-plays-snake-by-watching).
 

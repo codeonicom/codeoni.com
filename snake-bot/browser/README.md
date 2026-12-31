@@ -41,7 +41,7 @@ This is what has and has not been tried on the real game so far.
 
 If the bot says it cannot see the game, choose Settings in the game and then Reset.
 
-The best game so far is 195 apples, in a visible window. That is one game, not an average. Tests put the script into the page by program: the bookmark and pasting into the console have not been tried by hand.
+The best game so far is 251 apples, which fills the board. It was started from the bookmark by hand. That is one game, not an average. Pasting into the console has not been tried by hand: tests put the script into the page by program.
 
 Two games were lost because the bot's list of the snake's squares stopped matching the real snake. One, at 71 apples, was because it had eaten two apples it never saw, and `measure` in `src/follower.js` now puts that right. The other, at 187, was before that change, and its cause was not found.
 
