@@ -10,8 +10,8 @@
           <p class="mono eyebrow">In short</p>
           <ul>
             <li>The second Snake bot is a script that runs in the game's own page. It reads the picture straight from the game's canvas and needs no permissions.</li>
-            <li>Its first game in a visible window ended at 71, because it ate two apples it never saw. The next one, with that fixed, reached 195.</li>
-            <li>Its keys are made by a script and the browser marks them so. And 195 is one game, not an average.</li>
+            <li>Its first game in a visible window ended at 71, because it ate two apples it never saw. The next one, with that fixed, reached 195. A later one filled the board, at 251.</li>
+            <li>Its keys are made by a script and the browser marks them so. And 251 is one game, not an average.</li>
           </ul>
         </div>
         <p>This is the fourth part of how I built CodeOni Snake Bot. <a href="/blog/the-snake-bots-clock">The part before</a> is about how hard it is to keep time by watching a screen. The Python bot does that, and it also needs macOS to let it see the screen and press the keys. I wanted one that anybody could try without installing anything.</p>
@@ -47,7 +47,7 @@
 this.movesTooShort = missing &gt;= 2 ? (this.movesTooShort ?? 0) + 1 : 0;
 if (this.movesTooShort &lt; 2) return 0;</code></pre>
         <p>While the snake slides, the count of drawn squares can be one out either way. So only a difference of two or more is believed, and only when it is there on two moves running. Then the bot adds squares to the end of its copy, following the drawn ones on from the tail.</p>
-        <p>The next game reached 195.</p>
+        <p>The next game reached 195. A later one, started from the bookmark by hand, reached 251: every apple the board can hold.</p>
 
         <h2>The brain, with one more idea</h2>
         <p>The rule is the one from <a href="/blog/a-bot-that-plays-snake-by-watching">the first part</a>: take the shortest way to the apple, but only if the snake could still reach its own tail afterwards. Otherwise stay safe and wait.</p>
@@ -55,7 +55,7 @@ if (this.movesTooShort &lt; 2) return 0;</code></pre>
         <p>In practice games, played in memory, this brain eats 243 to 251 apples of the 251 that fill the board.</p>
 
         <h2>The honest part</h2>
-        <p>195 is the best score of either bot on the real game, and it is one game. I have not played enough of them to give you an average. The Python bot's best is 155.</p>
+        <p>251 is the best score of either bot on the real game, and it is one game. I have not played enough of them to give you an average. The Python bot's best is 155.</p>
         <p>The practice games say the brain could fill the board, or come close. The real game has not shown that yet.</p>
         <p>This is also the bot you can try yourself without installing anything. <a href="/blog/how-to-use-codeoni-snake-bot">The next part</a> has the script and the instructions.</p>
       </div>
