@@ -12,13 +12,36 @@
   padding: 20px;
   overflow: auto;
 }
+/* In Play a finger on the board may still scroll the page: a press walks, a swipe scrolls.
+   In Edit the mouse and the cheese are dragged, so the board keeps the finger to itself. */
 .cc-board {
   flex: none;
+  max-width: none; /* a wide board keeps squares a finger can press, and its frame scrolls */
   margin: auto;
   display: block;
-  touch-action: none;
+  touch-action: manipulation;
   user-select: none;
+  -webkit-user-select: none;
   cursor: pointer;
+}
+.cc-board.editing {
+  touch-action: none;
+}
+/* the switch between Play and Edit, with the buttons that go with each beside it */
+.cc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.cc-result .row {
+  margin-top: 10px;
+  gap: 8px;
+}
+/* `hidden` must win over the display these are given elsewhere */
+.cc [hidden] {
+  display: none;
 }
 .cc-board.over-token {
   cursor: grab;

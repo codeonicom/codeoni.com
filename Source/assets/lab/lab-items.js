@@ -21,7 +21,7 @@ export const LAB_ITEMS = [
     name: 'Cat and Crumbs',
     kind: 'Puzzle',
     summary:
-      'A mouse has to reach the cheese. A cat takes three lives, a crumb gives one, and no square may be walked twice. The advanced level adds walls. What is the fewest lives she can start with?',
+      'A mouse has to reach the cheese. A cat takes three lives, a crumb gives one, and no square may be walked twice. A harder level adds walls. What is the fewest lives she can start with?',
     added: '2026-12-29',
     solution: {
       file: 'solver.js',

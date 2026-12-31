@@ -1,4 +1,4 @@
-// Cat and Crumbs as it appears in the Lab: the controls, the board, the search
+// Cat and Crumbs as it appears in the Lab: the board, the few controls, the search
 // played back on it and the two paths drawn on it. The rules are in puzzle.js,
 // the search is in solver.js and the drawing is in drawing.js. The Lab's page
 // calls mount() to put it on show.
@@ -27,13 +27,14 @@ import {
 import { Board } from './board.js';
 import { FewestLivesSolver } from './solver.js';
 import { drawBoard, squareUnder } from './drawing.js';
+import { recall, remember } from './memory.js';
 
 const START = { cols: 8, rows: 5, cats: 14, crumbs: 7 };
 const WALL_SHARE = 0.2; // how much of the board is walls when Advanced is chosen
-const MIN_SQUARE = 18; // how small and how large a square may be drawn, in pixels
-const MAX_SQUARE = 150;
-const FIT_SQUARE = 92; // the largest square "Fit" chooses
-const ZOOM_STEP = 1.2;
+// The board is always drawn as large as fits, with squares between these sizes in pixels. Under
+// the smallest a finger cannot pick out one square, so a wide board scrolls sideways in its frame.
+const SMALLEST_SQUARE = 34;
+const LARGEST_SQUARE = 92;
 const SEARCH_TIME = 7000; // milliseconds the search takes to play back on a large board
 const SLOWEST_WRITE = 260; // the most it waits between two numbers
 const SHORTEST_TICK = 30; // on a large board, several numbers are written in each tick
@@ -58,41 +59,45 @@ const ARROW_KEYS = {
   ArrowRight: { x: 1, y: 0 },
 };
 
+// The board comes first and the controls are few. There are two ways to use the
+// board, and one switch between them. In Play, pressing a square walks the mouse
+// there. In Edit, pressing a square changes what is on it, and the settings that
+// make a new puzzle are shown. So a visitor who only wants to play never meets
+// the settings.
 const MARKUP = `
 <div class="cc">
-  <div class="lab-controls">
+  <div class="cc-top">
+    <span class="lab-choice" role="radiogroup" aria-label="What pressing the board does">
+      <label><input type="radio" name="cc-mode" value="play" checked><span>Play</span></label>
+      <label><input type="radio" name="cc-mode" value="edit"><span>Edit</span></label>
+    </span>
+    <button class="btn small" type="button" data-part="solve">Find a path</button>
+    <button class="btn small" type="button" data-part="shuffle" hidden>New puzzle</button>
+  </div>
+  <div class="lab-controls" data-part="settings" hidden>
     <fieldset class="lab-group">
       <legend class="mono">Level</legend>
       <span class="lab-choice">
         <label><input type="radio" name="cc-level" value="basic" checked><span>Basic</span></label>
-        <label><input type="radio" name="cc-level" value="advanced"><span>Advanced</span></label>
+        <label><input type="radio" name="cc-level" value="advanced"><span>With walls</span></label>
       </span>
     </fieldset>
     <fieldset class="lab-group">
-      <legend class="mono">Grid</legend>
+      <legend class="mono">Size</legend>
       <label>Width
         <span class="lab-stepper">
           <button type="button" data-step="-1" data-for="cols" aria-label="Narrower">−</button>
-          <input type="number" inputmode="numeric" data-part="cols">
+          <output data-part="cols"></output>
           <button type="button" data-step="1" data-for="cols" aria-label="Wider">+</button>
         </span>
       </label>
       <label>Height
         <span class="lab-stepper">
           <button type="button" data-step="-1" data-for="rows" aria-label="Shorter">−</button>
-          <input type="number" inputmode="numeric" data-part="rows">
+          <output data-part="rows"></output>
           <button type="button" data-step="1" data-for="rows" aria-label="Taller">+</button>
         </span>
       </label>
-    </fieldset>
-    <fieldset class="lab-group">
-      <legend class="mono">Zoom</legend>
-      <span class="lab-stepper">
-        <button type="button" data-part="zoom-out" aria-label="Zoom out">−</button>
-        <output data-part="zoom"></output>
-        <button type="button" data-part="zoom-in" aria-label="Zoom in">+</button>
-      </span>
-      <button class="chip" type="button" data-part="zoom-fit">Fit</button>
     </fieldset>
     <fieldset class="lab-group">
       <legend class="mono">Pieces</legend>
@@ -105,21 +110,20 @@ const MARKUP = `
       <label data-part="walls-control" hidden><span>🧱 Walls <output data-part="walls-count"></output></span>
         <input type="range" min="0" data-part="walls">
       </label>
-      <label class="lab-check"><input type="checkbox" data-part="move-tokens"> Move the mouse and cheese too</label>
     </fieldset>
-  </div>
-  <div class="row">
-    <button class="btn small" type="button" data-part="solve">Find a path</button>
-    <button class="btn small ghost" type="button" data-part="shuffle">Shuffle the board</button>
-    <button class="btn small ghost" type="button" data-part="clear">Clear the paths</button>
   </div>
   <div class="cc-board-frame panel pop">
     <svg class="cc-board" tabindex="0" role="group" aria-label="The puzzle board. Arrow keys walk your own path." data-part="board"></svg>
   </div>
-  <p class="cc-hint muted"><strong>Drag</strong> the mouse or the cheese to move them. <strong>Click</strong> a square to switch it between <span data-part="hint-kinds"></span>. Click the board and use the <strong>arrow keys</strong> to walk a path of your own; <strong>Backspace</strong> steps back.</p>
+  <p class="cc-hint muted" data-part="hint"></p>
   <div class="cc-results">
     <div class="cc-result panel"><h2 class="mono"><i class="cc-dot solver"></i>The solver's path</h2><p data-part="result-solver"></p></div>
-    <div class="cc-result panel"><h2 class="mono"><i class="cc-dot yours"></i>Your path</h2><p data-part="result-yours"></p></div>
+    <div class="cc-result panel"><h2 class="mono"><i class="cc-dot yours"></i>Your path</h2><p data-part="result-yours"></p>
+      <div class="row" data-part="path-buttons">
+        <button class="chip" type="button" data-part="back">Step back</button>
+        <button class="chip" type="button" data-part="clear">Start again</button>
+      </div>
+    </div>
   </div>
   <p class="cc-verdict" role="status" aria-live="polite" data-part="verdict"></p>
 </div>`;
@@ -140,7 +144,8 @@ export function mount(holder) {
 
   let puzzle = createPuzzle(START.cols, START.rows);
   let level = 'basic'; // or 'advanced', which has walls
-  let squarePx = FIT_SQUARE;
+  let mode = 'play'; // or 'edit': what pressing a square of the board does
+  let squarePx = LARGEST_SQUARE;
   let paths = { solver: null, yours: null };
   let shown = { solver: 0, yours: 0 }; // how many squares of each path are drawn
   let search = null; // { writes, count, path } while the search is played back: `count` numbers are written
@@ -275,13 +280,16 @@ export function mount(holder) {
   }
 
   function refresh() {
-    // A size being typed is left alone, so the search playing back does not wipe it.
-    for (const [name, value] of [
-      ['cols', puzzle.cols],
-      ['rows', puzzle.rows],
-    ]) {
-      if (document.activeElement !== part(name)) part(name).value = value;
-    }
+    part('cols').textContent = puzzle.cols;
+    part('rows').textContent = puzzle.rows;
+    const isEditing = mode === 'edit';
+    part('settings').hidden = !isEditing;
+    part('shuffle').hidden = !isEditing;
+    part('solve').hidden = isEditing;
+    // The two buttons for your own path are there only once you have walked a step.
+    part('path-buttons').hidden = !paths.yours;
+    board.classList.toggle('editing', isEditing);
+    part('hint').replaceChildren(...hint());
     // Each slider goes up to the squares the other pieces leave free.
     const free =
       capacity(puzzle) - countOf(puzzle, CAT) - countOf(puzzle, CRUMB) - countOf(puzzle, WALL);
@@ -292,11 +300,6 @@ export function mount(holder) {
       part(name + '-count').textContent = count;
     }
     part('walls-control').hidden = level !== 'advanced';
-    part('hint-kinds').textContent =
-      level === 'advanced'
-        ? 'empty, cat, crumb and wall, which the mouse cannot walk through'
-        : 'empty, cat and crumb';
-    part('zoom').textContent = Math.round((squarePx / FIT_SQUARE) * 100) + '%';
     draw();
     describePath('solver');
     describePath('yours');
@@ -319,6 +322,37 @@ export function mount(holder) {
   /* Every change to the puzzle goes through here: the old paths no longer apply. */
   function puzzleChanged() {
     clearPaths();
+    remember(puzzle, level, null);
+    refresh();
+  }
+
+  /* One line on what pressing the board does now, in the words of the device in the visitor's hand. */
+  function hint() {
+    const press = window.matchMedia?.('(pointer: coarse)').matches ? 'Tap' : 'Click';
+    const strong = (words) => {
+      const mark = document.createElement('strong');
+      mark.textContent = words;
+      return mark;
+    };
+    if (mode === 'edit') {
+      const kinds = level === 'advanced' ? 'empty, cat, crumb and wall' : 'empty, cat and crumb';
+      return [
+        strong(press),
+        ' a square to switch it between ' + kinds + '. ',
+        strong('Drag'),
+        ' the mouse or the cheese to move them.',
+      ];
+    }
+    const isTouch = press === 'Tap';
+    return [
+      strong(press),
+      ' a square in line with the mouse to walk her there. Reach the cheese with the fewest lives: a cat takes 3 and a crumb gives 1.' +
+        (isTouch ? '' : ' The arrow keys walk too.'),
+    ];
+  }
+
+  function setMode(chosen) {
+    mode = chosen;
     refresh();
   }
 
@@ -331,17 +365,13 @@ export function mount(holder) {
     puzzleChanged();
   }
 
-  function setZoom(px) {
-    squarePx = Math.max(MIN_SQUARE, Math.min(MAX_SQUARE, px));
-    refresh();
-  }
-
-  /* The largest squares that show the whole board without scrolling sideways. */
-  function fitZoom() {
+  /* Draws the board as large as fits its frame. A board too wide for that scrolls sideways. */
+  function fit() {
     const frame = board.parentElement;
     const style = getComputedStyle(frame);
     const room = frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-    setZoom(Math.min(room / puzzle.cols, FIT_SQUARE));
+    squarePx = Math.max(SMALLEST_SQUARE, Math.min(LARGEST_SQUARE, room / puzzle.cols));
+    refresh();
   }
 
   function setSize(cols, rows) {
@@ -350,9 +380,17 @@ export function mount(holder) {
     cols = within(cols, puzzle.cols);
     rows = within(rows, puzzle.rows);
     if (cols !== puzzle.cols || rows !== puzzle.rows) {
+      // A larger board gets more pieces and a smaller one fewer, so it stays as crowded as it was.
+      const grown = (cols * rows) / (puzzle.cols * puzzle.rows);
+      const counts = SLIDERS.map(([, kind]) => Math.round(countOf(puzzle, kind) * grown));
       puzzle = resize(puzzle, cols, rows);
+      SLIDERS.forEach(([, kind], place) => {
+        if (kind === WALL) setWalls(puzzle, counts[place]);
+        else setCount(puzzle, kind, counts[place]);
+      });
       clearPaths();
-      fitZoom();
+      remember(puzzle, level, null);
+      fit();
     } else refresh();
   }
 
@@ -459,7 +497,24 @@ export function mount(holder) {
     path.push(next);
     paths.yours = path;
     shown.yours = path.length;
+    remember(puzzle, level, paths.yours);
     refresh();
+  }
+
+  /*
+   * Walks towards a pressed square that is in line with the end of your path, as far as the
+   * way is open. Pressing a square back along the path steps back to it.
+   */
+  function walkTowards(square) {
+    const end = () => (paths.yours ? paths.yours[paths.yours.length - 1] : puzzle.mouse);
+    const start = end();
+    if (square.x !== start.x && square.y !== start.y) return;
+    const step = { x: Math.sign(square.x - start.x), y: Math.sign(square.y - start.y) };
+    while (!samePoint(end(), square)) {
+      const before = end();
+      walkYourself(step);
+      if (samePoint(end(), before)) return; // the way is shut from here
+    }
   }
 
   function stepBack() {
@@ -467,6 +522,7 @@ export function mount(holder) {
     paths.yours.pop();
     if (paths.yours.length < 2) paths.yours = null;
     shown.yours = paths.yours ? paths.yours.length : 0;
+    remember(puzzle, level, paths.yours);
     refresh();
   }
 
@@ -476,7 +532,7 @@ export function mount(holder) {
   board.addEventListener('pointerdown', (event) => {
     const square = squareUnder(board, puzzle, event);
     if (!square || event.button !== 0 || search) return;
-    const token = tokenOn(square);
+    const token = mode === 'edit' && tokenOn(square);
     if (token) {
       drag = { token, over: square };
       board.setPointerCapture(event.pointerId);
@@ -495,7 +551,7 @@ export function mount(holder) {
       }
       return;
     }
-    board.classList.toggle('over-token', Boolean(square && tokenOn(square)));
+    board.classList.toggle('over-token', Boolean(mode === 'edit' && square && tokenOn(square)));
     if ((square && hover && samePoint(square, hover)) || (!square && !hover)) return;
     hover = square;
     draw();
@@ -511,13 +567,17 @@ export function mount(holder) {
       puzzle.cells[indexOf(puzzle, over.x, over.y)] = EMPTY;
       return puzzleChanged();
     }
-    if (pressed && square && samePoint(pressed, square)) {
-      const index = indexOf(puzzle, square.x, square.y);
-      const order = CLICK_ORDER[level];
-      puzzle.cells[index] = order[(order.indexOf(puzzle.cells[index]) + 1) % order.length];
-      puzzleChanged();
-    }
+    const wasPressed = pressed && square && samePoint(pressed, square);
     pressed = null;
+    if (!wasPressed) return;
+    if (mode === 'play') {
+      if (!isWalking) walkTowards(square);
+      return;
+    }
+    const index = indexOf(puzzle, square.x, square.y);
+    const order = CLICK_ORDER[level];
+    puzzle.cells[index] = order[(order.indexOf(puzzle.cells[index]) + 1) % order.length];
+    puzzleChanged();
   });
 
   board.addEventListener('pointercancel', () => {
@@ -543,13 +603,6 @@ export function mount(holder) {
     else stepBack();
   });
 
-  for (const name of ['cols', 'rows']) {
-    part(name).min = MIN_SIZE;
-    part(name).max = MAX_SIZE;
-    part(name).addEventListener('change', () =>
-      setSize(Number(part('cols').value), Number(part('rows').value))
-    );
-  }
   for (const button of holder.querySelectorAll('[data-step]')) {
     button.addEventListener('click', () => {
       const step = Number(button.dataset.step);
@@ -559,6 +612,9 @@ export function mount(holder) {
   }
   for (const button of holder.querySelectorAll('[name="cc-level"]')) {
     button.addEventListener('change', () => setLevel(button.value));
+  }
+  for (const button of holder.querySelectorAll('[name="cc-mode"]')) {
+    button.addEventListener('change', () => setMode(button.value));
   }
   for (const [name, kind] of SLIDERS) {
     part(name).addEventListener('input', () => {
@@ -573,24 +629,36 @@ export function mount(holder) {
       cats: countOf(puzzle, CAT),
       crumbs: countOf(puzzle, CRUMB),
       walls: countOf(puzzle, WALL),
-      moveTokens: part('move-tokens').checked,
     });
     puzzleChanged();
   });
   part('solve').addEventListener('click', solve);
+  part('back').addEventListener('click', stepBack);
   part('clear').addEventListener('click', () => {
-    clearPaths();
+    paths.yours = null;
+    shown.yours = 0;
+    remember(puzzle, level, null);
     refresh();
   });
-  part('zoom-in').addEventListener('click', () => setZoom(squarePx * ZOOM_STEP));
-  part('zoom-out').addEventListener('click', () => setZoom(squarePx / ZOOM_STEP));
-  part('zoom-fit').addEventListener('click', fitZoom);
 
-  randomize(puzzle, { cats: START.cats, crumbs: START.crumbs });
-  fitZoom();
+  // The puzzle is as the visitor left it, or a new one on a first visit.
+  const left = recall();
+  if (left) {
+    puzzle = left.puzzle;
+    level = left.level;
+    paths.yours = left.yours;
+    shown.yours = left.yours ? left.yours.length : 0;
+    holder.querySelector('[name="cc-level"][value="' + level + '"]').checked = true;
+  } else randomize(puzzle, { cats: START.cats, crumbs: START.crumbs });
+  fit();
+
+  // The board is fitted again when the window, or a phone turned on its side, changes the room it has.
+  const watcher = new ResizeObserver(fit);
+  watcher.observe(board.parentElement);
 
   return () => {
     walkNumber++; // stops a walk that is under way
+    watcher.disconnect();
     holder.replaceChildren();
   };
 }

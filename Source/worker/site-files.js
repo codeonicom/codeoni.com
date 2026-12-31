@@ -62,6 +62,7 @@ export const SCRIPTS_FOR_SOME_PAGES = [
   'lab/cat-and-crumbs/board.js',
   'lab/cat-and-crumbs/drawing.js',
   'lab/cat-and-crumbs/item.js',
+  'lab/cat-and-crumbs/memory.js',
   'lab/cat-and-crumbs/puzzle.js',
   'lab/cat-and-crumbs/solver.js',
   'lab/snake/best-scores.js',
