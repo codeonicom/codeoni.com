@@ -5,8 +5,8 @@ Copyright (c) 2026 Pasan Ratnayake. All rights reserved, except as set out below
 This is the licence for everything in this repository. It is not an open
 source licence. In short: you may read the code, fork it to suggest
 improvements, and build your own things on the Lab and Snake bot code with
-credit. You may not set up a copy of the site, and the name and the brand are
-not yours to use.
+credit, as long as it is not for money. You may not set up a copy of the
+site, and the name and the brand are not yours to use.
 
 Questions and requests for anything this licence does not allow go to
 pasan@dev.codeoni.com.
@@ -24,6 +24,12 @@ https://github.com/codeonicom/codeoni.com.
 
 "The site" is everything else: the website's code, pages, styles, blog posts
 and other writing, pictures, artwork, illustrations, icons and fonts.
+
+"Commercial use" is any use meant to earn money or done for a business:
+selling it or anything built on it, charging for access to it, showing
+advertisements around it, using it in a paid product or service, or using it
+in the work of a company. Learning, teaching, research, a hobby project and a
+free project that anyone may use are not commercial use.
 
 "The brand" is the names "CodeOni" and "codeoni.com", the name "Oni" as used
 for the site's character, the logo, the Oni character and every drawing of
@@ -50,7 +56,8 @@ site somewhere else.
 3. What you may do with the open parts
 
 You may copy the open parts, change them, build your own projects on them and
-share the result, for any purpose, as long as you keep to all of these:
+share the result, as long as it is not commercial use and you keep to all of
+these:
 
   a. Credit. Wherever you publish or share your version, say plainly that it
      is based on work by Pasan Ratnayake, and link to
@@ -63,7 +70,11 @@ share the result, for any purpose, as long as you keep to all of these:
   d. Name. Give your version its own name. It may say "based on CodeOni
      Snake Bot". It may not be called "CodeOni" anything.
   e. The same terms for the original. What you took stays under this
-     licence. Your own additions are yours.
+     licence, so whoever receives your version may not put it to commercial
+     use either. Your own additions are yours.
+
+Commercial use of the open parts needs the author's written permission
+first. Write to pasan@dev.codeoni.com and say what you have in mind.
 
 
 4. What nobody may do without written permission
@@ -78,8 +89,8 @@ share the result, for any purpose, as long as you keep to all of these:
      the short quotes allowed in 2d.
   d. Copy or reuse the pictures, artwork, illustrations and icons, or make
      new works from them.
-  e. Sell the site or any part of it, or put it behind a charge. The open
-     parts may be used in paid work under section 3.
+  e. Put any part of the repository to commercial use. That includes the
+     open parts.
   f. Remove or hide a copyright notice, a credit or this licence.
   g. Use the site's writing, pictures or artwork to train or tune a
      machine-learning model.

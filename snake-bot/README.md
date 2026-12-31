@@ -98,4 +98,4 @@ cd browser && node --test
 
 ## Make it your own
 
-You may copy this bot, change it and build your own on it, for any purpose. Credit Pasan Ratnayake with a link to https://codeoni.com or this repository, say that you changed it, and give your version its own name. Improvements are welcome as pull requests. The exact terms are in [LICENSE](../LICENSE). They cover this folder and the Lab; the rest of the site is not for copying.
+You may copy this bot, change it and build your own on it, as long as it is not for money. Credit Pasan Ratnayake with a link to https://codeoni.com or this repository, say that you changed it, and give your version its own name. For commercial use, write to pasan@dev.codeoni.com first. Improvements are welcome as pull requests. The exact terms are in [LICENSE](../LICENSE). They cover this folder and the Lab; the rest of the site is not for copying.
