@@ -55,7 +55,7 @@ test('a script loaded on every page only needs scripts that are loaded on every 
 
 test('every page in PAGES has its file in assets/pages, and so do the pages without a fixed address', () => {
   const views = [...new Set(Object.values(PAGES).map((page) => page.view))];
-  for (const view of [...views, 'link', 'admin-links', 'not-found'])
+  for (const view of [...views, 'link', 'admin-links', 'admin-counts', 'not-found'])
     assert.ok(existsSync(new URL('pages/' + view + '.html', ASSETS)), view + '.html is missing');
 });
 

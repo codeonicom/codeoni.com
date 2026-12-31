@@ -1,0 +1,74 @@
+<section class="view wrap" data-view="post-snake-bot-clock">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">Building CodeOni Snake Bot</p>
+    <h1>The Snake bot's clock.</h1>
+    <p class="meta mono"><time datetime="2026-12-31">31 December 2026</time> · 5 minute read<span class="views" data-count="post:/blog/the-snake-bots-clock"></span><span class="reacted" data-reacted="/blog/the-snake-bots-clock"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>The hard part of the Snake bot was not the board. It was time: the game moves one square about every 135 to 140 milliseconds, and a key that comes late is a crash.</li>
+            <li>The picture runs one square behind the game, so the bot keeps its own copy of the snake one move ahead, and uses the picture as a clock.</li>
+            <li>Most of my mistakes were about being a little late. One of them was not about time at all, and I blamed the clock for it.</li>
+          </ul>
+        </div>
+        <p>This is the third part of how I built CodeOni Snake Bot. <a href="/blog/how-the-snake-bot-sees">The part before</a> is about turning a picture into squares. I thought that would be the hard bit. This is about the bit that was, and it is mostly about the Python bot, which watches the screen.</p>
+
+        <h2>One square behind</h2>
+        <p>The game moves the snake a whole square at once. Then it draws the head sliding there, until it is time for the next move. So what you see is always the move that has already been made.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 480 236" role="img" aria-label="The same moment twice. In the picture the head is passing the middle of the second square. In the game it has already moved to the third.">
+            <text class="small start" x="30" y="24">in the picture</text>
+            <rect x="30" y="34" width="105" height="64"/><rect x="135" y="34" width="105" height="64"/><rect x="240" y="34" width="105" height="64"/><rect x="345" y="34" width="105" height="64"/>
+            <rect x="153" y="46" width="70" height="40" rx="10"/><text x="188" y="71">head</text>
+            <text class="small start" x="30" y="142">in the game, at the same moment</text>
+            <rect x="30" y="152" width="105" height="64"/><rect x="135" y="152" width="105" height="64"/><rect x="240" y="152" width="105" height="64"/><rect x="345" y="152" width="105" height="64"/>
+            <rect class="hot" x="258" y="164" width="70" height="40" rx="10"/><text class="on-hot" x="293" y="189">head</text>
+          </svg>
+          <figcaption>When the head is drawn passing the middle of a square, the game has moved it on to the next one. The bot's own copy of the snake has to be the one below.</figcaption>
+        </figure>
+        <p>It follows that a key counts for a square only if it arrives before the head reaches that square's middle. After that, the game has made its move, and your key is for the next one.</p>
+        <p>So the bot does not steer by what it sees. It keeps its own copy of the snake, one move ahead, and chooses each turn from that. The picture tells it one thing above all: when the head passes the middle of a square, the game has just moved, and there is most of a move left to press the next key.</p>
+        <p>That is the idea. Then I spent the day finding out how many ways there are to be late.</p>
+
+        <h2>The safety that made it late for ever</h2>
+        <p>I did not want the bot to count a move that had not happened. So I added a safety: believe a move only after 70% of a move's time has passed since the last one. It sounded careful.</p>
+        <p>Think about what it does when one picture comes late. The bot sees that move late. Now it will not believe the next one until 70% of a move after that, which is late as well. And so on. Once it had seen one move late, it saw every move late, and sooner or later a turn did not make it.</p>
+        <p>In a visible window it had been losing in single figures. With that delay gone, it scored 77, 80 and 95. What is left of it is 30%, kept small on purpose:</p>
+<pre data-file="snake-bot / snakebot / bot.py"><code>EARLIEST_MOVE = 0.3  # a move is believed only after this share of that time has passed since the last. Kept small:
+# a larger share makes a bot that has once seen a move late go on seeing every move late</code></pre>
+
+        <h2>The blink</h2>
+        <p>The snake shuts its eyes for about a tenth of a second, and the eyes are how the bot sees the head. That is most of a move with nothing to look at. The game's moves are regular, so while the eyes were shut the bot counted moves by the clock.</p>
+        <p>But it counted them a little late. In the open that does no harm. Next to the snake's own body, there is no room for it: a late key is a crash.</p>
+        <p>Now the clock stays exact. When the eyes are open, the bot works out from how far past the middle the head already is when the move was really drawn. When they are shut, it adds one move's time to that, no more:</p>
+<pre data-file="snake-bot / snakebot / bot.py"><code>if eyes_are_shut:
+    drawn_at += speed.move_every()
+else:
+    drawn_at = asked - (along(eyes, leaving, moved) - PAST_THE_MIDDLE) * speed.move_every()</code></pre>
+        <p>That gave the best game so far, 155 apples.</p>
+        <blockquote>Twice the bot was losing because it waited a little too long. Both times the fix was to wait less.</blockquote>
+
+        <h2>The mistakes that were not about time</h2>
+        <p><strong>The wall guard.</strong> I added a rule to keep the snake off squares that face a wall. Then an apple landed in a corner. The snake would not go in, and circled for ever. I took the rule out.</p>
+        <p><strong>The other bots.</strong> For an afternoon the bot played badly in ways that made no sense, and I blamed the timing. In fact several copies of it were running at once, all pressing real keys into the same game. Each one was doing its best. Now, when it plays with real keys, it refuses to start while another copy is running.</p>
+        <p><strong>The flicker.</strong> I was taking pictures by asking the browser for them. In a visible window, that made the game flicker. So when there is a window to see, the bot now takes its pictures from the screen, and asks nothing of the browser.</p>
+        <p><strong>The thing in front.</strong> A bot that looks at the screen sees what is on the screen. Anything drawn over the game's window blinds it, even for a moment. I have no clever fix for that one. Keep the window clear.</p>
+
+        <h2>What I would do first next time</h2>
+        <p>Check that only one of it is running. After that, write down when every picture was taken, when every move was seen and what the bot chose to do. The bot does that now, and keeps the last pictures of every game it plays in your own browser, so a lost game can be read afterwards.</p>
+        <p>There is another way out of most of this, which is to stop looking at the screen at all. That is <a href="/blog/the-snake-bot-inside-the-page">the next part</a>.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/the-snake-bots-clock"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic"></ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

@@ -1,0 +1,82 @@
+<section class="view wrap" data-view="post-snake-bot-use">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">Building CodeOni Snake Bot</p>
+    <h1>How to use CodeOni Snake Bot.</h1>
+    <p class="meta mono"><time datetime="2026-12-31">31 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/how-to-use-codeoni-snake-bot"></span><span class="reacted" data-reacted="/blog/how-to-use-codeoni-snake-bot"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>The JavaScript bot has nothing to install. Drag the bookmark below to your bookmarks bar, open Google's Snake game and press it. Or paste the script into the browser's console.</li>
+            <li>The Python bot is for macOS. It watches your screen and presses real keys.</li>
+            <li>Escape stops either one.</li>
+          </ul>
+        </div>
+        <p>CodeOni Snake Bot plays the Snake game on Google's search page. There are two of it. If you only want to see it play, take the JavaScript one. The posts before this one tell <a href="/blog/a-bot-that-plays-snake-by-watching">how it was built</a>. It is a programming exercise and nothing more.</p>
+
+        <h2>Take the JavaScript bot</h2>
+        <p>You need a computer with a keyboard and a bookmarks bar.</p>
+        <div class="demo" data-take-snake-bot></div>
+        <p>The bookmark holds the whole script. Nothing is fetched from this site when you press it, and the bot sends nothing anywhere. If you would like to read it before you run it, which is a good habit with any script, <a href="https://github.com/codeonicom/codeoni.com/tree/main/snake-bot/browser/src" target="_blank" rel="noopener">the source is on GitHub</a>, and so is <a href="https://github.com/codeonicom/codeoni.com/blob/main/snake-bot/browser/dist/snake-bot.js" target="_blank" rel="noopener">the one file it is built into</a>.</p>
+
+        <h2>Play with it</h2>
+        <ol>
+          <li>Open <a href="https://www.google.com/fbx?fbx=snake_arcade" target="_blank" rel="noopener">Google's Snake game</a> and choose the settings you want.</li>
+          <li>Press the bookmark. If you would rather not have a bookmark, open the console, paste the script and press Return. In Chrome the console is Option + Command + J on a Mac, and Ctrl + Shift + J on Windows and Linux. Chrome may ask you to type <code>allow pasting</code> first.</li>
+          <li>A small panel appears in the corner of the page. Press <strong>Start</strong>. If the game is waiting for you to press Play, the bot presses it.</li>
+          <li>Press <strong>Escape</strong>, or Stop in the panel, to stop it. The snake keeps going, so be ready with the arrow keys.</li>
+        </ol>
+        <p>Keep the game's tab in front while it plays, because browsers stop drawing a page you cannot see. For another game, press Start again. If you reload the page the bot is gone, and you press the bookmark again.</p>
+        <p>If the bot says it cannot see the game, choose Settings in the game and then Reset, which brings back the usual colours.</p>
+
+        <h2>The Python bot, on a Mac</h2>
+        <p>This one watches the screen and presses real keys. It works only on macOS, because it asks macOS for both. You need git and Python 3.9 or newer. In a terminal:</p>
+<pre data-file="terminal, once"><code>git clone https://github.com/codeonicom/codeoni.com.git
+cd codeoni.com/snake-bot
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt</code></pre>
+        <p>macOS has to allow two things for the app your terminal runs in: <strong>Screen Recording</strong>, to see the game, and <strong>Accessibility</strong>, to press the keys. Both are in System Settings, under Privacy &amp; Security. Quit that app and open it again afterwards.</p>
+        <p>Then, each time you want to play:</p>
+<pre data-file="terminal, from the snake-bot folder"><code>source .venv/bin/activate
+python -m snakebot</code></pre>
+        <ol>
+          <li>Open the Snake game in any browser, on your main screen, and press Play.</li>
+          <li>Click the game, so its window is in front. The bot starts by itself when it sees the board.</li>
+          <li>Press <strong>Escape</strong> to stop it. The keys it presses go to whichever window is in front, so stop it before you do anything else.</li>
+        </ol>
+        <p>Keep the game's window uncovered. Anything drawn over it blinds the bot. Run only one copy at a time; it refuses to start a second. The end of each game is saved in a folder called <code>lost-games</code>, as pictures with what the bot believed drawn on them.</p>
+        <p>The bot can also play in a test browser of its own. For that, and only that, run <code>playwright install chromium</code> once, and then <code>python -m snakebot.bot --show</code>.</p>
+
+        <h2>What it can play</h2>
+        <ul>
+          <li>The usual colours, with the blue snake, the red apple and the green board.</li>
+          <li>A window of any size, as long as the whole board shows. I have tried the game drawn from 0.6 to 2.5 times its usual size.</li>
+          <li>All three sizes of board, any of the speeds, and several apples at once. The bot measures the speed as it plays.</li>
+        </ul>
+        <p>It cannot play other themes, other fruit or other graphics, because it goes by colour. And it cannot play the other modes of the game, with walls or portals and so on, because it knows only the plain rules.</p>
+
+        <h2>What is proven, and what is not</h2>
+        <p>I would rather you knew this before you try it.</p>
+        <ul>
+          <li><strong>Whole games</strong> have only been played on the usual board, with one apple, at the usual speed. The best are 195 apples for the JavaScript bot and 155 for the Python bot. Those are best games, not averages.</li>
+          <li><strong>The other board sizes</strong> are read correctly from pictures of the real game. No whole game has been played on them. The other speeds and several apples are built in, but no whole real game has been played with those either.</li>
+          <li><strong>The bookmark and the console</strong> have not been tried by hand. In my tests a program put the same script into the page. If the bookmark does nothing in your browser, try the console.</li>
+          <li><strong>The Python bot's latest fixes</strong> were proven in its own test window. In my own browser, with real keys, its best was 73, and that was before those fixes.</li>
+        </ul>
+        <p>Google can change the game whenever it likes. If the colours or the timing change, the bot will stop working until I change it too.</p>
+        <p>And if you would rather play than watch, <a href="/lab/snake">the Lab has a Snake board</a> where you can take the keys and try to beat its brain.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/how-to-use-codeoni-snake-bot"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic"></ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

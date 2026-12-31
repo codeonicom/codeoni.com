@@ -4,6 +4,9 @@ import {
   CAT,
   CRUMB,
   EMPTY,
+  WALL,
+  canReachCheese,
+  capacity,
   checkPath,
   countOf,
   createPuzzle,
@@ -13,6 +16,7 @@ import {
   resize,
   samePoint,
   setCount,
+  setWalls,
 } from '../../../Source/assets/lab/cat-and-crumbs/puzzle.js';
 
 // A 4 x 1 corridor: mouse, then the given cells, then the cheese.
@@ -129,4 +133,96 @@ test('resize pulls a placed mouse and cheese back onto the grid without overlap'
   assert.ok(!samePoint(smaller.mouse, smaller.cheese));
   assert.deepEqual(smaller.mouse, { x: 0, y: 0 });
   assert.deepEqual(smaller.cheese, { x: 2, y: 2 });
+});
+
+test('checkPath refuses a path that walks into a wall', () => {
+  assert.match(checkPath(corridor(EMPTY, WALL), walk(0, 1, 2, 3)), /Step 2 walks into a wall/);
+});
+
+test('canReachCheese follows a way round, and sees when there is none', () => {
+  // m # .      m mouse, # wall, c cheese
+  // . . c
+  const puzzle = createPuzzle(3, 2);
+  puzzle.cells[indexOf(puzzle, 1, 0)] = WALL;
+  assert.ok(canReachCheese(puzzle));
+  puzzle.cells[indexOf(puzzle, 1, 1)] = WALL;
+  assert.ok(!canReachCheese(puzzle));
+  puzzle.cells[indexOf(puzzle, 1, 1)] = CAT;
+  assert.ok(canReachCheese(puzzle));
+});
+
+test('setCount fits walls round the cats and crumbs', () => {
+  const puzzle = createPuzzle(4, 4);
+  setCount(puzzle, CAT, 5);
+  setCount(puzzle, CRUMB, 3);
+  setCount(puzzle, WALL, 99);
+  assert.equal(countOf(puzzle, CAT), 5);
+  assert.equal(countOf(puzzle, CRUMB), 3);
+  assert.equal(countOf(puzzle, WALL), capacity(puzzle) - 8);
+  setCount(puzzle, WALL, 0);
+  assert.equal(countOf(puzzle, WALL), 0);
+  assert.equal(countOf(puzzle, CAT), 5);
+});
+
+test('setWalls adds and removes walls without moving the rest', () => {
+  const puzzle = createPuzzle(8, 5);
+  randomize(puzzle, { cats: 14, crumbs: 7 });
+  const before = [...puzzle.cells];
+  setWalls(puzzle, 4);
+  const withFour = [...puzzle.cells];
+  setWalls(puzzle, 6);
+  withFour.forEach((kind, i) => kind !== EMPTY && assert.equal(puzzle.cells[i], kind));
+  setWalls(puzzle, 0);
+  assert.deepEqual(puzzle.cells, before);
+});
+
+test('setWalls always leaves a way through, however many walls are asked for', () => {
+  for (let i = 0; i < 100; i++) {
+    const puzzle = createPuzzle(6, 5);
+    randomize(puzzle, { cats: 4, crumbs: 3, moveTokens: true });
+    setWalls(puzzle, 99);
+    assert.ok(countOf(puzzle, WALL) > 0);
+    assert.ok(canReachCheese(puzzle));
+  }
+});
+
+test('setWalls starts again when the walls already there cut the mouse off', () => {
+  for (const target of [1, 2, 4]) {
+    const puzzle = createPuzzle(5, 5);
+    puzzle.cells[indexOf(puzzle, 1, 0)] = WALL;
+    puzzle.cells[indexOf(puzzle, 0, 1)] = WALL;
+    setWalls(puzzle, target);
+    assert.equal(countOf(puzzle, WALL), target);
+    assert.ok(canReachCheese(puzzle));
+  }
+});
+
+test('randomize places walls that leave a way through, and none unless asked', () => {
+  for (let i = 0; i < 200; i++) {
+    const puzzle = createPuzzle(8, 5);
+    randomize(puzzle, { cats: 14, crumbs: 7, walls: 8, moveTokens: i % 2 === 1 });
+    assert.equal(countOf(puzzle, CAT), 14);
+    assert.equal(countOf(puzzle, CRUMB), 7);
+    assert.ok(countOf(puzzle, WALL) <= 8);
+    assert.ok(canReachCheese(puzzle));
+    assert.equal(puzzle.cells[indexOf(puzzle, puzzle.mouse.x, puzzle.mouse.y)], EMPTY);
+    assert.equal(puzzle.cells[indexOf(puzzle, puzzle.cheese.x, puzzle.cheese.y)], EMPTY);
+    randomize(puzzle, { cats: 14, crumbs: 7 });
+    assert.equal(countOf(puzzle, WALL), 0);
+  }
+});
+
+test('resize keeps walls that fit, but never under the mouse or the cheese', () => {
+  const puzzle = createPuzzle(4, 4);
+  for (const [x, y] of [
+    [1, 1],
+    [2, 2],
+    [3, 0],
+  ]) {
+    puzzle.cells[indexOf(puzzle, x, y)] = WALL;
+  }
+  const smaller = resize(puzzle, 3, 3); // the cheese moves to 2, 2
+  assert.equal(smaller.cells[indexOf(smaller, 1, 1)], WALL);
+  assert.equal(smaller.cells[indexOf(smaller, 2, 2)], EMPTY);
+  assert.equal(countOf(smaller, WALL), 1);
 });

@@ -5,6 +5,7 @@ import { LAB_ITEMS, labAddress, labItemNamed } from '../lab/lab-items.js';
 import { byId, root } from './dom.js';
 import { element } from './page-data.js';
 import { startCodeBlocks } from './blog-code.js';
+import { pieceOfCode } from './lab-code.js';
 
 const LAB_FILES = '/assets/lab/';
 
@@ -44,26 +45,63 @@ function drawHeading(item) {
   );
 }
 
-/* Shows the item's answer under it: the file itself, so what is read is what runs. */
+/* One piece of the item's code, as a block like the ones in posts. */
+function codeBlock(item, text, name) {
+  const block = element('pre');
+  block.dataset.file = 'lab / ' + item.folder + ' / ' + item.solution.file;
+  block.append(element('code', '', pieceOfCode(text, name)));
+  return block;
+}
+
+/* A line of links: where the whole of the code is, and what else is worth a look. */
+function linkLine(words, links) {
+  const line = element('p', '', words + ' ');
+  links.forEach((link, place) => {
+    if (place > 0) line.append(place === links.length - 1 ? ' and ' : ', ');
+    const anchor = element('a', '', link.name);
+    anchor.href = link.address;
+    if (link.address.startsWith('http')) {
+      anchor.target = '_blank';
+      anchor.rel = 'noopener';
+    }
+    line.append(anchor);
+  });
+  line.append('.');
+  return line;
+}
+
+/* Shows the heart of the item's answer under it: a piece or two cut from the
+   file that runs, then where to read the rest. */
 async function drawSolution(item, isStillOpen) {
   const holder = byId('lab-solution');
   holder.hidden = true;
   if (!item.solution) return;
-  const address = LAB_FILES + item.folder + '/' + item.solution;
+  const address = LAB_FILES + item.folder + '/' + item.solution.file;
   const response = await fetch(address + '?v=' + (root.dataset.version || ''));
   if (!response.ok || !isStillOpen()) return;
+  const text = await response.text();
 
-  const code = element('code', '', await response.text());
-  const block = element('pre');
-  block.dataset.file = 'lab / ' + item.folder + ' / ' + item.solution;
-  block.append(code);
   const heading = element('h2', '', 'The solution');
   heading.id = 'solution';
-  holder.replaceChildren(
-    heading,
-    element('p', '', 'This is the code that runs when you press the button above, as it is.'),
-    block
+  const parts = [heading, element('p', '', item.solution.says)];
+  for (const name of item.solution.shows) parts.push(codeBlock(item, text, name));
+  parts.push(
+    linkLine('These lines are cut from the code that runs above. The whole of it is in', item.repos)
   );
+  if (item.posts.length > 0) {
+    const posts = item.posts.map((post) => ({ name: post.title, address: post.address }));
+    parts.push(linkLine('How it came about is told in', posts));
+  }
+  for (const other of item.also || []) {
+    const line = element('p');
+    const anchor = element('a', '', other.name);
+    anchor.href = other.address;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener';
+    line.append(anchor, ' ' + other.about);
+    parts.push(line);
+  }
+  holder.replaceChildren(...parts);
   holder.hidden = false;
   startCodeBlocks();
 }

@@ -157,6 +157,20 @@
   fill: var(--text);
   stroke: none;
 }
+/* tables of totals, drawn by launch-numbers.js. The numbers line up at the right, and a long name wraps. */
+.numbers {
+  max-width: 36rem;
+  margin-bottom: 26px;
+}
+.numbers :is(th, td):first-child {
+  white-space: normal;
+}
+.numbers .num {
+  text-align: right;
+}
+.numbers .total td {
+  font-weight: 700;
+}
 /* a demo to press, drawn by its own script */
 .demo {
   background: var(--surface);

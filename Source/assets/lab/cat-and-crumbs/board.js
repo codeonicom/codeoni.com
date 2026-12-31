@@ -1,4 +1,4 @@
-import { CAT, CAT_COST, CRUMB, CRUMB_GAIN, EMPTY, cellAt, inBounds } from './puzzle.js';
+import { CAT, CAT_COST, CRUMB, CRUMB_GAIN, EMPTY, WALL, cellAt, inBounds } from './puzzle.js';
 
 // What a solver is allowed to know about the puzzle. It is a read-only snapshot:
 // nothing a solver does to it changes the board on screen.
@@ -43,7 +43,7 @@ export class Board {
     return inBounds(this.#puzzle, x, y);
   }
 
-  // "empty", "cat" or "crumb". Squares off the grid are "empty".
+  // "empty", "cat", "crumb" or "wall". Squares off the grid are "empty".
   kindAt(x, y) {
     return this.inBounds(x, y) ? cellAt(this.#puzzle, x, y) : EMPTY;
   }
@@ -56,6 +56,11 @@ export class Board {
     return this.kindAt(x, y) === CRUMB;
   }
 
+  // The mouse can never step onto a wall.
+  isWall(x, y) {
+    return this.kindAt(x, y) === WALL;
+  }
+
   isMouse(x, y) {
     return x === this.#puzzle.mouse.x && y === this.#puzzle.mouse.y;
   }
@@ -65,6 +70,7 @@ export class Board {
   }
 
   // The squares one step up, right, down and left of (x, y) that are on the grid.
+  // Walls are among them: it is up to the solver to leave those out.
   neighbours(x, y) {
     return [
       { x, y: y - 1 },
@@ -74,13 +80,17 @@ export class Board {
     ].filter((square) => this.inBounds(square.x, square.y));
   }
 
-  // Every cat's square, and every crumb's square.
+  // Every cat's square, every crumb's square and every wall's square.
   get cats() {
     return this.#squaresOf(CAT);
   }
 
   get crumbs() {
     return this.#squaresOf(CRUMB);
+  }
+
+  get walls() {
+    return this.#squaresOf(WALL);
   }
 
   #squaresOf(kind) {

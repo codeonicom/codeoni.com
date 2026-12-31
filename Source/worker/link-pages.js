@@ -1,12 +1,13 @@
-// The two kinds of page that are not in the list in site-pages.js, because
-// their addresses are not fixed:
+// The pages that are not in the list in site-pages.js, because
+// their addresses are not fixed or they are the owner's alone:
 //
 //   /u/<code>       the page for one saved link. Adding ?go skips the page and
 //                   opens the saved address directly. Adding /snapshot gives
 //                   the picture of the saved page, when there is one.
 //   /admin/links    where the owner adds and edits links.
+//   /admin/counts   where the owner archives the counts and starts them again.
 //
-// Both are still index.html, filled in by page-response.js. What the page
+// All are still index.html, filled in by page-response.js. What the page
 // needs to draw itself (the link, and which section to show) travels inside
 // the page in the "page-data" tag, read by assets/scripts/page-data.js.
 import { isAdmin } from './admin-access.js';
@@ -77,14 +78,29 @@ export async function linkPageResponse(request, url, env, ctx) {
   });
 }
 
-export async function adminLinksPageResponse(request, url, env, ctx) {
-  if (!(await isAdmin(request, env))) return notFoundResponse(request, url, env, ctx);
-  const page = {
+/* The owner's pages, by address. Counts has no place of its own in the menu, so nothing is marked there. */
+const OWNER_PAGES = {
+  '/admin/links': {
     view: 'admin-links',
     menu: 'links',
     title: 'Manage links',
     description: 'Add and edit saved links.',
-  };
+  },
+  '/admin/counts': {
+    view: 'admin-counts',
+    menu: 'admin-counts',
+    title: 'Start the counts again',
+    description: 'Archive the totals and set them back to zero.',
+  },
+};
+
+export function isOwnerPagePath(path) {
+  return Object.hasOwn(OWNER_PAGES, path);
+}
+
+export async function ownerPageResponse(request, url, env, ctx) {
+  if (!(await isAdmin(request, env))) return notFoundResponse(request, url, env, ctx);
+  const page = OWNER_PAGES[url.pathname];
   return pageResponse(request, url, page, env, ctx, {
     pageData: {
       path: url.pathname,

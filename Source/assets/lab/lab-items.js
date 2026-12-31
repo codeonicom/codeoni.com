@@ -4,7 +4,11 @@
 //
 //   kind      what sort of thing it is, shown above its name
 //   added     the day it was added, as year-month-day
-//   solution  the file in its folder that holds the answer, shown under the item
+//   solution  the heart of the answer, shown under the item: { file, says, shows }, where `file`
+//             is in its folder, `says` is a line of words, and `shows` names the functions
+//             in that file to show. Only those are shown: the whole file is too long to read
+//             on the page, and `repos` says where it is
+//   also      other things to go and see: { name, about, address }
 //   posts     blog posts about it: { title, address }
 //   repos     where its code can be read: { name, address }
 //
@@ -17,9 +21,13 @@ export const LAB_ITEMS = [
     name: 'Cat and Crumbs',
     kind: 'Puzzle',
     summary:
-      'A mouse has to reach the cheese. A cat takes three lives, a crumb gives one, and no square may be walked twice. What is the fewest lives she can start with?',
+      'A mouse has to reach the cheese. A cat takes three lives, a crumb gives one, and no square may be walked twice. A harder level adds walls. What is the fewest lives she can start with?',
     added: '2026-12-29',
-    solution: 'solver.js',
+    solution: {
+      file: 'solver.js',
+      says: 'The search starts at the cheese with one life and spreads outwards one ring at a time. It stops when a ring reaches the mouse.',
+      shows: ['solve', 'livesLostArrivingAt'],
+    },
     posts: [
       {
         title: 'Start at the cheese',
@@ -31,6 +39,52 @@ export const LAB_ITEMS = [
         name: 'codeoni.com',
         address:
           'https://github.com/codeonicom/codeoni.com/tree/main/Source/assets/lab/cat-and-crumbs',
+      },
+    ],
+  },
+  {
+    folder: 'snake',
+    name: 'Snake, and the tail',
+    kind: 'Game',
+    summary:
+      'A bot plays Snake with one rule on top of the obvious plan: never eat an apple unless its head could still reach its tail afterwards. Watch it think, or take the keys and try to beat it.',
+    added: '2026-12-31',
+    solution: {
+      file: 'planner.js',
+      says: 'The brain is one rule on top of the obvious plan. It takes the shortest way to the apple, but only when the head could still reach the tail after eating.',
+      shows: ['think', 'canReachTail', 'movesToTail'],
+    },
+    also: [
+      {
+        name: 'The JavaScript bot',
+        about:
+          'runs inside the page of the real game on Google. It reads the picture the game draws and presses the arrow keys.',
+        address: 'https://github.com/codeonicom/codeoni.com/tree/main/snake-bot/browser',
+      },
+      {
+        name: 'The Python bot',
+        about: 'watches the screen with OpenCV and presses real keys, in any browser, on a Mac.',
+        address: 'https://github.com/codeonicom/codeoni.com/tree/main/snake-bot/snakebot',
+      },
+    ],
+    posts: [
+      {
+        title: 'A bot that plays Snake by watching',
+        address: '/blog/a-bot-that-plays-snake-by-watching',
+      },
+      {
+        title: 'How to use CodeOni Snake Bot',
+        address: '/blog/how-to-use-codeoni-snake-bot',
+      },
+    ],
+    repos: [
+      {
+        name: 'codeoni.com',
+        address: 'https://github.com/codeonicom/codeoni.com/tree/main/Source/assets/lab/snake',
+      },
+      {
+        name: 'CodeOni Snake Bot',
+        address: 'https://github.com/codeonicom/codeoni.com/tree/main/snake-bot',
       },
     ],
   },

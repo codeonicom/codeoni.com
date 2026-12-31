@@ -1,0 +1,7 @@
+numpy
+opencv-python-headless
+playwright
+mss
+pyobjc-framework-Quartz
+pyobjc-framework-Cocoa
+pytest

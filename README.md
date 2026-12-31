@@ -18,17 +18,18 @@ Live at [codeoni.com](https://codeoni.com).
 | `Source/assets/lab/` | The Lab: one folder for each problem worked out there, and `lab-items.js`, the list of them in the order they were added |
 | `Source/assets/` | Images, fonts, the symbol and the mascot, as served by the site |
 | `Source/worker.js` | The server script. It redirects old addresses, answers unknown addresses with a 404, and puts each page into the frame on its way out |
-| `Source/worker/` | The parts of the server script: redirects, security headers, the visit counter, play and view counts, guest accounts, reactions, saved links and their admin check, the feeds and sitemap, the 404 page and the page response |
+| `Source/worker/` | The parts of the server script: redirects, security headers, the visit counter, play and view counts, guest accounts, reactions, saved links and their admin check, the archive of the counts from before the launch, the feeds and sitemap, the 404 page and the page response |
 | `Source/_headers` | How long browsers may keep each kind of file |
 | `Assets/` | Brand kit files and design mockups. Reference only; not served |
 | `Source/assets/share/` | The picture a link preview shows for each blog post: a card with its title, drawn by `tools/share-pictures.mjs` |
+| `snake-bot/` | CodeOni Snake Bot, a project of its own: a bot in Python and one in JavaScript that play Google's Snake game. Not served, apart from one built file (see "CodeOni Snake Bot") |
 | `tools/` | Scripts run by hand while writing, never by the site. `share-pictures.mjs` draws the cards above |
 | `tests/` | The tests, one file per part of the site. Run with `npm test` |
 | `package.json` | The development tools (Wrangler, ESLint, Prettier, and a canvas for drawing the cards) and the scripts that run them. Not part of what is served |
 | `.github/workflows/check.yml` | Runs the checks below on every pull request and every push to `main` |
 | `wrangler.jsonc` | Cloudflare Workers configuration. It serves the `Source` folder |
 
-There is no framework and no build step. The files in this repository are the files that get served. The one thing made by a tool is each post's card for link previews: it is drawn once, when the post is written, and saved in the repository like any other picture.
+There is no framework and no build step. The files in this repository are the files that get served. Two things are made by a tool and saved in the repository like any other file: each post's card for link previews, drawn once when the post is written, and the script of CodeOni Snake Bot, built when the bot changes.
 
 ## How a page reaches the visitor
 
@@ -61,7 +62,7 @@ A copy of this repository needs three things the repository cannot provide. They
 
 - A D1 database, bound as `DB` in the `d1_databases` entry. The tables are created the first time they are needed, so there is no set-up step.
 - Cloudflare's Browser Rendering, bound as `BROWSER`. It takes the pictures of saved pages (see "Links").
-- A Cloudflare Access application for the admin pages, at `/admin/links` and `/api/admin/links`. Put the team domain and the application's audience tag in `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`. The values in the repository belong to the author's account, so replace them. While they are empty the admin pages are closed to everyone (see `Source/worker/admin-access.js`).
+- A Cloudflare Access application for the admin pages, at `/admin` and `/api/admin`. They are `/admin/links` and `/admin/counts`, and the addresses they call. Put the team domain and the application's audience tag in `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`. The values in the repository belong to the author's account, so replace them. While they are empty the admin pages are closed to everyone (see `Source/worker/admin-access.js`).
 
 ## Adding a page
 
@@ -119,6 +120,23 @@ The site keeps a total for each game (plays), each blog post (views) and each to
 
 The code is in `Source/worker/counters.js` and `Source/assets/scripts/counts.js`.
 
+### Starting the counts again
+
+Before the launch the visitors were the author, testing, and a few friends. One operation, which can be done once, archives every total and sets the running ones back to zero. Both happen in one database transaction, so nothing is reset that was not archived. The code is in `Source/worker/archive.js`.
+
+- **Goes to zero:** visits by people and bots, views of posts, plays of games, and the totals of the tools, Dink and Bingo included.
+- **Stays:** saved links and their pictures, guest accounts, and reactions. A tick box resets the reactions too, with the record of who chose which.
+
+To run it:
+
+1. Open `/admin/links` and sign in, then follow "Archive the counts and start them again" to `/admin/counts`. Signing in at `/admin/links` first matters when Access guards only that address: the pass it leaves in a cookie opens the other page. Without a valid pass the page and its address, `/api/admin/counts`, answer "not found".
+2. Look at the totals. Opening the page changes nothing.
+3. Type `RESET` and press "Archive and reset". A second attempt is refused and changes nothing.
+
+To check it: the page then shows the archive and the totals since. `/api/archive` has a time in `taken`, where it had `null`, and the post `/blog/before-the-launch` says "The final count". The footer starts from zero, and your own page loads are the first it counts.
+
+`/api/archive` is public. Until the reset it gives the totals so far. The archive is in the tables `count_archives` and `archived_counts`, and nothing on the site changes or deletes it. The site has no undo: putting the old totals back means copying them from `archived_counts` by hand.
+
 ## Feeds, sitemap and robots.txt
 
 Four files are made by the server for programs rather than people (`Source/worker/feeds.js`):
@@ -136,24 +154,44 @@ Against Oni a visitor can choose how well she plays. A rules file's `oniMove(goe
 
 ## The Lab
 
-The Lab holds problems worked out in code, each one runnable in the browser with its solution shown beside it. It is at `/lab`, and each item has an address of its own, such as `/lab/cat-and-crumbs`. The Lab is reached from its project page, `/projects/lab`.
+The Lab holds problems worked out in code, each one runnable in the browser with its solution shown beside it. It is at `/lab`, and each item has an address of its own, such as `/lab/cat-and-crumbs`. The Lab has a link of its own in the menu, after Playground, and a project page, `/projects/lab`, that says what it is for.
 
 The page (`Source/assets/pages/lab.html`, drawn by `Source/assets/scripts/lab-page.js`) lists the items down the left in the order they were added, and shows the open one beside the list: its name, links to the posts about it and to its code, the item itself, and "The solution", which is the item's own solution file fetched and shown as it is. An item's code is fetched only when the item is opened.
 
 Each item is a folder under `Source/assets/lab/`:
 
 - `item.js` exports `mount(holder)`, which puts the item on the page and returns a function that takes it away again.
-- The rest is up to the item. Cat and Crumbs keeps its rules in `puzzle.js`, what a solver may know in `board.js`, the solution in `solver.js` and the drawing in `drawing.js`.
+- The rest is up to the item. Cat and Crumbs keeps its rules in `puzzle.js`, what a solver may know in `board.js`, the solution in `solver.js` and the drawing in `drawing.js`. Snake keeps its rules in `game.js`, the solution in `planner.js`, the drawing in `drawing.js`, what the page says in `words.js` and the best scores in `best-scores.js`.
 
 To add an item:
 
 1. Add its folder under `Source/assets/lab/`, and its tests in a folder of the same name under `tests/lab/`.
 2. Add it to the end of `LAB_ITEMS` in `Source/assets/lab/lab-items.js`, with its name, kind, summary, the day it was added, its solution file, and the posts and repositories to link to.
-3. Add its address, `/lab/name`, to `PAGES` in `Source/assets/scripts/site-pages.js`, with `view: 'lab'`, `menu: 'projects'` and `labItem` set to the folder's name.
+3. Add its address, `/lab/name`, to `PAGES` in `Source/assets/scripts/site-pages.js`, with `view: 'lab'` and `labItem` set to the folder's name.
 4. List its scripts in `Source/worker/site-files.js`.
-5. If it needs styles, add `Source/assets/styles/lab-name.css` and link it in the `<head>` of `Source/index.html`, after `lab.css`.
+5. If it needs styles, add `Source/assets/styles/lab-name.css` and link it in the `<head>` of `Source/index.html`, after `lab.css`. The framed groups of controls, the steppers and the choices are in `lab.css`, for every item to use.
 
-Cat and Crumbs is the first item. A mouse has to reach the cheese: a cat takes three lives, a crumb gives one, she must never fall below one life, and she may not step onto a square twice. The solver is a breadth-first search that starts at the cheese and writes on each square the lives needed from there. It is quick and not exact: against a search that tries every path on 500 small boards, it finds the true fewest lives on 478. The test in `tests/lab/cat-and-crumbs/solver.test.mjs` holds that number, and the post at `/blog/start-at-the-cheese` quotes it.
+Cat and Crumbs is the first item. A mouse has to reach the cheese: a cat takes three lives, a crumb gives one, she must never fall below one life, and she may not step onto a square twice. The solver is a breadth-first search that starts at the cheese, spreads out one ring of squares at a time, and writes on each square the lives she must arrive there with. It stops when it reaches the mouse, so its path is always one of the shortest, and the one of those that needs the fewest lives. It is quick and not exact, because a longer path may need fewer: against a search that tries every path on 500 small boards, it finds the true fewest lives on 414. The test in `tests/lab/cat-and-crumbs/solver.test.mjs` holds that number, and the post at `/blog/start-at-the-cheese` quotes it.
+
+It has two levels. Basic is the puzzle above. Advanced adds walls, squares the mouse can never step onto: the search never spreads onto one. Walls placed at random ("Shuffle the board", the walls slider, and choosing Advanced) always leave a way to the cheese, because `setWalls` in `puzzle.js` does not put up a wall that would cut the mouse off. A visitor who edits the board by hand can cut her off. Then `solve()` returns `lives: null` and `path: null` with the numbers it wrote, and the page says there is no path. The 500 boards have no walls.
+
+Snake, and the tail, is the second item, and the one `/lab` opens, being the newest. A bot plays Snake on a board of our own, and a visitor can take over with the arrow keys or by swiping. The planner takes the shortest way to the apple only when the snake could still reach its tail after eating; otherwise it follows its tail and waits. It is a port to JavaScript of the planner of the Python bot in `snake-bot/`, which plays Google's Snake game by watching the screen; the post at `/blog/a-bot-that-plays-snake-by-watching` is about that bot. The planner always chooses the same move in the same position, so it can follow its tail for ever: `stopIfCircling` in `game.js` ends such a game. The best scores for each size of board are kept in the browser, and nothing is sent to the server.
+
+## CodeOni Snake Bot
+
+`snake-bot/` holds the bot, with its own README, tests and packages. Only `Source/` is served, so nothing in that folder reaches a visitor directly. The series "Building CodeOni Snake Bot" on the blog is about it.
+
+Visitors take the JavaScript bot from the post `/blog/how-to-use-codeoni-snake-bot`: a bookmark to drag, and a button that copies the script. The box is a tag with `data-take-snake-bot`, filled by `Source/assets/scripts/take-snake-bot.js`. It reads `Source/assets/scripts/snake-bot.js` as text and never runs it. The bookmark holds the whole script, so the game's page fetches nothing from this site.
+
+`snake-bot.js` is built from `snake-bot/browser/src` and is not edited by hand. After a change to the bot:
+
+```
+cd snake-bot/browser
+node build.js
+node --test
+```
+
+`tests/snake-bot.test.mjs` fails when the served script or the bookmark is not what the source builds, and when a post quotes code that has changed. A quote from the bot is a `<pre data-file="snake-bot / browser / src / page.js">` with the file's path as its label.
 
 ## Guest accounts
 
@@ -186,6 +224,7 @@ Pictures are taken by a browser on your own computer then. If it does not start,
 Each file in `tests/` covers one part of the site:
 
 - `admin-access.test.mjs`: the owner check, against passes signed with a key made for the test
+- `archive.test.mjs`: archiving the totals and resetting them: who may, that looking changes nothing, that it is all or nothing and happens once, and that counting carries on. It runs the real statements on SQLite in memory, which comes with Node
 - `blog-dates.test.mjs`: what the blog shows before and after a post's date, in the browser and on the server, with `fake-dom.mjs` standing in for the page
 - `blog-code.test.mjs`: the colouring of code in posts, the heading addresses and the lost-reply demo
 - `blog-posts.test.mjs`: that every post in `PAGES` has its file, its row in the blog list and its entry on the home page tile, and that none of those is left without a post
@@ -199,10 +238,12 @@ Each file in `tests/` covers one part of the site:
 - `home-posts.test.mjs`: which posts the home page shows
 - `lab/lab-items.test.mjs`: that every item in the Lab has its folder, its page and posts that exist, in the order added
 - `lab/cat-and-crumbs/`: the rules of Cat and Crumbs, what its solver is told, and the solver against every path on small boards
+- `lab/snake/`: the rules of Snake, the best scores and the sentences, and the planner on small boards and over whole games, with `seeded-random.mjs` making each game repeatable
 - `reactions.test.mjs`: reading, adding, swapping and taking back reactions, and the requests that are refused
 - `redirects.test.mjs`: the `www` address, trailing slashes and moved pages
 - `security-headers.test.mjs`: the security headers and the rule that lets a page's scripts run
 - `site-files.test.mjs`: that every page has its file, and that every script is listed in `site-files.js` so its address carries the version
+- `snake-bot.test.mjs`: that the Snake bot's script and bookmark on the site are the ones its source builds, and that the posts quote its code as it is. The bot's own tests are in `snake-bot/`
 - `snapshots.test.mjs`: the pictures of saved pages
 - `visit-counter.test.mjs`: telling people from bots, counting page loads in the background, reading the totals and the footer text
 - `who-am-i.test.mjs`: the account part of the header: Passport's address for each host, the links and the return address, and which replies are accepted or refused

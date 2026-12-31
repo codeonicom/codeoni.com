@@ -192,7 +192,23 @@ a.tag:hover {
   text-decoration: underline;
 }
 
-/* the owner's page */
+/* the owner's page for starting the counts again */
+.reset-facts {
+  max-width: 760px;
+  margin-top: 26px;
+}
+.reset-facts ul {
+  margin: 8px 0 0;
+  padding-left: 1.15em;
+}
+#admin-counts .btn {
+  justify-self: start;
+}
+#admin-counts .btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+/* the owner's page for links */
 .add-box {
   display: flex;
   gap: 12px;

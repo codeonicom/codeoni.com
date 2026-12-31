@@ -81,11 +81,72 @@ export const PAGES = {
     description:
       'There are 25! Bingo boards, and each one gets a number from 0 to 25! - 1: the factorial number system, the 32 ways to turn a board without changing the game, dealing fairly, and why a repeat means a person.',
   },
+  '/blog/before-the-launch': {
+    view: 'post-before-the-launch',
+    menu: 'blog',
+    category: 'thoughts',
+    posted: '2026-12-31',
+    tags: ['personal'],
+    title: 'Before the launch: the numbers so far',
+    description:
+      'CodeOni opens to the public today. What its counters had reached while the visitors were its author and a few friends, and why they start again from zero.',
+  },
+  '/blog/how-to-use-codeoni-snake-bot': {
+    view: 'post-snake-bot-use',
+    menu: 'blog',
+    category: 'tech',
+    posted: '2026-12-31',
+    tags: ['puzzles'],
+    title: 'How to use CodeOni Snake Bot',
+    description:
+      "How to run CodeOni Snake Bot on Google's Snake game: a bookmark or a script for the console, or a Python program for macOS, with what it can play and what is not proven yet.",
+  },
+  '/blog/the-snake-bot-inside-the-page': {
+    view: 'post-snake-bot-inside',
+    menu: 'blog',
+    category: 'tech',
+    posted: '2026-12-31',
+    tags: ['algorithms', 'puzzles'],
+    title: 'The Snake bot inside the page',
+    description:
+      "A Snake bot in JavaScript that runs in the game's own page: reading the canvas, keys made by a script, the two apples it ate unseen, and the game of 195 that followed.",
+  },
+  '/blog/the-snake-bots-clock': {
+    view: 'post-snake-bot-clock',
+    menu: 'blog',
+    category: 'tech',
+    posted: '2026-12-31',
+    tags: ['algorithms', 'puzzles'],
+    title: "The Snake bot's clock",
+    description:
+      'The timing of a bot that plays Snake by watching: a picture one square behind the game, a safety delay that made it late for ever, a blink, and an afternoon of bots fighting over one keyboard.',
+  },
+  '/blog/how-the-snake-bot-sees': {
+    view: 'post-snake-bot-sees',
+    menu: 'blog',
+    category: 'tech',
+    posted: '2026-12-31',
+    tags: ['algorithms', 'puzzles'],
+    title: 'How the Snake bot sees',
+    description:
+      'Reading a Snake game by colour alone: measuring the squares from two greens that take turns, telling an apple from a red tongue, and finding the head by the white of its eyes.',
+  },
+  '/blog/a-bot-that-plays-snake-by-watching': {
+    view: 'post-snake-bot',
+    menu: 'blog',
+    category: 'tech',
+    posted: '2026-12-31',
+    tags: ['algorithms', 'puzzles'],
+    title: 'A bot that plays Snake by watching',
+    description:
+      'A program that plays a Snake game it can only look at: reading the board by colour, a picture that runs one square behind the game, one rule about the tail, and what the lost games taught.',
+  },
   '/blog/start-at-the-cheese': {
     view: 'post-start-at-the-cheese',
     menu: 'blog',
     category: 'tech',
     posted: '2026-12-29',
+    updated: '2026-12-31',
     tags: ['algorithms', 'puzzles'],
     title: 'Start at the cheese',
     description:
@@ -230,18 +291,23 @@ export const PAGES = {
   },
   '/lab': {
     view: 'lab',
-    menu: 'projects',
     title: 'The Lab',
     description:
       'Problems worked out in code, each one runnable in the browser with its solution beside it.',
   },
   '/lab/cat-and-crumbs': {
     view: 'lab',
-    menu: 'projects',
     labItem: 'cat-and-crumbs',
     title: 'Cat and Crumbs · The Lab',
     description:
       'A mouse, some cats, some crumbs and a piece of cheese: change the board, walk your own path, and see the path a search from the cheese finds.',
+  },
+  '/lab/snake': {
+    view: 'lab',
+    labItem: 'snake',
+    title: 'Snake, and the tail · The Lab',
+    description:
+      'A bot that plays Snake in the browser and shows its thinking: the way to the apple, and whether the tail is still in reach after. Watch it, step through it, or take the keys.',
   },
   '/links': {
     view: 'links',
@@ -298,6 +364,13 @@ export const SERIES = {
     '/blog/when-two-players-turn-out-to-be-one',
     '/blog/every-bingo-board-has-a-number',
   ],
+  'Building CodeOni Snake Bot': [
+    '/blog/a-bot-that-plays-snake-by-watching',
+    '/blog/how-the-snake-bot-sees',
+    '/blog/the-snake-bots-clock',
+    '/blog/the-snake-bot-inside-the-page',
+    '/blog/how-to-use-codeoni-snake-bot',
+  ],
 };
 
 /*
@@ -307,6 +380,7 @@ export const SERIES = {
 export const SERIES_PROJECT = {
   'Building this site': '/projects/codeoni',
   'Building Bingo': '/projects/bingo',
+  'Building CodeOni Snake Bot': '/projects/lab',
 };
 
 /*

@@ -1,17 +1,21 @@
-// Draws the Cat and Crumbs board as an SVG picture: the grid, the pieces, and
-// the paths with an arrowhead on every step. It draws what it is given and
-// keeps nothing between calls.
-import { EMPTY, cellAt, inBounds, samePoint } from './puzzle.js';
+// Draws the Cat and Crumbs board as an SVG picture: the grid, the pieces, the
+// numbers of a search under way, and the paths with an arrowhead on every
+// step. It draws what it is given and keeps nothing between calls.
+import { EMPTY, WALL, cellAt, inBounds, samePoint } from './puzzle.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const UNIT = 100; // one square, in drawing units
 const EDGE = 4; // room round the grid for its outline
 const ARM = 28; // how far each cross of the grid reaches along a line
+const WALL_INSET = 9; // the gap between a wall and the edge of its square
 const PICTURES = { cat: '🐱', crumb: '🍪', mouse: '🐁', cheese: '🧀' };
 
 // A path is drawn a little off the middle of its squares, each kind to its own
 // side, so two paths over the same squares can both be seen.
 const SHIFT = { solver: -11, yours: 11 };
+// While a search is on show, the piece on a numbered square moves to the
+// square's top left corner, out of the number's way.
+const CORNER = 27;
 
 function shape(name, attributes = {}, text) {
   const node = document.createElementNS(SVG, name);
@@ -44,6 +48,60 @@ function gridLines(puzzle) {
 function drawPicture(board, name, square, className = '') {
   const middle = middleOf(square);
   board.append(shape('text', { x: middle.x, y: middle.y, class: className }, PICTURES[name]));
+}
+
+function drawInCorner(board, name, square) {
+  const at = { x: square.x * UNIT + CORNER, y: square.y * UNIT + CORNER };
+  board.append(shape('text', { x: at.x, y: at.y, class: 'in-corner' }, PICTURES[name]));
+}
+
+const squareBox = (square, className) =>
+  shape('rect', {
+    class: className,
+    x: square.x * UNIT,
+    y: square.y * UNIT,
+    width: UNIT,
+    height: UNIT,
+  });
+
+/* A solid block. The rest of the grid shows round it. */
+function drawWall(board, square) {
+  board.append(
+    shape('rect', {
+      class: 'wall',
+      x: square.x * UNIT + WALL_INSET,
+      y: square.y * UNIT + WALL_INSET,
+      width: UNIT - WALL_INSET * 2,
+      height: UNIT - WALL_INSET * 2,
+      rx: 10,
+    })
+  );
+}
+
+/* A tint on every square the search has numbered, darker on the one just written and on the route once it is found. */
+function drawReached(board, search) {
+  for (const { square } of search.numbers.values()) {
+    const isMarked =
+      samePoint(square, search.latest.square) ||
+      search.route.some((step) => samePoint(step, square));
+    board.append(squareBox(square, isMarked ? 'reached marked' : 'reached'));
+  }
+}
+
+/* The numbers themselves, and an outline round the square the latest one was worked out from. */
+function drawNumbers(board, search) {
+  for (const { square, lives } of search.numbers.values()) {
+    const middle = middleOf(square);
+    const isLatest = samePoint(square, search.latest.square);
+    board.append(
+      shape(
+        'text',
+        { x: middle.x, y: middle.y + 8, class: isLatest ? 'lives latest' : 'lives' },
+        lives
+      )
+    );
+  }
+  if (search.latest.nextStep) board.append(squareBox(search.latest.nextStep, 'worked-from'));
 }
 
 /* The first `count` squares of a path: a dot where it starts, a line, and an arrowhead halfway along each step. */
@@ -85,32 +143,43 @@ function drawPath(board, kind, path, count) {
  *   isWalking  the solver's mouse is on its way along its path
  *   hover      the square under the pointer, or null
  *   drag       { token, over } while the mouse or the cheese is being moved, or null
+ *   search     a search being played back, or null:
+ *                numbers  what is written so far: name of square -> { square, lives }
+ *                latest   the number just written: { square, lives, nextStep }
+ *                route    the squares of the path, once the search has found it; empty until then
  */
-export function drawBoard(board, { puzzle, paths, shown, isWalking, hover, drag }) {
+export function drawBoard(board, { puzzle, paths, shown, isWalking, hover, drag, search }) {
   const width = puzzle.cols * UNIT;
   const height = puzzle.rows * UNIT;
   board.setAttribute('viewBox', `${-EDGE} ${-EDGE} ${width + EDGE * 2} ${height + EDGE * 2}`);
   board.replaceChildren();
 
+  const pieces = [];
+  puzzle.cells.forEach((kind, index) => {
+    const square = { x: index % puzzle.cols, y: Math.floor(index / puzzle.cols) };
+    if (kind === WALL) drawWall(board, square);
+    else if (kind !== EMPTY) pieces.push({ kind, square });
+  });
+
+  // The highlight goes over the walls, which would hide it.
   const lit = drag ? drag.over : hover;
   if (lit) {
-    board.append(
-      shape('rect', {
-        class: drag ? 'lit drop' : 'lit',
-        x: lit.x * UNIT,
-        y: lit.y * UNIT,
-        width: UNIT,
-        height: UNIT,
-      })
-    );
+    const onWall = cellAt(puzzle, lit.x, lit.y) === WALL ? ' on-wall' : '';
+    board.append(squareBox(lit, (drag ? 'lit drop' : 'lit') + onWall));
   }
+  if (search) drawReached(board, search);
   board.append(shape('path', { class: 'grid-lines', d: gridLines(puzzle) }));
 
-  for (let y = 0; y < puzzle.rows; y++) {
-    for (let x = 0; x < puzzle.cols; x++) {
-      const kind = cellAt(puzzle, x, y);
-      if (kind !== EMPTY) drawPicture(board, kind, { x, y });
-    }
+  const isNumbered = (square) => Boolean(search) && search.numbers.has(square.x + ',' + square.y);
+  const drawPiece = (name, square) =>
+    isNumbered(square) ? drawInCorner(board, name, square) : drawPicture(board, name, square);
+
+  for (const { kind, square } of pieces) drawPiece(kind, square);
+  if (search) {
+    drawPiece('cheese', puzzle.cheese);
+    drawPiece('mouse', puzzle.mouse);
+    drawNumbers(board, search);
+    return; // nothing is dragged or walked while a search is on show
   }
   for (const kind of Object.keys(paths)) {
     if (paths[kind]) drawPath(board, kind, paths[kind], shown[kind]);

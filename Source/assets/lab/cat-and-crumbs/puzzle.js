@@ -1,9 +1,10 @@
 // The puzzle model: the grid, what sits on it, and the rules for scoring a path.
-// Nothing in this file searches for a path. That is the job of solvers.js.
+// Nothing in this file looks for the best path. That is the job of solver.js.
 
 export const EMPTY = 'empty';
 export const CAT = 'cat';
 export const CRUMB = 'crumb';
+export const WALL = 'wall'; // the mouse can never step onto one
 
 // Lives a cat takes when the mouse enters its square, and lives a crumb gives.
 export const CAT_COST = 3;
@@ -32,7 +33,7 @@ export const samePoint = (a, b) => a.x === b.x && a.y === b.y;
 
 export const countOf = (puzzle, kind) => puzzle.cells.filter((cell) => cell === kind).length;
 
-// Squares that can hold a cat or a crumb: everything except the mouse and the cheese.
+// Squares that can hold a cat, a crumb or a wall: everything except the mouse and the cheese.
 export const capacity = (puzzle) => puzzle.cols * puzzle.rows - 2;
 
 function indexesOf(puzzle, kind) {
@@ -50,7 +51,7 @@ function takeRandom(list, rng) {
   return list.splice(at, 1)[0];
 }
 
-// Adds or removes cats or crumbs at random until there are exactly `target` of them.
+// Adds or removes cats, crumbs or walls at random until there are exactly `target` of them.
 // Everything already on the grid stays where it is.
 export function setCount(puzzle, kind, target, rng = Math.random) {
   const have = indexesOf(puzzle, kind);
@@ -63,9 +64,53 @@ export function setCount(puzzle, kind, target, rng = Math.random) {
   }
 }
 
-// Clears the grid and places fresh cats and crumbs. With moveTokens, the mouse and
-// the cheese also land on random squares.
-export function randomize(puzzle, { cats, crumbs, moveTokens = false }, rng = Math.random) {
+// Whether the mouse can get to the cheese at all, however many lives it takes.
+export function canReachCheese(puzzle) {
+  const seen = new Set([indexOf(puzzle, puzzle.mouse.x, puzzle.mouse.y)]);
+  const toVisit = [puzzle.mouse];
+  while (toVisit.length > 0) {
+    const { x, y } = toVisit.pop();
+    if (samePoint({ x, y }, puzzle.cheese)) return true;
+    for (const next of [
+      { x, y: y - 1 },
+      { x: x + 1, y },
+      { x, y: y + 1 },
+      { x: x - 1, y },
+    ]) {
+      const index = indexOf(puzzle, next.x, next.y);
+      if (!inBounds(puzzle, next.x, next.y) || seen.has(index)) continue;
+      if (puzzle.cells[index] === WALL) continue;
+      seen.add(index);
+      toVisit.push(next);
+    }
+  }
+  return false;
+}
+
+// Adds or removes walls at random until there are `target` of them, and always
+// leaves the mouse a way to the cheese. A wall that would cut her off is not put
+// up, so there may be fewer than `target`. Walls already on the grid stay where
+// they are, unless they cut her off: then they all come down first.
+export function setWalls(puzzle, target, rng = Math.random) {
+  if (!canReachCheese(puzzle)) setCount(puzzle, WALL, 0, rng);
+  let count = countOf(puzzle, WALL);
+  if (count >= target) return setCount(puzzle, WALL, target, rng);
+  const free = indexesOf(puzzle, EMPTY);
+  while (count < target && free.length > 0) {
+    const index = takeRandom(free, rng);
+    puzzle.cells[index] = WALL;
+    if (canReachCheese(puzzle)) count++;
+    else puzzle.cells[index] = EMPTY;
+  }
+}
+
+// Clears the grid and places fresh cats, crumbs and walls. The walls always leave a
+// way through. With moveTokens, the mouse and the cheese also land on random squares.
+export function randomize(
+  puzzle,
+  { cats, crumbs, walls = 0, moveTokens = false },
+  rng = Math.random
+) {
   puzzle.cells.fill(EMPTY);
   if (moveTokens) {
     const all = puzzle.cells.map((_, index) => index);
@@ -75,9 +120,10 @@ export function randomize(puzzle, { cats, crumbs, moveTokens = false }, rng = Ma
   }
   setCount(puzzle, CAT, cats, rng);
   setCount(puzzle, CRUMB, crumbs, rng);
+  setWalls(puzzle, walls, rng);
 }
 
-// Returns a new puzzle of the given size. Cats and crumbs that still fit are kept.
+// Returns a new puzzle of the given size. Cats, crumbs and walls that still fit are kept.
 // A cheese sitting in the bottom right corner stays in the corner.
 export function resize(puzzle, cols, rows) {
   const next = createPuzzle(cols, rows);
@@ -100,7 +146,7 @@ export function resize(puzzle, cols, rows) {
 }
 
 // Says what is wrong with a path, or returns null when it is a legal walk from the
-// mouse to the cheese: one square at a time, never onto a square it has been on.
+// mouse to the cheese: one square at a time, never onto a wall or a square it has been on.
 // A path is a list of { x, y } squares, both ends included.
 export function checkPath(puzzle, path) {
   if (!Array.isArray(path) || path.length === 0) return 'The path is empty.';
@@ -111,6 +157,7 @@ export function checkPath(puzzle, path) {
   for (let i = 0; i < path.length; i++) {
     const step = path[i];
     if (!inBounds(puzzle, step.x, step.y)) return `Step ${i} is off the grid.`;
+    if (cellAt(puzzle, step.x, step.y) === WALL) return `Step ${i} walks into a wall.`;
     const index = indexOf(puzzle, step.x, step.y);
     if (visited.has(index)) return `Step ${i} goes back to a square already visited.`;
     visited.add(index);
