@@ -39,10 +39,14 @@ test('marks as new only the rows from the last week', () => {
   assert.deepEqual(postsForHomePage(newestDay + 365 * DAY).newPaths, []);
 });
 
-test('on 1 January 2027 the launch post and the post of three days before are new, and the older row is not', () => {
+test('on 1 January 2027 the three posts of the last days are all new', () => {
   const { paths, newPaths } = postsForHomePage(Date.parse('2027-01-01'));
   assert.equal(paths.length, 3);
-  assert.deepEqual(newPaths, ['/blog/every-bingo-board-has-a-number', '/blog/start-at-the-cheese']);
+  assert.deepEqual(newPaths, [
+    '/blog/every-bingo-board-has-a-number',
+    '/blog/before-the-launch',
+    '/blog/a-bot-that-plays-snake-by-watching',
+  ]);
 });
 
 test('a post is published from its day on', () => {

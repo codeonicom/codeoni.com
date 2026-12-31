@@ -4,6 +4,7 @@ import { Board } from '../../../Source/assets/lab/cat-and-crumbs/board.js';
 import {
   CAT,
   CRUMB,
+  WALL,
   createPuzzle,
   indexOf,
 } from '../../../Source/assets/lab/cat-and-crumbs/puzzle.js';
@@ -55,4 +56,16 @@ test('the board is a snapshot a solver cannot use to change the puzzle', () => {
   assert.deepEqual(board.mouse, { x: 0, y: 0 });
   puzzle.cells[indexOf(puzzle, 1, 0)] = CRUMB;
   assert.ok(board.isCat(1, 0));
+});
+
+test('the board says where the walls are, and leaves them among the neighbours', () => {
+  const puzzle = sample();
+  puzzle.cells[indexOf(puzzle, 0, 1)] = WALL;
+  const board = new Board(puzzle);
+  assert.equal(board.kindAt(0, 1), 'wall');
+  assert.ok(board.isWall(0, 1));
+  assert.ok(!board.isWall(1, 0));
+  assert.ok(!board.isWall(-1, 0));
+  assert.deepEqual(board.walls, [{ x: 0, y: 1 }]);
+  assert.equal(board.neighbours(0, 0).length, 2);
 });

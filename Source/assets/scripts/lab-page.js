@@ -61,7 +61,7 @@ async function drawSolution(item, isStillOpen) {
   heading.id = 'solution';
   holder.replaceChildren(
     heading,
-    element('p', '', 'This is the code that runs when you press the button above, as it is.'),
+    element('p', '', 'This is the code that runs above, as it is.'),
     block
   );
   holder.hidden = false;

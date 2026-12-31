@@ -71,6 +71,8 @@ function drawPage(page, path) {
   if (byId('blog-posts')) showSeriesOnBlogList(byId('blog-posts'));
   if (section.querySelector('[data-demo]'))
     import('./demo-lost-reply.js').then((demo) => demo.startLostReplyDemo());
+  if (section.querySelector('[data-launch-numbers]'))
+    import('./launch-numbers.js').then((launch) => launch.showLaunchNumbers());
 }
 
 /* What only one page needs. Its script is fetched the first time the page is shown. */
@@ -101,9 +103,11 @@ function startPageOwnScripts(page) {
   if (page.view === 'blog') showBlogPage();
   if (page.view === 'links') import('./links-page.js').then((links) => links.showLinksPage());
   if (page.view === 'link') import('./link-page.js').then((link) => link.showLinkPage());
-  // The owner's page is loaded only when it is shown, so visitors never download it.
+  // The owner's pages are loaded only when they are shown, so visitors never download them.
   if (page.view === 'admin-links')
     import('./admin-links.js').then((adminLinks) => adminLinks.showAdminLinks());
+  if (page.view === 'admin-counts')
+    import('./admin-counts.js').then((adminCounts) => adminCounts.showAdminCounts());
 }
 
 /* The theme or the accent colour changed. The specification page shows the colours in use, so it is drawn again. */

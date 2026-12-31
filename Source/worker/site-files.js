@@ -37,6 +37,7 @@ export const SCRIPTS_FOR_EVERY_PAGE = [
 
 /* Fetched only by the page that uses them. */
 export const SCRIPTS_FOR_SOME_PAGES = [
+  'scripts/admin-counts.js',
   'scripts/admin-links.js',
   'scripts/brand-colours.js',
   'scripts/demo-lost-reply.js',
@@ -45,6 +46,7 @@ export const SCRIPTS_FOR_SOME_PAGES = [
   'scripts/game-share.js',
   'scripts/game-table.js',
   'scripts/lab-page.js',
+  'scripts/launch-numbers.js',
   'scripts/link-kinds.js',
   'scripts/link-page.js',
   'scripts/links-page.js',
@@ -59,6 +61,12 @@ export const SCRIPTS_FOR_SOME_PAGES = [
   'lab/cat-and-crumbs/item.js',
   'lab/cat-and-crumbs/puzzle.js',
   'lab/cat-and-crumbs/solver.js',
+  'lab/snake/best-scores.js',
+  'lab/snake/drawing.js',
+  'lab/snake/game.js',
+  'lab/snake/item.js',
+  'lab/snake/planner.js',
+  'lab/snake/words.js',
 ];
 
 /* Not a module: it runs in the <head> before the page is drawn, and the page names it directly. */

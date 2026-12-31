@@ -75,6 +75,134 @@
 #lab-solution {
   margin-top: 28px;
 }
+/* controls: the framed groups, steppers and choices above an item, shared by every item */
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.lab-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 0;
+  min-width: 0; /* a fieldset is otherwise as wide as its widest row, and pushes a phone's page sideways */
+  padding: 10px 14px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+.lab-group legend {
+  padding-inline: 6px;
+  color: var(--muted);
+}
+.lab-group label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.lab-group output {
+  font-weight: 700;
+  margin-left: 4px;
+}
+.lab-group .lab-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.lab-stepper,
+.lab-choice {
+  display: inline-flex;
+  align-items: stretch;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.lab-stepper button,
+.lab-stepper input,
+.lab-stepper output {
+  min-width: 38px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: 600 1rem/1 var(--font-body);
+  text-align: center;
+}
+.lab-stepper button {
+  cursor: pointer;
+}
+.lab-stepper button:hover {
+  background: var(--surface-2);
+}
+/* the frame clips what is outside it, so the focus ring goes inside */
+.lab-stepper :focus-visible {
+  outline-offset: -4px;
+}
+.lab-stepper input {
+  width: 48px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.lab-stepper input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.lab-stepper output {
+  display: grid;
+  place-items: center;
+  min-width: 56px;
+  font-size: 0.92rem;
+}
+/* a choice of one: radio buttons, laid out unseen over the words they stand for */
+.lab-choice label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.lab-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.lab-choice span {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding-inline: 14px;
+  font-weight: 600;
+}
+.lab-choice label:hover span {
+  background: var(--surface-2);
+}
+.lab-choice input:checked + span {
+  background: var(--text);
+  color: var(--bg);
+}
+.lab-choice input:focus-visible + span {
+  outline: 3px solid var(--accent-text);
+  outline-offset: -5px;
+}
+.lab-choice input:checked:focus-visible + span {
+  outline-color: var(--bg);
+}
+.lab-group input[type='range'] {
+  width: 150px;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.lab-group input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
 /* phone and narrow windows: the list goes above the item, as a row that scrolls sideways */
 @media (max-width: 860px) {
   .lab {

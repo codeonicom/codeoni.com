@@ -16,7 +16,7 @@ const { fillMorePosts, markNew } = await import('../Source/assets/scripts/post-e
 const { featureNewest, searchablePosts } = await import('../Source/assets/scripts/blog-search.js');
 
 const LAUNCH = '/blog/every-bingo-board-has-a-number';
-const BEFORE_LAUNCH = '/blog/start-at-the-cheese';
+const BEFORE_LAUNCH = '/blog/before-the-launch';
 const BEFORE = Date.parse('2026-12-31T23:59:59Z');
 const ON_THE_DAY = Date.parse('2027-01-01T00:00:00Z');
 const LAST_NEW_MOMENT = Date.parse('2027-01-07T23:59:59Z');

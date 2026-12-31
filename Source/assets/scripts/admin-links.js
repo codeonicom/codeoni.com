@@ -133,13 +133,18 @@ async function showList() {
   head.append(element('p', 'mono eyebrow', 'Owner only'), element('h1', '', 'Manage links.'));
   const browse = element('a', 'back mono', '<- The public Links page');
   browse.href = '/links';
+  const counts = element('a', '', 'Archive the counts and start them again');
+  counts.href = '/admin/counts';
+  const countsLine = element('p', 'muted');
+  countsLine.append(counts);
   root.replaceChildren(
     browse,
     head,
     addBox(status),
     status,
     element('h2', 'group-title list-title', 'Saved links'),
-    list
+    list,
+    countsLine
   );
 
   const reply = await callServer('GET', '/api/links');

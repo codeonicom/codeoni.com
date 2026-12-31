@@ -17,7 +17,7 @@ export const LAB_ITEMS = [
     name: 'Cat and Crumbs',
     kind: 'Puzzle',
     summary:
-      'A mouse has to reach the cheese. A cat takes three lives, a crumb gives one, and no square may be walked twice. What is the fewest lives she can start with?',
+      'A mouse has to reach the cheese. A cat takes three lives, a crumb gives one, and no square may be walked twice. The advanced level adds walls. What is the fewest lives she can start with?',
     added: '2026-12-29',
     solution: 'solver.js',
     posts: [
@@ -31,6 +31,27 @@ export const LAB_ITEMS = [
         name: 'codeoni.com',
         address:
           'https://github.com/codeonicom/codeoni.com/tree/main/Source/assets/lab/cat-and-crumbs',
+      },
+    ],
+  },
+  {
+    folder: 'snake',
+    name: 'Snake, and the tail',
+    kind: 'Game',
+    summary:
+      'A bot plays Snake with one rule on top of the obvious plan: never eat an apple unless its head could still reach its tail afterwards. Watch it think, or take the keys and try to beat it.',
+    added: '2026-12-31',
+    solution: 'planner.js',
+    posts: [
+      {
+        title: 'A bot that plays Snake by watching',
+        address: '/blog/a-bot-that-plays-snake-by-watching',
+      },
+    ],
+    repos: [
+      {
+        name: 'codeoni.com',
+        address: 'https://github.com/codeonicom/codeoni.com/tree/main/Source/assets/lab/snake',
       },
     ],
   },

@@ -18,10 +18,12 @@
         <p>The Lab lists everything in the order it was added. These are the ones I would start with.</p>
         <h3><a href="/lab/cat-and-crumbs">Cat and Crumbs</a></h3>
         <p>A mouse has to reach the cheese on a grid of cats and crumbs. A cat takes three lives, a crumb gives one, and she may not walk a square twice. What is the fewest lives she can start with? The answer is a search that starts at the cheese and spreads outwards. You can set the size of the grid, place every piece, walk a path of your own with the arrow keys, and then see whether the search does better. <a href="/lab/cat-and-crumbs#solution">The solution</a> is under the board, and <a href="/blog/start-at-the-cheese">the post</a> explains it.</p>
+        <h3><a href="/lab/snake">Snake, and the tail</a></h3>
+        <p>A bot plays Snake. It takes the shortest way to the apple, but only when its head could still reach its tail after eating. It shows what it is thinking at every move, and you can slow it down, step through it, or take the arrow keys and try to beat its score. <a href="/lab/snake#solution">The solution</a> is the bot's brain, and <a href="/blog/a-bot-that-plays-snake-by-watching">the post</a> tells how the same brain plays a game it can only see as a picture.</p>
 
         <h2>How it is built</h2>
         <p>The Lab is part of this site. Each item is a folder of plain JavaScript with no build step: the rules, the solution and the drawing, each in a file of its own. The Lab's page loads an item only when you open it.</p>
-        <p>The rules and the solution have tests. Where a solution is not exact, a test measures how close it gets against a slow search that tries everything, and the post quotes that number.</p>
+        <p>The rules and the solution have tests. Where a solution is not exact, a test measures how well it does: for the mouse, against a slow search that tries everything, and for the snake, over whole games.</p>
         <p>The code is in this site's repository, in one folder per item, so anyone can read exactly how an answer works.</p>
       </div>
       <aside class="article-side" aria-label="About this project">
@@ -31,7 +33,7 @@
         </div>
         <dl class="facts">
           <div><dt>Built</dt><dd>December 2026</dd></div>
-          <div><dt>In the Lab</dt><dd>1 problem</dd></div>
+          <div><dt>In the Lab</dt><dd>2 problems</dd></div>
           <div><dt>Made with</dt><dd>JavaScript<br>SVG<br>Cloudflare Workers</dd></div>
         </dl>
         <div class="side-stay"></div>

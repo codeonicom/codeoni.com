@@ -1,0 +1,108 @@
+/* Snake, in the Lab: the board, the numbers under it and the bot's reasons. The snake is ink, and the accent is for its head and for what it is after. */
+.sn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.sn-board-frame {
+  padding: 20px;
+}
+/* its width is set by item.js, from the size of the board and of the window */
+.sn-board {
+  height: auto;
+  margin-inline: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* a finger on the board steers, so it must not scroll the page too */
+.sn-board.driven {
+  touch-action: none;
+  cursor: pointer;
+}
+.sn-board .grid-lines {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+}
+.sn-board .outline {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 6;
+}
+.sn-board .snake {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 58;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sn-board .head {
+  fill: var(--accent);
+  stroke: var(--text);
+  stroke-width: 8;
+}
+.sn-board .eye {
+  fill: var(--on-accent);
+}
+.sn-board .apple {
+  fill: var(--accent);
+  stroke: var(--text);
+  stroke-width: 7;
+}
+.sn-board .stalk {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.sn-board .leaf {
+  fill: var(--text);
+}
+/* the way to the apple: a firm line when the bot is taking it, faint dots while it waits for room */
+.sn-board .way {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sn-board .way.taken {
+  stroke: var(--accent);
+  stroke-width: 14;
+}
+.sn-board .way.waiting {
+  stroke: var(--muted);
+  stroke-width: 10;
+  stroke-dasharray: 1 28;
+}
+/* room for two lines, so the page does not jump as the reason changes */
+.sn-reason {
+  min-height: 3.2em;
+  color: var(--muted);
+}
+.sn-numbers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 14px 16px;
+}
+.sn-numbers dt {
+  color: var(--muted);
+}
+.sn-numbers dd {
+  margin: 6px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.sn-ending {
+  min-height: 1.6em;
+  font-weight: 600;
+}
+@media (max-width: 860px) {
+  .sn-numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sn-board-frame {
+    padding: 12px;
+  }
+}

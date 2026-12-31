@@ -1,100 +1,10 @@
-/* Cat and Crumbs, in the Lab: its controls, the board and the two paths. The solver's path wears the accent colour; yours wears the colour of text in quotes, which reads on both themes. */
+/* Cat and Crumbs, in the Lab: the board and the two paths. The solver's path wears the accent colour; yours wears the colour of text in quotes, which reads on both themes. */
 .cc {
   --cc-solver: var(--accent);
   --cc-yours: var(--code-quote);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
-}
-.cc-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-.cc-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 16px;
-  margin: 0;
-  min-width: 0; /* a fieldset is otherwise as wide as its widest row, and pushes a phone's page sideways */
-  padding: 10px 14px 14px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-}
-.cc-group legend {
-  padding-inline: 6px;
-  color: var(--muted);
-}
-.cc-group label {
-  display: grid;
-  gap: 6px;
-  font-size: 0.92rem;
-  font-weight: 500;
-}
-.cc-group output {
-  font-weight: 700;
-  margin-left: 4px;
-}
-.cc-group .cc-check {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  cursor: pointer;
-}
-.cc-stepper {
-  display: inline-flex;
-  align-items: stretch;
-  border: 2px solid var(--text);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.cc-stepper button,
-.cc-stepper input,
-.cc-stepper output {
-  min-width: 38px;
-  height: 36px;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font: 600 1rem/1 var(--font-body);
-  text-align: center;
-}
-.cc-stepper button {
-  cursor: pointer;
-}
-.cc-stepper button:hover {
-  background: var(--surface-2);
-}
-/* the frame clips what is outside it, so the focus ring goes inside */
-.cc-stepper :focus-visible {
-  outline-offset: -4px;
-}
-.cc-stepper input {
-  width: 48px;
-  appearance: textfield;
-  -moz-appearance: textfield;
-}
-.cc-stepper input::-webkit-inner-spin-button {
-  appearance: none;
-}
-.cc-stepper output {
-  display: grid;
-  place-items: center;
-  min-width: 56px;
-  font-size: 0.92rem;
-}
-.cc-group input[type='range'] {
-  width: 150px;
-  height: 36px;
-  margin: 0;
-  accent-color: var(--accent);
-}
-.cc-group input[type='checkbox'] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent);
 }
 /* a large board scrolls inside its frame, so the page itself never scrolls sideways */
 .cc-board-frame {
@@ -135,6 +45,19 @@
   fill: var(--accent);
   opacity: 0.3;
 }
+.cc-board .wall {
+  fill: var(--text);
+  pointer-events: none;
+}
+/* a wall is as dark as the ordinary highlight, so on a wall it is lightened instead */
+.cc-board .lit.on-wall {
+  fill: var(--surface);
+  opacity: 0.3;
+}
+.cc-board .lit.drop.on-wall {
+  fill: var(--accent);
+  opacity: 0.8;
+}
 .cc-board .solver {
   stroke: var(--cc-solver);
   fill: var(--cc-solver);
@@ -160,6 +83,37 @@
   stroke-width: 2.5;
   stroke-linejoin: round;
   pointer-events: none;
+}
+/* a search being played back: a tint on each numbered square, its piece small in the corner, its number in the middle */
+.cc-board.searching {
+  cursor: default;
+}
+.cc-board .reached {
+  fill: var(--cc-solver);
+  opacity: 0.14;
+  pointer-events: none;
+}
+.cc-board .reached.marked {
+  opacity: 0.5;
+}
+.cc-board .worked-from {
+  fill: none;
+  stroke: var(--cc-solver);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.cc-board text.in-corner {
+  font-size: 30px;
+}
+.cc-board text.lives {
+  font-family: var(--font-mono);
+  font-size: 46px;
+  font-weight: 700;
+  fill: var(--text);
+}
+.cc-board text.lives.latest {
+  font-size: 54px;
 }
 .cc-board .faded {
   opacity: 0.3;

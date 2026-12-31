@@ -81,11 +81,32 @@ export const PAGES = {
     description:
       'There are 25! Bingo boards, and each one gets a number from 0 to 25! - 1: the factorial number system, the 32 ways to turn a board without changing the game, dealing fairly, and why a repeat means a person.',
   },
+  '/blog/before-the-launch': {
+    view: 'post-before-the-launch',
+    menu: 'blog',
+    category: 'thoughts',
+    posted: '2026-12-31',
+    tags: ['personal'],
+    title: 'Before the launch: the numbers so far',
+    description:
+      'CodeOni opens to the public today. What its counters had reached while the visitors were its author and a few friends, and why they start again from zero.',
+  },
+  '/blog/a-bot-that-plays-snake-by-watching': {
+    view: 'post-snake-bot',
+    menu: 'blog',
+    category: 'tech',
+    posted: '2026-12-31',
+    tags: ['algorithms', 'puzzles'],
+    title: 'A bot that plays Snake by watching',
+    description:
+      'A program that plays a Snake game it can only look at: reading the board by colour, a picture that runs one square behind the game, one rule about the tail, and what each lost game taught.',
+  },
   '/blog/start-at-the-cheese': {
     view: 'post-start-at-the-cheese',
     menu: 'blog',
     category: 'tech',
     posted: '2026-12-29',
+    updated: '2026-12-31',
     tags: ['algorithms', 'puzzles'],
     title: 'Start at the cheese',
     description:
@@ -230,18 +251,23 @@ export const PAGES = {
   },
   '/lab': {
     view: 'lab',
-    menu: 'projects',
     title: 'The Lab',
     description:
       'Problems worked out in code, each one runnable in the browser with its solution beside it.',
   },
   '/lab/cat-and-crumbs': {
     view: 'lab',
-    menu: 'projects',
     labItem: 'cat-and-crumbs',
     title: 'Cat and Crumbs · The Lab',
     description:
       'A mouse, some cats, some crumbs and a piece of cheese: change the board, walk your own path, and see the path a search from the cheese finds.',
+  },
+  '/lab/snake': {
+    view: 'lab',
+    labItem: 'snake',
+    title: 'Snake, and the tail · The Lab',
+    description:
+      'A bot that plays Snake in the browser and shows its thinking: the way to the apple, and whether the tail is still in reach after. Watch it, step through it, or take the keys.',
   },
   '/links': {
     view: 'links',
