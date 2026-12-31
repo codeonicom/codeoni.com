@@ -1,5 +1,125 @@
-Copyright (c) 2026 Pasan Ratnayake. All rights reserved.
+CodeOni Licence, version 1.0
 
-No part of this repository, including its code, images, artwork and text,
-may be copied, modified, distributed or used without prior written
-permission from the copyright holder.
+Copyright (c) 2026 Pasan Ratnayake. All rights reserved, except as set out below.
+
+This is the licence for everything in this repository. It is not an open
+source licence. In short: you may read the code, fork it to suggest
+improvements, and build your own things on the Lab and Snake bot code with
+credit. You may not set up a copy of the site, and the name and the brand are
+not yours to use.
+
+Questions and requests for anything this licence does not allow go to
+pasan@dev.codeoni.com.
+
+
+1. Words used here
+
+"The repository" is everything published at
+https://github.com/codeonicom/codeoni.com.
+
+"The open parts" are these two folders and what is in them:
+
+    snake-bot/
+    Source/assets/lab/
+
+"The site" is everything else: the website's code, pages, styles, blog posts
+and other writing, pictures, artwork, illustrations, icons and fonts.
+
+"The brand" is the names "CodeOni" and "codeoni.com", the name "Oni" as used
+for the site's character, the logo, the Oni character and every drawing of
+it, the illustrations of the author, the site's look, and the author's name
+and likeness.
+
+
+2. What anyone may do with the whole repository
+
+You may:
+
+  a. read and study it;
+  b. download it and run it on your own computer, in private, to learn from
+     it or to test a change you mean to suggest;
+  c. fork it on GitHub, change your fork, and send your changes back as a
+     pull request or an issue;
+  d. quote short passages of the code or the writing, with a link to where
+     they came from.
+
+A fork is for suggesting improvements. It is not permission to publish the
+site somewhere else.
+
+
+3. What you may do with the open parts
+
+You may copy the open parts, change them, build your own projects on them and
+share the result, for any purpose, as long as you keep to all of these:
+
+  a. Credit. Wherever you publish or share your version, say plainly that it
+     is based on work by Pasan Ratnayake, and link to
+     https://codeoni.com or to the repository. Put the credit where a reader
+     or user will see it: the README, the "about" page, or the description.
+  b. Notices. Keep this licence, and any copyright notice already in a file,
+     with every copy.
+  c. Changes. Say that you changed it. Do not pass your version off as the
+     original, or as made or approved by the author.
+  d. Name. Give your version its own name. It may say "based on CodeOni
+     Snake Bot". It may not be called "CodeOni" anything.
+  e. The same terms for the original. What you took stays under this
+     licence. Your own additions are yours.
+
+
+4. What nobody may do without written permission
+
+  a. Publish the site, or a copy of it that the public can reach, changed or
+     not. That covers a copy under another name, on another address, or with
+     the pictures swapped out, when it is still substantially this site.
+  b. Use the brand, in whole or in part, in a name, a domain, a logo, an
+     account, a product or an advertisement, or in any way that suggests the
+     author made or approves of something.
+  c. Copy, republish or translate the blog posts and other writing, beyond
+     the short quotes allowed in 2d.
+  d. Copy or reuse the pictures, artwork, illustrations and icons, or make
+     new works from them.
+  e. Sell the site or any part of it, or put it behind a charge. The open
+     parts may be used in paid work under section 3.
+  f. Remove or hide a copyright notice, a credit or this licence.
+  g. Use the site's writing, pictures or artwork to train or tune a
+     machine-learning model.
+
+
+5. What you send back
+
+When you send a change to this repository, as a pull request, a patch or a
+suggestion in an issue, you keep the copyright in what you wrote. You give
+the author a permanent, worldwide, free licence to use it, change it, publish
+it and license it to others on any terms, as part of this project or
+otherwise. You confirm that the work is your own, or that you have the right
+to send it on these terms.
+
+The author may accept, change or decline anything sent, and decides how
+contributors are credited.
+
+
+6. Other people's work and names
+
+Some things here belong to others and are not covered by this licence. Each
+keeps its own licence and its own owner. "Google" and its Snake game belong
+to Google. CodeOni Snake Bot is not made, approved or supported by Google,
+and using it on someone else's game or service is your own responsibility.
+
+
+7. No promises
+
+Everything here is provided as it is, with no warranty of any kind. The
+author is not liable for any loss or damage that comes from using it, as far
+as the law allows.
+
+
+8. When permission ends
+
+If you break this licence, your permission under it ends at once, and you
+must take down what you published under it. If you put things right within
+30 days of first being told, your permission comes back.
+
+The author may publish later versions of this licence. A copy you already
+took under this version stays under this version.
+
+Everything this licence does not allow is reserved.

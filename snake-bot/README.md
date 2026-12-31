@@ -95,3 +95,7 @@ cd browser && node --test
 ```
 
 `npm run check` in the folder above checks the style of the JavaScript, and that the script codeoni.com serves is the one built from `browser/src`.
+
+## Make it your own
+
+You may copy this bot, change it and build your own on it, for any purpose. Credit Pasan Ratnayake with a link to https://codeoni.com or this repository, say that you changed it, and give your version its own name. Improvements are welcome as pull requests. The exact terms are in [LICENSE](../LICENSE). They cover this folder and the Lab; the rest of the site is not for copying.

@@ -268,8 +268,16 @@ The same three run on Linux for every pull request; a run on macOS or Windows ca
 
 The design specification for the site is the "Specification" part of the codeoni.com project page (`/projects/codeoni`). When the look or layout changes, update that page in the same change.
 
-## Copyright
+## Licence
 
-Copyright © 2026 Pasan Ratnayake. All rights reserved.
+Copyright © 2026 Pasan Ratnayake.
 
-Everything in this repository, including the code, images, artwork and text, is the property of the author. None of it may be copied, modified, distributed or used without prior written permission. See [LICENSE](LICENSE).
+This is not an open source project. The full terms are in [LICENSE](LICENSE). In short:
+
+- **You may** read the code, run it on your own computer, and fork it to suggest an improvement as a pull request or an issue.
+- **You may** copy and build on the Lab and the Snake bot, in `Source/assets/lab/` and `snake-bot/`, for any purpose, as long as you credit Pasan Ratnayake with a link to codeoni.com or this repository, say that you changed it, and give your version its own name.
+- **You may not** publish a copy of this site, under this name or any other.
+- **You may not** use the name CodeOni, the logo, the Oni character, the illustrations, or the blog posts and pictures.
+- What you send back as a pull request may be used in the project on any terms.
+
+For anything else, write to pasan@dev.codeoni.com.
