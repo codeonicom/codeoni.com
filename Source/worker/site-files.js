@@ -45,6 +45,7 @@ export const SCRIPTS_FOR_SOME_PAGES = [
   'scripts/game-saves.js',
   'scripts/game-share.js',
   'scripts/game-table.js',
+  'scripts/lab-code.js',
   'scripts/lab-page.js',
   'scripts/launch-numbers.js',
   'scripts/link-kinds.js',
