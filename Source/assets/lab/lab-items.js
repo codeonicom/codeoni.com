@@ -47,11 +47,19 @@ export const LAB_ITEMS = [
         title: 'A bot that plays Snake by watching',
         address: '/blog/a-bot-that-plays-snake-by-watching',
       },
+      {
+        title: 'How to use CodeOni Snake Bot',
+        address: '/blog/how-to-use-codeoni-snake-bot',
+      },
     ],
     repos: [
       {
         name: 'codeoni.com',
         address: 'https://github.com/codeonicom/codeoni.com/tree/main/Source/assets/lab/snake',
+      },
+      {
+        name: 'CodeOni Snake Bot',
+        address: 'https://github.com/codeonicom/codeoni.com/tree/main/snake-bot',
       },
     ],
   },

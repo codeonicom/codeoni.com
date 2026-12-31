@@ -1,22 +1,23 @@
 <section class="view wrap" data-view="post-snake-bot">
   <article class="article">
     <a class="back mono" href="/blog">&lt;- Blog</a>
-    <p class="mono eyebrow">The Lab</p>
+    <p class="mono eyebrow">Building CodeOni Snake Bot</p>
     <h1>A bot that plays Snake by watching.</h1>
-    <p class="meta mono"><time datetime="2026-12-31">31 December 2026</time> · 6 minute read<span class="views" data-count="post:/blog/a-bot-that-plays-snake-by-watching"></span><span class="reacted" data-reacted="/blog/a-bot-that-plays-snake-by-watching"></span></p>
+    <p class="meta mono"><time datetime="2026-12-31">31 December 2026</time> · 7 minute read<span class="views" data-count="post:/blog/a-bot-that-plays-snake-by-watching"></span><span class="reacted" data-reacted="/blog/a-bot-that-plays-snake-by-watching"></span></p>
     <div class="article-columns">
       <div class="article-body">
         <div class="in-short">
           <p class="mono eyebrow">In short</p>
           <ul>
-            <li>I have a program that plays the Snake game on Google's search page. It looks at pictures of the page and presses the arrow keys, and that is all it can do.</li>
+            <li>CodeOni Snake Bot plays the Snake game on Google's search page. It looks at pictures of the game and presses the arrow keys, and that is all it can do.</li>
             <li>Seeing the board was the easy part. The hard part was that the picture runs one square behind the game.</li>
             <li>What keeps it alive is one rule: do not eat an apple unless you could still reach your own tail afterwards.</li>
-            <li>In practice games it averages about 228 apples of 251. On the real game its best so far is 101.</li>
+            <li>There are two of it now. On the real game the one in Python has reached 155 apples, and the one in JavaScript 195.</li>
           </ul>
         </div>
         <p>I wanted to see a program play a game it can only look at. No reading the game's code, no asking it where the apple is. It gets what I get: a picture and a keyboard.</p>
-        <p>Snake is a good game for that. The rules fit in a sentence, everything that matters is on the screen, and it is easy to say how well you did. So the bot, written in Python, plays the Snake game on Google's search page, in a browser of its own. It is a programming exercise and nothing more.</p>
+        <p>Snake is a good game for that. The rules fit in a sentence, everything that matters is on the screen, and it is easy to say how well you did. So the bot, written in Python, plays the Snake game on Google's search page. It is a programming exercise and nothing more.</p>
+        <p>This post is the whole story in short, and the first of five. <a href="/blog/how-the-snake-bot-sees">How the Snake bot sees</a> is about the eyes, <a href="/blog/the-snake-bots-clock">The Snake bot's clock</a> is about the timing, and <a href="/blog/the-snake-bot-inside-the-page">The Snake bot inside the page</a> is about a second bot, in JavaScript. If you only want to run it, go to <a href="/blog/how-to-use-codeoni-snake-bot">How to use CodeOni Snake Bot</a>.</p>
         <p>You can <a href="/lab/snake">watch its brain play in the Lab</a>, on a board of my own, and take the keys yourself.</p>
 
         <h2>The eyes</h2>
@@ -27,13 +28,13 @@
           <li><strong>The head</strong> is where the white of its eyes is.</li>
           <li><strong>The apple</strong> is the big red patch.</li>
         </ul>
-        <p>There is no machine learning in it. A game drawn in a few flat colours does not need any.</p>
+        <p>There is no machine learning in it. A game drawn in a few flat colours does not need any. The exceptions are where it gets interesting, and they have <a href="/blog/how-the-snake-bot-sees">a post of their own</a>.</p>
 
         <h2>The clock that runs a square behind</h2>
         <p>Seeing the board is not the same as knowing where the snake is. Two things had to be measured on the real game before the bot could steer.</p>
-        <p>The first is how it moves. The game moves the snake one whole square about every 135 milliseconds, and then draws the head sliding there. So the picture runs one square behind. When you see the head sliding into a square, the game moved it there already.</p>
+        <p>The first is how it moves. The game moves the snake one whole square about every 135 to 140 milliseconds, and then draws the head sliding there. So the picture runs one square behind. When you see the head sliding into a square, the game moved it there already.</p>
         <p>The second is when a key counts. The game uses it at its next move. A bot that waits until it sees the head at the corner has pressed the key too late.</p>
-        <p>So the bot keeps its own copy of the snake, one move ahead of the picture. While it plays, the picture's main job is to be a clock: when the head is drawn passing the middle of a square, the game has ticked, and the copy moves on by one.</p>
+        <p>So the bot keeps its own copy of the snake, one move ahead of the picture. While it plays, the picture's main job is to be a clock: when the head is drawn passing the middle of a square, the game has ticked, and the copy moves on by one. Keeping that clock exact was the hard part, and <a href="/blog/the-snake-bots-clock">part three</a> is about the ways I got it wrong.</p>
 
         <h2>The brain, and the one rule about the tail</h2>
         <p>The obvious plan is to take the shortest way to the apple, every time. A breadth-first search finds it, the same kind of search as in <a href="/blog/start-at-the-cheese">Start at the cheese</a>, with one addition. The snake's body is a wall that moves, so the search works out which squares the tail will have left by the time the head arrives.</p>
@@ -68,13 +69,14 @@
         <p>Most of what the bot knows it learned by losing. The first three of these showed up on the real game, and the last in practice games, which I will come to.</p>
         <p><strong>The tongue.</strong> Now and then the snake flicks out its tongue. The tongue is red, and the bot took it for an apple. That is why the apple is now the <em>big</em> red patch.</p>
         <p><strong>The apples it did not count.</strong> I had a filter that hid apples right next to the head. It also made the bot miss apples it had eaten, so its copy of the snake was shorter than the real one, and it ran into a tail it did not know it had. Now it measures the snake in the picture and corrects its copy.</p>
-        <p><strong>The open mouth.</strong> When the snake opens its mouth to eat, its eyes shift, and the bot took that for a turn. Now a turn only counts once the head is drawn at the corner, and two moves can never be closer together than the game makes them.</p>
+        <p><strong>The open mouth.</strong> When the snake opens its mouth to eat, its eyes shift, and the bot took that for a turn. Now a turn only counts once the head is drawn at the corner.</p>
         <p><strong>One square too short.</strong> This one was in the brain. When it checked the way to the tail, it did so with a snake one square shorter than the real one. It sounds like nothing. Putting it right took practice games from about 90 apples to about 230.</p>
         <blockquote>Three of the four were not bad decisions. They were good decisions about a game that was not there.</blockquote>
 
         <h2>The honest part</h2>
         <p>I try the brain in practice games first. They have the same rules and the same size of board, but they are played in memory, with no picture and no hurry. The snake starts four squares long, so 251 apples fill the board. Over 20 of those games it averaged about 228, and it filled the board in 2 of them.</p>
-        <p>On the real game its best so far is 101 apples. The brain is nearly the same: on the real game it waits one extra move for the tail, because it cannot be sure to the square how long the snake is. So most of the difference is in the eyes and the timing, and I am still tuning those.</p>
+        <p>On the real game its best so far is 155 apples, in a window I could watch. The brain is nearly the same: on the real game it waits one extra move for the tail, because it cannot be sure to the square how long the snake is. So most of the difference is in the eyes and the timing.</p>
+        <p>The JavaScript bot, which runs inside the game's page and sees every picture as it is drawn, has reached 195, also in a visible window. Both numbers are the best of their games, not what to expect from the next one.</p>
         <p>The brain is not perfect either. Moving it to the Lab brought out two ways it goes wrong:</p>
         <ul>
           <li>While it follows its tail it does not look at the apple. If the apple lies on the square it steps to, the snake grows when it had not planned to, and can end up boxed in.</li>
@@ -82,7 +84,8 @@
         </ul>
 
         <h2>Try it</h2>
-        <p>The bot itself stays on my computer, but <a href="/lab/snake">its brain is in the Lab</a>, moved from Python to JavaScript and playing on a board of my own. With "Show its thinking" on, it draws the way it has found to the apple, and says whether it is taking it or waiting for room. Slow it down, or step through it a move at a time.</p>
+        <p>You can run the bot yourself. <a href="/blog/how-to-use-codeoni-snake-bot">How to use CodeOni Snake Bot</a> has a bookmark you can drag to your browser and the steps for the Python one. All of the code is in <a href="https://github.com/codeonicom/codeoni.com/tree/main/snake-bot" target="_blank" rel="noopener">the snake-bot folder</a> of this site's repository.</p>
+        <p>Or watch <a href="/lab/snake">its brain in the Lab</a>, moved from Python to JavaScript and playing on a board of my own. With "Show its thinking" on, it draws the way it has found to the apple, and says whether it is taking it or waiting for room. Slow it down, or step through it a move at a time.</p>
         <p>Then choose "You drive" and take the arrow keys. The page keeps your best score and the bot's for each size of board. A small board is the place to start if you want to beat it.</p>
       </div>
       <aside class="article-side" aria-label="About this post">

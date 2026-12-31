@@ -1,0 +1,77 @@
+<section class="view wrap" data-view="post-snake-bot-sees">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">Building CodeOni Snake Bot</p>
+    <h1>How the Snake bot sees.</h1>
+    <p class="meta mono"><time datetime="2026-12-31">31 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/how-the-snake-bot-sees"></span><span class="reacted" data-reacted="/blog/how-the-snake-bot-sees"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>The bot reads the game by colour and nothing else: green is board, blue is snake, red is apple, and white is the snake's eyes.</li>
+            <li>It measures the squares instead of assuming a size, so the game can be small or large on the screen.</li>
+            <li>Most of the work was in the exceptions: a red tongue, a blink, white teeth, and an apple that starts out tiny.</li>
+          </ul>
+        </div>
+        <p>This is the second part of how I built CodeOni Snake Bot. <a href="/blog/a-bot-that-plays-snake-by-watching">The first part</a> tells the whole story in short. This one is about the eyes: how a picture of the game becomes a list of squares.</p>
+        <p>There are two bots, one in Python and one in JavaScript. They see in the same way, with slightly different numbers. I will say which one a piece of code is from.</p>
+
+        <h2>Four colours</h2>
+        <p>Google's Snake is drawn in a few flat colours, and each thing that matters has one of its own. So the bot asks one question of every dot in the picture: which colour are you? This is the whole of it in the JavaScript bot:</p>
+<pre data-file="snake-bot / browser / src / vision.js"><code>const isGrass = (red, green, blue) =&gt; green &gt;= 190 &amp;&amp; green &gt; red + 25 &amp;&amp; red &gt; blue + 60;
+const isSnake = (red, green, blue) =&gt; blue &gt;= 130 &amp;&amp; blue &gt; green + 40 &amp;&amp; blue &gt; red + 60;
+const isApple = (red, green, blue) =&gt; red &gt;= 150 &amp;&amp; red &gt; green * 2 &amp;&amp; red &gt; blue * 2;
+const isWhite = (red, green, blue) =&gt; red &gt;= 225 &amp;&amp; green &gt;= 225 &amp;&amp; blue &gt;= 225;</code></pre>
+        <p>The Python bot does the same with OpenCV, a library for working with pictures. Neither has any machine learning in it.</p>
+        <p>The price is that the colours have to be the usual ones. Choose another theme in the game and the bot is blind.</p>
+
+        <h2>Finding the board</h2>
+        <p>The Python bot looks at the whole screen, so first it has to find the game. The board is the largest patch of grass in the picture.</p>
+        <p>Then it needs to know how big a square is. I could have written the number down, but it changes with the size of the window, the zoom and the board you choose. The game gives it away for nothing, though. The board is a checkerboard of two greens that take turns. Walk along a line of it, and the usual length of one green is the side of a square.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 480 150" role="img" aria-label="A line across the board, seven squares long. A whole stretch of one green is as long as one square, so it is measured. The stretches beside the snake are cut short, so they are left out.">
+            <rect x="30" y="50" width="60" height="60"/><rect x="90" y="50" width="60" height="60"/><rect class="hot" x="150" y="50" width="60" height="60"/><rect x="210" y="50" width="60" height="60"/><rect x="270" y="50" width="60" height="60"/><rect x="330" y="50" width="60" height="60"/><rect x="390" y="50" width="60" height="60"/>
+            <path d="M150 38H210M150 32V44M210 32V44"/><text class="name" x="180" y="22">one green, one square</text>
+            <rect x="300" y="62" width="120" height="36" rx="18"/><text x="360" y="85">the snake</text>
+            <text class="small" x="360" y="134">cut short here, so not counted</text>
+          </svg>
+          <figcaption>The board says how big its squares are. The bot only has to measure one turn of the two greens, many times over.</figcaption>
+        </figure>
+        <p>Divide the width of the board by that and you have the number of squares. I tried it on the game drawn from 0.6 to 2.5 times its usual size, and it counted right each time. It also reads all three sizes of board the game offers.</p>
+
+        <h2>The apple, and the tongue</h2>
+        <p>Anything red is an apple. That worked until the snake put its tongue out, which is red too, and the bot took it for an apple.</p>
+        <p>A tongue is a sliver and an apple is not. So a red patch has to cover at least a third of a square before the Python bot calls it an apple:</p>
+<pre data-file="snake-bot / snakebot / vision.py"><code>smallest = APPLE_SHARE * board.square**2
+return tuple(
+    board.square_at(*middles[patch])
+    for patch in range(1, count)
+    if sizes[patch, cv2.CC_STAT_AREA] &gt;= smallest
+)</code></pre>
+        <p>The JavaScript bot asks for a quarter. Either is far more than a tongue.</p>
+
+        <h2>The head is where the eyes are</h2>
+        <p>The snake is blue from end to end, so blue cannot say which end is the front. The eyes can. They are the only large patch of white on the snake, and the middle of that white is where the head is, not just to the square but to a part of a square. That turned out to matter a great deal, and it is what <a href="/blog/the-snake-bots-clock">the next part</a> is about.</p>
+        <p>Then I found out that the snake blinks. For about a tenth of a second there are no eyes. That should have been harmless: no white, no head, look again at the next picture. But when the snake opens its mouth for an apple, there are white teeth in it. If it blinked near an apple, the bot took the teeth for eyes, and put the head in the wrong place.</p>
+        <p>The teeth are far smaller than the eyes. So now a little white counts as no eyes at all:</p>
+<pre data-file="snake-bot / snakebot / vision.py"><code>if np.count_nonzero(white) &lt; EYES_SHARE * board.square**2:
+    return None</code></pre>
+        <p>It is better for the bot to know that it cannot see than to be sure of the wrong thing.</p>
+
+        <h2>What it still cannot see</h2>
+        <p>A new apple does not appear at full size. It grows from small. Most of the time that costs a moment and nothing more. But now and then the new apple appears right in front of the head, and the snake eats it before it is large enough to be called an apple.</p>
+        <p>The bot never saw it, so it does not know the snake has grown. Asking for less red would only bring the tongue back. So the answer is not in the eyes. The bot counts the blue squares too, and when the drawn snake is longer than the one it has in mind, it believes the picture. How much that matters is in <a href="/blog/the-snake-bot-inside-the-page">part four</a>.</p>
+        <p>All of this is in two files, <a href="https://github.com/codeonicom/codeoni.com/blob/main/snake-bot/snakebot/vision.py" target="_blank" rel="noopener">vision.py</a> and <a href="https://github.com/codeonicom/codeoni.com/blob/main/snake-bot/browser/src/vision.js" target="_blank" rel="noopener">vision.js</a>. If you would rather see it play, <a href="/blog/how-to-use-codeoni-snake-bot">here is how to use it</a>.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/how-the-snake-bot-sees"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic"></ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

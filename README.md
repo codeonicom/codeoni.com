@@ -22,13 +22,14 @@ Live at [codeoni.com](https://codeoni.com).
 | `Source/_headers` | How long browsers may keep each kind of file |
 | `Assets/` | Brand kit files and design mockups. Reference only; not served |
 | `Source/assets/share/` | The picture a link preview shows for each blog post: a card with its title, drawn by `tools/share-pictures.mjs` |
+| `snake-bot/` | CodeOni Snake Bot, a project of its own: a bot in Python and one in JavaScript that play Google's Snake game. Not served, apart from one built file (see "CodeOni Snake Bot") |
 | `tools/` | Scripts run by hand while writing, never by the site. `share-pictures.mjs` draws the cards above |
 | `tests/` | The tests, one file per part of the site. Run with `npm test` |
 | `package.json` | The development tools (Wrangler, ESLint, Prettier, and a canvas for drawing the cards) and the scripts that run them. Not part of what is served |
 | `.github/workflows/check.yml` | Runs the checks below on every pull request and every push to `main` |
 | `wrangler.jsonc` | Cloudflare Workers configuration. It serves the `Source` folder |
 
-There is no framework and no build step. The files in this repository are the files that get served. The one thing made by a tool is each post's card for link previews: it is drawn once, when the post is written, and saved in the repository like any other picture.
+There is no framework and no build step. The files in this repository are the files that get served. Two things are made by a tool and saved in the repository like any other file: each post's card for link previews, drawn once when the post is written, and the script of CodeOni Snake Bot, built when the bot changes.
 
 ## How a page reaches the visitor
 
@@ -174,7 +175,23 @@ Cat and Crumbs is the first item. A mouse has to reach the cheese: a cat takes t
 
 It has two levels. Basic is the puzzle above. Advanced adds walls, squares the mouse can never step onto: the search never spreads onto one. Walls placed at random ("Shuffle the board", the walls slider, and choosing Advanced) always leave a way to the cheese, because `setWalls` in `puzzle.js` does not put up a wall that would cut the mouse off. A visitor who edits the board by hand can cut her off. Then `solve()` returns `lives: null` and `path: null` with the numbers it wrote, and the page says there is no path. The 500 boards have no walls.
 
-Snake, and the tail, is the second item, and the one `/lab` opens, being the newest. A bot plays Snake on a board of our own, and a visitor can take over with the arrow keys or by swiping. The planner takes the shortest way to the apple only when the snake could still reach its tail after eating; otherwise it follows its tail and waits. It is a port to JavaScript of the planner of a separate Python program, which plays a Snake game by watching the screen; the post at `/blog/a-bot-that-plays-snake-by-watching` is about that program. The planner always chooses the same move in the same position, so it can follow its tail for ever: `stopIfCircling` in `game.js` ends such a game. The best scores for each size of board are kept in the browser, and nothing is sent to the server.
+Snake, and the tail, is the second item, and the one `/lab` opens, being the newest. A bot plays Snake on a board of our own, and a visitor can take over with the arrow keys or by swiping. The planner takes the shortest way to the apple only when the snake could still reach its tail after eating; otherwise it follows its tail and waits. It is a port to JavaScript of the planner of the Python bot in `snake-bot/`, which plays Google's Snake game by watching the screen; the post at `/blog/a-bot-that-plays-snake-by-watching` is about that bot. The planner always chooses the same move in the same position, so it can follow its tail for ever: `stopIfCircling` in `game.js` ends such a game. The best scores for each size of board are kept in the browser, and nothing is sent to the server.
+
+## CodeOni Snake Bot
+
+`snake-bot/` holds the bot, with its own README, tests and packages. Only `Source/` is served, so nothing in that folder reaches a visitor directly. The series "Building CodeOni Snake Bot" on the blog is about it.
+
+Visitors take the JavaScript bot from the post `/blog/how-to-use-codeoni-snake-bot`: a bookmark to drag, and a button that copies the script. The box is a tag with `data-take-snake-bot`, filled by `Source/assets/scripts/take-snake-bot.js`. It reads `Source/assets/scripts/snake-bot.js` as text and never runs it. The bookmark holds the whole script, so the game's page fetches nothing from this site.
+
+`snake-bot.js` is built from `snake-bot/browser/src` and is not edited by hand. After a change to the bot:
+
+```
+cd snake-bot/browser
+node build.js
+node --test
+```
+
+`tests/snake-bot.test.mjs` fails when the served script or the bookmark is not what the source builds, and when a post quotes code that has changed. A quote from the bot is a `<pre data-file="snake-bot / browser / src / page.js">` with the file's path as its label.
 
 ## Guest accounts
 
@@ -226,6 +243,7 @@ Each file in `tests/` covers one part of the site:
 - `redirects.test.mjs`: the `www` address, trailing slashes and moved pages
 - `security-headers.test.mjs`: the security headers and the rule that lets a page's scripts run
 - `site-files.test.mjs`: that every page has its file, and that every script is listed in `site-files.js` so its address carries the version
+- `snake-bot.test.mjs`: that the Snake bot's script and bookmark on the site are the ones its source builds, and that the posts quote its code as it is. The bot's own tests are in `snake-bot/`
 - `snapshots.test.mjs`: the pictures of saved pages
 - `visit-counter.test.mjs`: telling people from bots, counting page loads in the background, reading the totals and the footer text
 - `who-am-i.test.mjs`: the account part of the header: Passport's address for each host, the links and the return address, and which replies are accepted or refused

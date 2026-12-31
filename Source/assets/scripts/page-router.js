@@ -73,6 +73,8 @@ function drawPage(page, path) {
     import('./demo-lost-reply.js').then((demo) => demo.startLostReplyDemo());
   if (section.querySelector('[data-launch-numbers]'))
     import('./launch-numbers.js').then((launch) => launch.showLaunchNumbers());
+  if (section.querySelector('[data-take-snake-bot]'))
+    import('./take-snake-bot.js').then((take) => take.showSnakeBot());
 }
 
 /* What only one page needs. Its script is fetched the first time the page is shown. */

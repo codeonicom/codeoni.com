@@ -1,0 +1,72 @@
+<section class="view wrap" data-view="post-snake-bot-inside">
+  <article class="article">
+    <a class="back mono" href="/blog">&lt;- Blog</a>
+    <p class="mono eyebrow">Building CodeOni Snake Bot</p>
+    <h1>The Snake bot inside the page.</h1>
+    <p class="meta mono"><time datetime="2026-12-31">31 December 2026</time> · 4 minute read<span class="views" data-count="post:/blog/the-snake-bot-inside-the-page"></span><span class="reacted" data-reacted="/blog/the-snake-bot-inside-the-page"></span></p>
+    <div class="article-columns">
+      <div class="article-body">
+        <div class="in-short">
+          <p class="mono eyebrow">In short</p>
+          <ul>
+            <li>The second Snake bot is a script that runs in the game's own page. It reads the picture straight from the game's canvas and needs no permissions.</li>
+            <li>Its first game in a visible window ended at 71, because it ate two apples it never saw. The next one, with that fixed, reached 195.</li>
+            <li>Its keys are made by a script and the browser marks them so. And 195 is one game, not an average.</li>
+          </ul>
+        </div>
+        <p>This is the fourth part of how I built CodeOni Snake Bot. <a href="/blog/the-snake-bots-clock">The part before</a> is about how hard it is to keep time by watching a screen. The Python bot does that, and it also needs macOS to let it see the screen and press the keys. I wanted one that anybody could try without installing anything.</p>
+
+        <h2>A better seat</h2>
+        <p>The game draws itself on a canvas, a part of the page made for drawing on. A script in the same page can ask a canvas for its dots. No screenshot, no window in the way, no permission to ask for:</p>
+<pre data-file="snake-bot / browser / src / page.js"><code>export function takePicture(canvas) {
+  if (canvas.width === 0 || canvas.height === 0) return null;
+  try {
+    return canvas.getContext('2d')?.getImageData(0, 0, canvas.width, canvas.height) ?? null;
+  } catch {
+    return null;
+  }
+}</code></pre>
+        <p>The browser also tells a script each time the page is about to be drawn. So the bot looks once for every picture the game draws, and sees each one as it was drawn.</p>
+        <p>It is still only looking. It reads the dots, not the game's code or its score. The eyes, the clock and the brain are the same ideas as in the Python bot, written again in JavaScript.</p>
+
+        <h2>Pressing a key without a finger</h2>
+        <p>The Python bot asks macOS to press a real key. A script cannot do that. What it can do is send the page the same message that a key press would:</p>
+<pre data-file="snake-bot / browser / src / page.js"><code>export function pressKey(direction) {
+  const { key, keyCode } = KEYS.get(direction);
+  document.dispatchEvent(
+    new KeyboardEvent('keydown', { key, code: key, keyCode, which: keyCode, bubbles: true })
+  );
+}</code></pre>
+        <p>The two are not equal. The browser marks every event a script makes as synthetic, and any page that cares can check the mark. This game does not seem to mind. But if you ask which bot plays as a person does, it is the one in Python, with real keystrokes.</p>
+
+        <h2>Two apples it never saw</h2>
+        <p>In a hidden browser the bot had one game of 187. Then I let it play in a window I could watch, and it died at 71.</p>
+        <p>The game said 71. The bot said 69. Those two missing apples were the whole story. Twice, a new apple had appeared right in front of the head, and was eaten before it had grown large enough for the bot to see. The real snake was now two squares longer than the bot's copy of it. So the bot turned into a square it was sure the tail had left, and the tail was still there.</p>
+        <p>The answer was in the picture all along. The drawn snake shows how long it is. Now, after every move, the bot compares its copy with the drawn snake:</p>
+<pre data-file="snake-bot / browser / src / follower.js"><code>const missing = drawnOn.length - this.snake.length;
+this.movesTooShort = missing &gt;= 2 ? (this.movesTooShort ?? 0) + 1 : 0;
+if (this.movesTooShort &lt; 2) return 0;</code></pre>
+        <p>While the snake slides, the count of drawn squares can be one out either way. So only a difference of two or more is believed, and only when it is there on two moves running. Then the bot adds squares to the end of its copy, following the drawn ones on from the tail.</p>
+        <p>The next game reached 195.</p>
+
+        <h2>The brain, with one more idea</h2>
+        <p>The rule is the one from <a href="/blog/a-bot-that-plays-snake-by-watching">the first part</a>: take the shortest way to the apple, but only if the snake could still reach its own tail afterwards. Otherwise stay safe and wait.</p>
+        <p>That rule can wait for ever on a nearly full board, going round and round the same circle. So a snake that has not eaten for a long time starts to wander: it takes any step that keeps the tail in reach, until something opens up. If even that does not help for a very long time, it goes for the apple, safe or not.</p>
+        <p>In practice games, played in memory, this brain eats 243 to 251 apples of the 251 that fill the board.</p>
+
+        <h2>The honest part</h2>
+        <p>195 is the best score of either bot on the real game, and it is one game. I have not played enough of them to give you an average. The Python bot's best is 155.</p>
+        <p>The practice games say the brain could fill the board, or come close. The real game has not shown that yet.</p>
+        <p>This is also the bot you can try yourself without installing anything. <a href="/blog/how-to-use-codeoni-snake-bot">The next part</a> has the script and the instructions.</p>
+      </div>
+      <aside class="article-side" aria-label="About this post">
+        <div class="side-stay"><div class="reactions" data-reactions="/blog/the-snake-bot-inside-the-page"></div></div>
+      </aside>
+    </div>
+    <nav class="more-posts" aria-label="More posts">
+      <p class="mono eyebrow">More posts</p>
+      <ul class="plist no-pic"></ul>
+      <a class="more mono" href="/blog">All posts -&gt;</a>
+    </nav>
+  </article>
+</section>

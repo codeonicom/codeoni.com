@@ -6,7 +6,13 @@ Source/index.html
 *.jpg
 *.png
 *.woff2
+# Made by snake-bot/browser/build.js: change the files in snake-bot/browser/src instead.
+/snake-bot/browser/dist/
+/Source/assets/scripts/snake-bot.js
 package-lock.json
 node_modules/
 .wrangler/
 LICENSE
+
+# The Python bot, on a computer where it has been set up.
+snake-bot/.venv/

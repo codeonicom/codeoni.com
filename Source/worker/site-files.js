@@ -50,6 +50,8 @@ export const SCRIPTS_FOR_SOME_PAGES = [
   'scripts/link-kinds.js',
   'scripts/link-page.js',
   'scripts/links-page.js',
+  'scripts/snake-bot.js',
+  'scripts/take-snake-bot.js',
   'scripts/video-player.js',
   'games/board.js',
   'games/dots-and-boxes.js',

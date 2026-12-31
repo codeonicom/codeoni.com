@@ -45,7 +45,7 @@ test('on 1 January 2027 the three posts of the last days are all new', () => {
   assert.deepEqual(newPaths, [
     '/blog/every-bingo-board-has-a-number',
     '/blog/before-the-launch',
-    '/blog/a-bot-that-plays-snake-by-watching',
+    '/blog/how-to-use-codeoni-snake-bot',
   ]);
 });
 
