@@ -23,6 +23,7 @@ export function refreshWhoLinks() {
 function linkTag({ page, text, className }) {
   const link = document.createElement('a');
   link.dataset.page = page;
+  link.rel = 'nofollow'; // a search engine would follow it once for every page it is on
   if (className) link.className = className;
   link.textContent = text;
   return link;
