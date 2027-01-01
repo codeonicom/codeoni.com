@@ -24,6 +24,7 @@ import {
   updateLink,
 } from './links.js';
 import { jsonResponse } from './json-response.js';
+import { fullAddress } from './short-links.js';
 import { removeSnapshot, takeSnapshot } from './snapshots.js';
 
 const ADMIN_PATH = '/api/admin/links';
@@ -49,7 +50,7 @@ export async function linksListResponse(request, env) {
 }
 
 async function previewLink(env, body) {
-  const cleaned = cleanAddress(body.url);
+  const cleaned = cleanAddress(await fullAddress(body.url));
   if (!cleaned)
     return jsonResponse(
       { error: 'That is not a web address. It should start with http:// or https://.' },
@@ -68,7 +69,7 @@ async function previewLink(env, body) {
 
 async function saveNewLink(env, body) {
   // Cleaned again here, so a link can never be saved uncleaned whatever the page sends.
-  const cleaned = cleanAddress(body.url);
+  const cleaned = cleanAddress(await fullAddress(body.url));
   if (!cleaned) return jsonResponse({ error: 'That is not a web address.' }, 400);
   const existing = await linkByUrl(env, cleaned.url);
   if (existing)

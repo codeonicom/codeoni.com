@@ -23,7 +23,11 @@ test('without a script rule, no script may run', () => {
   const rules = withSecurityHeaders(new Response('')).headers.get('Content-Security-Policy');
   assert.ok(!rules.includes('script-src'));
   assert.ok(rules.includes("frame-ancestors 'none'"));
-  assert.ok(rules.includes('https://www.youtube-nocookie.com https://www.facebook.com'));
+  assert.ok(
+    rules.includes(
+      'frame-src https://www.youtube-nocookie.com https://www.facebook.com https://www.instagram.com https://www.tiktok.com;'
+    )
+  );
 });
 
 test('scripts may ask Passport and this site only: no wider connect rule', () => {

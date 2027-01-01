@@ -7,13 +7,13 @@
 import { byId } from './dom.js';
 import { pageData, element } from './page-data.js';
 import {
-  facebookVideo,
   formatTime,
+  plainVideo,
   snapshotAddress,
   typeLabel,
   youtubeAddressAt,
 } from './link-kinds.js';
-import { createFacebookPlayer, createVideoPlayer } from './video-player.js';
+import { createPlainPlayer, createVideoPlayer } from './video-player.js';
 
 /* The video id in a cleaned YouTube address, or null. Links are saved as youtube.com/watch?v=<id>. */
 export function videoIdOf(link) {
@@ -49,12 +49,12 @@ export function copyButton(label, text) {
   return button;
 }
 
-/* The player, loaded and waiting for play to be pressed. Give it a YouTube id or a Facebook video's address. */
-function videoArea(link, videoId, facebook) {
+/* The player, loaded and waiting for play to be pressed. Give it a YouTube id, or a video found by plainVideo. */
+function videoArea(link, videoId, plain) {
   const area = element('div', 'player');
-  if (facebook) {
-    createFacebookPlayer(area, facebook, { title: link.title });
-    return { area, playFrom: () => {} }; // notes on a Facebook video have no times to play from
+  if (plain) {
+    createPlainPlayer(area, plain, { title: link.title });
+    return { area, playFrom: () => {} }; // notes on these videos have no times to play from
   }
   const player = createVideoPlayer(area, videoId, { title: link.title });
   function playFrom(seconds) {
@@ -113,7 +113,7 @@ export function showLinkPage() {
   page.dataset.code = link.code;
 
   const videoId = videoIdOf(link);
-  const facebook = facebookVideo(link.url);
+  const plain = plainVideo(link.url);
   const shortAddress = location.origin + '/u/' + link.code;
 
   const back = element('a', 'back mono', '<- Links');
@@ -128,7 +128,8 @@ export function showLinkPage() {
   const open = element(
     'a',
     'btn',
-    (videoId ? 'Watch on YouTube' : facebook ? 'Watch on Facebook' : 'Open on ' + link.site) + ' ->'
+    (videoId ? 'Watch on YouTube' : plain ? 'Watch on ' + plain.site : 'Open on ' + link.site) +
+      ' ->'
   );
   open.href = link.url;
   open.rel = 'noopener';
@@ -157,8 +158,8 @@ export function showLinkPage() {
   ];
 
   let playFrom = () => {};
-  if (videoId || facebook) {
-    const video = videoArea(link, videoId, facebook);
+  if (videoId || plain) {
+    const video = videoArea(link, videoId, plain);
     playFrom = video.playFrom;
     parts.push(video.area);
   } else if (link.snapshot) parts.push(snapshotFigure(link));

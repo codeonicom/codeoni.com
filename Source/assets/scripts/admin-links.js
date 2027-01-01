@@ -13,8 +13,8 @@
 // Facebook's player does not say where it is up to, so those notes have no times.
 import { byId } from './dom.js';
 import { element } from './page-data.js';
-import { LINK_TYPES, facebookVideo, formatTime, parseTime, wantsSnapshot } from './link-kinds.js';
-import { createFacebookPlayer, createVideoPlayer } from './video-player.js';
+import { LINK_TYPES, formatTime, parseTime, plainVideo, wantsSnapshot } from './link-kinds.js';
+import { createPlainPlayer, createVideoPlayer } from './video-player.js';
 import { copyButton, snapshotFigure, videoIdOf } from './link-page.js';
 
 const ADMIN_PAGE = '/admin/links';
@@ -369,16 +369,16 @@ function editorFields(link, hasVideo, markChanged) {
 }
 
 /* The video player (when there is a video), the snapshot (for a saved link that wants one) and the notes. */
-function editorMedia(link, { videoId, facebook, isNew, takeSnapshot }, markChanged) {
+function editorMedia(link, { videoId, plain, isNew, takeSnapshot }, markChanged) {
   let player = null;
   const media = element('div', 'editor-media');
   if (videoId) {
     const screen = element('div', 'player');
     player = createVideoPlayer(screen, videoId, { title: link.title });
     media.append(screen);
-  } else if (facebook) {
+  } else if (plain) {
     const screen = element('div', 'player');
-    createFacebookPlayer(screen, facebook, { title: link.title });
+    createPlainPlayer(screen, plain, { title: link.title });
     media.append(screen);
   }
   if (!isNew && wantsSnapshot(link)) media.append(snapshotEditor(link, takeSnapshot));
@@ -442,8 +442,8 @@ function showEditor(link, message, { takeSnapshot = false } = {}) {
   const root = byId('admin-links');
   const isNew = !link.code;
   const videoId = videoIdOf(link);
-  const facebook = facebookVideo(link.url);
-  const hasVideo = Boolean(videoId || facebook);
+  const plain = plainVideo(link.url);
+  const hasVideo = Boolean(videoId || plain);
   hasUnsavedChanges = isNew;
 
   const status = element('p', 'save-status muted', message || '');
@@ -471,7 +471,7 @@ function showEditor(link, message, { takeSnapshot = false } = {}) {
       : null;
 
   const inputs = editorFields(link, hasVideo, markChanged);
-  const media = editorMedia(link, { videoId, facebook, isNew, takeSnapshot }, markChanged);
+  const media = editorMedia(link, { videoId, plain, isNew, takeSnapshot }, markChanged);
 
   const save = element('button', 'btn', isNew ? 'Save link' : 'Save changes');
   save.type = 'submit';

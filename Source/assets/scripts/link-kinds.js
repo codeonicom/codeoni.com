@@ -59,6 +59,42 @@ export function facebookVideo(address) {
   return null;
 }
 
+/*
+ * The standard address of the post at an Instagram address, or null when it is not one post.
+ * A post written as /p/ may be a photo; the address does not say, and Instagram's player shows either.
+ */
+export function instagramVideo(address) {
+  const url = new URL(address);
+  if (!/^(www\.)?instagram\.com$/.test(url.hostname)) return null;
+  // instagram.com/reel/<code>, or the same after the name of the account.
+  const parts = url.pathname.split('/').filter(Boolean);
+  if (parts.length < 2 || parts.length > 3) return null;
+  const [kind, code] = parts.slice(-2);
+  if (!['p', 'reel', 'reels', 'tv'].includes(kind) || !/^[A-Za-z0-9_-]+$/.test(code)) return null;
+  return 'https://www.instagram.com/' + (kind === 'p' ? 'p' : 'reel') + '/' + code + '/';
+}
+
+/* The standard address of the video at a TikTok address, or null when it is not one video. */
+export function tiktokVideo(address) {
+  const url = new URL(address);
+  if (!/^((www|m)\.)?tiktok\.com$/.test(url.hostname)) return null;
+  const found = /^\/(@[A-Za-z0-9_.]+)\/video\/(\d+)\/?$/.exec(url.pathname);
+  return found ? 'https://www.tiktok.com/' + found[1] + '/video/' + found[2] : null;
+}
+
+/*
+ * A video from a site whose player cannot say where it is up to, so its notes carry no times.
+ * Returns the name of the site and the address its player needs, or null for any other address.
+ */
+export function plainVideo(address) {
+  const sites = { Facebook: facebookVideo, Instagram: instagramVideo, TikTok: tiktokVideo };
+  for (const [site, find] of Object.entries(sites)) {
+    const found = find(address);
+    if (found) return { site, address: found };
+  }
+  return null;
+}
+
 /* Whether a link gets a picture of its page: articles, and the front page of any website. Videos have a player instead. */
 export function wantsSnapshot(link) {
   const { pathname, search } = new URL(link.url);

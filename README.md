@@ -205,7 +205,11 @@ The reactions on offer are listed in `Source/assets/scripts/reaction-kinds.js`.
 
 Saved links live at `/links`, and each has a short page at `/u/<code>`. Adding `?go` to a short address opens the saved page directly. Addresses are cleaned of tracking parameters before they are saved; the rules are in `Source/worker/clean-address.js`.
 
-A YouTube or Facebook video plays on its link's page. Only YouTube's player says where it is up to, so only notes on YouTube videos carry times. A Facebook video must be public, and needs its full address (`/reel/…`, `/watch/?v=…` or `/<page>/videos/…`), not a "share" address.
+A YouTube, Facebook, Instagram or TikTok video plays on its link's page. Only YouTube's player is asked where it is up to, so only notes on YouTube videos carry times. A Facebook video must be public, and needs its full address (`/reel/…`, `/watch/?v=…` or `/<page>/videos/…`), not a "share" address.
+
+An Instagram post is one address of the shape `/reel/…`, `/reels/…`, `/tv/…` or `/p/…`, with or without the account's name before it, and is saved as `/reel/…` or `/p/…`. A `/p/…` post may be a photo; the address does not say, and the player shows either. The post must be public. Its player is the frame Instagram's own embed script would make, made by this site so that script never runs in the page; Instagram does not document that frame's address, so it is the first place to look if these stop playing.
+
+A TikTok video is `/@<account>/video/<number>`. A short share address (`vm.tiktok.com/…`, `vt.tiktok.com/…` or `tiktok.com/t/…`) does not hold the number, so when one is saved `Source/worker/short-links.js` asks TikTok where it leads and the full address is kept. If TikTok does not answer, the short address is saved as an ordinary link with no player.
 
 Links are added and edited at `/admin/links`, which only the owner can open. The site has no passwords: the admin pages sit behind Cloudflare Access, and `Source/worker/admin-access.js` checks the signed pass Access attaches. Two values in `wrangler.jsonc` say which Access account to trust, `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`. While they are empty the admin pages are closed to everyone.
 
@@ -229,10 +233,11 @@ Each file in `tests/` covers one part of the site:
 - `blog-code.test.mjs`: the colouring of code in posts, the heading addresses and the lost-reply demo
 - `blog-posts.test.mjs`: that every post in `PAGES` has its file, its row in the blog list and its entry on the home page tile, and that none of those is left without a post
 - `blog-series.test.mjs`: that every part of a series is a post, that a post is in one series at most, that every series has a name of its own for its address, and that every series in `SERIES_PROJECT` is a series with a project page that exists
-- `clean-address.test.mjs`: the cleaning of saved addresses: tracking parameters, YouTube shapes and what is refused
+- `clean-address.test.mjs`: the cleaning of saved addresses: tracking parameters, the YouTube, Instagram and TikTok shapes and what is refused
 - `counts.test.mjs`: what the site counts and which address may add to each total
 - `feeds.test.mjs`: robots.txt, the sitemap, the two feeds and the facts search engines read about a page
 - `facebook-video.test.mjs`: the Facebook video addresses that can be played
+- `instagram-tiktok-video.test.mjs`: the Instagram and TikTok addresses that can be played, and following a short TikTok address to its video
 - `game-board.test.mjs`: moving about a board with the keyboard: the one stop for Tab, the arrow keys, Home and End
 - `game-saves.test.mjs`: taking up a saved game and refusing one that could not have been played, Undo, and a change of level with the record it counts in
 - `home-posts.test.mjs`: which posts the home page shows
