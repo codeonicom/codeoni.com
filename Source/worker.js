@@ -23,6 +23,7 @@ import { feedResponse } from './worker/feeds.js';
 import { iconResponse } from './worker/icons.js';
 import { adminCountsResponse, archiveResponse } from './worker/archive-api.js';
 import {
+  isFilteredLinksList,
   isLinkPagePath,
   isOwnerPagePath,
   linkPageResponse,
@@ -57,6 +58,7 @@ export default {
     const page = PAGES[url.pathname];
     if (!page) return notFoundResponse(request, url, env, ctx);
 
-    return pageResponse(request, url, page, env, ctx);
+    const extras = isFilteredLinksList(url) ? { hideFromSearch: true } : {};
+    return pageResponse(request, url, page, env, ctx, extras);
   },
 };

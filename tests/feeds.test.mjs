@@ -17,6 +17,7 @@ import {
   xmlText,
 } from '../Source/worker/feeds.js';
 import { pageFacts, sharePicture } from '../Source/worker/page-facts.js';
+import { isFilteredLinksList } from '../Source/worker/link-pages.js';
 
 const postPaths = Object.keys(PAGES).filter((path) => PAGES[path].posted);
 const countOf = (text, piece) => text.split(piece).length - 1;
@@ -145,4 +146,15 @@ test('a post tells the feed and search engines what kind of post it is', () => {
   const kind = CATEGORIES[PAGES[path].category];
   assert.ok(blogFeedXml(ALL_OUT).includes('<category>' + kind + '</category>'));
   assert.equal(pageFacts(path, PAGES[path]).articleSection, kind);
+});
+
+test('the Links page showing part of the list is kept out of search engines, and the whole list is not', () => {
+  const filtered = (path) => isFilteredLinksList(new URL(SITE_ADDRESS + path));
+  assert.equal(filtered('/links'), false);
+  assert.equal(filtered('/links?topic=caching'), true);
+  assert.equal(filtered('/links?q=cache'), true);
+  assert.equal(filtered('/links?by=site'), true);
+  assert.equal(filtered('/links?topic='), false);
+  assert.equal(filtered('/links?utm_source=feed'), false);
+  assert.equal(filtered('/blog?topic=caching'), false);
 });

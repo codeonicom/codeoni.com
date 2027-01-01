@@ -20,6 +20,19 @@ import { typeLabel } from '../assets/scripts/link-kinds.js';
 
 const LINK_PATH = '/u/';
 const SNAPSHOT_PART = '/snapshot';
+// What the Links page reads from its address to search, group or narrow the list (see links-page.js).
+const LIST_VIEW_PARAMETERS = ['q', 'by', 'topic', 'site', 'type', 'author'];
+
+/*
+ * Whether this is the Links page showing only part of the list. Such a view is
+ * the same links again, often one or two of them, so search engines are asked
+ * to list /links alone.
+ */
+export function isFilteredLinksList(url) {
+  return (
+    url.pathname === '/links' && LIST_VIEW_PARAMETERS.some((name) => url.searchParams.get(name))
+  );
+}
 
 function firstWords(text, longest) {
   const oneLine = text.replace(/\s+/g, ' ').trim();
