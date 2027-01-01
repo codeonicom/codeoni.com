@@ -183,12 +183,30 @@ function toolbar() {
     groupings.append(button);
   }
 
-  const manage = element('a', 'btn small', 'Manage links');
+  // The owner's way in. It is something to do, not a way to look at the list, so it
+  // stands apart from the chips: at the far end of the search box's row, with a pencil.
+  const manage = element('a', 'btn small links-manage');
   manage.href = '/admin/links';
+  manage.append(pencilIcon(), 'Manage links');
+
+  const top = element('div', 'links-top');
+  top.append(search, manage);
 
   const tools = element('div', 'links-tools');
-  tools.append(search, groupings, element('div', 'row links-filters'), manage);
+  tools.append(top, groupings, element('div', 'row links-filters'));
   return tools;
+}
+
+/* A small pencil, drawn in the colour of the text beside it. */
+function pencilIcon() {
+  const shape = 'http://www.w3.org/2000/svg';
+  const icon = document.createElementNS(shape, 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  const line = document.createElementNS(shape, 'path');
+  line.setAttribute('d', 'M4 20h4L19 9l-4-4L4 16z M13 7l4 4');
+  icon.append(line);
+  return icon;
 }
 
 /* One filter in force, as a button that drops it. */

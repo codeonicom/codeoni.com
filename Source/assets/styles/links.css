@@ -57,6 +57,31 @@ textarea.input {
 .links-tools .input {
   max-width: 520px;
 }
+/* the search box, and at the far end the owner's way in */
+.links-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  justify-self: stretch;
+}
+.links-top .input {
+  flex: 1 1 260px;
+}
+.links-manage {
+  gap: 8px;
+  margin-left: auto;
+}
+.links-manage svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .links-list {
   display: grid;
   gap: 22px;
