@@ -28,6 +28,7 @@ test('a moved page goes to its new address', () => {
     target(SITE_ADDRESS + '/blog/one-page-no-build-step'),
     SITE_ADDRESS + '/blog/hello-i-am-pasan'
   );
+  assert.equal(target(SITE_ADDRESS + '/brand'), SITE_ADDRESS + '/projects/codeoni');
 });
 
 test('a moved page keeps the address of the site it was asked on', () => {
