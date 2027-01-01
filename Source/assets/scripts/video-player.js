@@ -7,6 +7,18 @@
 // pass messages. The player reports its position in messages, and accepts
 // commands such as "seekTo" the same way.
 const PLAYER_SITE = 'https://www.youtube-nocookie.com';
+const INSTAGRAM_SITE = 'https://www.instagram.com';
+
+/* Puts a frame showing another site's player in the container, and returns the frame. */
+function showFrame(container, source, title) {
+  const frame = document.createElement('iframe');
+  frame.src = source;
+  frame.title = title;
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  container.replaceChildren(frame);
+  return frame;
+}
 
 /*
  * Puts Facebook's own player for a video in the container. Unlike YouTube's it
@@ -14,19 +26,56 @@ const PLAYER_SITE = 'https://www.youtube-nocookie.com';
  * page, so notes on these videos carry no times. The size says which shape to
  * fill: without it the player leaves a white gap when the video is another shape.
  */
-export function createFacebookPlayer(container, address, { title = 'Video' } = {}) {
+function createFacebookPlayer(container, address, { title = 'Video' } = {}) {
   const options = new URLSearchParams({
     href: address,
     width: '1280',
     height: '720',
     show_text: 'false',
   });
-  const frame = document.createElement('iframe');
-  frame.src = 'https://www.facebook.com/plugins/video.php?' + options;
-  frame.title = title;
-  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  container.replaceChildren(frame);
+  showFrame(container, 'https://www.facebook.com/plugins/video.php?' + options, title);
+}
+
+/*
+ * Puts Instagram's own player for a post in the container. The address is the
+ * frame Instagram's embed script would make; making it here keeps that script
+ * out of the page. The frame is a card with the video in it, and it says how
+ * tall it is in a message once it has loaded, so the frame is given that height.
+ */
+export function createInstagramPlayer(container, address, { title = 'Video' } = {}) {
+  const frame = showFrame(container, address + 'embed/', title);
+  container.classList.add('instagram');
+  frame.scrolling = 'no'; // as Instagram's own script sets it: the card is never scrolled inside its frame
+  window.addEventListener('message', (event) => {
+    if (event.origin !== INSTAGRAM_SITE || event.source !== frame.contentWindow) return;
+    let message;
+    try {
+      message = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+    } catch {
+      return;
+    }
+    const height = message && message.type === 'MEASURE' && message.details.height;
+    if (height > 0) frame.style.height = Math.ceil(height) + 'px';
+  });
+}
+
+/*
+ * Puts TikTok's own player for a video in the container. It is only shown
+ * here, never asked for its position, so notes on these videos carry no times.
+ */
+export function createTiktokPlayer(container, address, { title = 'Video' } = {}) {
+  const videoId = address.split('/').pop();
+  showFrame(container, 'https://www.tiktok.com/player/v1/' + videoId + '?rel=0', title);
+}
+
+/* Puts the right player in the container for a video found by plainVideo (see link-kinds.js). */
+export function createPlainPlayer(container, video, options) {
+  const players = {
+    Facebook: createFacebookPlayer,
+    Instagram: createInstagramPlayer,
+    TikTok: createTiktokPlayer,
+  };
+  players[video.site](container, video.address, options);
 }
 
 /*

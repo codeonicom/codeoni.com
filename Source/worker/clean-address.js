@@ -2,6 +2,8 @@
 // only exist to track who clicked, and writes video addresses one standard way
 // so the same video is never saved twice.
 //
+import { instagramVideo, tiktokVideo } from '../assets/scripts/link-kinds.js';
+
 // Only what is on the lists below is removed. Guessing would break links,
 // because some sites need their query parameters to show the right page.
 
@@ -101,6 +103,10 @@ export function cleanAddress(text) {
     const removed = [...url.searchParams.keys()].filter((name) => name !== 'v');
     return { url: 'https://www.youtube.com/watch?v=' + videoId, removed: [...new Set(removed)] };
   }
+
+  // An Instagram post or a TikTok video needs nothing after its "?": all of it is about who shared it.
+  const video = instagramVideo(url.href) || tiktokVideo(url.href);
+  if (video) return { url: video, removed: [...new Set(url.searchParams.keys())] };
 
   const removed = [];
   for (const name of [...url.searchParams.keys()]) {

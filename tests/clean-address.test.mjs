@@ -90,3 +90,31 @@ test('names the site without www', () => {
   assert.equal(siteOf('https://www.youtube.com/watch?v=dQw4w9WgXcQ'), 'youtube.com');
   assert.equal(siteOf('https://web.dev/articles/x'), 'web.dev');
 });
+
+test('writes an Instagram post one standard way and drops everything after the question mark', () => {
+  const result = cleanAddress('https://instagram.com/someone/reels/DAbc_12-xYz?igsh=abc&hl=en');
+  assert.equal(result.url, 'https://www.instagram.com/reel/DAbc_12-xYz/');
+  assert.deepEqual(result.removed, ['igsh', 'hl']);
+  assert.equal(
+    cleaned('https://www.instagram.com/p/fA9uwTtkSN/?img_index=2'),
+    'https://www.instagram.com/p/fA9uwTtkSN/'
+  );
+  // An account's own page is not a post: only the tracking goes.
+  assert.equal(
+    cleaned('https://www.instagram.com/someone/?igsh=abc&hl=en'),
+    'https://www.instagram.com/someone/?hl=en'
+  );
+});
+
+test('writes a TikTok video one standard way and drops everything after the question mark', () => {
+  const result = cleanAddress(
+    'https://m.tiktok.com/@scout2015/video/6718335390845095173/?is_from_webapp=1&_r=1&_t=abc'
+  );
+  assert.equal(result.url, 'https://www.tiktok.com/@scout2015/video/6718335390845095173');
+  assert.deepEqual(result.removed, ['is_from_webapp', '_r', '_t']);
+  // A short link holds no video id, so it is cleaned like any other address.
+  assert.equal(
+    cleaned('https://vm.tiktok.com/ZMabcdefg/?utm_source=x'),
+    'https://vm.tiktok.com/ZMabcdefg/'
+  );
+});
